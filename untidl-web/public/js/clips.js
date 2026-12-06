@@ -2184,7 +2184,7 @@ export function openUpload(done) {
       <button type="button" class="clip-pick" data-pick-photos>${icon('image', 28)}<span>${t('Choose photos')}</span></button></div>
       <div class="clip-thumbs" hidden></div>
       <div class="clip-editor" hidden></div>
-      ${S.me?.sub?.tier ? `<p class="field-hint sub-hint">${icon('heart', 14)} ${t('With your tier: videos up to {s} seconds and {mb} MB.', { s: S.me.sub.perks.clipSec, mb: S.me.sub.perks.clipMB })}</p>` : ''}
+      ${S.me?.sub?.tier ? `<p class="field-hint sub-hint">${icon('heart', 14)} ${t('Videos up to {s} seconds and {mb} MB.', { s: S.me.sub.perks.clipSec, mb: S.me.sub.perks.clipMB })}</p>` : ''}
       ${(S.me?.sub?.tier || 0) < 3 && window.accordMobile?.platform !== 'ios' ? `<button type="button" class="field-hint sub-hint efsane-hint" data-efsane>${icon('crown', 14)} ${t('With Tide Pro: clips up to 2 minutes (120 seconds).')} <u>${t('See tiers')}</u></button>` : ''}
       <label class="field-label">${t('Caption')}</label>
       <input class="input" name="caption" maxlength="150" data-custom-emoji placeholder="${esc(t('Say something about it (optional)'))}">

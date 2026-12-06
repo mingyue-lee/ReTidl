@@ -254,7 +254,7 @@ export async function openSounds(anchor) {
     <button type="button" data-jump="me" data-tip="${esc(uname(S.me))}">${avatar(S.me, 34)}</button>
     ${usable().map((s) => `<button type="button" data-jump="${esc(s.id)}" data-tip="${esc(s.name)}">${srvPic(s, 34)}</button>`).join('')}`;
   const sections = () => `${q ? '' : best()}${section('me', avatar(S.me, 18), t('My sounds'), list.mine, { max: list.max, manage: true })}
-    ${q ? '' : `<p class="field-hint snd-limits">${t('You can have {n} sounds of your own (Free 5, Tide Basic 10, Tide Plus 15, Tide Pro 20). Servers: 1, then 3, 10 and 15 with boost levels.', { n: list.max })}</p>`}
+    ${q ? '' : `<p class="field-hint snd-limits">${t('You can have {n} sounds of your own. Servers: 1, then 3, 10 and 15 with boost levels.', { n: list.max })}</p>`}
     ${usable().map((s) => section(s.id, srvPic(s), s.name, s.sounds, { max: s.max, serverId: s.id, manage: s.manage })).join('')}`;
 
   panel = h(`<div class="popout snd-panel">
