@@ -64,7 +64,7 @@ function permsOf(s, uid) {
   ensure(s);
   if (!s.members.includes(uid)) return new Set();
   if (s.ownerId === uid) return new Set(PERMS);
-  if (founder(uid)) return new Set(PERMS); // (UnTidl's founder: an administrator in every server they're in)
+  if (founder(uid)) return new Set(PERMS); // (ReTidl's founder: an administrator in every server they're in)
   const out = new Set(s.everyonePerms);
   for (const r of rolesOf(s, uid)) r.perms.forEach((p) => out.add(p));
   return out.has('administrator') ? new Set(PERMS) : timedOut(s, uid, out);
@@ -126,7 +126,7 @@ function permsIn(s, uid, c) {
   ov['u:' + uid]?.allow?.forEach((p) => out.add(p));
   timedOut(s, uid, out); // a channel rule can't undo a timeout
   if (out.has('viewChannel')) return out;
-  // UnTidl staff with the Moderator badge see every channel of a server they're in (so nothing can hide there),
+  // ReTidl staff with the Moderator badge see every channel of a server they're in (so nothing can hide there),
   // read-only: they don't get to write where the server's rules keep them out
   return monitor(uid) ? new Set(['viewChannel']) : new Set(); // can't see it = can't do anything in it
 }

@@ -57,9 +57,9 @@ const EFFECT_TAGS = {
   sparkle: ['Stardust clings to you', 'Yıldız tozu üstüne sinmiş'], snow: ['A winter only you can summon', 'Yalnız senin çağırabildiğin kış'], aurora: ['The sky bows down to your page', 'Gökyüzü sayfana eğilir'], hearts: ['A charm that never fades', 'Hiç solmayan bir tılsım'], stars: ['Night falls around you', 'Etrafına gece çöker'],
   embers: ['Ashes of a burned-down kingdom', 'Yanmış bir krallığın külleri'], rain: ['The clouds follow you now', 'Bulutlar artık peşinde'], bubbles: ['Rising from the deep', 'Derinlerden yükselir'], confetti: ['A celebration from another world', 'Başka bir dünyadan kutlama'], sakura: ['A blossom storm, just for you', 'Sana özel çiçek fırtınası'], neon: ['A city that dreams in colour', 'Renkli rüyalar gören şehir'],
 };
-// (what has no line of its own, like the frames and banners the UnTidl team makes: one of these, always the same one for the same thing)
+// (what has no line of its own, like the frames and banners the ReTidl team makes: one of these, always the same one for the same thing)
 const KIND_TAGS = {
-  frame: [['Crafted in the UnTidl forge', 'UnTidl ocağında dövüldü'], ['Touched by the makers', 'Yaratıcıların dokunuşu'], ['An artifact of the deep waves', 'Derin dalgaların eseri'], ['One of a kind, or so they say', 'Eşi yok, öyle diyorlar']],
+  frame: [['Crafted in the ReTidl forge', 'ReTidl ocağında dövüldü'], ['Touched by the makers', 'Yaratıcıların dokunuşu'], ['An artifact of the deep waves', 'Derin dalgaların eseri'], ['One of a kind, or so they say', 'Eşi yok, öyle diyorlar']],
   banner: [['A sky from a world not yet found', 'Henüz bulunmamış bir dünyanın göğü'], ['Hang it high. Let them wonder.', 'Yükseğe as. Merak etsinler.'], ['A window into somewhere else', 'Başka bir yere açılan pencere'], ['Painted by a dreaming hand', 'Rüya gören bir elle boyandı'], ['The legend above your name', 'Adının üstündeki efsane']],
   effect: [['Old magic, moving', 'Hareket eden eski büyü']],
   bundle: [['A sealed chest of rare things', 'Nadir şeylerle dolu mühürlü sandık'], ['A full set, bound by one spell', 'Tek büyüyle bağlı tam takım'], ['Found together, kept together', 'Birlikte bulundu, birlikte kalır']],

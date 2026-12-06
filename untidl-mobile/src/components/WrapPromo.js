@@ -1,4 +1,4 @@
-// UnTidl Wrapped 2026's ways in (app/wrapped.js): "Your UnTidl Wrapped 2026 is here" once per account, a few seconds
+// ReTidl Wrapped 2026's ways in (app/wrapped.js): "Your ReTidl Wrapped 2026 is here" once per account, a few seconds
 // after the app opens, and a card at the top of Chats until it's been watched.
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
@@ -39,8 +39,8 @@ export default function WrapPromo() {
             <Animated.Text entering={ZoomIn.delay(150).springify().damping(8)} style={st.year}>2026</Animated.Text>
             <Text style={[st.e, { left: 22, top: 20 }]}>💬</Text><Text style={[st.e, { right: 24, top: 26 }]}>🔥</Text><Text style={[st.e, { left: 30, bottom: 18 }]}>🎮</Text><Text style={[st.e, { right: 30, bottom: 20 }]}>✨</Text>
           </LinearGradient>
-          <Text style={st.title}>{t('Your UnTidl Wrapped 2026 is here')}</Text>
-          <Text style={st.sub}>{t('Your year on UnTidl: your messages, your people, your streaks, your emoji and the title of your year.')}</Text>
+          <Text style={st.title}>{t('Your ReTidl Wrapped 2026 is here')}</Text>
+          <Text style={st.sub}>{t('Your year on ReTidl: your messages, your people, your streaks, your emoji and the title of your year.')}</Text>
           <View style={st.btns}>
             <Pressable onPress={close} style={({ pressed }) => [st.later, pressed && { opacity: 0.7 }]}><Text style={st.laterText}>{t('Later')}</Text></Pressable>
             <Pressable onPress={() => { close(); open(); }} style={({ pressed }) => [st.go, pressed && { opacity: 0.85 }]}><Text style={st.goText}>{t('See my Wrapped')}</Text></Pressable>
@@ -62,8 +62,8 @@ export function WrapBanner() {
       <LinearGradient colors={['#ff5fa2', '#7b5cff', '#2bb3c0']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={st.banner}>
         <Text style={st.bannerYear}>2026</Text>
         <View style={{ flex: 1 }}>
-          <Text style={st.bannerTitle}>UnTidl Wrapped</Text>
-          <Text style={st.bannerSub} numberOfLines={1}>{t('Your year on UnTidl')}</Text>
+          <Text style={st.bannerTitle}>ReTidl Wrapped</Text>
+          <Text style={st.bannerSub} numberOfLines={1}>{t('Your year on ReTidl')}</Text>
         </View>
         <Icon name="play-circle-filled" size={30} color="#fff" />
       </LinearGradient>

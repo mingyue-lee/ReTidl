@@ -1,4 +1,4 @@
-// The native screens' connection to UnTidl: the same Socket.IO connection and events as the web app
+// The native screens' connection to ReTidl: the same Socket.IO connection and events as the web app
 // (public/js/net.js, app.js), and the state they keep up to date. Screens read it with useS() and are drawn again
 // when something changed (at most once a frame).
 import { useSyncExternalStore } from 'react';
@@ -396,7 +396,7 @@ export function setServerBubbles(on) {
 }
 
 /** NonUnified UI (Menü's switch; remembered): each part of the app in the look of the app people know for it
- *  (chats like a phone's messages app…); off: UnTidl's own look everywhere */
+ *  (chats like a phone's messages app…); off: ReTidl's own look everywhere */
 /** turning NonUnified UI on asks first: it is not recommended (experimental, parts missing or working differently);
  *  turning it off doesn't ask */
 export function askNonUnified(on) {

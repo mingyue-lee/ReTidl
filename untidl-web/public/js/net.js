@@ -2,7 +2,7 @@ import { customTokens } from './markdown.js';
 import { deviceReady, fingerprintReady, deviceId, fingerprint } from './device.js';
 export let socket = null;
 
-// (the device id and fingerprint go with every connection: a device banned from UnTidl stays out, see device.js)
+// (the device id and fingerprint go with every connection: a device banned from ReTidl stays out, see device.js)
 const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
 const deviceInfo = () => Promise.all([deviceReady, fingerprintReady]).then(() => ({ device: deviceId(), fp: fingerprint(), tz }), () => ({ tz }));
 export function connect(token) {

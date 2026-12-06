@@ -1,4 +1,4 @@
-// Under 13: staff can mark an account as under 13 (UnTidl is for 13 and over). It is locked like a permanent ban,
+// Under 13: staff can mark an account as under 13 (ReTidl is for 13 and over). It is locked like a permanent ban,
 // but nothing it made is deleted or hidden, and it can still log in: it sees only a screen that says why, with a
 // form to prove it is 13 or older (a birth date and a photo of an ID card or passport). Staff with "ban" look at the
 // form in Admin Panel → Age Checks and let the account back in, or say why not (then a new form can be sent).
@@ -12,14 +12,14 @@
 // form, the locked person can scan their face on Didit's page. Didit's workflow estimates the age; a face that looks
 // under 15 or over 18 is asked for an ID there too. Didit tells us at /didit/webhook (signed); the server then asks
 // Didit for the result itself and opens the account when the ID's birth date says 13+ or the face looks 15+ (a margin:
-// face estimates are off by a few years). Didit's answer can hold the face / ID images (the privacy policy says UnTidl
+// face estimates are off by a few years). Didit's answer can hold the face / ID images (the privacy policy says ReTidl
 // may receive them); the server keeps only the result, never the images. Free credit is $10 a month, so at most
 // `monthly` scans (default 80) are started each month and 3 a week per person; after that, the form.
 //   D.ageScans = [{ id: Didit session id, userId, at, status: 'open' | 'approved' | 'declined' | 'review', age?, how?, reason? }]
 //   D.ageScanMonth = { key: 'YYYY-MM', n }
 //
 // Age check for everyone else (the "gate"): an account whose date of birth says under 13 (or a 10–12 account) or over
-// 20 has to do the same face scan before using UnTidl (the server refuses everything else, like the lock). The result:
+// 20 has to do the same face scan before using ReTidl (the server refuses everything else, like the lock). The result:
 //   - an approved ID: its birth date becomes theirs (under 13 on an account that said 20+: locked as under 13);
 //   - said under 13 but the face shows 13+: they pick their real date of birth (13–20, the face's range);
 //   - said over 20 and the ID agrees: nothing changes;
@@ -289,7 +289,7 @@ module.exports = function agelock({ D, store, safety, fail, str, pub, broadcastU
     broadcastUser(s.userId);
   }
   // ---------------------------------------------------------------- Didit's own user status, always followed
-  // A person blocked in Didit's console (Users → Change status → Blocked) is banned on UnTidl too, and unbanned when
+  // A person blocked in Didit's console (Users → Change status → Blocked) is banned on ReTidl too, and unbanned when
   // they're made Active again (only a ban this made: never one staff gave). Kept in step three ways: the signed
   // user.status.updated webhook, after every scan, and a full pass over Didit's users every 30 minutes. The status is
   // always read from Didit itself (GET /v3/users/{id}/), never taken from the webhook.
@@ -423,7 +423,7 @@ module.exports = function agelock({ D, store, safety, fail, str, pub, broadcastU
       const when = new Date(y, m - 1, day);
       if (!(y > 1900 && m >= 1 && m <= 12 && day >= 1 && day <= 31) || when.getMonth() !== m - 1 || when > new Date()) fail('Enter your real date of birth.');
       const years = age(y, m, day);
-      if (years < 13) fail('UnTidl is for people aged 13 and over.');
+      if (years < 13) fail('ReTidl is for people aged 13 and over.');
       const mm = /^data:image\/(png|jpe?g|webp|heic);base64,([A-Za-z0-9+/=]+)$/.exec(String(d.photo || ''));
       if (!mm) fail('Add a photo of your ID card or passport.');
       const buf = Buffer.from(mm[2], 'base64');
@@ -445,7 +445,7 @@ module.exports = function agelock({ D, store, safety, fail, str, pub, broadcastU
       const u = D.users[d.userId];
       if (!u || u.deleted || safety.isFounder(u.id) || u.id === uid) fail('User not found.');
       if (safety.isStaff(u.id) && !safety.isFounder(uid)) fail('Only the founder can do this to staff.');
-      // (a 10–12 account made with a parent's consent is allowed on UnTidl: not this)
+      // (a 10–12 account made with a parent's consent is allowed on ReTidl: not this)
       if (d.on && u.ageGroup === '10-12') fail('This is a 10–12 account made with a parent’s consent.');
       if (d.on) u.underage = { at: Date.now(), by: uid, ...(d.reason ? { reason: str(d.reason, 200) } : {}) };
       else { delete u.underage; if (u.ageFailed) { delete u.ageFailed; u.ageTriesFrom = Date.now(); } u.ageCheck = { status: (yearsFrom(u.birthDate) ?? 99) < 13 ? 'fix' : 'ok', at: Date.now(), how: 'staff', min: 13, max: 120 }; }

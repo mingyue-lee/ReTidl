@@ -18,12 +18,12 @@ export default function ArtPost() {
   const [busy, setBusy] = useState(false);
   const post = async () => {
     if (busy) return;
-    if (!pic) return Alert.alert('UnTidl', t('Choose a picture of your art.'));
+    if (!pic) return Alert.alert('ReTidl', t('Choose a picture of your art.'));
     setBusy(true);
     const up = await sendArt(pic);
     const r = up.error ? up : await req('art:post', { photo: up.url, caption: caption.trim() });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     router.replace('/art');
   };
@@ -31,7 +31,7 @@ export default function ArtPost() {
     <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, gap: 14 }} keyboardShouldPersistTaps="handled">
       <Stack.Screen options={{ headerShown: true, title: t('Post your art'), headerBackButtonDisplayMode: 'minimal', headerStyle: { backgroundColor: C.bg }, headerTintColor: C.strong, headerShadowVisible: false, headerRight: () => (busy ? <ActivityIndicator color={C.brand} /> : <Pressable onPress={post} hitSlop={8}><Text style={{ color: C.brand, fontWeight: '800', fontSize: 16 }}>{t('Post')}</Text></Pressable>) }} />
       <PlusTypes on="art" />
-      <Text style={st.hint}>{t('Only art you made yourself. Everyone on UnTidl can see it on your profile and in the Art tab.')}</Text>
+      <Text style={st.hint}>{t('Only art you made yourself. Everyone on ReTidl can see it on your profile and in the Art tab.')}</Text>
       <Pressable onPress={async () => { const p = await pickArt(); if (p) setPic(p); }} style={st.pick}>
         {pic ? <Image source={{ uri: pic.uri }} style={StyleSheet.absoluteFill} contentFit="contain" /> : <View style={{ alignItems: 'center', gap: 8 }}><Icon name="add-photo-alternate" size={40} color={C.muted} /><Text style={{ color: C.muted, fontWeight: '700' }}>{t('Choose a picture')}</Text></View>}
       </Pressable>

@@ -71,10 +71,10 @@ export default function AgeLock() {
         </View>
         <View style={{ gap: 6, alignItems: 'flex-end', flexShrink: 1 }}>
           <Text style={st.link} onPress={() => Linking.openURL('https://didit.me/terms/verification-privacy-notice').catch(() => {})}>{t('Didit privacy notice')}</Text>
-          <Text style={st.link} onPress={() => Linking.openURL(`${SERVER}/privacy`).catch(() => {})}>{t('UnTidl privacy policy')}</Text>
+          <Text style={st.link} onPress={() => Linking.openURL(`${SERVER}/privacy`).catch(() => {})}>{t('ReTidl privacy policy')}</Text>
         </View>
       </View>
-      <Text style={st.diditT}>{t('By scanning, you agree that Didit checks your face and UnTidl may receive the scan (biometric data) and, if asked, your ID photo to check your age.')}</Text>
+      <Text style={st.diditT}>{t('By scanning, you agree that Didit checks your face and ReTidl may receive the scan (biometric data) and, if asked, your ID photo to check your age.')}</Text>
     </View>
   );
 
@@ -121,7 +121,7 @@ export default function AgeLock() {
         <ScrollView contentContainerStyle={[st.wrap, { paddingTop: ins.top + 30, paddingBottom: ins.bottom + 24 }]} keyboardShouldPersistTaps="handled">
           <View style={st.ic}><Icon name={fix ? 'check' : 'verified-user'} size={36} color={C.brand} /></View>
           <Text style={st.h}>{fix ? t('Set your real date of birth') : t('Confirm your age')}</Text>
-          <Text style={[st.p, { color: C.muted }]}>{fix ? ((gate.max ?? 120) >= 120 ? t('Your age check showed you are 13 or older. Enter your real date of birth.') : t('Your age check showed you are between 13 and 20. Enter your real date of birth.')) : gate.said === 'young' ? t('Your date of birth says you are under 13. If that is wrong, a quick face scan lets you fix it.') : t('To keep UnTidl safe for teens, accounts with a date of birth over 20 need a quick age check.')}</Text>
+          <Text style={[st.p, { color: C.muted }]}>{fix ? ((gate.max ?? 120) >= 120 ? t('Your age check showed you are 13 or older. Enter your real date of birth.') : t('Your age check showed you are between 13 and 20. Enter your real date of birth.')) : gate.said === 'young' ? t('Your date of birth says you are under 13. If that is wrong, a quick face scan lets you fix it.') : t('To keep ReTidl safe for teens, accounts with a date of birth over 20 need a quick age check.')}</Text>
           {!fix && scanNo ? <View style={st.warn}><Icon name="error-outline" size={18} color="#f0b232" /><Text style={st.warnText}>{t(scan.reason)}</Text></View> : null}
           {fix ? (
             <>
@@ -154,7 +154,7 @@ export default function AgeLock() {
       <ScrollView contentContainerStyle={[st.wrap, { paddingTop: ins.top + 30, paddingBottom: ins.bottom + 24 }]}>
         <View style={st.ic}><Icon name={pending ? 'schedule' : 'lock'} size={36} color={C.brand} /></View>
         <Text style={st.h}>{review ? t('Your face scan is being reviewed') : pending ? t('We are checking your form') : t('Your account is locked')}</Text>
-        <Text style={[st.p, { color: C.muted }]}>{review ? t('Your scan needs a closer look. This takes 24–48 hours. Your account opens again by itself as soon as it is accepted.') : pending ? t('The UnTidl team will look at your date of birth and your photo soon. Your account opens again as soon as it is accepted.') : t('UnTidl is for people aged 13 and over. Our team thinks you might be younger, so your account is locked for now. Nothing you made has been deleted.')}</Text>
+        <Text style={[st.p, { color: C.muted }]}>{review ? t('Your scan needs a closer look. This takes 24–48 hours. Your account opens again by itself as soon as it is accepted.') : pending ? t('The ReTidl team will look at your date of birth and your photo soon. Your account opens again as soon as it is accepted.') : t('ReTidl is for people aged 13 and over. Our team thinks you might be younger, so your account is locked for now. Nothing you made has been deleted.')}</Text>
         {scanNo ? <View style={st.warn}><Icon name="error-outline" size={18} color="#f0b232" /><Text style={st.warnText}>{t(scan.reason)}</Text></View> : null}
         {state && !pending && !canScan && state.scanWhy ? <View style={st.warn}><Icon name="error-outline" size={18} color="#f0b232" /><Text style={st.warnText}>{t(state.scanWhy)}</Text></View> : null}
         {!state ? <ActivityIndicator color={C.muted} style={{ marginTop: 10 }} /> : null}

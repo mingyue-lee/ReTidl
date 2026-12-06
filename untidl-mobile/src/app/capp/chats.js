@@ -1,5 +1,5 @@
 import { C } from '../../lib/config';
-// Clips' "Chats" tab: leaves Clips, back to the rest of UnTidl.
+// Clips' "Chats" tab: leaves Clips, back to the rest of ReTidl.
 import { useCallback } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from 'expo-router';

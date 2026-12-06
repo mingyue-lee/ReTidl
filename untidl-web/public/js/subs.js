@@ -1,4 +1,4 @@
-// Tide: UnTidl's subscription, Tide Basic / Plus / Pro (server/subs.js). A page on Home: a deep-sea header over
+// Tide: ReTidl's subscription, Tide Basic / Plus / Pro (server/subs.js). A page on Home: a deep-sea header over
 // rolling waves (your Tide, or what Tide is), the three tiers as cards, everything side by side, your Tide's settings
 // (name style, effect, screen share), the wallet and gift codes, and the founder's tools folded away.
 // Paying happens on Stripe's page; gifts are codes (untidl.com/gift/CODE) that show as a card in a chat.
@@ -60,7 +60,7 @@ const lookOf = (g) => (g.shop ? { name: g.shopName, color: '#8a5cf6' } : g.dalga
 
 /** what the pay screens say about paying: Stripe's page, Stripe's test mode, or (no Stripe set up) no payment at all */
 const payNote = (sub) => (sub.pay === 'stripe'
-  ? `<p class="field-hint pay-note">${icon('shield', 14)} ${t("You pay on Stripe's page. UnTidl never sees your card.")}</p>`
+  ? `<p class="field-hint pay-note">${icon('shield', 14)} ${t("You pay on Stripe's page. ReTidl never sees your card.")}</p>`
   : `<div class="sub-test">${icon('warning', 18)}<span>${t(sub.pay === 'stripe-test' ? "Stripe test mode: the payment page takes Stripe's test cards and no money moves." : 'This is a test. No payment is asked for and nothing is charged: confirming gives you the tier at once.')}</span></div>`);
 // Tide Pro's extra: a free Tide Basic (bronze) gift code every month, to give anyone
 const bonusHTML = (x) => (!x.bonus ? '' : `<span class="plan-2for1"><span class="p21-tag">${t('2 FOR THE PRICE OF 1')}</span>
@@ -204,7 +204,7 @@ function payScreen(tier, sub, { gift = false, channel = null, done, yearly = fal
       const r = gift ? await req('gift:buy', { tier, channelId: channel }) : await req('sub:buy', { tier, yearly });
       if (r.error) return { error: t(r.error) };
       if (r.url) {
-        // Stripe's page opens in this same tab, and Stripe brings you back to UnTidl after paying. (A new tab
+        // Stripe's page opens in this same tab, and Stripe brings you back to ReTidl after paying. (A new tab
         // opened after waiting for the server is blocked by phone browsers.) The desktop app opens it in the
         // browser either way.
         if (window.accordNative) { window.open(r.url, '_blank', 'noopener'); toast(t(gift ? 'The payment page is open. Your gift code arrives as soon as the payment goes through.' : 'The payment page is open. Your tier starts as soon as the payment goes through.')); return; }
@@ -280,7 +280,7 @@ const peeks = new Map();
 function giftBoxHTML({ x, title, line, button = '', gone = false }) {
   return `<div class="gift-box ${gone ? 'gone' : ''} ${x.dalga ? 'gb-dalga' : ''} ${x.framed ? 'gb-frame' : ''}" style="--tc:${x.color}">
     <div class="gb-left"><h4>${title}</h4><p>${line}</p>${button ? `<div class="gb-foot">${button}</div>` : ''}</div>
-    <div class="gb-art">${x.dalga ? '<i class="dl-sea s1"></i><i class="dl-sea s2"></i>' : ''}<span class="gb-logo">${x.framed ? avatar({ ...S.me, frame: x.framed.frame, frameImg: x.framed.frameImg, frameFit: x.framed.frameFit }, 64) : icon(x.dalga ? 'wave' : 'logo', 34)}</span><b lang="en">${esc(x.name)}</b><small>${x.dalga ? 'UnTidl DALGA' : x.framed ? t('UnTidl FRAME') : t(x.boost ? 'UnTidl SERVER BOOST' : 'UnTidl TIDE')}</small><span class="gb-gift">${icon(x.dalga ? 'wave' : x.boost ? 'gem' : 'gift', 64)}</span></div>
+    <div class="gb-art">${x.dalga ? '<i class="dl-sea s1"></i><i class="dl-sea s2"></i>' : ''}<span class="gb-logo">${x.framed ? avatar({ ...S.me, frame: x.framed.frame, frameImg: x.framed.frameImg, frameFit: x.framed.frameFit }, 64) : icon(x.dalga ? 'wave' : 'logo', 34)}</span><b lang="en">${esc(x.name)}</b><small>${x.dalga ? 'ReTidl DALGA' : x.framed ? t('ReTidl FRAME') : t(x.boost ? 'ReTidl SERVER BOOST' : 'ReTidl TIDE')}</small><span class="gb-gift">${icon(x.dalga ? 'wave' : x.boost ? 'gem' : 'gift', 64)}</span></div>
   </div>`;
 }
 
@@ -413,7 +413,7 @@ export async function subPage(page, rerender) {
   if (S.me.salesPaused) {
     const own = S.me.sub?.tier ? TIERS[S.me.sub.tier] : null;
     page.innerHTML = `<div class="tide"><section class="td-hero"><div class="td-hero-in"><div class="td-word">TIDE</div><h1 class="td-big">${t('Purchases are paused for now.')}</h1>
-      <p class="td-status">${t('Nothing can be bought at the moment. Everything free on UnTidl keeps working.')}</p>
+      <p class="td-status">${t('Nothing can be bought at the moment. Everything free on ReTidl keeps working.')}</p>
       ${own ? `<p class="td-status">${esc(own.name)} · ${t(S.me.sub.renews ? 'renews on {date}' : 'ends on {date}', { date: new Date(S.me.sub.until).toLocaleDateString(LOCALE) })}</p><div class="td-cta"><button type="button" class="btn td-white" data-act="manage">${icon('settings', 18)} ${t('Manage')}</button></div>` : ''}
       </div></section></div>`;
     page.onclick = (e) => { if (e.target.closest('[data-act="manage"]')) manageTide(S.me.sub, () => subPage(page, rerender)); };
@@ -469,7 +469,7 @@ export async function subPage(page, rerender) {
             ${sub.renews ? '' : soon || !sub.canRenew ? `<button type="button" class="btn td-ghost" disabled>${t('Does not renew')}</button>` : `<button type="button" class="btn td-ghost" data-act="resume">${t('Keep it')}</button>`}
             <button type="button" class="btn td-ghost" data-act="gift" ${soon ? 'disabled' : ''}>${icon('gift', 18)} ${t('Gift')}</button></div>`
         : `<h1 class="td-big">${t('Ride the wave.')}</h1>
-          <p class="td-status">${t('UnTidl is free and has no ads. Tide adds the extras, and keeps UnTidl going.')}</p>
+          <p class="td-status">${t('ReTidl is free and has no ads. Tide adds the extras, and keeps ReTidl going.')}</p>
           ${sub.trial && !soon && !NO_MONEY && !NO_PAY ? `<button type="button" class="btn td-trial" data-act="trial">${icon('crown', 18)} ${t('Try Tide Pro free for 7 days')}</button><p class="td-fine">${t('Your card is needed. After 7 days it renews as Tide Pro every month until you cancel; cancel any time before and nothing is charged.')}</p>` : ''}
           <div class="td-cta"><button type="button" class="btn td-white" data-act="plans" ${soon ? 'disabled' : ''}>${t(soon ? 'Coming soon' : 'Subscribe')}</button><button type="button" class="btn td-ghost" data-act="gift" ${soon ? 'disabled' : ''}>${icon('gift', 18)} ${t('Gift')}</button></div>
           <p class="td-fine">${t(NO_PAY ? 'You cannot subscribe in the app.' : NO_MONEY ? 'In the app a tier is bought with Dalga: 30 days, and it does not renew by itself.' : 'Tide is a subscription that renews every month. You can cancel it any time on this page.')}</p>`}
@@ -634,20 +634,20 @@ export async function subPage(page, rerender) {
 
 // ---------------------------------------------------------------- donate
 // The heart under Tutorials in the rail: a one-off donation of any amount through Stripe (server/stripe.js), to
-// keep UnTidl free and without ads. Nothing is unlocked by it: it is a thank-you.
+// keep ReTidl free and without ads. Nothing is unlocked by it: it is a thank-you.
 const DONATE_AMOUNTS = [50, 100, 250, 500, 1000];
 export function openDonate() {
   if (NO_MONEY) return;
   let amount = 100;
   modal({
-    title: t('Support UnTidl'), submit: t('Donate'), cls: 'donate-modal',
+    title: t('Support ReTidl'), submit: t('Donate'), cls: 'donate-modal',
     body: `<div class="dn-hero">${icon('heart', 36)}</div>
-      <div class="dn-warn">${icon('warning', 18)}<b>${t('UnTidl might shut down permanently')}</b></div>
-      <p class="modal-text">${t('UnTidl needs funds. Without them, UnTidl may have to shut down for good. It is free and has no ads, but servers, calls and storage cost money every month. Any amount helps keep it alive.')}</p>
+      <div class="dn-warn">${icon('warning', 18)}<b>${t('ReTidl might shut down permanently')}</b></div>
+      <p class="modal-text">${t('ReTidl needs funds. Without them, ReTidl may have to shut down for good. It is free and has no ads, but servers, calls and storage cost money every month. Any amount helps keep it alive.')}</p>
       <div class="dn-amounts">${DONATE_AMOUNTS.map((a) => `<button type="button" class="dn-amt ${a === amount ? 'on' : ''}" data-amt="${a}">${a} ₺</button>`).join('')}</div>
       <label class="field-label">${t('Or another amount (TL)')}</label>
       <input class="input" name="custom" type="number" min="30" max="20000" step="1" inputmode="numeric" placeholder="${t('30 – 20,000')}">
-      <p class="field-hint">${t('A one-off payment through Stripe. UnTidl never sees your card.')}</p>`,
+      <p class="field-hint">${t('A one-off payment through Stripe. ReTidl never sees your card.')}</p>`,
     onOpen: (form) => {
       const pick = (a) => { amount = a; $$('.dn-amt', form).forEach((b) => b.classList.toggle('on', Number(b.dataset.amt) === a)); $('[type=submit]', form.closest('.modal')).textContent = `${t('Donate')} · ${a} ₺`; };
       form.addEventListener('click', (e) => { const b = e.target.closest('[data-amt]'); if (b) { form.custom.value = ''; pick(Number(b.dataset.amt)); } });
@@ -666,10 +666,10 @@ export function openDonate() {
   });
 }
 export function donateThanks() {
-  modal({ title: t('Thank you!'), cls: 'donate-modal', cancel: '', submit: t('Close'), body: `<div class="dn-hero">${icon('heart', 36)}</div><p class="modal-text">${t('Your donation helps keep UnTidl free and without ads. It means a lot to us.')}</p>` });
+  modal({ title: t('Thank you!'), cls: 'donate-modal', cancel: '', submit: t('Close'), body: `<div class="dn-hero">${icon('heart', 36)}</div><p class="modal-text">${t('Your donation helps keep ReTidl free and without ads. It means a lot to us.')}</p>` });
 }
 
-// Asking for donations, so nobody misses that UnTidl might shut down: a red bar at the top (hidden for 12 hours with
+// Asking for donations, so nobody misses that ReTidl might shut down: a red bar at the top (hidden for 12 hours with
 // its X), a pop-up when the app opens and one after a call ends (each at most once in 20 hours). Nobody who donated
 // in the last 30 days sees any of it.
 const donatedLately = () => (S.me?.donatedAt || 0) > Date.now() - 30 * 86400e3;
@@ -678,7 +678,7 @@ export function mountDonateBanner() {
   if (NO_MONEY || S.me?.salesPaused || !root || $('.dn-banner', root) || donatedLately() || lsGet('accord.dnBanner', 0) > Date.now()) return;
   const bar = h(`<div class="dn-banner" role="alert">
     <span class="dn-banner-ic">${icon('warning', 18)}</span>
-    <span class="dn-banner-text"><b>${t('UnTidl might shut down permanently.')}</b> ${t('We need funds to keep it running.')}</span>
+    <span class="dn-banner-text"><b>${t('ReTidl might shut down permanently.')}</b> ${t('We need funds to keep it running.')}</span>
     <button type="button" class="dn-banner-btn" data-dn-open>${icon('heart', 14)} ${t('Donate')}</button>
     <button type="button" class="dn-banner-x" data-dn-close aria-label="${t('Close')}">${icon('close', 16)}</button>
   </div>`);
@@ -695,11 +695,11 @@ export function donateNag(kind = 'open', tries = 0) {
   if (document.querySelector('.modal-layer')) return tries < 30 && setTimeout(() => donateNag(kind, tries + 1), 3000); // (after whatever is open)
   lsSet(key, Date.now());
   modal({
-    title: t('UnTidl needs your help'), cls: 'donate-modal modal-center', submit: t('Donate'), cancel: t('Not now'),
+    title: t('ReTidl needs your help'), cls: 'donate-modal modal-center', submit: t('Donate'), cancel: t('Not now'),
     body: `<div class="dn-hero">${icon('heart', 36)}</div>
-      <div class="dn-warn">${icon('warning', 18)}<b>${t('UnTidl might shut down permanently')}</b></div>
-      <p class="modal-text">${t('UnTidl needs funds. Without them, UnTidl may have to shut down for good. It is free and has no ads, but servers, calls and storage cost money every month. Any amount helps keep it alive.')}</p>
-      <p class="modal-text dn-small">${kind === 'call' ? t('Every call you make runs on our servers. Even a small donation keeps them on.') : t('If everyone who opened UnTidl today gave a little, it would be safe for months.')}</p>`,
+      <div class="dn-warn">${icon('warning', 18)}<b>${t('ReTidl might shut down permanently')}</b></div>
+      <p class="modal-text">${t('ReTidl needs funds. Without them, ReTidl may have to shut down for good. It is free and has no ads, but servers, calls and storage cost money every month. Any amount helps keep it alive.')}</p>
+      <p class="modal-text dn-small">${kind === 'call' ? t('Every call you make runs on our servers. Even a small donation keeps them on.') : t('If everyone who opened ReTidl today gave a little, it would be safe for months.')}</p>`,
     onSubmit: () => { setTimeout(() => openDonate(), 150); },
   });
 }

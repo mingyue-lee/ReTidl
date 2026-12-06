@@ -174,7 +174,7 @@ class P2PLink {
 }
 const linkFor = (W, mode, id, onStream) => (mode === 'p2p' ? new P2PLink(W, id, onStream) : new Link(W, id, onStream));
 const camera = async (W) => {
-  if (!(await askMedia())) throw new Error(t('Could not open your camera and microphone. Allow them for UnTidl and try again.'));
+  if (!(await askMedia())) throw new Error(t('Could not open your camera and microphone. Allow them for ReTidl and try again.'));
   return getMedia(W);
 };
 const getMedia = (W) => W.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 1280, height: 720, frameRate: 30 }, audio: true });
@@ -303,7 +303,7 @@ function Start({ W }) {
       setCan(r);
       // (no SFU on the server: the live goes straight to each viewer, P2PLink)
     });
-    camera(W).then((x) => { s = x; setStream(x); }).catch(() => Alert.alert('UnTidl', t('Could not open your camera and microphone. Allow them for UnTidl and try again.')));
+    camera(W).then((x) => { s = x; setStream(x); }).catch(() => Alert.alert('ReTidl', t('Could not open your camera and microphone. Allow them for ReTidl and try again.')));
     return () => { if (!kept.current) s?.getTracks().forEach((x) => x.stop()); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const why = can && !can.ok ? ({ soon: t('Lives are coming with the Christmas Update.'), setup: t('Lives are not set up yet.'), age: t('You must be 13 or older to go live.'), locked: t("You can't share video right now."), followers: t('You need {n} followers to go live. You have {m}.', { n: can.need, m: can.followers }) }[can.reason] || t('You cannot go live right now.')) : null;
@@ -312,7 +312,7 @@ function Start({ W }) {
     setBusy(true);
     const r = await req('live:start', { title, adult });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', t(r.error, { n: can?.need }));
+    if (r.error) return Alert.alert('ReTidl', t(r.error, { n: can?.need }));
     kept.current = true;
     haptic.success();
     pending = { id: r.live.id, data: r.live, stream };
@@ -331,7 +331,7 @@ function Start({ W }) {
         {why ? <Text style={st.why}>{why}</Text> : null}
         <TextInput value={title} onChangeText={setTitle} placeholder={t('What are you up to?')} placeholderTextColor="rgba(255,255,255,0.6)" maxLength={80} style={st.titleInput} keyboardAppearance="dark" />
         {can?.giftsAllowed && !NO_SPEND ? (
-          <View style={st.optRow}><Icon name="waves" size={18} color="#58d0ff" /><Text style={st.optText}>{t("I'm 13 or over. Viewers can send me wave gifts with Dalga (UnTidl keeps 20%).")}</Text><Switch value={adult} onValueChange={(v) => { haptic.select(); setAdult(v); }} trackColor={{ true: RED }} /></View>
+          <View style={st.optRow}><Icon name="waves" size={18} color="#58d0ff" /><Text style={st.optText}>{t("I'm 13 or over. Viewers can send me wave gifts with Dalga (ReTidl keeps 20%).")}</Text><Switch value={adult} onValueChange={(v) => { haptic.select(); setAdult(v); }} trackColor={{ true: RED }} /></View>
         ) : null}
         <Text style={st.hint}>{t('Your friends get a notification. Keep it friendly: lives that break the rules are ended and can lose you live access.')}</Text>
         <Pressable onPress={go} disabled={!can?.ok || !stream || busy} style={({ pressed }) => [st.goBtn, (!can?.ok || !stream) && { opacity: 0.45 }, pressed && { opacity: 0.85 }]}>
@@ -511,7 +511,7 @@ function Live({ W, id }) {
       setD((o) => o && { ...o, isGuest: true, requested: false });
       R.pushLink = d.mode === 'p2p' ? R.link : new Link(W, id, show);
       await R.pushLink.push(s);
-    } catch (e) { say(t(e?.message || 'Could not open your camera and microphone. Allow them for UnTidl and try again.')); req('live:guest:leave', { id }); }
+    } catch (e) { say(t(e?.message || 'Could not open your camera and microphone. Allow them for ReTidl and try again.')); req('live:guest:leave', { id }); }
   };
   function stopGuest() {
     const R = ref.current;

@@ -1,5 +1,5 @@
 // Outgoing email through Resend (https://resend.com). Configure in accord.config.json:
-//   { "email": { "resendApiKey": "re_...", "from": "UnTidl <no-reply@untidl.com>" } }
+//   { "email": { "resendApiKey": "re_...", "from": "ReTidl <no-reply@untidl.com>" } }
 // The "from" domain must be verified in Resend (Domains → Add Domain).
 const { SITE_URL, SITE_HOST } = require('./site'); // (the configured domain: server/site.js)
 const fs = require('fs');
@@ -8,7 +8,7 @@ const path = require('path');
 let cfg = {};
 try { cfg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'accord.config.json'), 'utf8')).email || {}; } catch {}
 const KEY = process.env.RESEND_API_KEY || cfg.resendApiKey;
-const FROM = process.env.MAIL_FROM || cfg.from || `UnTidl <no-reply@${SITE_HOST}>`;
+const FROM = process.env.MAIL_FROM || cfg.from || `ReTidl <no-reply@${SITE_HOST}>`;
 // Email apps block SVG and embedded images, so the logo is a PNG served by the site itself.
 const LOGO = cfg.logoUrl || `${SITE_URL}/email-logo.png`;
 // ACCORD_DEBUG_EMAIL=1 prints codes to the server console instead of failing when email can't be
@@ -48,24 +48,24 @@ async function received(id) {
 
 const TEXT = {
   en: {
-    signup: ['Verify your email', 'Welcome to UnTidl! Enter this code to finish creating your account.'],
-    login: ['Your login code', 'Use this code to log in to UnTidl.'],
-    pwreset: ['Reset your password', 'Someone (hopefully you) asked to reset the password of your UnTidl account. Enter this code to choose a new one.'],
+    signup: ['Verify your email', 'Welcome to ReTidl! Enter this code to finish creating your account.'],
+    login: ['Your login code', 'Use this code to log in to ReTidl.'],
+    pwreset: ['Reset your password', 'Someone (hopefully you) asked to reset the password of your ReTidl account. Enter this code to choose a new one.'],
     '2fa': ['Your login code', 'Someone (hopefully you) entered your password. Use this code to finish logging in.'],
-    email: ['Verify your email', 'Enter this code to add this email address to your UnTidl account.'],
-    parent: ['Your child wants to join UnTidl', 'Your child is trying to open an UnTidl account (username: <b>@{username}</b>) with your consent. UnTidl is a safe communication platform for teenagers. If you agree, please give them this code. It verifies this email address and confirms your consent.'],
+    email: ['Verify your email', 'Enter this code to add this email address to your ReTidl account.'],
+    parent: ['Your child wants to join ReTidl', 'Your child is trying to open an ReTidl account (username: <b>@{username}</b>) with your consent. ReTidl is a safe communication platform for teenagers. If you agree, please give them this code. It verifies this email address and confirms your consent.'],
     expires: 'This code expires in 10 minutes.',
     expiresParent: 'This code expires in 1 hour.',
     ignore: "If you didn't request this, you can safely ignore this email. Never share this code with anyone.",
     ignoreParent: `If you don't know about this or don't agree, don't share the code and no account will be created. This email address will be used for the account (login codes and password resets). You can ask us to delete the account at any time: support@${SITE_HOST}`,
   },
   tr: {
-    signup: ['E-postanı doğrula', "UnTidl'a hoş geldin! Hesabını oluşturmayı bitirmek için bu kodu gir."],
-    login: ['Giriş kodun', "UnTidl'a giriş yapmak için bu kodu kullan."],
-    pwreset: ['Şifreni sıfırla', 'Biri (umarız sensin) UnTidl hesabının şifresini sıfırlamak istedi. Yeni bir şifre seçmek için bu kodu gir.'],
+    signup: ['E-postanı doğrula', "ReTidl'a hoş geldin! Hesabını oluşturmayı bitirmek için bu kodu gir."],
+    login: ['Giriş kodun', "ReTidl'a giriş yapmak için bu kodu kullan."],
+    pwreset: ['Şifreni sıfırla', 'Biri (umarız sensin) ReTidl hesabının şifresini sıfırlamak istedi. Yeni bir şifre seçmek için bu kodu gir.'],
     '2fa': ['Giriş kodun', 'Biri (umarız sensin) şifreni girdi. Girişi tamamlamak için bu kodu kullan.'],
-    email: ['E-postanı doğrula', 'Bu e-posta adresini UnTidl hesabına eklemek için bu kodu gir.'],
-    parent: ["Çocuğunuz UnTidl'a katılmak istiyor", 'Çocuğunuz, sizin izninizle bir UnTidl hesabı açmaya çalışıyor (kullanıcı adı: <b>@{username}</b>). UnTidl, gençler için güvenli bir iletişim platformudur. Onay veriyorsanız lütfen bu kodu ona verin. Bu kod hem e-posta adresinizi doğrular hem de izninizi onaylar.'],
+    email: ['E-postanı doğrula', 'Bu e-posta adresini ReTidl hesabına eklemek için bu kodu gir.'],
+    parent: ["Çocuğunuz ReTidl'a katılmak istiyor", 'Çocuğunuz, sizin izninizle bir ReTidl hesabı açmaya çalışıyor (kullanıcı adı: <b>@{username}</b>). ReTidl, gençler için güvenli bir iletişim platformudur. Onay veriyorsanız lütfen bu kodu ona verin. Bu kod hem e-posta adresinizi doğrular hem de izninizi onaylar.'],
     expires: 'Bu kodun süresi 10 dakika içinde dolar.',
     expiresParent: 'Bu kodun süresi 1 saat içinde dolar.',
     ignore: 'Bunu sen istemediysen bu e-postayı görmezden gelebilirsin. Bu kodu asla kimseyle paylaşma.',
@@ -80,13 +80,13 @@ function codeEmail(kind, code, lang, vars = {}) {
   const intro = rawIntro.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? '').replace(/[^\w.]/g, ''));
   const expires = kind === 'parent' ? L.expiresParent : L.expires;
   const ignore = kind === 'parent' ? L.ignoreParent : L.ignore;
-  const subject = `${code} — ${title} · UnTidl`;
+  const subject = `${code} — ${title} · ReTidl`;
   const text = `${title}\n\n${intro.replace(/<\/?b>/g, '')}\n\n${code}\n\n${expires}\n${ignore}`;
   const html = `<!doctype html><html><body style="margin:0;background:#0c0a14;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-style:normal">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:460px;background:#181525;border-radius:12px;overflow:hidden">
       <tr><td style="background:#12101c;padding:20px 28px;font-size:20px;font-weight:800;color:#f1eef5">
-        <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">UnTidl</span>
+        <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">ReTidl</span>
       </td></tr>
       <tr><td style="padding:28px">
         <h1 style="margin:0 0 10px;font-style:normal;font-weight:700;font-size:22px;color:#f1eef5">${title}</h1>
@@ -108,12 +108,12 @@ function ticketReplyEmail(number, subject, reply, lang) {
   const note = tr
     ? `Yanıt vermek için bu e-postayı yanıtlaman yeterli (konu satırındaki #${number} kalsın).`
     : `To answer, just reply to this email (keep #${number} in the subject).`;
-  const text = `${title}\n${subject}\n\n${reply}\n\n— UnTidl\n\n${note}`;
+  const text = `${title}\n${subject}\n\n${reply}\n\n— ReTidl\n\n${note}`;
   const html = `<!doctype html><html><body style="margin:0;background:#0c0a14;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#181525;border-radius:12px;overflow:hidden">
       <tr><td style="background:#12101c;padding:20px 28px;font-size:20px;font-weight:800;color:#f1eef5">
-        <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">UnTidl</span>
+        <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">ReTidl</span>
       </td></tr>
       <tr><td style="padding:28px">
         <h1 style="margin:0 0 6px;font-weight:700;font-size:20px;color:#f1eef5">${e(title)}</h1>
@@ -123,18 +123,18 @@ function ticketReplyEmail(number, subject, reply, lang) {
       </td></tr>
     </table>
   </td></tr></table></body></html>`;
-  return { subject: `${title} · UnTidl`, html, text, replyTo: `support@${SITE_HOST}` };
+  return { subject: `${title} · ReTidl`, html, text, replyTo: `support@${SITE_HOST}` };
 }
 
 // A plain notice email (title + paragraphs) in the same look as the code emails.
 function noticeEmail(title, paras) {
   const e = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const text = `${title}\n\n${paras.join('\n\n')}\n\n— UnTidl`;
+  const text = `${title}\n\n${paras.join('\n\n')}\n\n— ReTidl`;
   const html = `<!doctype html><html><body style="margin:0;background:#0c0a14;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#181525;border-radius:12px;overflow:hidden">
       <tr><td style="background:#12101c;padding:20px 28px;font-size:20px;font-weight:800;color:#f1eef5">
-        <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">UnTidl</span>
+        <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">ReTidl</span>
       </td></tr>
       <tr><td style="padding:28px">
         <h1 style="margin:0 0 14px;font-weight:700;font-size:20px;color:#f1eef5">${e(title)}</h1>
@@ -142,7 +142,7 @@ function noticeEmail(title, paras) {
       </td></tr>
     </table>
   </td></tr></table></body></html>`;
-  return { subject: `${title} · UnTidl`, html, text };
+  return { subject: `${title} · ReTidl`, html, text };
 }
 
 // A 10-12 account was converted to a 13+ account. who: 'parent' (the email the account was made with) or 'new'.
@@ -152,14 +152,14 @@ function ticketReceivedEmail(number, subject, lang) {
   const e = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const title = tr ? `Talebin alındı: #${number}` : `We got your message: #${number}`;
   const body = tr
-    ? 'Mesajın UnTidl destek ekibine ulaştı ve bir destek talebi açıldı. Ekibimiz en kısa sürede bu adrese yanıt verecek. Bir şey eklemek istersen bu e-postayı yanıtlaman yeterli.'
-    : 'Your message reached the UnTidl support team and a support ticket was opened. We will answer you at this address as soon as we can. To add something, just reply to this email.';
-  const text = `${title}\n${subject}\n\n${body}\n\n— UnTidl`;
+    ? 'Mesajın ReTidl destek ekibine ulaştı ve bir destek talebi açıldı. Ekibimiz en kısa sürede bu adrese yanıt verecek. Bir şey eklemek istersen bu e-postayı yanıtlaman yeterli.'
+    : 'Your message reached the ReTidl support team and a support ticket was opened. We will answer you at this address as soon as we can. To add something, just reply to this email.';
+  const text = `${title}\n${subject}\n\n${body}\n\n— ReTidl`;
   const html = `<!doctype html><html><body style="margin:0;background:#0c0a14;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#181525;border-radius:12px;overflow:hidden">
       <tr><td style="background:#12101c;padding:20px 28px;font-size:20px;font-weight:800;color:#f1eef5">
-        <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">UnTidl</span>
+        <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">ReTidl</span>
       </td></tr>
       <tr><td style="padding:28px">
         <h1 style="margin:0 0 6px;font-weight:700;font-size:20px;color:#f1eef5">${e(title)}</h1>
@@ -175,16 +175,16 @@ function convertedEmail(who, username, newEmailMasked, lang) {
   const tr = lang === 'tr';
   if (who === 'new') {
     return tr
-      ? noticeEmail('UnTidl hesabın artık bu e-posta adresini kullanıyor', [`@${username} hesabın 13 yaş ve üzeri hesaba dönüştürüldü ve artık bu e-posta adresini kullanıyor. Giriş kodları ve şifre sıfırlama e-postaları buraya gelecek.`, `Bunu sen yapmadıysan support@${SITE_HOST} adresine yaz.`])
-      : noticeEmail('Your UnTidl account now uses this email', [`Your account @${username} was converted to a 13+ account and now uses this email address. Login codes and password resets will come here.`, `If you didn't do this, write to support@${SITE_HOST}.`]);
+      ? noticeEmail('ReTidl hesabın artık bu e-posta adresini kullanıyor', [`@${username} hesabın 13 yaş ve üzeri hesaba dönüştürüldü ve artık bu e-posta adresini kullanıyor. Giriş kodları ve şifre sıfırlama e-postaları buraya gelecek.`, `Bunu sen yapmadıysan support@${SITE_HOST} adresine yaz.`])
+      : noticeEmail('Your ReTidl account now uses this email', [`Your account @${username} was converted to a 13+ account and now uses this email address. Login codes and password resets will come here.`, `If you didn't do this, write to support@${SITE_HOST}.`]);
   }
   return tr
-    ? noticeEmail('Çocuğunuzun UnTidl hesabı 13+ hesabına dönüştürüldü', [
-      `@${username} kullanıcı adlı UnTidl hesabı, veli izniyle açılan 10–12 yaş hesabından 13 yaş ve üzeri hesaba dönüştürüldü.`,
+    ? noticeEmail('Çocuğunuzun ReTidl hesabı 13+ hesabına dönüştürüldü', [
+      `@${username} kullanıcı adlı ReTidl hesabı, veli izniyle açılan 10–12 yaş hesabından 13 yaş ve üzeri hesaba dönüştürüldü.`,
       newEmailMasked ? `Hesap artık ${newEmailMasked} adresini kullanıyor; giriş kodları ve şifre sıfırlama e-postaları artık oraya gidecek.` : 'Hesap bu e-posta adresini kullanmaya devam ediyor; giriş kodları ve şifre sıfırlama e-postaları buraya gelmeye devam edecek.',
       `Bunu siz ya da çocuğunuz yapmadıysanız veya çocuğunuz henüz 13 yaşında değilse support@${SITE_HOST} adresine yazın.`])
-    : noticeEmail("Your child's UnTidl account was converted to a 13+ account", [
-      `The UnTidl account @${username}, made as a 10–12 account with your consent, was converted to a 13+ account.`,
+    : noticeEmail("Your child's ReTidl account was converted to a 13+ account", [
+      `The ReTidl account @${username}, made as a 10–12 account with your consent, was converted to a 13+ account.`,
       newEmailMasked ? `The account now uses ${newEmailMasked}; login codes and password resets will go there from now on.` : 'The account keeps using this email address; login codes and password resets will keep coming here.',
       `If you or your child didn't do this, or your child isn't 13 yet, write to support@${SITE_HOST}.`]);
 }

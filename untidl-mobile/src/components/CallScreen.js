@@ -130,7 +130,7 @@ function SoundPanel({ bottom, channel, off, onClose, onManage }) {
   const play = useCallback(async (id, serverId) => {
     haptic.light();
     const r = await req('sound:play', { id, serverId });
-    if (r.error) Alert.alert('UnTidl', t(r.error));
+    if (r.error) Alert.alert('ReTidl', t(r.error));
   }, []);
   const k = q.trim().toLocaleLowerCase('tr');
   const groups = (x ? [[t('My sounds'), x.mine, null], ...x.servers.filter((v) => v.sounds.length && (x.anywhere || v.id === channel?.serverId)).map((v) => [v.name, v.sounds, v.id])] : [])

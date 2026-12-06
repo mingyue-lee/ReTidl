@@ -14,10 +14,10 @@ contextBridge.exposeInMainWorld('accordNative', {
   focus: () => ipcRenderer.send('app:focus'),
   flash: () => ipcRenderer.send('app:flash'),
   setBadge: (n) => ipcRenderer.send('app:badge', n),
-  // another icon in the taskbar / dock and the tray while an app inside UnTidl is open (UnReads); null: UnTidl's again
+  // another icon in the taskbar / dock and the tray while an app inside ReTidl is open (UnReads); null: ReTidl's again
   setAppIcon: (pngDataUrl) => ipcRenderer.send('app:icon', pngDataUrl || null),
   setOverlay: (data) => ipcRenderer.send('overlay:data', data),
-  overlayBubble: (b) => ipcRenderer.send('overlay:bubble', b), // a voice chat bubble, shown on top of other apps when UnTidl is not in front
+  overlayBubble: (b) => ipcRenderer.send('overlay:bubble', b), // a voice chat bubble, shown on top of other apps when ReTidl is not in front
   setKeybinds: (binds) => ipcRenderer.send('app:keybinds', binds),
   setLang: (lang) => ipcRenderer.send('app:lang', lang),
   setThemeColors: (c) => ipcRenderer.send('app:theme', c),

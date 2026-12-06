@@ -46,7 +46,7 @@ export default function URStrip() {
       {!st.joined ? (
         <Pressable onPress={() => open('/ureads')} style={x.join}>
           <Text style={x.joinT}>{t('See what your friends are saying')}</Text>
-          <Text style={x.joinS}>{t('UnReads: short posts from your people, right in UnTidl. One tap to join with your account.')}</Text>
+          <Text style={x.joinS}>{t('UnReads: short posts from your people, right in ReTidl. One tap to join with your account.')}</Text>
           <View style={x.joinBtn}><Text style={x.joinBtnT}>{t('Join UnReads')}</Text></View>
         </Pressable>
       ) : (

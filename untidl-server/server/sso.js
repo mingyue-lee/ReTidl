@@ -1,7 +1,7 @@
-// "Log in with UnTidl" (an OAuth-style login), for UnReads and for anyone's app made in the Developer Portal.
+// "Log in with ReTidl" (an OAuth-style login), for UnReads and for anyone's app made in the Developer Portal.
 //   1. The app sends people to untidl.com/connect?client_id=<id>&redirect_uri=<its address>&state=<anything>
 //      (UnReads: ?client=unreads&redirect=…, the first form)
-//   2. That page shows the UnTidl accounts logged in on this browser (or asks to log in first), what the app gets, and
+//   2. That page shows the ReTidl accounts logged in on this browser (or asks to log in first), what the app gets, and
 //      sends the chosen account's token here (POST /api/sso/grant): a one-time code (2 minutes), back to the app as
 //      <redirect_uri>?code=<code>&state=<state> (UnReads: ?sso=<code>)
 //   3. UnReads trades it for a login of its own (POST /api/sso/exchange). Another app's server trades it, with its
@@ -48,10 +48,10 @@ module.exports = function sso({ app, D, store, route, fail, newToken, safety, ne
     const id = String(req.body.client || req.body.client_id || '');
     const c = clientOf(id);
     const back = c && okRedirect(c, req.body.redirect || req.body.redirect_uri);
-    if (!back) fail('This site cannot ask to log in with UnTidl.');
+    if (!back) fail('This site cannot ask to log in with ReTidl.');
     const uid = D.tokens[String(req.body.token || '')];
     const u = uid && D.users[uid];
-    if (!u || u.deleted || u.bot) fail('Log in to UnTidl first.');
+    if (!u || u.deleted || u.bot) fail('Log in to ReTidl first.');
     safety.loginBlock(u);
     const code = crypto.randomBytes(24).toString('hex');
     codes.set(code, { uid, client: id, redirect: back.origin + back.pathname, until: Date.now() + TTL });
@@ -129,7 +129,7 @@ module.exports = function sso({ app, D, store, route, fail, newToken, safety, ne
       if (Object.values(D.oauthApps).filter((a) => a.ownerId === uid).length >= 10) fail('You can make up to 10 apps.');
       const name = String(d.name || '').trim().slice(0, 40);
       if (name.length < 2) fail('Give your app a name.');
-      if (/untidl|unreads/i.test(name) && !safety.isStaff(uid)) fail('That name belongs to UnTidl. Pick another.');
+      if (/untidl|unreads/i.test(name) && !safety.isStaff(uid)) fail('That name belongs to ReTidl. Pick another.');
       const id = crypto.randomBytes(9).toString('hex');
       const secret = 'uts_' + crypto.randomBytes(30).toString('base64url');
       D.oauthApps[id] = { id, ownerId: uid, name, redirects: cleanRedirects(d.redirects), secretHash: sha(secret), createdAt: Date.now() };
@@ -164,14 +164,14 @@ module.exports = function sso({ app, D, store, route, fail, newToken, safety, ne
     const id = String(req.query.client || req.query.client_id || '');
     const c = clientOf(id);
     const redirect = req.query.redirect || req.query.redirect_uri;
-    if (!c || !okRedirect(c, redirect)) return res.status(400).type('html').send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UnTidl</title><body style="font-family:system-ui;background:#0c0a14;color:#dbd6e3;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center"><div><h2>Bu uygulama UnTidl ile giriş isteyemez</h2><p style="color:#9ca191">This app can't ask to log in with UnTidl: it isn't registered, or its return address is not one it registered.</p></div></body>`);
+    if (!c || !okRedirect(c, redirect)) return res.status(400).type('html').send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReTidl</title><body style="font-family:system-ui;background:#0c0a14;color:#dbd6e3;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center"><div><h2>Bu uygulama ReTidl ile giriş isteyemez</h2><p style="color:#9ca191">This app can't ask to log in with ReTidl: it isn't registered, or its return address is not one it registered.</p></div></body>`);
     const name = esc(c.name);
     const first = !!FIRST_PARTY[id];
     const appIcon = first ? `<div class="ap ap-ur">${UR_LOGO(38)}</div>` : `<div class="ap ap-x" style="--h:${parseInt(sha(id).slice(0, 2), 16) * 1.4}">${esc(c.name.slice(0, 1).toUpperCase())}</div>`;
     const host = (() => { try { return new URL(String(redirect)).host; } catch { return ''; } })();
-    // (the same look as UnTidl's own login page: its stylesheet, its card, its saved-account rows, in the person's theme)
+    // (the same look as ReTidl's own login page: its stylesheet, its card, its saved-account rows, in the person's theme)
     res.set('Cache-Control', 'no-store').set('Content-Security-Policy', "frame-ancestors 'none'").type('html').send(`<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name} · UnTidl ile devam et</title>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name} · ReTidl ile devam et</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/css/app.css">
@@ -196,10 +196,10 @@ html,body{height:100%;margin:0}
 </style></head><body>
 <div class="auth"><div class="auth-bg"></div>
   <div class="auth-card">
-    <div class="auth-logo"><span style="color:var(--brand);display:flex">${LOGO(40)}</span><span>UnTidl</span></div>
-    <div class="cn-pair"><img class="cn-ic cn-ut" src="/logo-512.png" alt="UnTidl"><div class="cn-dots"><i></i><i></i><i></i></div>${first ? `<div class="cn-ic cn-ur">${UR_LOGO(32)}</div>` : `<div class="cn-ic cn-x" style="--h:${parseInt(sha(id).slice(0, 2), 16) * 1.4}">${esc(c.name.slice(0, 1).toUpperCase())}</div>`}</div>
-    <h1>${name} UnTidl hesabını kullanmak istiyor</h1>
-    <p class="auth-sub">${first ? `<span class="cn-tag ok">✓ UnTidl'ın uygulaması</span>` : `<span class="cn-tag">Geliştirici: @${esc(c.owner.username)}</span>`}${host ? ` <span class="cn-tag">${esc(host)}</span>` : ''}</p>
+    <div class="auth-logo"><span style="color:var(--brand);display:flex">${LOGO(40)}</span><span>ReTidl</span></div>
+    <div class="cn-pair"><img class="cn-ic cn-ut" src="/logo-512.png" alt="ReTidl"><div class="cn-dots"><i></i><i></i><i></i></div>${first ? `<div class="cn-ic cn-ur">${UR_LOGO(32)}</div>` : `<div class="cn-ic cn-x" style="--h:${parseInt(sha(id).slice(0, 2), 16) * 1.4}">${esc(c.name.slice(0, 1).toUpperCase())}</div>`}</div>
+    <h1>${name} ReTidl hesabını kullanmak istiyor</h1>
+    <p class="auth-sub">${first ? `<span class="cn-tag ok">✓ ReTidl'ın uygulaması</span>` : `<span class="cn-tag">Geliştirici: @${esc(c.owner.username)}</span>`}${host ? ` <span class="cn-tag">${esc(host)}</span>` : ''}</p>
     <div class="auth-accounts" id="accs-wrap"><div class="field-label">Hangi hesapla devam edilsin?</div><div id="accs"></div></div>
     <div class="field-label">${name} şunları alır</div>
     <div class="cn-perms">
@@ -209,7 +209,7 @@ html,body{height:100%;margin:0}
     </div>
     <div class="cn-err" id="err"></div>
     <div class="auth-switch cn-links"><a href="#" id="other">Başka bir hesap kullan</a><a href="#" id="cancel">Vazgeç</a></div>
-    <div class="cn-foot">Devam edince ${name} bu bilgileri UnTidl'ın <a href="/terms" target="_blank">Koşulları</a> ve <a href="/privacy" target="_blank">Gizlilik Politikası</a>'na göre alır.</div>
+    <div class="cn-foot">Devam edince ${name} bu bilgileri ReTidl'ın <a href="/terms" target="_blank">Koşulları</a> ve <a href="/privacy" target="_blank">Gizlilik Politikası</a>'na göre alır.</div>
   </div>
 </div>
 <script>
@@ -219,7 +219,7 @@ html,body{height:100%;margin:0}
   var get = function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var cur = get('accord.token', null), list = (get('accord.accounts', []) || []).filter(function (a) { return a && a.token; });
-  if (cur && !list.some(function (a) { return a.token === cur; })) list.unshift({ token: cur, username: '', displayName: 'UnTidl' });
+  if (cur && !list.some(function (a) { return a.token === cur; })) list.unshift({ token: cur, username: '', displayName: 'ReTidl' });
   list.sort(function (a, b) { return (b.token === cur) - (a.token === cur); });
   var back = function () { var u; try { u = new URL(redirect); u.searchParams.set('error', 'access_denied'); if (state) u.searchParams.set('state', state); return u.href; } catch (e) { return '/'; } };
   document.getElementById('cancel').onclick = function (e) { e.preventDefault(); location.href = back(); };
@@ -227,7 +227,7 @@ html,body{height:100%;margin:0}
   document.getElementById('other').onclick = function (e) { e.preventDefault(); localStorage.setItem('accord.token', 'null'); location.href = login; };
   var err = document.getElementById('err'), box = document.getElementById('accs');
   if (!list.length) {
-    document.getElementById('accs-wrap').innerHTML = '<p class="auth-sub">Bu tarayıcıda UnTidl’a giriş yapılmamış. Önce giriş yap, sonra buraya geri gelirsin.</p><a class="btn btn-brand btn-block auth-submit" href="' + login + '">UnTidl’a giriş yap</a>';
+    document.getElementById('accs-wrap').innerHTML = '<p class="auth-sub">Bu tarayıcıda ReTidl’a giriş yapılmamış. Önce giriş yap, sonra buraya geri gelirsin.</p><a class="btn btn-brand btn-block auth-submit" href="' + login + '">ReTidl’a giriş yap</a>';
     document.getElementById('other').style.visibility = 'hidden';
     return;
   }
@@ -243,7 +243,7 @@ html,body{height:100%;margin:0}
     fetch('/api/sso/grant', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: a.token, client: client, redirect: redirect, state: state }) })
       .then(function (r) { return r.json(); })
       .then(function (r) { if (r.redirect) location.href = r.redirect; else { b.disabled = false; b.textContent = 'Devam'; err.textContent = r.error || 'Olmadı, tekrar dene.'; } })
-      .catch(function () { b.disabled = false; b.textContent = 'Devam'; err.textContent = 'UnTidl’a ulaşılamadı.'; });
+      .catch(function () { b.disabled = false; b.textContent = 'Devam'; err.textContent = 'ReTidl’a ulaşılamadı.'; });
   };
 })();
 </script></body></html>`);

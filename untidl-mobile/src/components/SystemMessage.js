@@ -123,7 +123,7 @@ export default function SystemMessage({ m, c }) {
   else if (m.type === 'streak_lost') {
     ic = 'schedule'; color = C.red; text = 'You lost your {n}-day streak with them.'; vars.n = m.content;
     // (the button only while the 24 hours last; either of the two can use one of their own freezes)
-    if (stillOpen(c.streak?.lost) && +c.streak.lost.count === +m.content) link = { label: 'Use your streak freeze', go: () => req('streak:freeze', { channelId: c.id }).then((r) => Alert.alert('UnTidl', t(r.error || 'Streak saved!'))) };
+    if (stillOpen(c.streak?.lost) && +c.streak.lost.count === +m.content) link = { label: 'Use your streak freeze', go: () => req('streak:freeze', { channelId: c.id }).then((r) => Alert.alert('ReTidl', t(r.error || 'Streak saved!'))) };
   }
   else if (m.type === 'streak_end') { ic = 'schedule'; color = C.red; text = 'The {n}-day streak ended. A new one has started.'; vars.n = m.content; }
   else if (m.type === 'sub_gift') {

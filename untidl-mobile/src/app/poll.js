@@ -34,7 +34,7 @@ export default function Poll() {
       ? await req('poll:edit', { channelId: cid, messageId: edit, question: question.trim(), options: options.map((o, i) => ({ id: ids[i] || null, text: o.trim() })).filter((o) => o.text), multi, hours: hours || null })
       : await req('message:send', { channelId: cid, content: '', poll: { question: question.trim(), options: filled, hours, multi }, nonce: String(Date.now()) });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', r.error);
+    if (r.error) return Alert.alert('ReTidl', r.error);
     haptic.success();
     router.back();
   };

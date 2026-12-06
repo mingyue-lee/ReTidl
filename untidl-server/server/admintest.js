@@ -1,4 +1,4 @@
-// The admin test: every UnTidl admin (staff, not the founder) answers the founder's questions before they get their
+// The admin test: every ReTidl admin (staff, not the founder) answers the founder's questions before they get their
 // admin tools. Each question shows a made-up message or profile and asks what to do (ban, mute, delete the message,
 // warn, nothing…); each answer has its own "why", shown once it is picked. 85% right on the first pick of every
 // question passes. Below that, their admin permissions are taken away, and the founder sees what they got wrong
@@ -6,7 +6,7 @@
 //   D.adminTest = { on, pass: 85, questions: [{ id, prompt, show: 'message' | 'profile',
 //                   subject: { name, username, avatar, text, bio }, options: [{ id, label, why }], correct }] }
 //   users[id].adminTest = { passed: true, at, by? }   (by: the founder gave admin back)  | { failedAt }
-//   users[id].adminTestHeld = [roleId…]   their roles in the UnTidl TR server (invite /untidltr), set aside until they pass
+//   users[id].adminTestHeld = [roleId…]   their roles in the ReTidl TR server (invite /untidltr), set aside until they pass
 //   D.adminTestResults = [{ id, userId, at, score, total, pct, passed, answers: [...], revoked?: { perms, roles }, restoredAt? }]
 // Every try draws its own questions (perTry of them, the ones not in their last try first). An admin whose admin was
 // taken away by the test can try again 24 hours later; passing gives their admin and roles back.
@@ -40,7 +40,7 @@ module.exports = function adminTest({ D, store, safety, fail, str, pub, emitServ
     return u.adminTest.failedAt + RETRY;
   }
 
-  // ---- their roles in the UnTidl TR server: set aside while they haven't passed, back when they do
+  // ---- their roles in the ReTidl TR server: set aside while they haven't passed, back when they do
   const trServer = () => D.servers[D.invites?.untidltr?.serverId] || null;
   function holdRoles(uid) {
     const s = trServer(), u = D.users[uid];

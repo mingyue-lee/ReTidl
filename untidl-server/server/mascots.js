@@ -1,4 +1,4 @@
-// UnTidl's mascots: the smiling chat bubble of the logo as little characters, in a few colours, each with something of
+// ReTidl's mascots: the smiling chat bubble of the logo as little characters, in a few colours, each with something of
 // its own (headphones, a book, a party hat, a phone…). Drawn as SVG so they stay sharp at any size (website home page).
 const INK = '#130625';
 

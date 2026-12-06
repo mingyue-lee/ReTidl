@@ -10,7 +10,7 @@ const cache = new Map(); // url -> card | { none }
 const SKIP = /(^|\.)(untidl\.com|klipy\.com|tenor\.com|giphy\.com)$/i;
 const IMG = /\.(png|jpe?g|gif|webp|avif)(\?[^\s]*)?$/i;
 
-/** the links of a text that get a card (at most `max`; not pictures, GIFs or UnTidl's own links, which have their own) */
+/** the links of a text that get a card (at most `max`; not pictures, GIFs or ReTidl's own links, which have their own) */
 export function previewLinks(text, max = 2) {
   const out = [];
   for (const m of String(text || '').matchAll(/https?:\/\/[^\s<>"]+/g)) {

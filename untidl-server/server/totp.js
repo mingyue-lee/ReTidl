@@ -56,7 +56,7 @@ function check(secret, code, lastStep = -1, now = Date.now()) {
 
 /** otpauth:// link for the QR code the app scans. */
 const uri = (secret, account) =>
-  `otpauth://totp/${encodeURIComponent('UnTidl:' + account)}?secret=${secret}&issuer=UnTidl&algorithm=SHA1&digits=6&period=30`;
+  `otpauth://totp/${encodeURIComponent('ReTidl:' + account)}?secret=${secret}&issuer=ReTidl&algorithm=SHA1&digits=6&period=30`;
 
 // Backup codes: 10 one-time codes like "k7m2-9qxp", kept only as hashes
 const BACKUP_ABC = 'abcdefghjkmnpqrstuvwxyz23456789';

@@ -24,7 +24,7 @@ function Card({ x }) {
       setBusy(true);
       const r = await req('discover:join', { serverId: x.id });
       setBusy(false);
-      if (r.error) return Alert.alert('UnTidl', r.error);
+      if (r.error) return Alert.alert('ReTidl', r.error);
       haptic.success();
     }
     S.goServer = x.id; // (the Servers tab opens it: app/(tabs)/servers)

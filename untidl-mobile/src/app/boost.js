@@ -33,14 +33,14 @@ export default function Boost() {
   const srv = s.servers[sid];
   const [r, setR] = useState(null);
   const [busy, setBusy] = useState(false);
-  const load = () => req('boost:info', { serverId: sid }).then((x) => { if (x.error) { Alert.alert('UnTidl', t(x.error)); router.back(); } else setR(x); });
+  const load = () => req('boost:info', { serverId: sid }).then((x) => { if (x.error) { Alert.alert('ReTidl', t(x.error)); router.back(); } else setR(x); });
   useEffect(() => { load(); }, [sid]); // eslint-disable-line react-hooks/exhaustive-deps
   const [refreshing, onRefresh] = useRefresh(load);
   const act = async (kind) => {
     setBusy(true);
     const x = await req(kind === 'give' ? 'boost:give' : 'boost:remove', { serverId: sid });
     setBusy(false);
-    if (x.error) return Alert.alert('UnTidl', t(x.error));
+    if (x.error) return Alert.alert('ReTidl', t(x.error));
     haptic.success();
     load();
   };

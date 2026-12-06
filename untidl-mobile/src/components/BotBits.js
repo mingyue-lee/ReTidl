@@ -119,7 +119,7 @@ function Buttons({ m, list }) {
     setBusy(b.id);
     const r = await req('component:click', { channelId: m.channelId, messageId: m.id, id: b.id, lang: LANG });
     setBusy(null);
-    if (r.error) Alert.alert('UnTidl', t(r.error));
+    if (r.error) Alert.alert('ReTidl', t(r.error));
   };
   return (
     <View style={st.buttons}>

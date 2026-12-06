@@ -2,7 +2,7 @@
 //   1. the Cloudflare tunnel's config (/etc/cloudflared/config.yml): unreads.untidl.com goes where untidl.com goes
 //      (a copy of the old file is kept next to it), checked with `cloudflared tunnel ingress validate`
 //   2. the address itself: `cloudflared tunnel route dns <tunnel> unreads.untidl.com` (a CNAME in Cloudflare's DNS)
-//   3. the tunnel starts again with it, then UnTidl (a safe restart: scripts/restart.js)
+//   3. the tunnel starts again with it, then ReTidl (a safe restart: scripts/restart.js)
 // Runs from this PC over SSH, like `npm run sync` (the key must be loaded: `ssh-add`). Running it again changes nothing.
 const { spawn } = require('child_process');
 
@@ -32,7 +32,7 @@ const stop = (s) => { console.log('\n✖ ' + s); process.exit(1); };
   if (!tunnel) stop(`No "tunnel:" line in ${CONF}.`);
 
   // 1. the tunnel's config
-  if (conf.includes(NAME)) say(`1/3 The tunnel already sends ${NAME} to UnTidl.`);
+  if (conf.includes(NAME)) say(`1/3 The tunnel already sends ${NAME} to ReTidl.`);
   else {
     const lines = conf.split('\n');
     const at = lines.findIndex((l) => /^\s*ingress:\s*$/.test(l));
@@ -46,7 +46,7 @@ const stop = (s) => { console.log('\n✖ ' + s); process.exit(1); };
       if (h) { if (firstRule < 0) firstRule = i; indent = h[1]; if (/(^|\.)untidl\.com$/.test(h[2]) && !svc) { const s = (lines[i + 1] || '').match(/service:\s*(\S+)/); if (s) svc = s[1]; } continue; }
       if (/^\s*-\s*service:/.test(l) && catchAll < 0) catchAll = i;
     }
-    if (firstRule < 0) say(`1/3 The tunnel sends every name to UnTidl already (no hostname rules): nothing to add.`);
+    if (firstRule < 0) say(`1/3 The tunnel sends every name to ReTidl already (no hostname rules): nothing to add.`);
     else {
       svc ||= 'http://localhost:3000';
       const rule = [`${indent}- hostname: ${NAME}`, `${indent}  service: ${svc}`];
@@ -68,11 +68,11 @@ const stop = (s) => { console.log('\n✖ ' + s); process.exit(1); };
     say(`    Add it in Cloudflare instead: DNS → Add record → CNAME, name "${NAME.split('.')[0]}", target "${tunnel}.cfargotunnel.com", proxied.`);
   }
 
-  // 3. the tunnel and UnTidl start again
+  // 3. the tunnel and ReTidl start again
   const r1 = await ssh('systemctl restart cloudflared && sleep 2 && systemctl is-active cloudflared');
   if (r1.code !== 0 || !/active/.test(r1.out)) stop(`The tunnel did not start again: ${r1.err || r1.out}\n  Look: journalctl -u cloudflared -n 40`);
   const r2 = await ssh('cd /home/untidl/app && sudo -u untidl node scripts/restart.js');
-  say(`3/3 Tunnel restarted. UnTidl: ${(r2.out || r2.err).trim().split('\n').pop()}`);
+  say(`3/3 Tunnel restarted. ReTidl: ${(r2.out || r2.err).trim().split('\n').pop()}`);
   say(`\n✔ Done. Open https://${NAME} in a minute or two (the new address can take a moment to reach everyone).`);
   say(`  If its login says the security check failed: Cloudflare → Turnstile → the widget → add ${NAME} to its hostnames.`);
 })();

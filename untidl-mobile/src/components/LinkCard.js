@@ -12,7 +12,7 @@ const cache = new Map(); // url -> card | { none }
 const SKIP = /(^|\.)(untidl\.com|klipy\.com|tenor\.com|giphy\.com)$/i;
 const IMG = /\.(png|jpe?g|gif|webp|avif)(\?\S*)?$/i;
 
-/** the first link of a text that gets a card (not a picture, a GIF or UnTidl's own: those have their own) */
+/** the first link of a text that gets a card (not a picture, a GIF or ReTidl's own: those have their own) */
 export function previewLink(text) {
   for (const m of String(text || '').matchAll(/https?:\/\/[^\s<>"]+/g)) {
     const u0 = m[0].replace(/[).,!?:;'"]+$/, '');

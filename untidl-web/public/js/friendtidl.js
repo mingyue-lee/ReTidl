@@ -80,7 +80,7 @@ function drawBirth() {
     <p class="ft-lead">${t('FriendTidl only shows you people your own age: 13–15, 16–17 or 18+. Use your REAL date of birth, so you meet people your age.')}</p>
     <input class="input ft-date" type="date" name="birth" required max="${new Date().toISOString().slice(0, 10)}">
     <button class="ft-cta">${t('Continue')}</button><button type="button" class="ft-skip" data-ft="skip">${t('Skip for now')}</button>
-    <p class="ft-fine">${t('Only you and UnTidl staff can see it. If you made a mistake, staff can fix it: open a ticket.')}</p>
+    <p class="ft-fine">${t('Only you and ReTidl staff can see it. If you made a mistake, staff can fix it: open a ticket.')}</p>
   </form></div>`;
   body.onclick = onClick;
   $('[data-birth]', body).onsubmit = (e) => {
@@ -246,7 +246,7 @@ async function drawDeck() {
     return;
   }
   const ns = me.profile?.nameStatus;
-  const note = ns === 'review' ? `<div class="ft-namenote">${icon('hourglass', 16)} ${t("UnTidl is checking your first name. Others see your card once it's approved.")}</div>`
+  const note = ns === 'review' ? `<div class="ft-namenote">${icon('hourglass', 16)} ${t("ReTidl is checking your first name. Others see your card once it's approved.")}</div>`
     : ns === 'rejected' ? `<button type="button" class="ft-namenote bad" data-ft="edit">${icon('warning', 16)} ${t("Your first name wasn't accepted. Tap to write your real first name.")}${me.profile.nameReason ? ` (${esc(me.profile.nameReason)})` : ''}</button>` : '';
   body.innerHTML = `<div class="ft">${head()}${note}<div class="ft-deck">${cards[1] ? cardHTML(cards[1], 'under') : ''}${cardHTML(cards[0], 'top')}</div>
     <div class="ft-buttons"><button type="button" class="ft-round no" data-swipe="l" aria-label="${esc(t('SKIP'))}">${icon('close', 32)}</button><button type="button" class="ft-round yes" data-swipe="r" aria-label="${esc(t('FRIEND'))}">${icon('check', 36)}</button></div></div>`;
@@ -304,7 +304,7 @@ function report(id) {
       req('report:create', { type: 'user', userId: c.id, field: 'friendtidl', category: cat, details: `FriendTidl: ${why}` });
       m?.close?.();
       cards = cards.filter((x) => x.id !== c.id);
-      toast(t("Thanks. You won't see them again, and UnTidl staff will look at it."));
+      toast(t("Thanks. You won't see them again, and ReTidl staff will look at it."));
       drawDeck();
     }; },
   });

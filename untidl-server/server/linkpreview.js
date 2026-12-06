@@ -12,7 +12,7 @@ const net = require('net');
 const TTL = 6 * 3600e3;
 const MAX_HTML = 1.2e6;
 const MAX_IMG = 4 * 1024 * 1024;
-const UA = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 (compatible; UnTidlBot/1.0; +${SITE_URL})`;
+const UA = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 (compatible; ReTidlBot/1.0; +${SITE_URL})`;
 
 module.exports = function linkPreview({ fail, str, baseUrl }) {
   const cache = new Map();   // url -> { at, data }
@@ -142,7 +142,7 @@ module.exports = function linkPreview({ fail, str, baseUrl }) {
       const u = okUrl(url);
       if (!u) return { none: true };
       const host = u.hostname.replace(/^www\./, '');
-      if (host === ours || host.endsWith('.' + ours)) return { none: true }; // (UnTidl's own links have their own cards)
+      if (host === ours || host.endsWith('.' + ours)) return { none: true }; // (ReTidl's own links have their own cards)
       const list = (uses.get(uid) || []).filter((t) => Date.now() - t < 60e3);
       if (list.length >= 60 && !cache.has(url)) return { none: true, later: true };
       list.push(Date.now()); uses.set(uid, list);

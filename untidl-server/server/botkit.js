@@ -1,4 +1,4 @@
-// The built-in bots: AutoMod (key "mee7", its old name), PBot, Turtle-bot, Dinasour and Tiketçi. They run inside UnTidl (no socket of their own) and
+// The built-in bots: AutoMod (key "mee7", its old name), PBot, Turtle-bot, Dinasour and Tiketçi. They run inside ReTidl (no socket of their own) and
 // are made of the same building blocks ("modules"): levels, welcome, moderation, automod, reaction roles, custom
 // commands, logs, starboard, suggestions, tickets… Each bot has its own set of modules, commands and defaults
 // (CATALOG below), a dashboard per server (Server Settings → Bots → the bot), and its own data per server.
@@ -186,7 +186,7 @@ const MODULES = {
   truthordare: {
     name: 'Truth or Dare', icon: 'sparkle', desc: '/dogruluk, /cesaret and /dc give a question; buttons keep the game going. Add your own questions too.',
     fields: [
-      F('builtin', 'toggle', "Use UnTidl's questions (safe for everyone)"),
+      F('builtin', 'toggle', "Use ReTidl's questions (safe for everyone)"),
       F('truths', 'textarea', 'Your own truth questions (one per line)'),
       F('dares', 'textarea', 'Your own dares (one per line)'),
     ],
@@ -285,7 +285,7 @@ module.exports = function botkit(api) {
   D.botdata ||= {};
 
   // ---------------------------------------------------------------- config, data, language
-  // UnTidl's own bots, and Bot Builder bots that switched modules on ("h:<botId>", added by setHosted; they run only
+  // ReTidl's own bots, and Bot Builder bots that switched modules on ("h:<botId>", added by setHosted; they run only
   // while hooks.live says the bot may run: its owner has Tide Pro)
   const BUILTIN = Object.keys(CATALOG);
   const hooks = { live: () => false };
@@ -851,7 +851,7 @@ module.exports = function botkit(api) {
     return { ...def, key: k, name, mod };
   }
   /** a Bot Builder bot's modules (users[id].bot.hosted.modules): it gets their commands, settings and features, like
-   *  UnTidl's own bots (Server Settings → Bots → Dashboard). The general commands (help, ping, avatar, polls…) come with
+   *  ReTidl's own bots (Server Settings → Bots → Dashboard). The general commands (help, ping, avatar, polls…) come with
    *  the "utility" module. */
   function setHosted(u) {
     const key = 'h:' + u.id;
@@ -867,7 +867,7 @@ module.exports = function botkit(api) {
   }
   // ---------------------------------------------------------------- Doğruluk Cesaret
   const TOD = require('./truthordare');
-  /** a truth or a dare (UnTidl's questions and the server's own), not one of the last 15 asked in this server */
+  /** a truth or a dare (ReTidl's questions and the server's own), not one of the last 15 asked in this server */
   function tod(x, kind, target) {
     const cfg = cfgOf(x.s.id, x.key).truthordare;
     const own = String((kind === 'truth' ? cfg.truths : cfg.dares) || '').split('\n').map((q) => q.trim()).filter(Boolean);

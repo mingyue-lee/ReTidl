@@ -156,8 +156,8 @@ function Quote({ q, c }) {
 
 function report(p) {
   const why = [t('Spam'), t('Bullying or harassment'), t('Hate speech'), t('Nudity or sexual content'), t('Violence or dangerous things'), t('Something else')];
-  Alert.alert(t('Report'), t('Why are you reporting this read? The UnTidl team will look at it.'), [
-    ...why.map((x) => ({ text: x, onPress: async () => { const r = await req('reads:report', { id: p.id, reason: x }); Alert.alert(r.error ? t(r.error) : t('Thanks. The UnTidl team will look at it.')); } })),
+  Alert.alert(t('Report'), t('Why are you reporting this read? The ReTidl team will look at it.'), [
+    ...why.map((x) => ({ text: x, onPress: async () => { const r = await req('reads:report', { id: p.id, reason: x }); Alert.alert(r.error ? t(r.error) : t('Thanks. The ReTidl team will look at it.')); } })),
     { text: t('Cancel'), style: 'cancel' },
   ]);
 }

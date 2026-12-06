@@ -1,4 +1,4 @@
-// Where UnTidl is, the colours of the app (the same as the web app's dark theme), and small helpers.
+// Where ReTidl is, the colours of the app (the same as the web app's dark theme), and small helpers.
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 import * as SecureStore from 'expo-secure-store';

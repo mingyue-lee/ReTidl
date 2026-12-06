@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Page not found · UnTidl</title>
+<title>Page not found · ReTidl</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   @font-face { font-family: 'Inter'; src: url('/fonts/Inter-Variable.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
@@ -36,7 +36,7 @@
   <p data-en="The link may be broken, or the page may have been moved or deleted." data-tr="Bağlantı bozuk olabilir ya da sayfa taşınmış veya silinmiş olabilir.">The link may be broken, or the page may have been moved or deleted.</p>
   <div class="path" id="path"></div>
   <div class="actions">
-    <a class="btn primary" href="/app" data-en="Open UnTidl" data-tr="UnTidl'ı Aç">Open UnTidl</a>
+    <a class="btn primary" href="/app" data-en="Open ReTidl" data-tr="ReTidl'ı Aç">Open ReTidl</a>
     <button class="btn secondary" id="back" data-en="Go Back" data-tr="Geri Dön">Go Back</button>
   </div>
   <div class="lang"><button data-set="en">English</button>·<button data-set="tr">Türkçe</button></div>
@@ -53,7 +53,7 @@
     function set(l) {
       document.documentElement.lang = l;
       document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
-      document.title = (l === 'tr' ? 'Sayfa bulunamadı' : 'Page not found') + ' · UnTidl';
+      document.title = (l === 'tr' ? 'Sayfa bulunamadı' : 'Page not found') + ' · ReTidl';
       document.querySelectorAll('[data-set]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-set') === l); });
     }
     document.querySelectorAll('[data-set]').forEach(function (b) { b.onclick = function () { set(b.getAttribute('data-set')); }; });

@@ -45,7 +45,7 @@ export default function Store({ inTab = false }) {
   // (the Tide Pro free trial: Google Play's offer, or the card trial in the APK from untidl.com)
   const [freeTrial, setFreeTrial] = useState(false);
   useEffect(() => { let live = true; billing.trialOffered().then((v) => { if (live) setFreeTrial(!!v || (!!sub.trial && CARDS)); }); return () => { live = false; }; }, [sub.trial]);
-  const load = useCallback(async () => { const r = await req('shop:list'); if (!r.error) setD(r); else Alert.alert('UnTidl', t(r.error)); }, []);
+  const load = useCallback(async () => { const r = await req('shop:list'); if (!r.error) setD(r); else Alert.alert('ReTidl', t(r.error)); }, []);
   useFocusEffect(useCallback(() => { load(); }, [load]));
   const byKey = (k) => D?.items.find((x) => x.key === k);
   const mine = (x) => D.owned.includes(x.key);
@@ -124,7 +124,7 @@ export default function Store({ inTab = false }) {
       }} />
       <ScrollView contentInsetAdjustmentBehavior="automatic" keyboardDismissMode="on-drag" contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 40, gap: 18 }}
         refreshControl={<RefreshControl refreshing={pulling} onRefresh={async () => { setPulling(true); await load(); setPulling(false); }} tintColor={C.muted} />}>
-        {/* Tide, UnTidl's subscription: a big banner over the Store (app/tide.js) */}
+        {/* Tide, ReTidl's subscription: a big banner over the Store (app/tide.js) */}
         <Pressable onPress={() => { haptic.medium(); router.push('/tide'); }} style={({ pressed }) => [st.tide, pressed && { transform: [{ scale: 0.98 }] }]}>
           <LinearGradient colors={sub.tier ? [TIDE_COLOR[sub.tier] + 'cc', '#0b4a8a', '#04101e'] : ['#2aa7e8', '#0b4a8a', '#04101e']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
           <View style={st.tideWaveA} /><View style={st.tideWaveB} />
@@ -204,25 +204,25 @@ function Item({ x, D, setD, nameOf, art, priceView, byKey, onClose, reload }) {
       if (!ok) return;
     }
     const r = await req('shop:buy', { key: x.key });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     setD((o) => ({ ...o, owned: r.owned, balance: r.balance }));
   });
   const wear = () => act('wear', async () => {
     const r = await req('shop:use', { key: x.key, off: on });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     setD((o) => ({ ...o, wearing: r.wearing }));
   });
   const gift = () => act('gift', async () => {
     const r = await req('shop:gift', { key: x.key });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     setD((o) => ({ ...o, balance: r.balance }));
     giftShow(r);
   });
   const freeCode = () => act('free', async () => {
     const r = await req('shop:code', { key: x.key, count: 1 });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     giftShow(r.codes[0]);
   });
   const btn = (k, label, onPress, primary) => (

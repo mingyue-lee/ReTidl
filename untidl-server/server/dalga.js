@@ -1,6 +1,6 @@
-// Dalga ("wave"): UnTidl's own currency. 1 Dalga costs 10 TL. It is bought with Stripe and spent inside UnTidl: on a
+// Dalga ("wave"): ReTidl's own currency. 1 Dalga costs 10 TL. It is bought with Stripe and spent inside ReTidl: on a
 // month of a tier, on frames, as a gift to a friend, or as a tip with a comment on someone's clip. It can never be cashed
-// out. It is open to everyone (allowed: D.settings.dalgaOpen = false closes it to all but the founder). A tip goes to whoever declared they are 13 or over, and UnTidl keeps 20% of it (CUT); a gift to a friend is whole.
+// out. It is open to everyone (allowed: D.settings.dalgaOpen = false closes it to all but the founder). A tip goes to whoever declared they are 13 or over, and ReTidl keeps 20% of it (CUT); a gift to a friend is whole.
 //   users[id].dalga      the balance in tenths of a Dalga (so 1 unit = 1 TL, and 80% of 1 Dalga is exact)
 //   users[id].dalgaLog   the newest 100 changes [{ at, n, why, with }]
 //   users[id].slots      room bought for two months: { stickers: [until, …], sounds: [until, …] }
@@ -120,7 +120,7 @@ module.exports = function dalga({ D, store, fail, str, safety, subs, rels, dmNot
   }
 
   /** a payment on a live (a gift, a song): taken from `from`; 80% reaches `to` when they take gifts (to = null: all
-   * of it stays with UnTidl). Returns the units taken */
+   * of it stays with ReTidl). Returns the units taken */
   function pay(from, to, n, why, what = '', cut = CUT) {
     if (!allowed(from)) fail('Dalga is not open yet.');
     const live = String(why).startsWith('live_');

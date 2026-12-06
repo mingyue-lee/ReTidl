@@ -1,5 +1,5 @@
 // Bot Builder (Settings → Developer Portal → a bot → Bot Builder; server: botbuilder.js): make a bot with blocks
-// instead of code, like BotGhost. UnTidl runs it, for Tide Pro supporters. Tabs:
+// instead of code, like BotGhost. ReTidl runs it, for Tide Pro supporters. Tabs:
 // - Commands: slash commands (name, options, who may use it, cooldown) and their blocks
 // - Events: someone joins / leaves / writes / reacts, or a timer; and their blocks
 // - Modules: the built-in bots' ready-made features (levels, moderation, tickets…), set up per server in its Dashboard
@@ -115,7 +115,7 @@ export async function botBuilder(page, botId, back) {
       <button class="btn-link bd-back" data-act="back">${icon('chevronRight', 14)} ${esc(t('Developer Portal'))}</button>
       <div class="bb-head">${avatar(b, 56, { frame: false })}<div class="bb-title"><h2 data-nt>${esc(b.displayName)}</h2><span class="bb-state ${state[0]}">${esc(t(state[1]))}</span>${h.status ? `<small class="bb-status" data-nt>${esc(h.status)}</small>` : ''}</div>
         <label class="bb-run"><span>${esc(t('Run this bot'))}</span><input type="checkbox" data-run ${h.on ? 'checked' : ''}><span class="switch"></span></label></div>
-      ${r.canHost ? '' : `<div class="bb-lock">${icon('gem', 22)}<div><b>${esc(t('The Bot Builder is for Tide Pro supporters'))}</b><span>${esc(t('UnTidl runs your bot for you, all day, with no code and no server of your own. You can look around and plan your bot; to save and run it, you need Tide Pro.'))}</span></div><button class="btn btn-brand btn-sm" data-act="efsane">${esc(t('Get Tide Pro'))}</button></div>`}
+      ${r.canHost ? '' : `<div class="bb-lock">${icon('gem', 22)}<div><b>${esc(t('The Bot Builder is for Tide Pro supporters'))}</b><span>${esc(t('ReTidl runs your bot for you, all day, with no code and no server of your own. You can look around and plan your bot; to save and run it, you need Tide Pro.'))}</span></div><button class="btn btn-brand btn-sm" data-act="efsane">${esc(t('Get Tide Pro'))}</button></div>`}
       <div class="bb-tabs">
         <button class="${tab === 'commands' ? 'on' : ''}" data-tab="commands">${icon('chat', 16)} ${esc(t('Commands'))} <span>${h.commands.length}</span></button>
         <button class="${tab === 'events' ? 'on' : ''}" data-tab="events">${icon('bell', 16)} ${esc(t('Events'))} <span>${h.events.length}</span></button>
@@ -164,7 +164,7 @@ export async function botBuilder(page, botId, back) {
     if (not.length) return t('Every channel but {c}', { c: list(not) });
     return t('Works in every channel');
   };
-  const modulesHTML = () => `<p class="field-hint">${esc(t("Ready-made features from UnTidl's own bots. Switch on the ones you want: your bot gets their commands and features. Set each one up per server in Server Settings → Bots → your bot → Dashboard."))}</p>
+  const modulesHTML = () => `<p class="field-hint">${esc(t("Ready-made features from ReTidl's own bots. Switch on the ones you want: your bot gets their commands and features. Set each one up per server in Server Settings → Bots → your bot → Dashboard."))}</p>
     <div class="bb-mods">${r.modules.map((m) => `<div class="bb-mod-cell ${h.modules.includes(m.key) ? 'on' : ''}" data-cell="${esc(m.key)}"><label class="bb-mod ${h.modules.includes(m.key) ? 'on' : ''}"><span class="bb-ic">${icon(m.icon || 'settings', 18)}</span><span class="bb-mt"><b>${esc(m.key === 'utility' ? t('General commands') : t(m.name))}</b><small>${esc(m.key === 'utility' ? t('help, ping, avatar, user and server info, dice, polls, 8ball…') : t(m.desc))}</small></span><input type="checkbox" data-mod="${esc(m.key)}" ${h.modules.includes(m.key) ? 'checked' : ''}><span class="switch"></span></label>${SCOPELESS.includes(m.key) ? '' : `
       <button type="button" class="bb-scope-chip" data-scope-open="${esc(m.key)}">${icon('hash', 14)}<span data-scope-sum="${esc(m.key)}">${esc(scopeSum(m.key))}</span>${icon('chevronDown', 14)}</button>
       <div class="bb-scope">${icon('hash', 14)}<div>

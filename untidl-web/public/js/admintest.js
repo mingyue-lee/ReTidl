@@ -1,5 +1,5 @@
 // The admin test (server/admintest.js). Admins who haven't passed it see it at every login (it can be skipped, and
-// comes back next time); until they pass, their admin tools and their UnTidl TR roles are paused. The founder writes
+// comes back next time); until they pass, their admin tools and their ReTidl TR roles are paused. The founder writes
 // the questions and sees the results in Admin Panel → Admin Test.
 import { S, nameHTML } from './state.js';
 import { req } from './net.js';
@@ -50,7 +50,7 @@ export async function startAdminTest(onDone) {
     ? `<br><b>${t('One try every 24 hours.')}</b> ${t('Once you answer the first question you can’t start over, and closing it doesn’t reset it: you go on from where you stopped. If you score below {pct}%, your admin permissions are removed; you can try again 24 hours later, with different questions.', { pct: r.pass })}`
     : `<br><b>${t('You can take this test only once.')}</b> ${t('Once you answer the first question you can’t start over, and closing it doesn’t reset it: you go on from where you stopped. If you score below {pct}%, you can’t take it again.', { pct: r.pass })}`}</div></div>
     <p class="field-hint">${t('Only your first answer to each question counts. After you answer, you see why each choice is right or wrong.')}</p>
-    <p class="field-hint">${t('Until you pass, your admin tools and your roles in the UnTidl TR server are paused. If you score below {pct}%, your admin permissions are removed.', { pct: r.pass })}</p>
+    <p class="field-hint">${t('Until you pass, your admin tools and your roles in the ReTidl TR server are paused. If you score below {pct}%, your admin permissions are removed.', { pct: r.pass })}</p>
     <div class="at-foot"><button type="button" class="btn-link" data-at-skip>${t('Later')}</button><button type="button" class="btn btn-brand" data-at-start>${r.started ? t('Go on with the test') : t('I read the Terms, start the test')}</button></div></div>`);
 
   const question = () => {
@@ -91,7 +91,7 @@ export async function startAdminTest(onDone) {
       <h2>${f.passed ? t('You passed!') : t('Not passed')}</h2>
       <div class="at-score">${f.pct}%</div>
       <p>${t('{a} of {b} right. You needed {pct}%.', { a: f.score, b: f.total, pct: f.pass })}</p>
-      <p class="field-hint">${f.passed ? t('Your admin tools and your UnTidl TR roles are back.') : (f.retryAt ? t('Your admin permissions were removed. You can try again in 24 hours, with different questions.') : t('Your admin permissions were removed. The founder will look at your answers.'))}</p>
+      <p class="field-hint">${f.passed ? t('Your admin tools and your ReTidl TR roles are back.') : (f.retryAt ? t('Your admin permissions were removed. You can try again in 24 hours, with different questions.') : t('Your admin permissions were removed. The founder will look at your answers.'))}</p>
       <div class="at-foot"><span class="grow"></span><button type="button" class="btn btn-brand" data-at-close>${t('Close')}</button></div></div>`);
   };
 
@@ -114,7 +114,7 @@ export async function startAdminTest(onDone) {
 export function adminTestWaitingPage(page) {
   page.innerHTML = `<h2>${t('Admin test')}</h2>
     <div class="at-wait">${icon('shield', 36)}<div><b>${t('Pass the admin test to use your admin tools.')}</b>
-    <p class="field-hint">${t('Your admin tools and your UnTidl TR roles are paused until you pass it with at least 85%.')}</p>
+    <p class="field-hint">${t('Your admin tools and your ReTidl TR roles are paused until you pass it with at least 85%.')}</p>
     <button type="button" class="btn btn-brand" data-at-go>${t('Start the test')}</button></div></div>`;
   page.querySelector('[data-at-go]').onclick = () => startAdminTest();
 }
@@ -255,7 +255,7 @@ export async function adminTestPage(page) {
     }
     const rs = e.target.closest('[data-restore]');
     if (rs) {
-      if (!(await confirmModal({ title: t('Give admin back'), body: t('@{name} gets their admin permissions and UnTidl TR roles back, as they were before the test, and counts as passed.', { name: esc(rs.dataset.name) }), submit: 'Give back' }))) return;
+      if (!(await confirmModal({ title: t('Give admin back'), body: t('@{name} gets their admin permissions and ReTidl TR roles back, as they were before the test, and counts as passed.', { name: esc(rs.dataset.name) }), submit: 'Give back' }))) return;
       const x = await req('admintest:restore', { resultId: rs.dataset.restore });
       if (x.error) return toast(t(x.error), 'error');
       toast(t('Admin given back'));

@@ -52,11 +52,11 @@ export default function ShareSheet({ clip, visible, onClose, onRepost, inline, o
     let channelId = r.channelId;
     if (!channelId) {
       const d = await req('dm:open', { userId: r.userId });
-      if (d.error) { setSent((x) => ({ ...x, [r.key]: '' })); return Alert.alert('UnTidl', t(d.error)); }
+      if (d.error) { setSent((x) => ({ ...x, [r.key]: '' })); return Alert.alert('ReTidl', t(d.error)); }
       channelId = d.channelId;
     }
     const x = await req('message:send', { channelId, content: link, nonce: channelId + Date.now() }); // eslint-disable-line react-hooks/purity -- (when Send is pressed, not while drawing)
-    if (x.error) { setSent((s) => ({ ...s, [r.key]: '' })); return Alert.alert('UnTidl', t(x.error)); }
+    if (x.error) { setSent((s) => ({ ...s, [r.key]: '' })); return Alert.alert('ReTidl', t(x.error)); }
     haptic.success();
     setSent((s) => ({ ...s, [r.key]: 'sent' }));
   };
@@ -64,13 +64,13 @@ export default function ShareSheet({ clip, visible, onClose, onRepost, inline, o
     if (story) return;
     setStory('adding');
     const r = await req('story:post', { clipId: clip.id });
-    if (r.error) { setStory(''); return Alert.alert('UnTidl', t(r.error)); }
+    if (r.error) { setStory(''); return Alert.alert('ReTidl', t(r.error)); }
     haptic.success();
     setStory('added');
   };
   const download = async () => {
     const r = await req('clips:download', { id: clip.id });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     Linking.openURL(SERVER + r.url).catch(() => {});
   };
 

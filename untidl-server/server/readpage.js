@@ -1,6 +1,6 @@
 // A read's own page on the web (untidl.com/reads/<id>), for anyone, logged in or not: the read (who wrote it, the
-// words, the pictures, how many likes and replies), but not its comments: "Log in with your UnTidl ID to see more"
-// opens UnTidl on that read. Its Open Graph tags make a good card when the link is shared in other apps.
+// words, the pictures, how many likes and replies), but not its comments: "Log in with your ReTidl ID to see more"
+// opens ReTidl on that read. Its Open Graph tags make a good card when the link is shared in other apps.
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LOGO = '<svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M24 4C12.4 4 4 12.2 4 23.4c0 6 2.5 11 6.6 14.4L9 44l7.4-3.4c2.4.8 4.9 1.2 7.6 1.2 11.6 0 20-8.2 20-19.4S35.6 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><path d="M15.5 17v8.2c0 3.6 2.4 5.8 5.6 5.8s5.6-2.2 5.6-5.8V17M31.5 31V22.5c0-3 1.7-4.9 4.6-4.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';
 
@@ -24,7 +24,7 @@ module.exports = function readPage({ D, baseUrl }) {
     const url = `${baseUrl}/reads/${id}`;
     const open = `/app#unreads/${id}`;
     if (!r) {
-      return res.status(404).type('html').send(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UnReads</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#101010;color:#f3f5f7;text-align:center}a{color:#0095f6}</style></head><body><div>${LOGO}<p>Bu read artık yok. · This read is no longer here.</p><a href="/app">UnTidl</a></div></body></html>`);
+      return res.status(404).type('html').send(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UnReads</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#101010;color:#f3f5f7;text-align:center}a{color:#0095f6}</style></head><body><div>${LOGO}<p>Bu read artık yok. · This read is no longer here.</p><a href="/app">ReTidl</a></div></body></html>`);
     }
     const { p, u, likes, replies, reposts } = r;
     const name = u.displayName || u.username;
@@ -37,7 +37,7 @@ module.exports = function readPage({ D, baseUrl }) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)} (@${esc(u.username)}) · UnReads</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="UnReads · UnTidl">
+<meta property="og:type" content="article"><meta property="og:site_name" content="UnReads · ReTidl">
 <meta property="og:title" content="${esc(name)} (@${esc(u.username)}) · UnReads"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
 <meta name="twitter:card" content="${p.images?.length ? 'summary_large_image' : 'summary'}"><meta name="theme-color" content="#101010">
@@ -76,8 +76,8 @@ a{color:#0095f6;text-decoration:none}
     <div class="fake"><div style="width:40%"></div><div style="width:85%"></div><div style="width:60%"></div><div style="width:30%"></div><div style="width:75%"></div></div>
     <div class="cta">
       <b style="font-size:17px">${replies ? `${replies} yanıt daha var` : 'Sohbete katıl'}</b>
-      <a class="btn" href="${esc(open)}">${LOGO.replace('width="30" height="30"', 'width="20" height="20"')}<span>UnTidl ID ile giriş yap ve devamını gör</span></a>
-      <span class="muted">Log in with your UnTidl ID to see more</span>
+      <a class="btn" href="${esc(open)}">${LOGO.replace('width="30" height="30"', 'width="20" height="20"')}<span>ReTidl ID ile giriş yap ve devamını gör</span></a>
+      <span class="muted">Log in with your ReTidl ID to see more</span>
     </div>
   </div>
 </div>

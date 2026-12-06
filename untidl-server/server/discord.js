@@ -1,15 +1,15 @@
-// "Migrate server from Discord": copies a Discord server's structure into a new UnTidl server.
+// "Migrate server from Discord": copies a Discord server's structure into a new ReTidl server.
 //
 // How it works
-//   1. In UnTidl the user picks "Migrate from Discord"; we give them a Discord link that adds our bot to a
+//   1. In ReTidl the user picks "Migrate from Discord"; we give them a Discord link that adds our bot to a
 //      server they choose (Discord only lets people with the right permissions there do that).
 //   2. Discord sends them back to /discord/callback with a one-time code. Exchanging that code (with our
 //      client secret) tells us for certain which Discord server they authorized: nobody can point us at
 //      someone else's server.
 //   3. The bot reads the server (name, icon, roles, categories, channels, channel rules) and we build the same
-//      thing on UnTidl, owned by that user. Messages, members, emoji and bans are NOT copied.
+//      thing on ReTidl, owned by that user. Messages, members, emoji and bans are NOT copied.
 //   4. If the user asked for it: the bot posts the "we moved" message (in the user's language, Turkish or
-//      English) with the UnTidl invite link in every text channel and turns
+//      English) with the ReTidl invite link in every text channel and turns
 //      off writing in every text channel on Discord. Then the bot leaves the Discord server.
 //
 // Configure in accord.config.json (Discord Developer Portal -> your application):
@@ -41,7 +41,7 @@ const P = {
   MANAGE_ROLES: 1n << 28n, CREATE_PUBLIC_THREADS: 1n << 35n, CREATE_PRIVATE_THREADS: 1n << 36n,
   SEND_MESSAGES_IN_THREADS: 1n << 38n, MODERATE_MEMBERS: 1n << 40n,
 };
-// Discord permission -> UnTidl server permission
+// Discord permission -> ReTidl server permission
 const SERVER_PERMS = [
   [P.ADMINISTRATOR, 'administrator'], [P.MANAGE_GUILD, 'manageServer'], [P.MANAGE_CHANNELS, 'manageChannels'],
   [P.MANAGE_ROLES, 'manageRoles'], [P.MANAGE_MESSAGES, 'manageMessages'], [P.KICK_MEMBERS, 'kickMembers'],
@@ -96,7 +96,7 @@ async function dfetch(url, { method = 'GET', headers = {}, body, timeout = 15000
         const data = body == null ? null : Buffer.from(String(body));
         const req = (plain ? http : https).request({
           host: ip, port: u.port || (plain ? 80 : 443), servername: plain ? undefined : u.hostname, path: u.pathname + u.search, method, timeout,
-          headers: { Host: u.host, 'User-Agent': `UnTidl (${SITE_URL}, 1.0)`, ...headers, ...(data ? { 'Content-Length': data.length } : {}) },
+          headers: { Host: u.host, 'User-Agent': `ReTidl (${SITE_URL}, 1.0)`, ...headers, ...(data ? { 'Content-Length': data.length } : {}) },
         }, (res) => {
           const chunks = [];
           res.on('data', (c) => chunks.push(c)).on('end', () => {
@@ -147,7 +147,7 @@ module.exports = function discord({ D, store, fail, str, R, imageData, channelNa
   function attach(socket, on, uid) {
     on('discord:available', () => ({ available: enabled() }));
     on('discord:start', (d) => {
-      if (!enabled()) fail("Moving a server from Discord isn't set up on UnTidl yet.");
+      if (!enabled()) fail("Moving a server from Discord isn't set up on ReTidl yet.");
       safety.checkNotMuted(uid);
       const recent = (started.get(uid) || []).filter((t) => Date.now() - t < 3600e3);
       if (recent.length >= 5) fail("You've started a lot of migrations. Try again in an hour.");
@@ -162,7 +162,7 @@ module.exports = function discord({ D, store, fail, str, R, imageData, channelNa
     });
   }
 
-  // ---------------------------------------------------------------- copy Discord -> UnTidl
+  // ---------------------------------------------------------------- copy Discord -> ReTidl
   async function fetchIcon(guild, uid) {
     if (!guild.icon) return null;
     try {
@@ -187,7 +187,7 @@ module.exports = function discord({ D, store, fail, str, R, imageData, channelNa
     R.ensure(s);
 
     // roles: highest first; the bot's own and other apps' roles ("managed") are left out
-    const roleMap = new Map(); // discord role id -> UnTidl role id ('everyone' for @everyone)
+    const roleMap = new Map(); // discord role id -> ReTidl role id ('everyone' for @everyone)
     roleMap.set(guild.id, 'everyone');
     const everyone = (guild.roles || []).find((r) => r.id === guild.id);
     if (everyone) s.everyonePerms = mapPerms(everyone.permissions, SERVER_PERMS).filter((p) => p !== 'administrator');
@@ -213,12 +213,12 @@ module.exports = function discord({ D, store, fail, str, R, imageData, channelNa
     for (const c of list) {
       const type = KIND[c.type];
       if (!type) { skipped.other++; continue; }
-      if (c.nsfw) { skipped.nsfw++; continue; } // UnTidl doesn't allow NSFW content at all
+      if (c.nsfw) { skipped.nsfw++; continue; } // ReTidl doesn't allow NSFW content at all
       let name;
       try { name = channelName(c.name, type); } catch { name = type === 'voice' ? 'Voice' : 'channel'; }
       const ch = { id: store.id(), type, serverId: s.id, name, topic: type === 'voice' ? undefined : str(c.topic, 1024), categoryId: catMap.get(c.parent_id) || null, createdAt: Date.now() };
       if (type !== 'voice') ch.lastMessageId = null;
-      // channel rules: only role rules can be copied (members don't exist on UnTidl yet)
+      // channel rules: only role rules can be copied (members don't exist on ReTidl yet)
       const ov = {};
       for (const o of c.permission_overwrites || []) {
         if (o.type !== 0 && o.type !== 'role') continue;
@@ -253,8 +253,8 @@ module.exports = function discord({ D, store, fail, str, R, imageData, channelNa
   async function announceAndLock(guild, channels, invite, lang) {
     // the announcement goes into every text channel, top to bottom, so nobody misses it
     const content = lang === 'tr'
-      ? `Bu sunucu UnTidl'a taşındı. Hemen UnTidl'a geç ve bu linkle sunucuya katıl: ${invite}`
-      : `This server has migrated to UnTidl. Switch to UnTidl now and join the server using this link: ${invite}`;
+      ? `Bu sunucu ReTidl'a taşındı. Hemen ReTidl'a geç ve bu linkle sunucuya katıl: ${invite}`
+      : `This server has migrated to ReTidl. Switch to ReTidl now and join the server using this link: ${invite}`;
     const texts = channels.filter((c) => c.type === T.TEXT || c.type === T.NEWS).sort((x, y) => (x.position ?? 0) - (y.position ?? 0));
     for (const c of texts) {
       await api('POST', `/channels/${c.id}/messages`, { content, allowed_mentions: { parse: [] } }).catch((e) => console.warn('[discord]', e.message));
@@ -276,10 +276,10 @@ module.exports = function discord({ D, store, fail, str, R, imageData, channelNa
 
   // ---------------------------------------------------------------- the page Discord sends people back to
   const page = (title, text, ok, lang = 'en') => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${title} · UnTidl</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0a14;color:#dbdee1;font:16px/1.5 system-ui,sans-serif}
+<title>${title} · ReTidl</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0a14;color:#dbdee1;font:16px/1.5 system-ui,sans-serif}
 .box{max-width:440px;margin:24px;padding:32px;border-radius:14px;background:#2b2d31;text-align:center}h1{margin:0 0 10px;font-size:22px;color:#fff}
 p{margin:0 0 20px;color:#b5bac1}a{display:inline-block;padding:11px 22px;border-radius:8px;background:#8b5cf6;color:#111;font-weight:700;text-decoration:none}
-.ic{font-size:44px;margin-bottom:8px}</style></head><body><div class="box"><div class="ic">${ok ? '✅' : '⚠️'}</div><h1>${title}</h1><p>${text}</p><a href="/app">${lang === 'tr' ? "UnTidl'ı Aç" : 'Open UnTidl'}</a></div></body></html>`;
+.ic{font-size:44px;margin-bottom:8px}</style></head><body><div class="box"><div class="ic">${ok ? '✅' : '⚠️'}</div><h1>${title}</h1><p>${text}</p><a href="/app">${lang === 'tr' ? "ReTidl'ı Aç" : 'Open ReTidl'}</a></div></body></html>`;
 
   function routes(app) {
     app.get('/discord/callback', async (req, res) => {
@@ -287,7 +287,7 @@ p{margin:0 0 20px;color:#b5bac1}a{display:inline-block;padding:11px 22px;border-
       const state = typeof req.query.state === 'string' ? req.query.state : '';
       const job = pending.get(state);
       pending.delete(state); // one use
-      if (!job || Date.now() - job.at > TTL) return res.status(400).send(page('This link has expired', 'Start again from UnTidl: Add a Server → Migrate server from Discord.', false));
+      if (!job || Date.now() - job.at > TTL) return res.status(400).send(page('This link has expired', 'Start again from ReTidl: Add a Server → Migrate server from Discord.', false));
       const tr = job.lang === 'tr';
       const tell = (data) => toUsers([job.uid], 'discord:done', data);
       if (req.query.error || typeof req.query.code !== 'string') {
@@ -313,8 +313,8 @@ p{margin:0 0 20px;color:#b5bac1}a{display:inline-block;padding:11px 22px;border-
         tell({ serverId: s.id, channelId: firstText, invite, locked: job.lock, skipped, ...stats });
         const gname = String(guild.name).replace(/[<>&"]/g, '');
         res.send(tr
-          ? page("Sunucun UnTidl'da", `"${gname}" kopyalandı: ${stats.categories} kategori, ${stats.channels} kanal ve ${stats.roles} rol.${job.lock ? " Duyuru Discord'a gönderiliyor ve oradaki yazma kapatılıyor." : ''} Bu sekmeyi kapatabilirsin.`, true, 'tr')
-          : page('Your server is on UnTidl', `"${gname}" was copied: ${stats.categories} categories, ${stats.channels} channels and ${stats.roles} roles.${job.lock ? ' The announcement is being posted on Discord and writing there is being turned off.' : ''} You can close this tab.`, true));
+          ? page("Sunucun ReTidl'da", `"${gname}" kopyalandı: ${stats.categories} kategori, ${stats.channels} kanal ve ${stats.roles} rol.${job.lock ? " Duyuru Discord'a gönderiliyor ve oradaki yazma kapatılıyor." : ''} Bu sekmeyi kapatabilirsin.`, true, 'tr')
+          : page('Your server is on ReTidl', `"${gname}" was copied: ${stats.categories} categories, ${stats.channels} channels and ${stats.roles} roles.${job.lock ? ' The announcement is being posted on Discord and writing there is being turned off.' : ''} You can close this tab.`, true));
 
         // slow part (Discord limits how fast we may change channels): after answering the browser
         (async () => {

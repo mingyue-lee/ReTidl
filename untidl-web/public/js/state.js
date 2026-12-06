@@ -60,10 +60,10 @@ export const uname = (u) => S.me?.friendNames?.[u.id] || u.displayName || u.user
 const escName = (v) => String(v).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 /** someone's name as HTML, in their supporter name style (font, colours, moving effect) wherever it is shown */
 /** the blue tick of verified accounts, after their name wherever it shows (it grows with the text around it) */
-/** the shield of UnTidl's moderators, wherever the blue tick shows */
-export const modMark = (u) => (u?.badges?.includes('mod') ? `<span class="verified-mark vt mod-mark" data-tip="UnTidl Moderator">${icon('shield', 16)}</span>` : '');
+/** the shield of ReTidl's moderators, wherever the blue tick shows */
+export const modMark = (u) => (u?.badges?.includes('mod') ? `<span class="verified-mark vt mod-mark" data-tip="ReTidl Moderator">${icon('shield', 16)}</span>` : '');
 export const tickHTML = (u) => (u?.badges?.includes('verified') ? `<span class="verified-mark vt" data-tip="Verified">${icon('verified', 16)}</span>` : '') + modMark(u) + botTag(u);
-/** the BOT tag after a bot's name (with a tick for UnTidl's own bots) */
+/** the BOT tag after a bot's name (with a tick for ReTidl's own bots) */
 export const botTag = (u) => (u?.bot ? `<span class="bot-tag" ${u.botVerified ? 'data-tip="Verified bot"' : ''}>${u.botVerified ? icon('check', 12) : ''}BOT</span>` : '');
 export const nameHTML = (u, plain = false) => (u ? `<span class="nm" data-nt${nameAttrs(u, plain)}>${escName(uname(u))}</span>${tickHTML(u)}` : '');
 
@@ -136,5 +136,5 @@ export function emit(ev, ...args) {
   (listeners[ev] || []).forEach((fn) => fn(...args));
 }
 
-/** UnTidl staff: may this account do that? The founder may do everything; other staff what the founder ticked for them. */
+/** ReTidl staff: may this account do that? The founder may do everything; other staff what the founder ticked for them. */
 export const staffCan = (perm) => !!S.me?.founder || !!S.me?.staffPerms?.includes(perm);

@@ -1,5 +1,5 @@
-// Paying inside UnTidl, as on Discord: a screen with the ways to pay at the top. Card: the number, date and code boxes
-// are Stripe's own (Stripe Elements), so a card never touches UnTidl's page or server. Stripe: its own page. Dalga: for
+// Paying inside ReTidl, as on Discord: a screen with the ways to pay at the top. Card: the number, date and code boxes
+// are Stripe's own (Stripe Elements), so a card never touches ReTidl's page or server. Stripe: its own page. Dalga: for
 // a tier, paid with the Dalga you have (it does not renew). Needs Stripe's publishable key (the founder saves it on the
 // Dalga page); without it, buying goes straight to Stripe's page as before.
 import { req } from './net.js';
@@ -28,7 +28,7 @@ export const methodsHTML = (wave = null) => `<div class="pm-tabs">
     <label class="field-label">${t('Card number')}</label><div class="pm-field" data-el="number"></div>
     <div class="pm-two"><div><label class="field-label">${t('Expiry date')}</label><div class="pm-field" data-el="expiry"></div></div>
       <div><label class="field-label">${t('Security code')}</label><div class="pm-field" data-el="cvc"></div></div></div>
-    <p class="field-hint pay-note">${icon('shield', 14)} ${t('Your card goes straight to Stripe. UnTidl never sees it.')}</p>
+    <p class="field-hint pay-note">${icon('shield', 14)} ${t('Your card goes straight to Stripe. ReTidl never sees it.')}</p>
   </div>
   <div data-pane="stripe" hidden><p class="field-hint">${t("You pay on Stripe's page, and come back here after.")}</p></div>
   ${wave ? `<div data-pane="dalga" hidden><div class="pm-wave"><span class="wv">${wave.price}${icon('wave', 20)}</span><small>${t('You have {n} Dalga', { n: wave.have })}</small></div>

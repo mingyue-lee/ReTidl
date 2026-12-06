@@ -1,6 +1,6 @@
-# UnTidl Server
+# ReTidl Server
 
-The Node.js server behind every UnTidl app: Express for pages and the HTTP API, Socket.IO for everything live
+The Node.js server behind every ReTidl app: Express for pages and the HTTP API, Socket.IO for everything live
 (messages, presence, calls), ffmpeg for clips, stories and voice messages. Data is stored as JSON files in `data/`.
 
 ## Run it
