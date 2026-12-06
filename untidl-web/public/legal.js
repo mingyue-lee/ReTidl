@@ -7,7 +7,7 @@
     document.body.dataset.lang = l;
     document.documentElement.lang = l;
     const h1 = document.querySelector(`article[lang="${l}"] h1`);
-    if (h1) document.title = h1.textContent + ' · UnTidl';
+    if (h1) document.title = h1.textContent + ' · ReTidl';
     document.querySelectorAll('[data-set]').forEach((b) => b.classList.toggle('on', b.dataset.set === l));
     document.querySelectorAll('nav [data-en]').forEach((a) => (a.textContent = a.dataset[l]));
   };

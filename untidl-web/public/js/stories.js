@@ -13,7 +13,7 @@ const W = 1080, H = 1920;          // the picture a story is saved as (9:16)
 const SHOW_MS = 6000;              // how long one story stays up in the viewer
 export const FILTERS = [['none', 'Normal', ''], ['bw', 'B&W', 'grayscale(1)'], ['warm', 'Warm', 'sepia(.35) saturate(1.3)'], ['cool', 'Cool', 'hue-rotate(-12deg) saturate(1.15) brightness(1.03)'],
   ['vivid', 'Vivid', 'saturate(1.6) contrast(1.08)'], ['fade', 'Faded', 'contrast(.85) brightness(1.1) saturate(.8)'], ['dark', 'Moody', 'brightness(.8) contrast(1.2)']];
-export const TEXT_COLORS = ['#ffffff', '#000000', '#f23f43', '#f0b232', '#a1c349', '#4c8dff', '#eb459e'];
+export const TEXT_COLORS = ['#ffffff', '#000000', '#f23f43', '#f0b232', '#a78bfa', '#4c8dff', '#eb459e'];
 
 const videoSeconds = () => S.me?.sub?.perks?.storySec || 30; // a longer video is cut here by the server (more with a supporter tier)
 const VIDEO_MAX_MB = 60;

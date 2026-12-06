@@ -18,7 +18,7 @@ export default function NotifList({ list, kinds, onOpen, onRefresh }) {
           const [ic, color, what] = kinds[n.kind] || ['notifications', C.muted, n.text || ''];
           const who = n.users.length ? `${uname(n.users[0])}${n.users.length > 1 ? ' ' + t('and {n} others', { n: n.users.length - 1 }) : ''}` : '';
           return (
-            <Button key={n.id} onPress={() => onOpen(n)} modifiers={[listRowBackground(n.unread ? 'rgba(135,163,48,0.10)' : C.bg)]}>
+            <Button key={n.id} onPress={() => onOpen(n)} modifiers={[listRowBackground(n.unread ? 'rgba(139,92,246,0.10)' : C.bg)]}>
               <HStack spacing={12}>
                 <RNHostView matchContents>
                   <View style={{ width: 48, height: 48 }}>

@@ -43,7 +43,7 @@ export default function Dalga() {
     <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ paddingBottom: 40 }} contentInsetAdjustmentBehavior="automatic">
       <Stack.Screen options={{ headerShown: true, title: 'Dalga', headerBackButtonDisplayMode: 'minimal', headerStyle: { backgroundColor: C.bg }, headerTintColor: C.strong, headerShadowVisible: false }} />
       <View style={st.hero}>
-        <View style={st.brand}><Icon name="waves" size={18} color="#fff" /><Text style={st.brandT}>UnTidl Dalga</Text></View>
+        <View style={st.brand}><Icon name="waves" size={18} color="#fff" /><Text style={st.brandT}>ReTidl Dalga</Text></View>
         {info ? <View style={st.amount}><Text style={st.amountT}>{shown(info.balance)}</Text><Icon name="waves" size={36} color="#fff" /></View> : <ActivityIndicator color="#fff" style={{ marginVertical: 18 }} />}
         <Text style={st.heroS}>{t('Your Dalga')}</Text>
       </View>
@@ -68,7 +68,7 @@ export default function Dalga() {
             })}
           </View>
           {S.me?.salesPaused ? <Text style={st.note}>{t('Purchases are paused for now.')}</Text> : !canBuy ? <Text style={st.note}>{t('Update the app from Google Play to buy Dalga here.')}</Text> : null}
-          <Text style={st.fine}>{t('You pay with Google Play. Dalga can only be used inside UnTidl and can never be cashed out or refunded.')}</Text>
+          <Text style={st.fine}>{t('You pay with Google Play. Dalga can only be used inside ReTidl and can never be cashed out or refunded.')}</Text>
         </>
       )}
       <Pressable onPress={() => { haptic.light(); openPage('dalga'); }} style={st.more}>

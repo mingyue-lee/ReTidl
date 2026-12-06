@@ -26,7 +26,7 @@ export default function InviteCard({ code }) {
     setBusy(true);
     const x = await req('server:join', { code });
     setBusy(false);
-    if (x.error) return Alert.alert('UnTidl', t(x.error));
+    if (x.error) return Alert.alert('ReTidl', t(x.error));
     haptic.success();
     setR({ ...r, member: true });
     go(s.id);

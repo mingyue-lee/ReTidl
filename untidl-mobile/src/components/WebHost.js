@@ -1,4 +1,4 @@
-// The UnTidl web app, kept running behind the native screens. It is what logs in (shown full screen while nobody
+// The ReTidl web app, kept running behind the native screens. It is what logs in (shown full screen while nobody
 // is logged in) and what makes calls (shown full screen while a call rings or goes on, until it is minimized).
 // Everything else is native. The page knows it runs here from window.accordMobile.shell = 'native'.
 // It also shows the web app's screens that aren't native yet (lib/nav.js openPage): one slides in over the native
@@ -16,7 +16,7 @@ import * as Notifications from 'expo-notifications';
 import * as SplashScreen from 'expo-splash-screen';
 import { router } from 'expo-router';
 import UntidlCall from '../../modules/untidl-call/src/UntidlCallModule';
-import { C, IOS, LANG, PREFS, SERVER, VERSION } from '../lib/config';
+import { C, IOS, LANG, LANGS, PREFS, SERVER, VERSION } from '../lib/config';
 import * as SecureStore from 'expo-secure-store';
 import * as Updates from 'expo-updates';
 import { S, changed, req, setToken, logout, useS, onEvent, showCall, setUiMode } from '../lib/data';
@@ -41,7 +41,7 @@ const stable = (o) => (o && typeof o === 'object' ? JSON.stringify(Object.keys(o
 let prefsReloaded = false;
 function keepPrefs(m, legacy) {
   // (no language sent: the saved one stays; it isn't a change)
-  const lang = m.lang === 'tr' || m.lang === 'en' ? m.lang : PREFS.lang || null;
+  const lang = LANGS.includes(m.lang) ? m.lang : PREFS.lang || null;
   const theme = m.theme || PREFS.theme || null;
   if (lang === (PREFS.lang || null) && stable(theme) === stable(PREFS.theme || null)) return;
   try { SecureStore.setItem('untidl.prefs', JSON.stringify({ lang, theme })); } catch { return; }
@@ -71,7 +71,7 @@ export function openChat(cid) {
 const TITLES = {
   settings: 'Settings', 'profile-edit': 'Edit Profile', status: 'Status', profile: 'Profile', friends: 'Friends', 'new-dm': 'New Message',
   awards: 'Awards', contests: 'Competitions', news: 'Announcements', invites: 'Invite Friends', tutorials: 'Tutorials', omtidl: 'OmTidl',
-  dalga: 'Dalga', sounds: 'Sounds', tickets: 'Reports & Tickets', sub: 'Tide', help: 'Help', clip: 'Clips', 'clips-search': 'Explore', 'clips-studio': 'UnTidl Studio', poll: 'Poll', gift: 'Send a gift',
+  dalga: 'Dalga', sounds: 'Sounds', tickets: 'Reports & Tickets', sub: 'Tide', help: 'Help', clip: 'Clips', 'clips-search': 'Explore', 'clips-studio': 'ReTidl Studio', poll: 'Poll', gift: 'Send a gift',
   'clips-post': 'Post a Clip', 'add-server': 'Add a Server', discover: 'Discover', invite: 'Invite People', 'server-settings': 'Server Settings', group: 'Group', story: 'Story', 'story-new': 'New Story',
 };
 
@@ -136,7 +136,7 @@ export default function WebHost({ legacy = false, browser = false }) {
   function askFullScreen() {
     if (Platform.OS !== 'android' || UntidlCall.canRingFullScreen?.() !== false) return;
     try { if (SecureStore.getItem('untidl.askedFullScreen')) return; SecureStore.setItem('untidl.askedFullScreen', '1'); } catch { return; }
-    setTimeout(() => Alert.alert(t('Ring like a phone call'), t('Allow UnTidl to show calls on the full screen, so calls ring on your lock screen like a normal phone call instead of a small notification.'), [
+    setTimeout(() => Alert.alert(t('Ring like a phone call'), t('Allow ReTidl to show calls on the full screen, so calls ring on your lock screen like a normal phone call instead of a small notification.'), [
       { text: t('Not now'), style: 'cancel' },
       { text: t('Open Settings'), onPress: () => UntidlCall.openFullScreenSettings?.() },
     ]), 1500);
@@ -175,7 +175,7 @@ export default function WebHost({ legacy = false, browser = false }) {
       if (!nativeCalls() && Platform.OS === 'ios' && AppState.currentState !== 'active') {
         setTimeout(() => {
           if (AppState.currentState === 'active' || !S.call?.noMic) return;
-          Notifications.scheduleNotificationAsync({ content: { title: 'UnTidl', body: t('Open UnTidl to turn on your microphone'), sound: null, data: { kind: 'mic' } }, trigger: null }).catch(() => {});
+          Notifications.scheduleNotificationAsync({ content: { title: 'ReTidl', body: t('Open ReTidl to turn on your microphone'), sound: null, data: { kind: 'mic' } }, trigger: null }).catch(() => {});
         }, 5000);
       }
       return;
@@ -298,7 +298,7 @@ export default function WebHost({ legacy = false, browser = false }) {
       changed();
       if (m.active) {
         if (!callSince.current) callSince.current = Date.now();
-        UntidlCall.startOngoingCall({ title: m.title || 'UnTidl', text: L.inCall, muted: !!m.muted, since: callSince.current, hangupLabel: L.hangupLabel, muteLabel: L.muteLabel, unmuteLabel: L.unmuteLabel });
+        UntidlCall.startOngoingCall({ title: m.title || 'ReTidl', text: L.inCall, muted: !!m.muted, since: callSince.current, hangupLabel: L.hangupLabel, muteLabel: L.muteLabel, unmuteLabel: L.unmuteLabel });
       } else {
         callSince.current = 0;
         UntidlCall.stopOngoingCall();
@@ -325,7 +325,7 @@ export default function WebHost({ legacy = false, browser = false }) {
       import('../lib/media').then(({ askMedia }) => askMedia()).then((ok) => sendWeb({ type: 'mediaPerm', ok }));
     } else if (m.type === 'notice') {
       // (something the web app says that has to be seen: e.g. a talk-only voice channel's rules)
-      Alert.alert('UnTidl', String(m.text || '').slice(0, 300));
+      Alert.alert('ReTidl', String(m.text || '').slice(0, 300));
     } else if (m.type === 'haptic') {
       (haptic[m.kind] || haptic.light)();
     } else if (__DEV__ && m.type === 'debugPush') {
@@ -351,7 +351,7 @@ export default function WebHost({ legacy = false, browser = false }) {
       ) : null}
       {failed ? (
         <View style={st.offline}>
-          <Text style={st.offlineText}>{t("Can't reach UnTidl")}</Text>
+          <Text style={st.offlineText}>{t("Can't reach ReTidl")}</Text>
           <Pressable style={st.retry} onPress={() => { setFailed(false); web.current?.reload(); }}><Text style={st.retryText}>{t('Try again')}</Text></Pressable>
         </View>
       ) : null}
@@ -388,7 +388,7 @@ export default function WebHost({ legacy = false, browser = false }) {
           contentInsetAdjustmentBehavior="never"
           keyboardDisplayRequiresUserAction={false}
           webviewDebuggingEnabled={__DEV__}
-          applicationNameForUserAgent="UnTidlApp"
+          applicationNameForUserAgent="ReTidlApp"
         />
       </View>
       {show === 'call' ? (

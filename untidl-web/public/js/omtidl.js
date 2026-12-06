@@ -44,7 +44,7 @@ function bind() {
     om.asked = om.wanted = false;
     om.revealed = null;
     S.anon ||= {};
-    S.anon[d.partnerId] = { id: d.partnerId, username: 'yabanci', displayName: t('Stranger'), avatar: null, avatarColor: '#87a330', badges: [] };
+    S.anon[d.partnerId] = { id: d.partnerId, username: 'yabanci', displayName: t('Stranger'), avatar: null, avatarColor: '#8b5cf6', badges: [] };
     S.channels[d.channelId] = { id: d.channelId, type: 'om', recipients: [S.me.id, d.partnerId] };
     om.chat = [{ sys: t('You are talking to a stranger. Say hi!') }];
     draw();
@@ -223,7 +223,7 @@ export function drawOm(body) {
     body.innerHTML = `<div class="om-gone">
       <div class="om-gone-ic">${icon('shuffle', 40)}</div>
       <h2>${t('OmTidl has been discontinued')}</h2>
-      <p>${t('Too few people were using OmTidl, so we turned it off to focus on the parts of UnTidl you use most. Thank you to everyone who tried it!')}</p>
+      <p>${t('Too few people were using OmTidl, so we turned it off to focus on the parts of ReTidl you use most. Thank you to everyone who tried it!')}</p>
       <button type="button" class="btn btn-brand" data-om-home>${t('Back to Home')}</button>
     </div>`;
     body.querySelector('[data-om-home]').onclick = () => import('./app.js').then((a) => a.navigate('@me', null));

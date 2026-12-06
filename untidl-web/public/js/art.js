@@ -1,6 +1,6 @@
 // Art (server/art.js): art on profiles ("Your Art": 6 small photos and the full art page), the Art tab in Sosyal
 // (newest art and the commissions on offer), offering commissions (what you can make, the price in Dalga), ordering
-// (paid now, held by UnTidl until the art is delivered and accepted; the artist gets 70%), and "My commissions": deliver,
+// (paid now, held by ReTidl until the art is delivered and accepted; the artist gets 70%), and "My commissions": deliver,
 // accept, or report as not completed.
 import { S, nameHTML, uname, staffCan } from './state.js';
 import { req } from './net.js';
@@ -10,7 +10,7 @@ import { modal, confirmModal } from './ui.js';
 import { t } from './i18n.js';
 
 const dalgaHave = () => Math.floor((S.me?.dalga || 0) / 10);
-const STATUS = { paid: ['Being made', 'blue'], delivered: ['Delivered', 'green'], done: ['Done', 'green'], disputed: ['Reported: UnTidl is looking', 'red'], refunded: ['Refunded', 'grey'], cancelled: ['Cancelled', 'grey'] };
+const STATUS = { paid: ['Being made', 'blue'], delivered: ['Delivered', 'green'], done: ['Done', 'green'], disputed: ['Reported: ReTidl is looking', 'red'], refunded: ['Refunded', 'grey'], cancelled: ['Cancelled', 'grey'] };
 
 async function uploadPhoto(file) {
   const img = await readImage(file, 2048, { keepGifUnder: 0 }).catch(() => null);
@@ -24,7 +24,7 @@ export const starsHTML = (v, pick = false) => `<span class="stars${pick ? ' pick
   return pick ? `<button type="button" class="${cls}" data-star="${i}" aria-label="${i}">★</button>` : `<i class="${cls}">★</i>`;
 }).join('')}</span>`;
 /** the watermark over a shown commission */
-const markHTML = (name) => `<span class="cm-wm" aria-hidden="true">${`<b>UnTidl · @${esc(name)}</b>`.repeat(3)}</span>`;
+const markHTML = (name) => `<span class="cm-wm" aria-hidden="true">${`<b>ReTidl · @${esc(name)}</b>`.repeat(3)}</span>`;
 const offerHTML = (o, me) => `<div class="art-offer">
   <button type="button" class="art-offer-who" data-art-user="${esc(o.user.id)}">${avatar(o.user, 28, { frame: false })}<b data-nt>${nameHTML(o.user)}</b></button>
   <div class="art-offer-title" data-nt>${esc(o.title)}</div>
@@ -158,7 +158,7 @@ export function reportPiece(p, done) {
     if (r.error) return toast(t(r.error), 'error');
     req('report:create', { type: 'user', userId: p.user.id, field: 'profile', category: b.dataset.cat === 'copyright' ? 'other' : b.dataset.cat, artPieceId: p.id, details: `Art ${p.id}${b.dataset.cat === 'copyright' ? ' (stolen art)' : ''}` });
     m.close();
-    toast(t("Thanks. You won't see it again, and UnTidl staff will look at it."));
+    toast(t("Thanks. You won't see it again, and ReTidl staff will look at it."));
     done?.();
   });
 }
@@ -191,7 +191,7 @@ function openPiece(p, onGone) {
 export function openPostArt(done) {
   let file = null;
   modal({
-    title: t('Post your art'), desc: esc(t('Only art you made yourself. Everyone on UnTidl can see it on your profile and in the Art tab.')), submit: t('Post'), cancel: t('Cancel'),
+    title: t('Post your art'), desc: esc(t('Only art you made yourself. Everyone on ReTidl can see it on your profile and in the Art tab.')), submit: t('Post'), cancel: t('Cancel'),
     body: `<button type="button" class="art-pick" data-pick>${icon('image', 28)}<span>${t('Choose a picture')}</span></button>
       <label class="field-label">${t('Caption')}</label><textarea class="input" name="caption" maxlength="300" rows="3" placeholder="${esc(t('Say something about it (optional)'))}"></textarea>`,
     onOpen: (f) => {
@@ -218,7 +218,7 @@ export function openPostArt(done) {
 export function openOfferEditor(offer, done, sendTo = null) {
   modal({
     title: offer ? t('Edit commission') : t('Offer a commission'),
-    desc: esc(t('Say what you can make and the price in Dalga. People pay when they order; UnTidl holds the Dalga until you deliver and they accept it, then you get 70% (UnTidl keeps 30%).')),
+    desc: esc(t('Say what you can make and the price in Dalga. People pay when they order; ReTidl holds the Dalga until you deliver and they accept it, then you get 70% (ReTidl keeps 30%).')),
     submit: offer ? t('Save') : t('Offer it'), cancel: t('Cancel'),
     body: `<label class="field-label">${t('Title')}</label><input class="input" name="title" maxlength="80" required value="${esc(offer?.title || '')}" placeholder="${esc(t('e.g. A drawing of your profile picture'))}">
       <div class="art-row"><div><label class="field-label">${t('Price (Dalga)')}</label><input class="input" name="price" type="number" min="1" max="5000" step="1" required value="${offer?.price || ''}"></div>
@@ -248,7 +248,7 @@ export function openOfferEditor(offer, done, sendTo = null) {
 export function openOrder(o) {
   modal({
     title: t('Order: {title}', { title: o.title }),
-    desc: esc(t('You pay {n} Dalga now. UnTidl holds it until {name} delivers the art and you accept it. If it never comes, report it as not completed and UnTidl staff will look.', { n: o.price, name: uname(o.user) })),
+    desc: esc(t('You pay {n} Dalga now. ReTidl holds it until {name} delivers the art and you accept it. If it never comes, report it as not completed and ReTidl staff will look.', { n: o.price, name: uname(o.user) })),
     submit: t('Pay {n} Dalga', { n: o.price }), cancel: t('Cancel'),
     body: `<label class="field-label">${t('What do you want?')}</label><textarea class="input" name="details" maxlength="1000" rows="5" required placeholder="${esc(t('Describe it: the idea, colours, references…'))}"></textarea>
       <p class="field-hint">${t('You have {n} Dalga.', { n: dalgaHave() })}</p>`,
@@ -343,13 +343,13 @@ function deliver(o, after) {
 
 function reportOrder(o, after) {
   modal({
-    title: t('Report: not completed'), desc: esc(t('The Dalga stays held while UnTidl staff look at it. They give it back to you or pay the artist.')), submit: t('Report'), cancel: t('Cancel'), danger: true,
+    title: t('Report: not completed'), desc: esc(t('The Dalga stays held while ReTidl staff look at it. They give it back to you or pay the artist.')), submit: t('Report'), cancel: t('Cancel'), danger: true,
     body: `<label class="field-label">${t('What went wrong?')}</label><textarea class="input" name="reason" maxlength="1000" rows="4" required placeholder="${esc(t('Nothing was delivered, it is not what I ordered, it was stolen art…'))}"></textarea>`,
     onSubmit: async (f) => {
       const r = await req('art:report', { id: o.id, reason: f.reason.value });
       if (r.error) return { error: t(r.error) };
       req('report:create', { type: 'user', userId: o.artist.id, field: 'profile', category: 'other', artOrderId: o.id, details: `Art commission not completed: ${o.title}\n${f.reason.value}` });
-      toast(t('Reported. UnTidl staff will look at it.'));
+      toast(t('Reported. ReTidl staff will look at it.'));
       after();
     },
   });

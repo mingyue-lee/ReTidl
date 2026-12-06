@@ -1,4 +1,4 @@
-// "Best Mod of the Month": the founder picks one UnTidl moderator each month (Admin Panel → Mod of the Month). They
+// "Best Mod of the Month": the founder picks one ReTidl moderator each month (Admin Panel → Mod of the Month). They
 // wear a gold badge for that calendar month (Istanbul time); when the month ends it is gone until the next pick, and
 // it can't go to the same person two months in a row: it passes to someone else.
 //   D.modOfMonth = [{ month: 'YYYY-MM', userId, by, at, note }]   newest last (kept: the last 36)
@@ -42,7 +42,7 @@ module.exports = function modmonth({ D, store, fail, str, pub, safety, notify, o
     on('admin:modmonth:set', (d) => {
       founder();
       const t = D.users[d.userId];
-      if (!t || t.deleted || !safety.isStaff(t.id)) fail('Pick someone from the UnTidl team.');
+      if (!t || t.deleted || !safety.isStaff(t.id)) fail('Pick someone from the ReTidl team.');
       const m = monthKey();
       if (pickOf(prevMonth(m))?.userId === t.id) fail('They were last month\'s Best Mod: this month it goes to someone else.');
       const old = pickOf(m);

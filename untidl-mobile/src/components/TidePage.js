@@ -1,4 +1,4 @@
-// Tide (app/tide.js, from the Store tab's banner and the menus): UnTidl's subscription, Tide Basic / Tide Plus / Tide Pro. On top, your Tide (or what Tide is) over a
+// Tide (app/tide.js, from the Store tab's banner and the menus): ReTidl's subscription, Tide Basic / Tide Plus / Tide Pro. On top, your Tide (or what Tide is) over a
 // moving wave; a switch between the three; the one picked as a big card with its price and the button to subscribe
 // (Android: a real monthly subscription through Google Play, lib/billing.js subscribe, server/googleplay.js; or paid
 // with Wave once, for 30 days); everything side by side; a gift code box, boosts and your gift codes.
@@ -86,9 +86,9 @@ export default function Tide() {
     setBusy(true);
     billing.subscribe(SKU[pick], (r) => {
       setBusy(false);
-      if (r.type === 'done') { if (r.sub && S.me) { S.me.sub = r.sub; changed(); } haptic.success(); Alert.alert(t('Welcome to {tier}!', { tier: TIERS[pick].name }), t('Your Tide is on. Thank you for keeping UnTidl going.')); }
-      else if (r.type === 'pending') Alert.alert('UnTidl', t('The payment is still pending. Your Tide starts when it goes through.'));
-      else if (r.type === 'error') Alert.alert('UnTidl', t(r.message || 'Something went wrong. Try again in a moment.'));
+      if (r.type === 'done') { if (r.sub && S.me) { S.me.sub = r.sub; changed(); } haptic.success(); Alert.alert(t('Welcome to {tier}!', { tier: TIERS[pick].name }), t('Your Tide is on. Thank you for keeping ReTidl going.')); }
+      else if (r.type === 'pending') Alert.alert('ReTidl', t('The payment is still pending. Your Tide starts when it goes through.'));
+      else if (r.type === 'error') Alert.alert('ReTidl', t(r.message || 'Something went wrong. Try again in a moment.'));
     });
   };
   // 7 days of Tide Pro free, with a card (Stripe's page, in the browser), renewing after (the APK from untidl.com)
@@ -97,7 +97,7 @@ export default function Tide() {
     const ok = await new Promise((res) => Alert.alert(t('Try Tide Pro free for 7 days'), t('Your card is needed. After 7 days it renews as Tide Pro every month until you cancel; cancel any time before and nothing is charged.'), [{ text: t('Cancel'), style: 'cancel', onPress: () => res(false) }, { text: t('Continue'), onPress: () => res(true) }]));
     if (!ok) return;
     const r = await req('sub:trial', {});
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     Linking.openURL(r.url).catch(() => {});
   };
   // the Google Play free trial (an offer on tide_pro in the Play Console): free for its days, then monthly through
@@ -110,8 +110,8 @@ export default function Tide() {
     billing.subscribe('tide_pro', (r) => {
       setBusy(false);
       if (r.type === 'done') { if (r.sub && S.me) { S.me.sub = r.sub; changed(); } setPlayTrial(null); haptic.success(); Alert.alert(t('Welcome to {tier}!', { tier: 'Tide Pro' }), t('Your free trial has started.')); }
-      else if (r.type === 'pending') Alert.alert('UnTidl', t('The payment is still pending. Your Tide starts when it goes through.'));
-      else if (r.type === 'error') Alert.alert('UnTidl', t(r.message || 'Something went wrong. Try again in a moment.'));
+      else if (r.type === 'pending') Alert.alert('ReTidl', t('The payment is still pending. Your Tide starts when it goes through.'));
+      else if (r.type === 'error') Alert.alert('ReTidl', t(r.message || 'Something went wrong. Try again in a moment.'));
     }, { trial: true });
   };
   const trialHere = play && !cur && playTrial;
@@ -119,7 +119,7 @@ export default function Tide() {
   const share = (g) => { haptic.light(); Share.share({ message: `${giftWhat(g)} ${g.link}` }).catch(() => {}); };
   const monthly = async () => {
     const r = await req('sub:gift', {});
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     if (r.sub && S.me) { S.me.sub = r.sub; changed(); }
     haptic.success();
     loadGifts();
@@ -137,7 +137,7 @@ export default function Tide() {
           <Wave color={cur ? cur.color : '#7fd8ff'} width={width - 32} />
           <Text style={st.brand}>TIDE</Text>
           <Text style={st.heroName}>{cur ? cur.name : t('Ride the wave')}</Text>
-          <Text style={st.heroLine}>{cur ? (sub.renews ? t('Renews on {date}', { date: day(sub.until) }) : t('Until {date}', { date: day(sub.until) })) : t('UnTidl is free and has no ads. Tide adds the extras, and keeps UnTidl going.')}</Text>
+          <Text style={st.heroLine}>{cur ? (sub.renews ? t('Renews on {date}', { date: day(sub.until) }) : t('Until {date}', { date: day(sub.until) })) : t('ReTidl is free and has no ads. Tide adds the extras, and keeps ReTidl going.')}</Text>
           {cur ? <Pressable onPress={manage} style={({ pressed }) => [st.ghost, pressed && { opacity: 0.7 }]}><Text style={st.ghostText}>{sub.play ? t('Manage in Google Play') : t('Manage')}</Text></Pressable> : null}
           {trialHere ? (
             <Pressable disabled={busy} onPress={tryPlay} style={({ pressed }) => [st.trialBtn, pressed && { opacity: 0.85 }]}><Icon name="workspace-premium" size={18} color="#2b1d00" /><Text style={st.trialText}>{t('Try Tide Pro free for {n} days', { n: playTrial.days })}</Text></Pressable>

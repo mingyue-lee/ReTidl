@@ -66,9 +66,9 @@ function diditNote() {
   return `<div class="ag-didit">
       <div class="ag-didit-row">
         <span class="didit-secured"><span>${t('Secured by')}</span><a class="didit-badge" href="https://didit.me" target="_blank" rel="noopener"><img src="/img/partners/didit.svg" alt="Didit" width="50" height="17"></a></span>
-        <span class="didit-links"><a href="https://didit.me/terms/verification-privacy-notice" target="_blank" rel="noopener">${t('Didit privacy notice')}</a><a href="/privacy" target="_blank" rel="noopener">${t('UnTidl privacy policy')}</a></span>
+        <span class="didit-links"><a href="https://didit.me/terms/verification-privacy-notice" target="_blank" rel="noopener">${t('Didit privacy notice')}</a><a href="/privacy" target="_blank" rel="noopener">${t('ReTidl privacy policy')}</a></span>
       </div>
-      <p>${t('By scanning, you agree that Didit checks your face and UnTidl may receive the scan (biometric data) and, if asked, your ID photo to check your age.')}</p>
+      <p>${t('By scanning, you agree that Didit checks your face and ReTidl may receive the scan (biometric data) and, if asked, your ID photo to check your age.')}</p>
     </div>`;
 }
 
@@ -102,7 +102,7 @@ function closedHome(r) {
       : await req('ticket:reply', { id: tk.id, text });
     btn.disabled = false;
     if (x.error) return err(t(x.error));
-    toast(t('Sent. The UnTidl team will look at it soon.'));
+    toast(t('Sent. The ReTidl team will look at it soon.'));
     shown = '';
     syncAgeLock();
   };
@@ -120,7 +120,7 @@ function gateHome(r) {
   el.innerHTML = `<div class="el-card ag-card">
     <div class="el-ic ag-ic">${icon('shield', 30)}</div>
     <h2>${t('Confirm your age')}</h2>
-    <p class="ag-lead">${r.gate.said === 'young' ? t('Your date of birth says you are under 13. If that is wrong, a quick face scan lets you fix it.') : t('To keep UnTidl safe for teens, accounts with a date of birth over 20 need a quick age check.')}</p>
+    <p class="ag-lead">${r.gate.said === 'young' ? t('Your date of birth says you are under 13. If that is wrong, a quick face scan lets you fix it.') : t('To keep ReTidl safe for teens, accounts with a date of birth over 20 need a quick age check.')}</p>
     ${scanNo ? `<p class="el-warn">${icon('warning', 16)} <span>${esc(t(scan.reason))}</span></p>` : ''}
     <div class="ag-opts">
       <button class="ag-opt ag-opt-main" data-ag="scan">
@@ -184,8 +184,8 @@ function home(r) {
     <div class="el-ic ag-ic">${icon(pending ? 'clock' : 'lock', 30)}</div>
     <h2>${review ? t('Your face scan is being reviewed') : pending ? t('We are checking your form') : t('Your account is locked')}</h2>
     ${review ? `<p class="ag-lead">${t('Your scan needs a closer look. This takes 24–48 hours. Your account opens again by itself as soon as it is accepted.')}</p>`
-    : pending ? `<p class="ag-lead">${t('The UnTidl team will look at your date of birth and your photo soon. Your account opens again as soon as it is accepted.')}</p>`
-    : `<p class="ag-lead">${t('UnTidl is for people aged 13 and over. Our team thinks you might be younger, so your account is locked for now. Nothing you made has been deleted.')}</p>`}
+    : pending ? `<p class="ag-lead">${t('The ReTidl team will look at your date of birth and your photo soon. Your account opens again as soon as it is accepted.')}</p>`
+    : `<p class="ag-lead">${t('ReTidl is for people aged 13 and over. Our team thinks you might be younger, so your account is locked for now. Nothing you made has been deleted.')}</p>`}
     ${scanNo ? warn(esc(t(scan.reason))) : ''}
     ${!pending && !canScan && r?.scanWhy ? warn(esc(t(r.scanWhy))) : ''}
     ${!canScan ? '' : `

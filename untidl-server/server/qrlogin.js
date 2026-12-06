@@ -1,6 +1,6 @@
-// Logging in with a QR code: the login page (a computer, a browser) shows a QR; the UnTidl app on your phone, where
+// Logging in with a QR code: the login page (a computer, a browser) shows a QR; the ReTidl app on your phone, where
 // you're already logged in, scans it, shows which device it is and asks you to confirm; then the login page is logged
-// in. The QR is a link (untidl.com/ql/<id>) so the phone's own camera works too: it opens UnTidl, which asks the same.
+// in. The QR is a link (untidl.com/ql/<id>) so the phone's own camera works too: it opens ReTidl, which asks the same.
 //
 // The new login's token is made by the login page's own request (its poll), so the session is that device's, with
 // its browser and place, and it never passes through the phone. A QR lives for 2 minutes and works once.
@@ -22,7 +22,7 @@ module.exports = function qrlogin({ app, D, route, fail, newToken, safety, netwo
     const i = clientInfo(req.headers, req.socket.remoteAddress);
     const ua = i.ua;
     const os = /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) && !/Mobile/.test(ua) ? 'macOS' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Linux/.test(ua) ? 'Linux' : '';
-    const app = /UnTidl|Electron/.test(ua) ? 'UnTidl' : /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '';
+    const app = /ReTidl|Electron/.test(ua) ? 'ReTidl' : /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '';
     return { name: [app, os].filter(Boolean).join(' · ') || 'Browser', city: i.city || null, country: i.country || null };
   };
 

@@ -2,28 +2,28 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>UnTidl</title>
+<title>ReTidl</title>
 <style>
   @font-face { font-family: 'Inter'; src: url('fonts/Inter-Variable.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #dfe3d6; background: #25272a; }
+  html, body { margin: 0; height: 100%; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #dbd6e3; background: #181525; }
   body { display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; }
-  .bar { height: 32px; -webkit-app-region: drag; background: #161718; }
+  .bar { height: 32px; -webkit-app-region: drag; background: #0c0a14; }
   .wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
   .logo { width: 72px; height: 72px; animation: bob 2.4s ease-in-out infinite; }
-  h1 { margin: 6px 0 0; font-size: 22px; font-weight: 700; color: #f3f5ee; }
+  h1 { margin: 6px 0 0; font-size: 22px; font-weight: 700; color: #f1eef5; }
   p { margin: 0; max-width: 380px; color: #9ca191; font-size: 15px; line-height: 1.45; }
   .err { font-size: 12px; color: #80857a; min-height: 16px; }
-  button { margin-top: 6px; height: 40px; padding: 0 22px; border: 0; border-radius: 4px; background: #87a330; color: #17210a; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-  button:hover { background: #74902a; }
+  button { margin-top: 6px; height: 40px; padding: 0 22px; border: 0; border-radius: 4px; background: #8b5cf6; color: #ffffff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #7c3aed; }
   @keyframes bob { 50% { transform: translateY(-6px); } }
 </style>
 </head>
 <body>
   <div class="bar"></div>
   <div class="wrap">
-    <svg class="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#1e1f21"/><g transform="translate(9 9) scale(1.25)" fill="#87a330"><path fill-rule="evenodd" d="M5 3.5h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6.2L8 22v-3.5H5a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM7.3 11a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0zm6 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0zM8.5 14.2c1 .9 2.2 1.3 3.5 1.3s2.5-.4 3.5-1.3l-.9-1c-.7.6-1.6.9-2.6.9s-1.9-.3-2.6-.9z"/></g></svg>
-    <h1 id="t">Can't reach UnTidl</h1>
+    <svg class="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#12101c"/><g transform="translate(9 9) scale(1.25)" fill="#8b5cf6"><path fill-rule="evenodd" d="M5 3.5h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6.2L8 22v-3.5H5a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM7.3 11a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0zm6 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0zM8.5 14.2c1 .9 2.2 1.3 3.5 1.3s2.5-.4 3.5-1.3l-.9-1c-.7.6-1.6.9-2.6.9s-1.9-.3-2.6-.9z"/></g></svg>
+    <h1 id="t">Can't reach ReTidl</h1>
     <p id="d">Check your internet connection. We'll keep trying to reconnect.</p>
     <div class="err" id="e"></div>
     <button id="r">Try Again</button>
@@ -32,7 +32,7 @@
   const q = new URLSearchParams(location.search);
   const tr = (q.get('lang') || navigator.language || '').toLowerCase().startsWith('tr');
   if (tr) {
-    document.getElementById('t').textContent = "UnTidl'a ulaşılamıyor";
+    document.getElementById('t').textContent = "ReTidl'a ulaşılamıyor";
     document.getElementById('d').textContent = 'İnternet bağlantını kontrol et. Yeniden bağlanmayı denemeye devam edeceğiz.';
     document.getElementById('r').textContent = 'Tekrar Dene';
   }

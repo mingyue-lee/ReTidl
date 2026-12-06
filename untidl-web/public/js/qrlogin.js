@@ -80,11 +80,11 @@ export async function scanLogin(onClose) {
   scanQR(async (text) => {
     const m = String(text).match(/\/ql\/([\w-]{8,40})/);
     if (m) return approveLogin(m[1]);
-    // (an UnTidl invite: its server, to join)
+    // (an ReTidl invite: its server, to join)
     const { inviteFromText } = await import('./qr.js');
     const inv = /invite\//.test(String(text)) ? inviteFromText(text) : null;
     if (inv) return import('./modals.js').then((x) => x.promptInvite(inv));
-    toast(t('That is not an UnTidl QR code.'), 'error');
+    toast(t('That is not an ReTidl QR code.'), 'error');
     onClose?.();
-  }, t('Scan the QR code on the UnTidl login page to log in on a computer, or scan an UnTidl invite.'));
+  }, t('Scan the QR code on the ReTidl login page to log in on a computer, or scan an ReTidl invite.'));
 }

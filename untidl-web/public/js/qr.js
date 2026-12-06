@@ -17,7 +17,7 @@ function load(src, global) {
   }));
 }
 
-/** QR code for `text` as a data URL (PNG), drawn with UnTidl colors. */
+/** QR code for `text` as a data URL (PNG), drawn with ReTidl colors. */
 export async function qrDataUrl(text, size = 640, ecc = 'M') {
   const qrcode = await load('/vendor/qrcode.js', 'qrcode');
   const qr = qrcode(0, ecc); // ('H' when a logo covers its middle: it can still be read with 30% hidden)
@@ -32,7 +32,7 @@ export async function qrDataUrl(text, size = 640, ecc = 'M') {
   const g = cv.getContext('2d');
   g.fillStyle = '#ffffff';
   g.fillRect(0, 0, px, px);
-  g.fillStyle = '#161718';
+  g.fillStyle = '#0c0a14';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
   return cv.toDataURL('image/png');
 }
@@ -72,7 +72,7 @@ export async function scanQR(onCode, desc = null) {
   const stop = () => { done = true; stream.getTracks().forEach((tr) => tr.stop()); };
   const m = modal({
     title: t('Scan a QR Code'),
-    desc: desc || t('Point your camera at an UnTidl invite QR code.'),
+    desc: desc || t('Point your camera at an ReTidl invite QR code.'),
     cls: 'qr-modal',
     submit: null,
     body: `<div class="qr-scan"><video playsinline muted></video><div class="qr-frame"></div></div>`,
@@ -117,7 +117,7 @@ export const scanIcon = () => icon('qr', 18);
 /** Moderators only: the special invite link editor (untidl.com/invite/<name>). */
 export function vanityHTML(server, { boost = false } = {}) {
   return `<div class="vanity-box">
-    <h3>${icon('link', 16)} ${t('Special Invite Link')} ${boost ? `<span class="bst-need">${icon('gem', 12)} ${t('Level 2')}</span>` : `<span class="flag f-staff">${t('UnTidl staff only')}</span>`}</h3>
+    <h3>${icon('link', 16)} ${t('Special Invite Link')} ${boost ? `<span class="bst-need">${icon('gem', 12)} ${t('Level 2')}</span>` : `<span class="flag f-staff">${t('ReTidl staff only')}</span>`}</h3>
     <p class="field-hint">${t('Give this server a short, easy invite link. Anyone can use it to join.')}</p>
     <div class="vanity-row"><span class="vanity-prefix">${esc(location.host)}/invite/</span><input class="input" data-vanity value="${esc(server.vanity || '')}" maxlength="32" placeholder="turnuva" spellcheck="false"></div>
     <div class="ss-save" style="justify-content:flex-start">

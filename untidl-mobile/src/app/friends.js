@@ -41,10 +41,10 @@ export default function Friends() {
     setBusy(true);
     const r = await req('friend:request', { username: name });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', r.error);
+    if (r.error) return Alert.alert('ReTidl', r.error);
     haptic.success();
     setAdd('');
-    Alert.alert('UnTidl', t('Friend request sent to {name}.', { name }));
+    Alert.alert('ReTidl', t('Friend request sent to {name}.', { name }));
   };
   const answer = async (u, yes) => {
     haptic.light();
@@ -73,7 +73,7 @@ export default function Friends() {
       ) : null}
       {shown === 'add' ? (
         <View style={{ padding: 16, gap: 10 }}>
-          <Text style={st.help}>{t('You can add friends with their UnTidl username.')}</Text>
+          <Text style={st.help}>{t('You can add friends with their ReTidl username.')}</Text>
           <View style={st.add}>
             <TextInput value={add} onChangeText={setAdd} placeholder={t('Add a friend by username')} placeholderTextColor={C.muted} autoCapitalize="none" autoCorrect={false} style={st.addInput} keyboardAppearance={C.scheme} selectionColor={C.brand} onSubmitEditing={sendRequest} returnKeyType="send" autoFocus />
             <Pressable onPress={sendRequest} disabled={!add.trim() || busy} style={[st.addBtn, (!add.trim() || busy) && { opacity: 0.5 }]}><Text style={st.addBtnText}>{t('Send')}</Text></Pressable>

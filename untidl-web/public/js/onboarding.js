@@ -52,7 +52,7 @@ const STEPS = [
     art: 'safety', prep: () => home(),
     find: [],
     title: 'This is how you report and block',
-    text: 'Right-click someone (or press and hold on a phone), or open their profile, and pick Block or Report. Blocked people can no longer message you. Reports go to the UnTidl team, and the person is not told who sent them.',
+    text: 'Right-click someone (or press and hold on a phone), or open their profile, and pick Block or Report. Blocked people can no longer message you. Reports go to the ReTidl team, and the person is not told who sent them.',
   },
   {
     art: 'profile', prep: () => home(),
@@ -172,7 +172,7 @@ function cardHTML(i) {
   const n = STEPS.length;
   if (i === -1) {
     return `${ART.welcome()}
-      <h2>${esc(t('Welcome to UnTidl, {name}!', { name: uname(S.me) }))}</h2>
+      <h2>${esc(t('Welcome to ReTidl, {name}!', { name: uname(S.me) }))}</h2>
       <p>${esc(t('Let us show you around: it takes less than a minute.'))}</p>
       <div class="tour-btns"><button class="btn btn-grey" data-tour="skip">${esc(t('Skip'))}</button><button class="btn btn-brand" data-tour="next">${esc(t('Show me around'))} ${icon('chevronRight', 16)}</button></div>`;
   }

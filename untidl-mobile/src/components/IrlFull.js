@@ -54,7 +54,7 @@ export function IrlFull({ post, active, w, h, bottom = 0, onGone }) {
   const remove = () => Alert.alert(t('Delete IRL post'), t('This removes the post for everyone. It cannot be undone.'), [{ text: t('Cancel'), style: 'cancel' }, { text: t('Delete'), style: 'destructive', onPress: async () => { const r = await req('irl:delete', { id: p.id }); if (r.error) return Alert.alert('IRL', t(r.error)); haptic.success(); onGone?.(p.id); } }]);
   const report = () => Alert.alert(t('Report this post'), t("What's wrong?"), [
     ...[['inappropriate', 'Nudity or sexual'], ['harassment', 'Bullying or mean'], ['impersonation', "It's not them / someone else's photo"], ['other', 'Something else']].map(([cat, l]) => ({
-      text: t(l), onPress: async () => { await req('irl:report', { id: p.id }); req('report:create', { type: 'user', userId: p.user.id, field: 'profile', category: cat, irlId: p.id, details: `IRL post ${p.id}` }); onGone?.(p.id); Alert.alert('IRL', t("Thanks. You won't see it again, and UnTidl staff will look at it.")); },
+      text: t(l), onPress: async () => { await req('irl:report', { id: p.id }); req('report:create', { type: 'user', userId: p.user.id, field: 'profile', category: cat, irlId: p.id, details: `IRL post ${p.id}` }); onGone?.(p.id); Alert.alert('IRL', t("Thanks. You won't see it again, and ReTidl staff will look at it.")); },
     })),
     { text: t('Cancel'), style: 'cancel' },
   ]);

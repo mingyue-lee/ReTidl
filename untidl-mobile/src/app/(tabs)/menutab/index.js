@@ -1,7 +1,7 @@
-// Menü: everything UnTidl has, in one place, as the phone's Settings app lists things: sections with a title, a
+// Menü: everything ReTidl has, in one place, as the phone's Settings app lists things: sections with a title, a
 // coloured icon, and a line under each name saying what it is, so nothing has to be guessed. A row opens a native
 // screen, or the web app's screen (lib/nav.js openPage). Posting stories and clips is in Sosyal. On top: you (your
-// profile), and for UnTidl's staff the Admin Panel; at the bottom, Log Out.
+// profile), and for ReTidl's staff the Admin Panel; at the bottom, Log Out.
 import { Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Alert } from '../../../lib/alert';
@@ -24,7 +24,7 @@ const GROUPS = [
     ['notifications', 'Notifications', 'Likes, follows, mentions and requests', () => router.push('/notifs'), '#ff453a'],
     ['people', 'Friends', 'Your friends and friend requests', () => router.push('/friends'), '#30d158'],
     ['qr-code-scanner', 'Scan a QR code', 'Log in on a computer, add a friend', () => router.push('/scan'), '#5e5ce6'],
-    ['dashboard', 'UnTidl Studio', 'How your clips are doing', 'clips-studio', '#bf5af2'],
+    ['dashboard', 'ReTidl Studio', 'How your clips are doing', 'clips-studio', '#bf5af2'],
     ['bookmark', 'Saved clips', 'The clips you saved for later', () => router.push('/saved'), '#ffb800'],
   ]],
   ['Fun', [
@@ -35,37 +35,37 @@ const GROUPS = [
   ['Servers', [
     ['public', 'Discover', 'Find public servers to join', () => router.push('/discover'), '#0a84ff'],
     ['add-box', 'Add a Server', 'Create your own or join with an invite', 'add-server', C.brand],
-    ['person-add', 'Invite Friends', 'Bring your friends to UnTidl', 'invites', '#32ade6'],
+    ['person-add', 'Invite Friends', 'Bring your friends to ReTidl', 'invites', '#32ade6'],
   ]],
   ['Account', [
     ['edit', 'Edit Profile', 'Picture, name and bio', 'profile-edit', C.brand],
     ['waves', 'Dalga', 'Your balance', 'dalga', '#58c7ff'],
     ['storefront', 'Store', 'Frames, banners and effects', 'store', '#ff9f0a'],
-    ['alternate-email', 'UnReads', 'New: short posts, a little app inside UnTidl', () => router.push('/ureads'), '#000000'],
+    ['alternate-email', 'UnReads', 'New: short posts, a little app inside ReTidl', () => router.push('/ureads'), '#000000'],
     ['music-note', 'Sounds', 'Your sounds and your servers\' sounds for calls', 'sounds', '#ff375f'],
     ['emoji-emotions', 'Status', 'Online, idle, do not disturb…', 'status', '#30d158'],
-    ['favorite', 'Tide', 'Support UnTidl and get extras', 'sub', '#ff375f'],
+    ['favorite', 'Tide', 'Support ReTidl and get extras', 'sub', '#ff375f'],
     ['settings', 'Settings', 'Account, notifications, language, themes', 'settings', '#8e8e93'],
     ['palette', 'Themes', "The app's colours", 'themes', '#ff9f0a'],
-    ['auto-awesome', 'UnTidl Wrapped 2026', 'Your year on UnTidl', () => router.push('/wrapped'), '#ff5fa2'],
+    ['auto-awesome', 'ReTidl Wrapped 2026', 'Your year on ReTidl', () => router.push('/wrapped'), '#ff5fa2'],
     ['smart-display', 'App look', 'The new look, or Phone web (ends 1 January 2027)', chooseLook, '#5e5ce6'],
   ]],
   ['Help', [
-    ['campaign', 'Announcements', "What's new in UnTidl", 'news', '#0a84ff'],
-    ['menu-book', 'Tutorials', 'Learn how UnTidl works', 'tutorials', '#64d2ff'],
+    ['campaign', 'Announcements', "What's new in ReTidl", 'news', '#0a84ff'],
+    ['menu-book', 'Tutorials', 'Learn how ReTidl works', 'tutorials', '#64d2ff'],
     ['help', 'Help', 'Questions and contact', 'help', '#5e5ce6'],
-    ['confirmation-number', 'Reports & Tickets', 'Talk to the UnTidl team, send screenshots and videos', 'tickets', '#ff9f0a'],
+    ['confirmation-number', 'Reports & Tickets', 'Talk to the ReTidl team, send screenshots and videos', 'tickets', '#ff9f0a'],
   ]],
 ];
 
-// UnTidl's own staff (the founder, or anyone with a staff permission)
+// ReTidl's own staff (the founder, or anyone with a staff permission)
 const STAFF = ['Staff', [['security', 'Admin Panel', 'Reports, people, servers, clips and more', () => router.push('/admin'), '#ed4245']]];
 
 export default function Menu() {
   const s = useS();
   const me = s.me;
   const staff = !!(me?.founder || me?.staffPerms?.length);
-  const out = () => Alert.alert(t('Log Out'), t('Log out of UnTidl?'), [{ text: t('Cancel'), style: 'cancel' }, { text: t('Log Out'), style: 'destructive', onPress: () => { sendWeb({ type: 'logout' }); logout(); } }]);
+  const out = () => Alert.alert(t('Log Out'), t('Log out of ReTidl?'), [{ text: t('Cancel'), style: 'cancel' }, { text: t('Log Out'), style: 'destructive', onPress: () => { sendWeb({ type: 'logout' }); logout(); } }]);
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" style={{ backgroundColor: C.bg }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 30, paddingTop: 4 }}>
       <Stagger>
@@ -80,11 +80,11 @@ export default function Menu() {
         </Pressable>
       ) : null}
       {me ? (
-        // UnTidl Wrapped 2026: watch it again any time
+        // ReTidl Wrapped 2026: watch it again any time
         <Pressable onPress={() => { haptic.light(); router.push('/wrapped'); }} style={({ pressed }) => [{ marginTop: 12 }, pressed && { opacity: 0.85 }]}>
           <LinearGradient colors={['#ff5fa2', '#7b5cff', '#2bb3c0']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={st.wrap}>
             <Text style={st.wrapYear}>2026</Text>
-            <View style={{ flex: 1 }}><Text style={st.wrapTitle}>UnTidl Wrapped</Text><Text style={st.wrapSub}>{t('Watch your year again')}</Text></View>
+            <View style={{ flex: 1 }}><Text style={st.wrapTitle}>ReTidl Wrapped</Text><Text style={st.wrapSub}>{t('Watch your year again')}</Text></View>
             <Icon name="play-circle-filled" size={30} color="#fff" />
           </LinearGradient>
         </Pressable>
@@ -145,7 +145,7 @@ export default function Menu() {
       <Pressable onPress={() => { haptic.light(); checkForUpdate(); }} style={({ pressed }) => [st.group, st.logout, pressed && { opacity: 0.7 }]}><Text style={{ color: C.brand, fontSize: 16.5, fontWeight: '600' }}>{t('Check for updates')}</Text></Pressable>
       <Pressable onPress={out} style={({ pressed }) => [st.group, st.logout, pressed && { opacity: 0.7 }]}><Text style={{ color: C.red, fontSize: 16.5, fontWeight: '600' }}>{t('Log Out')}</Text></Pressable>
       {/* which version is running: the app's, and the update it runs (when it was published), or the one built in */}
-      <Text style={st.ver}>UnTidl {VERSION} · {Updates.isEmbeddedLaunch || !Updates.createdAt ? t('built-in version') : `${t('update')} ${new Date(Updates.createdAt).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`}</Text>
+      <Text style={st.ver}>ReTidl {VERSION} · {Updates.isEmbeddedLaunch || !Updates.createdAt ? t('built-in version') : `${t('update')} ${new Date(Updates.createdAt).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`}</Text>
       </Stagger>
     </ScrollView>
   );

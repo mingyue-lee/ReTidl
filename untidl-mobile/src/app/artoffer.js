@@ -23,12 +23,12 @@ export default function ArtOffer() {
   const n = parseInt(price, 10) || 0;
   const save = async () => {
     if (busy) return;
-    if (!title.trim()) return Alert.alert('UnTidl', t('Say what you can make.'));
-    if (!n) return Alert.alert('UnTidl', t('Choose a price between 1 and 5000 Dalga.'));
+    if (!title.trim()) return Alert.alert('ReTidl', t('Say what you can make.'));
+    if (!n) return Alert.alert('ReTidl', t('Choose a price between 1 and 5000 Dalga.'));
     setBusy(true);
     const r = await req('art:offer:save', { id: offer?.id, title, desc, price: n, days: parseInt(days, 10) || 7 });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     if (p.cid) {
       // (from a chat's +: the commission goes into the chat as a card that can be ordered)
@@ -37,7 +37,7 @@ export default function ArtOffer() {
     }
     if (offer) router.back(); else router.replace({ pathname: '/art', params: { userId: r.offer.user.id } });
   };
-  const stop = () => Alert.alert(t('Stop offering it?'), '', [{ text: t('Cancel'), style: 'cancel' }, { text: t('Stop'), style: 'destructive', onPress: async () => { const r = await req('art:offer:close', { id: offer.id }); if (r.error) return Alert.alert('UnTidl', t(r.error)); router.back(); } }]);
+  const stop = () => Alert.alert(t('Stop offering it?'), '', [{ text: t('Cancel'), style: 'cancel' }, { text: t('Stop'), style: 'destructive', onPress: async () => { const r = await req('art:offer:close', { id: offer.id }); if (r.error) return Alert.alert('ReTidl', t(r.error)); router.back(); } }]);
   return (
     <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
       <Stack.Screen options={{ headerShown: true, title: offer ? t('Edit commission') : t('New commission'), headerBackButtonDisplayMode: 'minimal', headerStyle: { backgroundColor: C.bg }, headerTintColor: C.strong, headerShadowVisible: false, headerRight: () => (busy ? <ActivityIndicator color={C.brand} /> : <Pressable onPress={save} hitSlop={8}><Text style={{ color: C.brand, fontWeight: '800', fontSize: 16 }}>{offer ? t('Save') : p.cid ? t('Send') : t('Post')}</Text></Pressable>) }} />
@@ -55,7 +55,7 @@ export default function ArtOffer() {
       <TextInput value={days} onChangeText={(v) => setDays(v.replace(/\D/g, '').slice(0, 2))} keyboardType="number-pad" style={st.input} keyboardAppearance={C.scheme} />
       <Text style={st.label}>{t('Details')}</Text>
       <TextInput value={desc} onChangeText={(v) => setDesc(v.slice(0, 600))} placeholder={t('Style, size, what is included…')} placeholderTextColor={C.faint} multiline style={[st.input, { minHeight: 100, textAlignVertical: 'top' }]} keyboardAppearance={C.scheme} />
-      <Text style={st.hint}>{t('Say what you can make and the price in Dalga. People pay when they order; UnTidl holds the Dalga until you deliver and they accept it, then you get 70% (UnTidl keeps 30%).')}</Text>
+      <Text style={st.hint}>{t('Say what you can make and the price in Dalga. People pay when they order; ReTidl holds the Dalga until you deliver and they accept it, then you get 70% (ReTidl keeps 30%).')}</Text>
       {offer ? <Pressable onPress={stop} style={st.stop}><Text style={{ color: '#ff6b6b', fontWeight: '800' }}>{t('Stop offering it')}</Text></Pressable> : null}
     </ScrollView>
   );

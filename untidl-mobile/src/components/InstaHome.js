@@ -141,7 +141,7 @@ export default function InstaHome() {
     <View style={{ flex: 1, backgroundColor: C.bg, paddingTop: insets.top }}>
       <View style={st.bar}>
         <Pressable hitSlop={10} onPress={() => { haptic.light(); router.push('/upload'); }}><Icon name="add" size={30} color={C.strong} /></Pressable>
-        <View style={st.brand}><Text style={st.brandT}>UnTidl</Text><Icon name="expand-more" size={20} color={C.strong} /></View>
+        <View style={st.brand}><Text style={st.brandT}>ReTidl</Text><Icon name="expand-more" size={20} color={C.strong} /></View>
         <Pressable hitSlop={10} onPress={() => { haptic.light(); router.push('/notifs'); }}><Icon name="favorite-border" size={27} color={C.strong} /></Pressable>
       </View>
       <FlatList

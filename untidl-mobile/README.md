@@ -1,4 +1,4 @@
-# UnTidl Mobile App
+# ReTidl Mobile App
 
 The iPhone and Android app, made with [Expo](https://expo.dev) (React Native + Expo Router). It has its own native
 screens (`src/app/`, `src/components/`) and keeps the web app loaded behind them for a few things (login, some
@@ -11,7 +11,7 @@ npm install
 UNTIDL_SERVER=https://chat.example.com npx expo start
 ```
 
-`UNTIDL_SERVER` is the UnTidl Server it connects to (see `app.config.js`; without it, `https://untidl.com`).
+`UNTIDL_SERVER` is the ReTidl Server it connects to (see `app.config.js`; without it, `https://untidl.com`).
 
 ## Before you publish your own
 

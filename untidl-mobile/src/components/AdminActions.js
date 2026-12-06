@@ -8,7 +8,7 @@ import { Btn, Btns, ask, confirm, reasonField, toast } from './AdminKit';
 const DUR = (list) => list.map(([v, l]) => [v, t(l)]);
 
 export async function warnUser(uid, name) {
-  const v = await ask({ title: t('Warn {name}', { name }), submit: 'Send Warning', danger: true, fields: [reasonField('Warning message', 'The user sees this message the next time they open UnTidl.')] });
+  const v = await ask({ title: t('Warn {name}', { name }), submit: 'Send Warning', danger: true, fields: [reasonField('Warning message', 'The user sees this message the next time they open ReTidl.')] });
   return !!(v && (await run('admin:warn', { userId: uid, reason: v.reason }, 'Warning sent')));
 }
 export async function muteUser(uid, name) {
@@ -73,7 +73,7 @@ async function refuseUser(uid, name, vanish) {
     vanish ? t('Refuse and delete {name} silently?', { name }) : t('Refuse connection to {name}?', { name }),
     vanish
       ? t('Every network and device {name} used is refused (Cloudflare’s own error page), and their account is deleted the same way as when someone deletes it themselves: it is disabled now and gone for good after 14 days. Nothing is written in the audit log, so to everyone else it looks like they deleted their account.', { name })
-      : t('Every network and device {name} used is refused: the connection is dropped and Cloudflare blocks the address, so they only get Cloudflare’s own error page. New networks they bring a refused device to are refused too. Nobody else on those networks can open UnTidl either.', { name }),
+      : t('Every network and device {name} used is refused: the connection is dropped and Cloudflare blocks the address, so they only get Cloudflare’s own error page. New networks they bring a refused device to are refused too. Nobody else on those networks can open ReTidl either.', { name }),
     vanish ? 'Refuse and delete' : 'Refuse connection', true);
   if (!ok) return false;
   const r = await run('admin:refuse', { userId: uid, on: true, ...(vanish ? { vanish: true } : {}) });

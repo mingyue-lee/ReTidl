@@ -10,7 +10,7 @@ import { t } from './i18n.js';
 
 // (a boosted server is "Highlighted": higher up, with a glowing edge and the label over its picture)
 const cardHTML = (s) => `<div class="dc-card ${s.highlighted ? 'dc-hl' : ''}" data-server="${s.id}">
-  <div class="dc-art ${s.banner ? 'has-banner' : ''}">${s.banner || s.icon ? `<img src="${esc(s.banner ? sized(s.banner, 'banner') : sized(s.icon, 160))}" alt="" loading="lazy">` : ''}${s.byUntidl ? `<span class="dc-by">${icon('sparkle', 13)} ${t('Made by UnTidl')}</span>` : s.highlighted || s.featured ? `<span class="dc-by dc-featured">${icon('gem', 13)} ${t('Highlighted')}</span>` : ''}</div>
+  <div class="dc-art ${s.banner ? 'has-banner' : ''}">${s.banner || s.icon ? `<img src="${esc(s.banner ? sized(s.banner, 'banner') : sized(s.icon, 160))}" alt="" loading="lazy">` : ''}${s.byUntidl ? `<span class="dc-by">${icon('sparkle', 13)} ${t('Made by ReTidl')}</span>` : s.highlighted || s.featured ? `<span class="dc-by dc-featured">${icon('gem', 13)} ${t('Highlighted')}</span>` : ''}</div>
   <span class="dc-icon">${s.icon ? `<img src="${esc(s.icon)}" alt="" loading="lazy">` : esc((s.name || '?').slice(0, 2))}</span>
   <div class="dc-text"><b><span data-nt>${esc(s.name)}</span>${serverMarks({ official: s.official }, 17)}${s.boostLevel && !s.official && !s.byUntidl ? `<span class="bst-lv" data-tip="${esc(t('Boost level {n}', { n: s.boostLevel }))}">${icon('gem', 12)}${s.boostLevel}</span>` : ''}</b><p data-nt>${emo(esc(s.description || ''))}</p>
     <small><i class="dc-dot on"></i>${t('{n} Online', { n: s.online })}<i class="dc-dot"></i>${t('{n} Members', { n: s.members })}</small></div>

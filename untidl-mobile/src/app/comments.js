@@ -150,8 +150,8 @@ export default function Comments() {
     onPanResponderTerminate: () => Animated.timing(commentOpen, { toValue: 1, duration: 220, easing: OUT, useNativeDriver: true }).start(),
   }));
   const load = () => (clip
-    ? req('clips:comments', { id }).then((r) => { if (r.error) return Alert.alert('UnTidl', t(r.error)); setList(r.comments || []); setCount(r.count || 0); })
-    : req(`${kind}:comments`, { id }).then((r) => { if (r.error) return Alert.alert('UnTidl', t(r.error)); const l = (r.comments || []).map((c) => ({ ...c, own: c.mine })); setList(l); setCount(l.length); }));
+    ? req('clips:comments', { id }).then((r) => { if (r.error) return Alert.alert('ReTidl', t(r.error)); setList(r.comments || []); setCount(r.count || 0); })
+    : req(`${kind}:comments`, { id }).then((r) => { if (r.error) return Alert.alert('ReTidl', t(r.error)); const l = (r.comments || []).map((c) => ({ ...c, own: c.mine })); setList(l); setCount(l.length); }));
   useEffect(() => { load(); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   // the keyboard's height: the sheet sits on it (on every phone: some Androids shrink the window, some don't; lib/keyboard.js)
   useEffect(() => onKeyboard(setKb), []);
@@ -163,7 +163,7 @@ export default function Comments() {
     Keyboard.dismiss();
     const r = await req(clip ? 'clips:comment' : `${kind}:comment`, { id, text: v, ...(replyTo && clip ? { replyTo: replyTo.id } : {}) });
     setReplyTo(null);
-    if (r.error) { Alert.alert('UnTidl', t(r.error)); setText(v); return; }
+    if (r.error) { Alert.alert('ReTidl', t(r.error)); setText(v); return; }
     haptic.success();
     if (!clip) fireEvent('comments:count', { kind, id, d: 1 });
     load();
@@ -171,7 +171,7 @@ export default function Comments() {
   const [stickers, setStickers] = useState(false);
   const sendSticker = async (x) => {
     const r = await req('clips:comment', { id, text: text.trim(), sticker: x, ...(replyTo ? { replyTo: replyTo.id } : {}) });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     setText('');
     setReplyTo(null);
@@ -184,13 +184,13 @@ export default function Comments() {
   const onHold = setHeld;
   const holdActions = held && !clip ? [
     held.text && { label: t('Copy'), icon: 'content-copy', onPress: () => { Clipboard.setStringAsync(held.text); haptic.success(); } },
-    (held.mine || isOwner) && { label: t('Delete'), icon: 'delete', danger: true, onPress: () => req(`${kind}:uncomment`, { id, commentId: held.id }).then((r) => { if (r.error) return Alert.alert('UnTidl', t(r.error)); fireEvent('comments:count', { kind, id, d: -1 }); load(); }) },
+    (held.mine || isOwner) && { label: t('Delete'), icon: 'delete', danger: true, onPress: () => req(`${kind}:uncomment`, { id, commentId: held.id }).then((r) => { if (r.error) return Alert.alert('ReTidl', t(r.error)); fireEvent('comments:count', { kind, id, d: -1 }); load(); }) },
   ].filter(Boolean) : held ? [
     !held.replyTo && { label: t('Reply'), icon: 'reply', onPress: () => reply(held) },
     held.text && { label: t('Copy'), icon: 'content-copy', onPress: () => { Clipboard.setStringAsync(held.text); haptic.success(); } },
     held.canPin && { label: held.pinned ? t('Unpin') : t('Pin'), icon: 'push-pin', onPress: () => req('clips:comment:pin', { id, commentId: held.id, on: !held.pinned }).then(load) },
-    !held.own && { label: t('Report'), icon: 'flag', onPress: () => req('clips:comment:report', { id, commentId: held.id }).then((r) => Alert.alert('UnTidl', r.error ? t(r.error) : t('Thanks, we will look at it.'))) },
-    (held.own || held.mine || isOwner) && { label: t('Delete'), icon: 'delete', danger: true, onPress: () => req('clips:comment:delete', { id, commentId: held.id }).then((r) => (r.error ? Alert.alert('UnTidl', t(r.error)) : load())) },
+    !held.own && { label: t('Report'), icon: 'flag', onPress: () => req('clips:comment:report', { id, commentId: held.id }).then((r) => Alert.alert('ReTidl', r.error ? t(r.error) : t('Thanks, we will look at it.'))) },
+    (held.own || held.mine || isOwner) && { label: t('Delete'), icon: 'delete', danger: true, onPress: () => req('clips:comment:delete', { id, commentId: held.id }).then((r) => (r.error ? Alert.alert('ReTidl', t(r.error)) : load())) },
   ].filter(Boolean) : [];
 
   return (

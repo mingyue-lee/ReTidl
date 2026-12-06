@@ -3,7 +3,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { req } from './data';
 import { askPhotos } from './photos';
 
-export const STATUS = { paid: ['Being made', '#2aa7e8'], delivered: ['Delivered', '#3ba55c'], done: ['Done', '#3ba55c'], disputed: ['Reported: UnTidl is looking', '#ed4245'], refunded: ['Refunded', '#8e9297'], cancelled: ['Cancelled', '#8e9297'] };
+export const STATUS = { paid: ['Being made', '#2aa7e8'], delivered: ['Delivered', '#3ba55c'], done: ['Done', '#3ba55c'], disputed: ['Reported: ReTidl is looking', '#ed4245'], refunded: ['Refunded', '#8e9297'], cancelled: ['Cancelled', '#8e9297'] };
 
 /** a picture from the gallery: { uri, data } (data: what clips:photo takes), or null */
 export async function pickArt() {

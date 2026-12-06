@@ -1,5 +1,5 @@
 // FriendTidl: is this a real first name? (server/friendtidl.js)
-// check(name) → 'ok' (a known first name: shown at once), 'review' (unknown: UnTidl staff look at it first, Admin Panel
+// check(name) → 'ok' (a known first name: shown at once), 'review' (unknown: ReTidl staff look at it first, Admin Panel
 // → FriendTidl Names; once approved, the same name is known for everyone), or 'bad' with why (clearly not a name:
 // keyboard mashing, repeated letters, words that aren't names).
 // The list: common first names in Türkiye and around the world, written without accents (ş → s, ı → i…), as fold() does.

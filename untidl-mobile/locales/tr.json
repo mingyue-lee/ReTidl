@@ -1,8 +1,8 @@
 {
   "ios": {
-    "NSMicrophoneUsageDescription": "UnTidl sesli aramalar için mikrofonu kullanır.",
-    "NSCameraUsageDescription": "UnTidl görüntülü aramalar ve fotoğraflar için kamerayı kullanır.",
-    "NSPhotoLibraryUsageDescription": "UnTidl kitaplığındaki fotoğrafları göndermeni sağlar.",
-    "NSPhotoLibraryAddUsageDescription": "UnTidl indirdiğin fotoğrafları ve klipleri kitaplığına kaydeder."
+    "NSMicrophoneUsageDescription": "ReTidl sesli aramalar için mikrofonu kullanır.",
+    "NSCameraUsageDescription": "ReTidl görüntülü aramalar ve fotoğraflar için kamerayı kullanır.",
+    "NSPhotoLibraryUsageDescription": "ReTidl kitaplığındaki fotoğrafları göndermeni sağlar.",
+    "NSPhotoLibraryAddUsageDescription": "ReTidl indirdiğin fotoğrafları ve klipleri kitaplığına kaydeder."
   }
 }

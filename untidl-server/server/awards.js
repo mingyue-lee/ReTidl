@@ -171,10 +171,10 @@ module.exports = function awards(ctx) {
       if (!a || !a.published) fail('Award not found.');
       const ph = phase(a);
       if (ph !== 'upcoming' && ph !== 'active') fail('This award is no longer open.');
-      if (safety.can(uid, 'awards')) fail('UnTidl staff who run awards cannot join them.');
+      if (safety.can(uid, 'awards')) fail('ReTidl staff who run awards cannot join them.');
       if (!D.users[uid].email && !D.users[uid].ambassadorCode) fail('Add an email address in Settings to join awards.');
       if (safety.mutedInfo(D.users[uid])) fail('You are muted and cannot do that right now.');
-      if (a.appOnly && !inApp) fail('This campaign is only available in the UnTidl app.');
+      if (a.appOnly && !inApp) fail('This campaign is only available in the ReTidl app.');
       a.entrants[uid] = Date.now();
       store.save();
       checkEveryone(uid);

@@ -155,7 +155,7 @@ export default function Compose() {
         </View>
       </ScrollView>
       <View style={[st.foot, { paddingBottom: Math.max(ins.bottom, 10) + 4, borderTopColor: c.line, backgroundColor: c.bg }]}>
-        <Text style={{ color: c.muted, flex: 1, fontSize: 13.5 }} numberOfLines={1}>{ed ? t('Reads can be edited for 15 minutes.') : par ? '' : t('Anyone on UnTidl can see and reply')}</Text>
+        <Text style={{ color: c.muted, flex: 1, fontSize: 13.5 }} numberOfLines={1}>{ed ? t('Reads can be edited for 15 minutes.') : par ? '' : t('Anyone on ReTidl can see and reply')}</Text>
         <Ring n={n} c={c} />
         <Pressable onPress={() => send()} disabled={!can} style={({ pressed }) => [st.post, { backgroundColor: c.dark, opacity: can ? (pressed ? 0.8 : 1) : 0.35 }]}>
           <Text style={{ color: c.darkText, fontWeight: '700', fontSize: 15 }}>{t(ed ? 'Save' : 'Post')}</Text>

@@ -49,7 +49,7 @@ export default function AdminSection() {
 }
 
 // ---------------------------------------------------------------- Overview
-// Force app update: Android builds older than a build number get the "Update UnTidl" screen (components/ForceUpdate.js).
+// Force app update: Android builds older than a build number get the "Update ReTidl" screen (components/ForceUpdate.js).
 // "Require this phone's build": after installing the newest APK here, everyone on an older one must update.
 function ForceUpdateRow() {
   const [build, setBuild] = useState(null);
@@ -57,14 +57,14 @@ function ForceUpdateRow() {
   useEffect(() => { req('admin:forceUpdate', {}).then((r) => { if (!r.error) { setBuild(r.build); setWebBuild(r.webBuild || 0); } }); }, []);
   // (only the APK from untidl.com must update; Google Play's builds keep working)
   const setWeb = async (b) => {
-    if (b && !(await confirm(t('Force the website APK to update?'), t('Android apps installed from untidl.com that are older than build {b} can only show the Update UnTidl screen until they install the newest APK. Google Play apps are not affected. Make sure the newest APK is on the server first.', { b }), 'Force update'))) return;
+    if (b && !(await confirm(t('Force the website APK to update?'), t('Android apps installed from untidl.com that are older than build {b} can only show the Update ReTidl screen until they install the newest APK. Google Play apps are not affected. Make sure the newest APK is on the server first.', { b }), 'Force update'))) return;
     const r = await req('admin:forceUpdate', { webBuild: b });
     if (r.error) return toast(t(r.error), true);
     setWebBuild(r.webBuild || 0);
     toast(r.webBuild ? t('Website APKs older than {b} must update now', { b: r.webBuild }) : t('Force update is off'));
   };
   const set = async (b) => {
-    if (b && !(await confirm(t('Force everyone to update?'), t('Android apps older than build {b} can only show the Update UnTidl screen until they install the newest APK. Make sure the newest APK is on the server first.', { b }), 'Force update'))) return;
+    if (b && !(await confirm(t('Force everyone to update?'), t('Android apps older than build {b} can only show the Update ReTidl screen until they install the newest APK. Make sure the newest APK is on the server first.', { b }), 'Force update'))) return;
     const r = await req('admin:forceUpdate', { build: b });
     if (r.error) return toast(t(r.error), true);
     setBuild(r.build);
@@ -142,7 +142,7 @@ function Admins({ title }) {
   };
   return (
     <Page title={r?.staff ? `${title} — ${r.staff.length}` : title} onRefresh={load}>
-      <Hint>{t('The UnTidl team: what each person may do, and how active they have been.')}</Hint>
+      <Hint>{t('The ReTidl team: what each person may do, and how active they have been.')}</Hint>
       {r?.canEdit ? (
         <Card>
           <Field value={add} onChangeText={setAdd} placeholder={t('Username')} autoCapitalize="none" autoCorrect={false} />
@@ -447,7 +447,7 @@ function Networks({ title }) {
   const perUser = {};
   for (const x of r?.list || []) if (x.user) perUser[x.user.id] = (perUser[x.user.id] || 0) + 1;
   const lift = async (data) => {
-    if (!(await confirm(t('Unban network'), t('Anyone on this network can use UnTidl again (the account itself stays banned until you lift that).'), 'Unban'))) return;
+    if (!(await confirm(t('Unban network'), t('Anyone on this network can use ReTidl again (the account itself stays banned until you lift that).'), 'Unban'))) return;
     const x = await run('admin:ipbans:remove', data);
     if (x) { toast(t('{n} network(s) unbanned.', { n: x.removed })); load(); }
   };
@@ -485,8 +485,8 @@ function Evasion({ title }) {
       {!r ? <Loading /> : r.error ? <Hint>{t(r.error)}</Hint> : (
         <>
           <Grid items={[[t('blocked devices'), String(r.counts.devices)], [t('blocked networks'), String(r.counts.networks)], [t('blocked emails'), String(r.counts.emails)], [t('known VPN and server ranges'), (r.lists.vpn + r.lists.hosting + r.lists.tor).toLocaleString()]]} />
-          <Toggle label={t('Watch for VPNs, proxies and Tor')} desc={t('People can use UnTidl on a VPN, but at most 3 new accounts a day come from one VPN network, none through Tor. Banned devices, networks and emails are stopped whether or not they use a VPN.')} value={r.settings.blockVpn} disabled={!r.canSettings} onChange={(on) => set('blockVpn', on)} />
-          <Toggle label={t('Strict: block every VPN')} desc={t('Nobody on a VPN, proxy or Tor can sign up, log in or use UnTidl (staff and the accounts below excepted). Many people in Turkey keep a VPN on, so this turns real people away: only for a raid.')} value={r.settings.strictVpn} disabled={!r.canSettings} onChange={(on) => set('strictVpn', on)} />
+          <Toggle label={t('Watch for VPNs, proxies and Tor')} desc={t('People can use ReTidl on a VPN, but at most 3 new accounts a day come from one VPN network, none through Tor. Banned devices, networks and emails are stopped whether or not they use a VPN.')} value={r.settings.blockVpn} disabled={!r.canSettings} onChange={(on) => set('blockVpn', on)} />
+          <Toggle label={t('Strict: block every VPN')} desc={t('Nobody on a VPN, proxy or Tor can sign up, log in or use ReTidl (staff and the accounts below excepted). Many people in Turkey keep a VPN on, so this turns real people away: only for a raid.')} value={r.settings.strictVpn} disabled={!r.canSettings} onChange={(on) => set('strictVpn', on)} />
           <Toggle label={t('Block servers and hosting networks')} desc={t('Connections from data centers (cloud servers, hosting companies): almost always a VPN or a bot.')} value={r.settings.blockHosting} disabled={!r.canSettings} onChange={(on) => set('blockHosting', on)} />
           <Hint>{t('Lists updated {date}', { date: r.lists.at ? when(r.lists.at) : '—' })}</Hint>
           {r.canSettings ? <Btn icon="refresh" label={t('Update now')} onPress={async () => { toast(t('Updating…')); await run('admin:evasion:refresh', {}, 'Lists updated'); load(); }} /> : null}
@@ -573,7 +573,7 @@ function FtNames({ title }) {
   const list = (r?.names || []).filter((n) => !gone[n.userId]);
   return (
     <Page title={title} onRefresh={load}>
-      <Hint>{t('First names on FriendTidl cards that UnTidl does not know yet. A real first name: Approve (the same name is then accepted for everyone). Not a real first name (a nickname, a joke, letters): Refuse, and they are asked for their real one. The card is hidden until it is approved.')}</Hint>
+      <Hint>{t('First names on FriendTidl cards that ReTidl does not know yet. A real first name: Approve (the same name is then accepted for everyone). Not a real first name (a nickname, a joke, letters): Refuse, and they are asked for their real one. The card is hidden until it is approved.')}</Hint>
       {!r ? <Loading /> : r.error ? <Hint>{t(r.error)}</Hint> : list.length ? list.map((n) => (
         <Card key={n.userId}>
           <UserRow u={n.user} sub={n.age != null ? t('{n} years old', { n: n.age }) : ''} onPress={() => openUser(n.userId)} />
@@ -824,7 +824,7 @@ function AdminTests({ title }) {
         <>
           {x.retry ? <Hint>{x.retry.never ? t('Can’t try again') : x.retry.at && x.retry.at > now ? t('Can try again {when}', { when: when(x.retry.at) }) : t('Can try again now')}</Hint> : null}
           <Btns>
-            <Btn kind="brand" label={t('Give admin back')} onPress={async () => { if ((await confirm(t('Give admin back'), t('@{name} gets their admin permissions and UnTidl TR roles back, as they were before the test, and counts as passed.', { name: x.user?.username || '' }), 'Give back')) && (await run('admintest:restore', { resultId: x.id }, 'Admin given back'))) load(); }} />
+            <Btn kind="brand" label={t('Give admin back')} onPress={async () => { if ((await confirm(t('Give admin back'), t('@{name} gets their admin permissions and ReTidl TR roles back, as they were before the test, and counts as passed.', { name: x.user?.username || '' }), 'Give back')) && (await run('admintest:restore', { resultId: x.id }, 'Admin given back'))) load(); }} />
             {x.retry && (x.retry.never || (x.retry.at && x.retry.at > now)) ? <Btn label={t('Let them try again now')} onPress={async () => { if (await run('admintest:retry', { userId: x.userId, never: false, now: true }, 'They can try again now. It opens for them right away.')) load(); }} /> : null}
             {x.retry && !x.retry.never ? <Btn kind="redline" label={t('Never let them try again')} onPress={async () => { if ((await confirm(t('Never let them try again'), t('They won’t see the admin test again, so they can only get admin back if you give it.'), 'Yes', true)) && (await run('admintest:retry', { userId: x.userId, never: true }, 'They can’t try again.'))) load(); }} /> : null}
           </Btns>

@@ -1,7 +1,7 @@
 // Automatic backups of everything that cannot be made again.
 //
 // Where: accord.config.json → "backup": { "dir", "everyHours", "clips", "off" } (all optional).
-//   dir         default D:\UnTidl-Backups if there is a D: drive (a different disk than the data), else <project>/backups
+//   dir         default D:\ReTidl-Backups if there is a D: drive (a different disk than the data), else <project>/backups
 //   everyHours  default 6. A backup is also made a minute after the server starts.
 //   clips       false leaves the clip videos out (they are the big part)
 //   off         true turns backups off
@@ -9,7 +9,7 @@
 // What a backup folder looks like:
 //   snapshots/2026-10-13_14-00/   core.json + messages/  (accounts, servers, chats: small, a full copy each time)
 //   files/media, files/clips      pictures and clip videos. These never change once written, so they are copied once
-//                                 and kept in step: a file deleted in UnTidl stays in the backup for 7 more days.
+//                                 and kept in step: a file deleted in ReTidl stays in the backup for 7 more days.
 //   state.json                    when each run happened, and which files are waiting out their 7 days
 // Kept: every snapshot of the last 48 hours, then one a day for 30 days.
 // Not backed up: accord.config.json (it holds the secret keys; keep your own copy), and things that are fetched
@@ -29,7 +29,7 @@ module.exports = function backup({ store, dataDir, config = {}, projectDir }) {
   const explicit = process.env.ACCORD_BACKUP_DIR || config.dir;
   const isMain = path.resolve(dataDir) === path.resolve(projectDir, 'data');
   const off = !!config.off || process.env.ACCORD_BACKUP === 'off' || (!isMain && !explicit);
-  const dir = explicit || (fs.existsSync('D:\\') && !dataDir.toUpperCase().startsWith('D:') ? 'D:\\UnTidl-Backups' : path.join(projectDir, 'backups'));
+  const dir = explicit || (fs.existsSync('D:\\') && !dataDir.toUpperCase().startsWith('D:') ? 'D:\\ReTidl-Backups' : path.join(projectDir, 'backups'));
   const every = Math.max(0.25, Number(config.everyHours) || 6) * 3600e3;
   const withClips = config.clips !== false;
   const stateFile = path.join(dir, 'state.json');

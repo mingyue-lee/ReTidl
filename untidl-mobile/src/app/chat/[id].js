@@ -58,7 +58,7 @@ import { t } from '../../lib/i18n';
 
 const QUICK = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 const GAP = 5 * 60e3;
-// the icon of each of UnTidl's own pages in the # suggestions
+// the icon of each of ReTidl's own pages in the # suggestions
 const APP_ICONS = { sub: 'favorite', invites: 'person-add', awards: 'military-tech', contests: 'emoji-events', news: 'campaign', clips: 'smart-display', omtidl: 'shuffle', tutorials: 'menu-book', download: 'download' };
 const ALBUM = 2 * 60e3; // (photos one person sends this close together show as one group, as WhatsApp's albums)
 
@@ -117,7 +117,7 @@ function Reactions({ m, c, flat, mine }) {
         const me = us.includes(S.me?.id);
         const custom = /^<:[a-z0-9_]{2,32}:([a-f0-9]{40}\.[a-z]+)>$/i.exec(e);
         return (
-          <Pressable key={e} onPress={() => { haptic.select(); req('reaction:toggle', { channelId: c.id, id: m.id, emoji: e }); }} style={[flat ? st.reactFlat : st.react, me && { borderColor: C.brand, backgroundColor: '#2f3a17' }]}>
+          <Pressable key={e} onPress={() => { haptic.select(); req('reaction:toggle', { channelId: c.id, id: m.id, emoji: e }); }} style={[flat ? st.reactFlat : st.react, me && { borderColor: C.brand, backgroundColor: '#231140' }]}>
             {custom ? <Image source={{ uri: emojiUrl(custom[1]) }} style={{ width: flat ? 20 : 16, height: flat ? 20 : 16 }} /> : <Emoji e={e} size={flat ? 20 : 16} />}
             {flat || us.length > 1 || me ? <Text style={[st.reactN, flat && { fontSize: 14.5 }, me && { color: C.strong }]}>{us.length}</Text> : null}
           </Pressable>
@@ -181,7 +181,7 @@ function PollCard({ m, c }) {
         const on = mine.includes(o.id);
         return (
           <Pressable key={o.id} onPress={() => vote(o.id)} style={[st.pollOpt, on && { borderColor: C.brand }]}>
-            <View style={[st.pollFill, { width: `${total ? (n / total) * 100 : 0}%` }, on && { backgroundColor: 'rgba(135,163,48,0.28)' }]} />
+            <View style={[st.pollFill, { width: `${total ? (n / total) * 100 : 0}%` }, on && { backgroundColor: 'rgba(139,92,246,0.28)' }]} />
             <Icon name={on ? (p.multi ? 'check-box' : 'radio-button-checked') : p.multi ? 'check-box-outline-blank' : 'radio-button-unchecked'} size={18} color={on ? C.brand : C.muted} />
             <Text style={st.pollText} numberOfLines={2}>{o.text}</Text>
             {total ? <Text style={st.pollN}>{Math.round((n / total) * 100)}%</Text> : null}
@@ -313,7 +313,7 @@ const firstPic = (m) => (m.attachments?.[0] ? url(m.attachments[0].url) : m.gif 
 let jumpTo = null;
 function Quote({ reply, c, mine, flat, onHold }) {
   const ru = user(reply.authorId);
-  const color = (c.serverId && nameColor(c.serverId, ru.id)) || (mine ? '#c5e17a' : C.brand);
+  const color = (c.serverId && nameColor(c.serverId, ru.id)) || (mine ? '#b691f6' : C.brand);
   const pic = firstPic(reply);
   return (
     <Pressable disabled={flat} onPress={() => { haptic.light(); jumpTo?.(reply.id); }} onLongPress={onHold} delayLongPress={260} style={({ pressed }) => [st.quote, { borderLeftColor: color }, flat && st.quoteFlat, pressed && { opacity: 0.7 }]}>
@@ -1010,7 +1010,7 @@ export default function Chat() {
     if (cmd) {
       setText('');
       const r = await req('command:run', { channelId: c.id, botId: cmd.bot.id, name: cmd.name, args: cm[2] || '', lang: LANG });
-      if (r.error) Alert.alert('UnTidl', t(r.error));
+      if (r.error) Alert.alert('ReTidl', t(r.error));
       return;
     }
     setText('');
@@ -1018,7 +1018,7 @@ export default function Chat() {
     if (editing) {
       const m = editing;
       setEditing(null);
-      if (v && v !== m.content) { const x = await req('message:edit', { channelId: c.id, id: m.id, content: v }); if (x.error) Alert.alert('UnTidl', x.error); }
+      if (v && v !== m.content) { const x = await req('message:edit', { channelId: c.id, id: m.id, content: v }); if (x.error) Alert.alert('ReTidl', x.error); }
       return;
     }
     setReply(null);
@@ -1038,7 +1038,7 @@ export default function Chat() {
     for (let i = 0; i < photos.length; i += 4) {
       const first = !many && i === 0 ? words : '';
       const x = await req('message:send', { channelId: c.id, content: first, attachments: photos.slice(i, i + 4).map((a) => ({ url: a.data, name: a.name, w: a.w, h: a.h })), nonce: String(now()) + i, ...(reply && i === 0 ? { replyTo: reply.id } : {}) });
-      if (x.error) { Alert.alert('UnTidl', x.error); setAtts(photos.slice(i)); setText(v); return; }
+      if (x.error) { Alert.alert('ReTidl', x.error); setAtts(photos.slice(i)); setText(v); return; }
     }
     if (many && words) sendMessage(c.id, words, null);
   };
@@ -1056,7 +1056,7 @@ export default function Chat() {
       setVid(null);
       return true;
     } catch (e) {
-      Alert.alert('UnTidl', e.message);
+      Alert.alert('ReTidl', e.message);
       return false;
     } finally { setVidSending(false); }
   };
@@ -1067,7 +1067,7 @@ export default function Chat() {
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['videos'], quality: 1, preferredAssetRepresentationMode: 'compatible' });
     const a = r.assets?.[0];
     if (r.canceled || !a) return;
-    if (a.fileSize && a.fileSize > 50 * 1048576) return Alert.alert('UnTidl', t('Videos can be up to 50 MB.'));
+    if (a.fileSize && a.fileSize > 50 * 1048576) return Alert.alert('ReTidl', t('Videos can be up to 50 MB.'));
     setVid({ uri: a.uri, name: a.fileName || 'video.mp4', size: a.fileSize || 0, mime: a.mimeType || 'video/mp4', duration: (a.duration || 0) / 1000 });
     input.current?.focus();
   };
@@ -1078,7 +1078,7 @@ export default function Chat() {
   // the background of a DM or group: everyone in it sees the same one (server: dm:bg)
   const sendBg = async (image) => {
     const r = await req('dm:bg', { channelId: c.id, image });
-    if (r.error) Alert.alert('UnTidl', t(r.error));
+    if (r.error) Alert.alert('ReTidl', t(r.error));
     else haptic.success();
   };
   const pickBg = async () => {
@@ -1086,7 +1086,7 @@ export default function Chat() {
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.5, base64: true, preferredAssetRepresentationMode: 'compatible' }); // (a JPEG small enough to send, whatever the phone stored)
     const a = r.assets?.[0];
     if (r.canceled || !a?.base64) return;
-    if (a.base64.length > 11e6) return Alert.alert('UnTidl', t('Image is too large.'));
+    if (a.base64.length > 11e6) return Alert.alert('ReTidl', t('Image is too large.'));
     sendBg(`data:${/gif|png|webp/.test(a.mimeType || '') ? a.mimeType : 'image/jpeg'};base64,${a.base64}`);
   };
   const pickPhotos = async () => {
@@ -1104,7 +1104,7 @@ export default function Chat() {
   const sendExtra = async (extra) => {
     const x = await req('message:send', { channelId: c.id, content: '', nonce: String(Date.now()), ...extra, ...(reply ? { replyTo: reply.id } : {}) });
     setReply(null);
-    if (x.error) Alert.alert('UnTidl', x.error);
+    if (x.error) Alert.alert('ReTidl', x.error);
   };
   const onType = (v) => {
     setText(v);
@@ -1176,7 +1176,7 @@ export default function Chat() {
     .map((r) => ({ key: r.id, dot: r.color || '#99aab5', title: '@' + r.name, sub: t('Role'), put: '@' + r.name }));
   const channels = (q) => (srv?.channels || []).map((x) => s.channels[x]).filter((x) => x && !/\s/.test(x.name) && (!q || low(x.name).includes(q))).slice(0, 6)
     .map((x) => ({ key: x.id, icon: x.type === 'voice' ? 'volume-up' : 'tag', title: x.name, sub: x.type === 'voice' ? t('Voice channel') : t('Text channel'), put: '#' + x.name }));
-  // UnTidl's own pages (#omtidl, #destekçi…), in any chat, as on the web
+  // ReTidl's own pages (#omtidl, #destekçi…), in any chat, as on the web
   const appWords = (q) => APP_LINKS.map(([tab, label, words]) => ({ tab, label, word: LANG === 'tr' ? words[0] : words[words.length - 1] }))
     .filter((a) => !q || a.word.includes(q) || low(t(a.label)).includes(q))
     .map((a) => ({ key: 'app-' + a.tab, icon: APP_ICONS[a.tab] || 'star', title: '#' + a.word, sub: t(a.label), put: '#' + a.word }));
@@ -1478,7 +1478,7 @@ const st = StyleSheet.create({
   metaText: { fontSize: 11, fontWeight: '500' },
   tagLine: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 4 },
   tagLineText: { color: C.muted, fontSize: 13, fontWeight: '600' },
-  flash: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(161, 195, 73, 0.18)', borderRadius: 8 },
+  flash: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(167, 139, 250, 0.18)', borderRadius: 8 },
   quote: { minWidth: 190, alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', gap: 8, borderLeftWidth: 3.5, borderRadius: 8, backgroundColor: 'rgba(0,0,0,0.22)', paddingLeft: 8, paddingRight: 5, paddingVertical: 5, marginBottom: 5, marginTop: 1, overflow: 'hidden' },
   quoteFlat: { backgroundColor: C.bg1, alignSelf: 'stretch', maxWidth: 320, marginBottom: 2 },
   quotePic: { width: 38, height: 38, borderRadius: 6, backgroundColor: C.bg2 },

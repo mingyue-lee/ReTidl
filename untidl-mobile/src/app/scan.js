@@ -1,5 +1,5 @@
-// Scan a QR code, as WhatsApp's: the QR on UnTidl's login page (a computer) logs it in after you confirm
-// (app/linkdevice.js), and UnTidl links (invites, clips, reads, gifts, stories) open here in the app.
+// Scan a QR code, as WhatsApp's: the QR on ReTidl's login page (a computer) logs it in after you confirm
+// (app/linkdevice.js), and ReTidl links (invites, clips, reads, gifts, stories) open here in the app.
 // The camera is expo-camera's; an app built before it was added doesn't have it, so the web app's scanner is used then.
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -45,7 +45,7 @@ async function handle(text, again) {
   }
   if (/^https?:\/\/(www\.)?(untidl\.com|unreads\.untidl\.com)\//i.test(s)) { haptic.success(); router.back(); return setTimeout(() => openLink(s), 250); }
   haptic.error?.();
-  Alert.alert(t('Not an UnTidl QR code'), t('Scan the QR code on the UnTidl login page, or an UnTidl invite.'), [{ text: t('Okay'), onPress: again }]);
+  Alert.alert(t('Not an ReTidl QR code'), t('Scan the QR code on the ReTidl login page, or an ReTidl invite.'), [{ text: t('Okay'), onPress: again }]);
 }
 
 function Camera({ torch, onFail }) {
@@ -64,7 +64,7 @@ function Camera({ torch, onFail }) {
       <View style={st.center}>
         <Icon name="photo-camera" size={48} color="#fff" />
         <Text style={st.big}>{t('Allow the camera')}</Text>
-        <Text style={st.sub}>{t('UnTidl needs the camera to scan QR codes. Nothing is recorded.')}</Text>
+        <Text style={st.sub}>{t('ReTidl needs the camera to scan QR codes. Nothing is recorded.')}</Text>
         <Pressable onPress={ask} style={st.btn}><Text style={st.btnText}>{t('Allow')}</Text></Pressable>
       </View>
     );
@@ -145,7 +145,7 @@ export default function Scan() {
       </View>
       {Cam ? (
         <View pointerEvents="box-none" style={[st.under, { top: '50%', marginTop: BOX / 2 + 26 }]}>
-          <Text style={st.hint}>{t('Scan the QR code on the UnTidl login page to log in on a computer, or scan an UnTidl invite.')}</Text>
+          <Text style={st.hint}>{t('Scan the QR code on the ReTidl login page to log in on a computer, or scan an ReTidl invite.')}</Text>
         </View>
       ) : null}
       {Cam ? (

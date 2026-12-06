@@ -40,8 +40,8 @@ function Btn({ label, icon, onPress, primary, disabled }) {
 // your shortcuts: [icon, label, what it opens, colour]
 const MINE = [
   ['people', 'Friends', 'friends', '#34c759'], ['card-giftcard', 'Awards', 'awards', '#ff9500'], ['emoji-events', 'Competitions', 'contests', '#e0a800'],
-  ['favorite', 'Tide', 'sub', '#ff2d55'], ['dashboard', 'UnTidl Studio', 'clips-studio', '#ff375f'],
-  ['person-add', 'Invite Friends', 'invites', '#87a330'], ['campaign', 'Announcements', 'news', '#007aff'],
+  ['favorite', 'Tide', 'sub', '#ff2d55'], ['dashboard', 'ReTidl Studio', 'clips-studio', '#ff375f'],
+  ['person-add', 'Invite Friends', 'invites', '#8b5cf6'], ['campaign', 'Announcements', 'news', '#007aff'],
 ];
 
 /** `menu`/`setMenu`: the ⋯ sheet's state, kept by the screen (its button is in the navigation bar) */
@@ -66,7 +66,7 @@ export default function ProfileView({ id, menu, setMenu }) {
   const saveNick = async (name) => {
     setNaming(false);
     const r = await req('friendname:set', { userId: id, name });
-    if (r.error) Alert.alert('UnTidl', t(r.error)); else haptic.success();
+    if (r.error) Alert.alert('ReTidl', t(r.error)); else haptic.success();
   };
   const u = { ...user(id), ...(details || {}) };
   const self = id === s.me?.id;
@@ -244,7 +244,7 @@ export default function ProfileView({ id, menu, setMenu }) {
       <Sheet visible={naming} onClose={() => setNaming(false)} title={t('Nickname for {name}', { name: u.displayName || u.username })}>
         <View style={{ gap: 10, paddingBottom: 8 }}>
           <TextInput value={nick} onChangeText={setNick} autoFocus maxLength={32} placeholder={u.displayName || u.username} placeholderTextColor={C.faint} style={st.nickInput} keyboardAppearance={C.scheme} selectionColor={C.brand} />
-          <Text style={st.nickHint}>{t('Only you see it, everywhere in UnTidl.')}</Text>
+          <Text style={st.nickHint}>{t('Only you see it, everywhere in ReTidl.')}</Text>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             {s.me?.friendNames?.[id] ? <Pressable onPress={() => saveNick('')} style={[st.btn, { flex: 1 }]}><Text style={st.btnText}>{t('Remove')}</Text></Pressable> : null}
             <Pressable onPress={() => saveNick(nick.trim())} style={[st.btn, st.btnPrimary, { flex: 1 }]}><Text style={[st.btnText, { color: C.onBrand }]}>{t('Save')}</Text></Pressable>

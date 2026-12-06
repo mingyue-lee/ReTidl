@@ -1,4 +1,4 @@
-// Lock screen for accounts that must add an email to keep using UnTidl: they signed up with an
+// Lock screen for accounts that must add an email to keep using ReTidl: they signed up with an
 // ambassador's code (no email) and that person is no longer an ambassador. It can't be closed;
 // until the email is verified the server refuses everything except what this screen offers.
 import { S } from './state.js';
@@ -24,8 +24,8 @@ export function syncEmailLock() {
 function home() {
   el.innerHTML = `<div class="el-card">
     <div class="el-ic">${icon('mail', 34)}</div>
-    <h2>${t('Add an email to keep using UnTidl')}</h2>
-    <p>${t('You signed up with an ambassador code, and that person is no longer an UnTidl Ambassador. To keep your account, add your email address and verify it.')}</p>
+    <h2>${t('Add an email to keep using ReTidl')}</h2>
+    <p>${t('You signed up with an ambassador code, and that person is no longer an ReTidl Ambassador. To keep your account, add your email address and verify it.')}</p>
     <p class="el-warn">${icon('lock', 16)} ${t("Until then you can't send messages, see your chat history or make calls.")}</p>
     <div class="el-actions">
       <button class="btn btn-brand" data-el="email">${icon('mail', 18)} ${t('Add e-mail and verify')}</button>

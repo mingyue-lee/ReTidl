@@ -1,4 +1,4 @@
-// FriendTidl avatars: UnTidl's own drawn characters, built from parts (no photos). An avatar is a small object of
+// FriendTidl avatars: ReTidl's own drawn characters, built from parts (no photos). An avatar is a small object of
 // numbers, each one the index of a choice in a list below: { bg, skin, head, hair, hairC, brows, eyes, eyeC, mouth,
 // cheeks, glasses, glassC, hat, hatC, shirt, shirtC }. avatarSvg() draws it as an SVG text (the app shows it with
 // expo-image as a data: link, the website as an <img>). The same file is mobile/src/lib/ftavatar.js in the app (keep them the same), and the

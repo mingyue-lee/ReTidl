@@ -32,19 +32,19 @@ export async function redeemCode(raw, done) {
   const code = String(raw || '').trim();
   if (!code) return;
   const p = await req('gift:peek', { code });
-  if (p.error) return Alert.alert('UnTidl', t(p.error));
-  if (p.claimed) return Alert.alert('UnTidl', t(p.byMe ? 'You already used this gift.' : 'That gift code was already used.'));
+  if (p.error) return Alert.alert('ReTidl', t(p.error));
+  if (p.claimed) return Alert.alert('ReTidl', t(p.byMe ? 'You already used this gift.' : 'That gift code was already used.'));
   Alert.alert(t('A Gift for You'), `${giftWhat(p)}${p.from ? `\n${t('from {name}', { name: p.from })}` : ''}`, [
     { text: t('Cancel'), style: 'cancel' },
     {
       text: t('Accept'),
       onPress: async () => {
         const r = await req('gift:redeem', { code: p.code });
-        if (r.error) return Alert.alert('UnTidl', t(r.error));
+        if (r.error) return Alert.alert('ReTidl', t(r.error));
         if (r.trolled) return Alert.alert('😂', t('Got you! This gift was a joke.'));
         haptic.success();
         if (r.sub && S.me) { S.me.sub = r.sub; changed(); }
-        Alert.alert('UnTidl', r.dalga ? t('{what} added.', { what: `${r.dalga} Dalga` }) : r.frame ? t('The frame is yours!') : r.boosts ? t('You got {n} server boosts. Give them to a server from its menu: Boost This Server.', { n: r.boosts }) : t('You now have {name}.', { name: TIERS[r.tier]?.name || '' }));
+        Alert.alert('ReTidl', r.dalga ? t('{what} added.', { what: `${r.dalga} Dalga` }) : r.frame ? t('The frame is yours!') : r.boosts ? t('You got {n} server boosts. Give them to a server from its menu: Boost This Server.', { n: r.boosts }) : t('You now have {name}.', { name: TIERS[r.tier]?.name || '' }));
         done?.();
       },
     },
@@ -53,7 +53,7 @@ export async function redeemCode(raw, done) {
 
 /**
  * A gift link in a chat, as a card laid out like the web app's (subs.js giftBoxHTML): the words and Accept on the
- * left, the gift's own artwork on the right (its colour, name, "UnTidl SUPPORTER" or "SERVER BOOST", a big gift).
+ * left, the gift's own artwork on the right (its colour, name, "ReTidl SUPPORTER" or "SERVER BOOST", a big gift).
  */
 export function GiftCard({ code }) {
   const [g, setG] = useState(null);
@@ -79,7 +79,7 @@ export function GiftCard({ code }) {
         <LinearGradient colors={[x.color, x.color + 'aa', '#00000066']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         <View style={st.big}><Icon name={g.dalga ? 'waves' : g.boosts ? 'diamond' : 'card-giftcard'} size={64} color="#fff" /></View>
         <Text style={st.artName} numberOfLines={2}>{x.name}</Text>
-        <Text style={st.artSmall}>{g.dalga ? 'UnTidl DALGA' : g.frame ? t('UnTidl FRAME') : g.boosts ? 'SERVER BOOST' : 'UnTidl TIDE'}</Text>
+        <Text style={st.artSmall}>{g.dalga ? 'ReTidl DALGA' : g.frame ? t('ReTidl FRAME') : g.boosts ? 'SERVER BOOST' : 'ReTidl TIDE'}</Text>
       </View>
     </View>
   );

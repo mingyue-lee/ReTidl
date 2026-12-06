@@ -20,9 +20,9 @@ const TABS = [['stickers', 'Stickers', 'emoji-emotions'], ['commissions', 'Commi
 export function Watermark({ name, small }) {
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }]}>
-      <Text style={[st.wm, small && { fontSize: 10 }]}>{`UnTidl · @${name}`}</Text>
-      {!small ? <Text style={[st.wm, { position: 'absolute', top: '15%' }]}>{`UnTidl · @${name}`}</Text> : null}
-      {!small ? <Text style={[st.wm, { position: 'absolute', bottom: '15%' }]}>{`UnTidl · @${name}`}</Text> : null}
+      <Text style={[st.wm, small && { fontSize: 10 }]}>{`ReTidl · @${name}`}</Text>
+      {!small ? <Text style={[st.wm, { position: 'absolute', top: '15%' }]}>{`ReTidl · @${name}`}</Text> : null}
+      {!small ? <Text style={[st.wm, { position: 'absolute', bottom: '15%' }]}>{`ReTidl · @${name}`}</Text> : null}
     </View>
   );
 }

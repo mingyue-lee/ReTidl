@@ -23,10 +23,10 @@ const REASONS = [['inappropriate', 'Nudity or sexual'], ['copyright', "Stolen / 
 const askReport = (p, gone) => Alert.alert(t('Report this art'), t("What's wrong?"), [
   ...REASONS.map(([cat, l]) => ({ text: t(l), onPress: async () => {
     const x = await req('art:piece:report', { id: p.id });
-    if (x.error) return Alert.alert('UnTidl', t(x.error));
+    if (x.error) return Alert.alert('ReTidl', t(x.error));
     req('report:create', { type: 'user', userId: p.user.id, field: 'profile', category: cat === 'copyright' ? 'other' : cat, artPieceId: p.id, details: `Art ${p.id}${cat === 'copyright' ? ' (stolen art)' : ''}` });
     gone(p.id);
-    Alert.alert('UnTidl', t("Thanks. You won't see it again, and UnTidl staff will look at it."));
+    Alert.alert('ReTidl', t("Thanks. You won't see it again, and ReTidl staff will look at it."));
   } })),
   { text: t('Cancel'), style: 'cancel' },
 ]);
@@ -42,7 +42,7 @@ const pieceMenu = (p, gone) => {
 };
 const askDelete = (p, gone) => Alert.alert(t('Delete this art?'), t('It is removed for everyone.'), [
   { text: t('Cancel'), style: 'cancel' },
-  { text: t('Delete'), style: 'destructive', onPress: async () => { const x = await req('art:delete', { id: p.id }); if (x.error) return Alert.alert('UnTidl', t(x.error)); gone(p.id); } },
+  { text: t('Delete'), style: 'destructive', onPress: async () => { const x = await req('art:delete', { id: p.id }); if (x.error) return Alert.alert('ReTidl', t(x.error)); gone(p.id); } },
 ]);
 
 /** one piece in the For You feed: who, the art full width, the caption */
@@ -62,7 +62,7 @@ function FeedPiece({ p: start, width, onGone }) {
     if (p.user.id === S.me?.id) return;
     haptic.light();
     const r = await req('art:repost', { id: p.id });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     setP((x) => ({ ...x, reposted: r.reposted, reposts: r.reposts }));
   };
   const share = () => Share.share({ message: `${p.caption ? p.caption + ' ' : ''}${SERVER}/art/${p.id}` }).catch(() => {});

@@ -46,13 +46,13 @@ function Teaser({ info, setInfo, onTest, tab }) {
   const remind = async () => {
     haptic.success();
     const r = await req('lives:remind', { on: !info.reminded });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     setInfo({ ...info, ...r });
     if (r.reminded) Alert.alert('🎄', t("We'll tell you when lives open, with your Dalga."));
   };
   const openAll = () => Alert.alert(t('Open lives for everyone?'), t('Everyone can go live and watch from now on, and everyone who asked to be reminded is told and gets their Dalga.'), [
     { text: t('Cancel'), style: 'cancel' },
-    { text: t('Open lives'), onPress: async () => { const r = await req('lives:open', { on: true }); if (r.error) return Alert.alert('UnTidl', t(r.error)); setInfo({ ...info, ...r }); onTest(); } },
+    { text: t('Open lives'), onPress: async () => { const r = await req('lives:open', { on: true }); if (r.error) return Alert.alert('ReTidl', t(r.error)); setInfo({ ...info, ...r }); onTest(); } },
   ]);
   return (
     <View style={{ flex: 1, backgroundColor: '#0c0e12' }}>

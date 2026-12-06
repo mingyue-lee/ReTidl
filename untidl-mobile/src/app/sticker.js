@@ -1,5 +1,5 @@
 // A sticker in a chat, tapped: who made it (whoever copied it since) and where it comes from, with what you can do: save
-// it to your stickers (a profile's), join its server (a server's can't be saved), and for UnTidl staff delete it
+// it to your stickers (a profile's), join its server (a server's can't be saved), and for ReTidl staff delete it
 // everywhere. Server: sticker:info, sticker:save, sticker:purge. Opened with ?url= and ?name=.
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
@@ -26,7 +26,7 @@ export default function StickerInfo() {
     setBusy(true);
     const r = await req('sticker:save', { url: src, name });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     S.me.stickers = r.stickers; // eslint-disable-line react-hooks/immutability -- (when tapped)
     changed();
@@ -36,13 +36,13 @@ export default function StickerInfo() {
     setBusy(true);
     const r = await req('discover:join', { serverId: x.server.id });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     leaveTo(() => go(x.server.id));
   };
   const purge = () => Alert.alert(t('Delete this sticker everywhere?'), t('It goes from everyone who has it and from the chats it was sent in.'), [
     { text: t('Cancel'), style: 'cancel' },
-    { text: t('Delete'), style: 'destructive', onPress: async () => { const r = await req('sticker:purge', { url: src }); if (r.error) Alert.alert('UnTidl', t(r.error)); else router.back(); } },
+    { text: t('Delete'), style: 'destructive', onPress: async () => { const r = await req('sticker:purge', { url: src }); if (r.error) Alert.alert('ReTidl', t(r.error)); else router.back(); } },
   ]);
   const shownName = x?.name || name;
   return (
@@ -62,7 +62,7 @@ export default function StickerInfo() {
             <View style={st.src}><Icon name={x.official ? 'verified' : x.server ? 'dns' : 'person'} size={19} color={C.strong} /></View>
             <View style={{ flex: 1 }}>
               <Text style={st.small}>{t('Comes from')}</Text>
-              <Text style={st.main} numberOfLines={1}>{x.official ? 'UnTidl' : x.server ? x.server.name : x.serverGone ? t('A server that no longer has it') : t('A profile')}</Text>
+              <Text style={st.main} numberOfLines={1}>{x.official ? 'ReTidl' : x.server ? x.server.name : x.serverGone ? t('A server that no longer has it') : t('A profile')}</Text>
             </View>
           </View>
           {x.canSave ? <Pressable disabled={busy} onPress={save} style={({ pressed }) => [st.btn, pressed && { opacity: 0.8 }]}><Text style={st.btnText}>{t('Save to my stickers')}</Text></Pressable> : null}

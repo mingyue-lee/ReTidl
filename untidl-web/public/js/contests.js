@@ -1,4 +1,4 @@
-// Competitions: Home → Competitions. Art contests run by UnTidl staff (server/contests.js): see the prizes for
+// Competitions: Home → Competitions. Art contests run by ReTidl staff (server/contests.js): see the prizes for
 // 1st / 2nd / 3rd and the judges, send a photo of your work, and (when the contest is public) see everyone's.
 // Judges and staff pick the places and announce the winners here; staff also create and edit contests here.
 import { emo, plainEmoji } from './markdown.js';
@@ -97,7 +97,7 @@ function draw(section) {
   const live = list.filter((c) => ['draft', 'upcoming', 'active', 'judging'].includes(c.phase));
   const past = list.filter((c) => c.phase === 'ended');
   section.innerHTML = `<div class="aw-wrap">
-    <div class="aw-hero">${icon('star', 28)}<div><h2>${t('Competitions')}</h2><p>${t('Art competitions on UnTidl: send your work, see the prizes and the judges, and win.')}</p></div>
+    <div class="aw-hero">${icon('star', 28)}<div><h2>${t('Competitions')}</h2><p>${t('Art competitions on ReTidl: send your work, see the prizes and the judges, and win.')}</p></div>
       ${manager ? `<button class="btn btn-brand btn-sm ct-new" data-new>${icon('plus', 16)} ${t('New Competition')}</button>` : ''}</div>
     ${live.length ? live.map(cardHTML).join('') : `<div class="empty-note">${icon('star', 40)}<p>${t('No competitions are running right now. Check back soon!')}</p></div>`}
     ${past.length ? `<h3 class="aw-past-h">${t('Past competitions')}</h3>${past.map(cardHTML).join('')}` : ''}

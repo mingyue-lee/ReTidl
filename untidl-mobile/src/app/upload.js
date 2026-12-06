@@ -210,7 +210,7 @@ function TagSheet({ visible, onClose, tagged, setTagged }) {
       <FlatList data={friends} keyExtractor={(u) => u.id} keyboardShouldPersistTaps="handled" ListEmptyComponent={<Text style={st.none}>{t('Add friends first.')}</Text>} renderItem={({ item: u }) => {
         const on = tagged.includes(u.id);
         return (
-          <Pressable onPress={() => { haptic.select(); if (!on && tagged.length >= 5) return Alert.alert('UnTidl', t('You can tag up to 5 friends.')); setTagged(on ? tagged.filter((x) => x !== u.id) : [...tagged, u.id]); }} style={({ pressed }) => [st.person, pressed && { opacity: 0.7 }]}>
+          <Pressable onPress={() => { haptic.select(); if (!on && tagged.length >= 5) return Alert.alert('ReTidl', t('You can tag up to 5 friends.')); setTagged(on ? tagged.filter((x) => x !== u.id) : [...tagged, u.id]); }} style={({ pressed }) => [st.person, pressed && { opacity: 0.7 }]}>
             <Avatar u={u} size={38} frame={false} />
             <Text style={st.personName} numberOfLines={1}>{uname(u)}</Text>
             <Icon name={on ? 'check-circle' : 'radio-button-unchecked'} size={23} color={on ? BLUE : C.muted} />
@@ -382,7 +382,7 @@ export default function Upload() {
       if (r.error) throw new Error(t(r.error));
       done();
     } catch (e) {
-      Alert.alert('UnTidl', String(e.message || e));
+      Alert.alert('ReTidl', String(e.message || e));
     } finally {
       setBusy('');
     }
@@ -609,7 +609,7 @@ export default function Upload() {
         </KeyboardAvoidingView>
       ) : null}
       <SongSheet visible={songs} onClose={() => setSongs(false)} onPick={(x) => { setSong(x); setSongs(false); songPlayer?.play(); }} />
-      <GifSheet inline visible={gifs} onClose={() => setGifs(false)} onPick={(g) => { if (stickers.length >= 5) return Alert.alert('UnTidl', t('Up to 5 stickers.')); setStickers((a) => [...a, { id: Date.now(), url: g.url, x: 0.5, y: 0.5, w: 0.4, ratio: (g.h || 1) / (g.w || 1) }]); }} />
+      <GifSheet inline visible={gifs} onClose={() => setGifs(false)} onPick={(g) => { if (stickers.length >= 5) return Alert.alert('ReTidl', t('Up to 5 stickers.')); setStickers((a) => [...a, { id: Date.now(), url: g.url, x: 0.5, y: 0.5, w: 0.4, ratio: (g.h || 1) / (g.w || 1) }]); }} />
     </View>
   );
 }

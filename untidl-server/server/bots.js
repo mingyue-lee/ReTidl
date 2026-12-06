@@ -1,9 +1,9 @@
 // Bots: accounts that act on their own, like Discord apps.
 //   users[id].bot = { owner, builtin, description, public, tokenHash, commands: [...] }
 // Two kinds:
-// - UnTidl's own (AutoMod, PBot, Turtle-bot, Dinasour): run inside the server (botkit.js), configured per server from
+// - ReTidl's own (AutoMod, PBot, Turtle-bot, Dinasour): run inside the server (botkit.js), configured per server from
 //   Server Settings → Bots.
-// - Bots made with the Bot Builder (botbuilder.js): blocks instead of code, run by UnTidl for Tide Pro supporters.
+// - Bots made with the Bot Builder (botbuilder.js): blocks instead of code, run by ReTidl for Tide Pro supporters.
 // - Bots people make (Settings → Developer Portal): they get a token and connect to the same Socket.IO server as the
 //   app does (auth: { token: 'Bot <token>' }). They see the messages of the servers they are in, can use the same
 //   events as people (message:send, reaction:toggle, server:kick…), register slash commands (commands:set) and answer
@@ -23,9 +23,9 @@ module.exports = function bots(api) {
   D.builtinBots ||= {};
   const hash = (t) => crypto.createHash('sha256').update(String(t)).digest('hex');
   const isBot = (id) => !!D.users[id]?.bot;
-  // UnTidl's own bots that only make sense in a server (moderation, tickets) can't join a group
+  // ReTidl's own bots that only make sense in a server (moderation, tickets) can't join a group
   const NOT_IN_GROUPS = ['mee7', 'tiketci'];
-  // the bots UnTidl's founder made count as UnTidl's own: listed with them, and anyone can add them (public or not)
+  // the bots ReTidl's founder made count as ReTidl's own: listed with them, and anyone can add them (public or not)
   const official = (u) => !!u?.bot && !u.deleted && !u.bot.builtin && !!u.bot.owner && !!api.isFounder?.(u.bot.owner);
   const officialBots = () => Object.values(D.users).filter(official);
 
@@ -60,7 +60,7 @@ module.exports = function bots(api) {
     store.save();
     return D.users[id];
   }
-  // UnTidl's own bots exist from the start (their pictures are in public/img/bots)
+  // ReTidl's own bots exist from the start (their pictures are in public/img/bots)
   const PICS = { mee7: 'automod.svg', pbot: 'pbot.png', turtle: 'turtle.png', dino: 'dino.png', tiketci: 'tiketci.svg', dc: 'dc.svg' };
   for (const [key, c] of Object.entries(kit.CATALOG)) {
     const u = D.users[D.builtinBots[key]];
@@ -206,10 +206,10 @@ module.exports = function bots(api) {
   const bapi = Object.create(api);
   bapi.toUsers = (ids, ev, data) => (ev === 'bot:form' && askOn ? askOn.emit(ev, data) : api.toUsers(ids, ev, data));
   const builder = require('./botbuilder')({ D, store, str, R, api: bapi, deliver, kit });
-  // Bot Builder bots with modules run them like UnTidl's own bots (while they may run)
+  // Bot Builder bots with modules run them like ReTidl's own bots (while they may run)
   kit.hooks.live = (id) => builder.live(D.users[id]);
   for (const u of Object.values(D.users)) if (u.bot?.hosted && !u.deleted) kit.setHosted(u);
-  /** the botkit.js key of a bot that has built-in features: UnTidl's own, or a Bot Builder bot with modules */
+  /** the botkit.js key of a bot that has built-in features: ReTidl's own, or a Bot Builder bot with modules */
   const kitKey = (u) => u?.bot?.builtin || (u?.bot?.hosted && kit.CATALOG['h:' + u.id] && builder.live(u) ? 'h:' + u.id : null);
   // the device a command or a button was used on: a bot's questions (a form) open there, not on every device of
   // that person (set while the command or button runs, which is all at once)
@@ -248,7 +248,7 @@ module.exports = function bots(api) {
    *  /say, who needs the command's permission too, and null when no person did, which allows only commands anyone may use) */
   function runCommand(c, s, bot, uid, name, text, lang, via) {
     const botName = bot.displayName || bot.username;
-    // a Bot Builder bot's own commands come first; then its modules' commands (like UnTidl's own bots)
+    // a Bot Builder bot's own commands come first; then its modules' commands (like ReTidl's own bots)
     if (builder.live(bot, s) && builder.has(bot, name)) { builder.command(c, s, bot, uid, name, text, parse, via); return; }
     if (kitKey(bot)) {
       const key = kitKey(bot), def = kit.commandFor(key, name), lang = kit.langOf(s.id, key), T = kit.tOf(lang);
@@ -271,7 +271,7 @@ module.exports = function bots(api) {
       sendResult(c, bot.id, uid, name, res);
       return;
     }
-    // a Bot Builder bot: UnTidl runs it ("not one of my commands")
+    // a Bot Builder bot: ReTidl runs it ("not one of my commands")
     if (builder.live(bot, s)) { builder.command(c, s, bot, uid, name, text, parse, via); return; }
     // someone's own bot: it gets an "interaction" and has 5 seconds to answer
     const T = kit.tOf(lang === 'en' ? 'en' : 'tr');

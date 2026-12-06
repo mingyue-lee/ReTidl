@@ -1,4 +1,4 @@
-// Admin Panel (UnTidl staff only): tickets, users, servers, messages and the audit log.
+// Admin Panel (ReTidl staff only): tickets, users, servers, messages and the audit log.
 import { S, uname, staffCan, nameHTML, tickHTML } from './state.js';
 import { req } from './net.js';
 import { esc, avatar, toast, copy, lsGet, lsSet } from './util.js';
@@ -22,14 +22,14 @@ export const isAdminOpen = () => !!L?.el.isConnected;
 
 // What staff can be allowed to do: [key, name, what it means]. The founder ticks these per person (a staff member's page).
 export const STAFF_PERMS = [
-  ['badge', 'Moderator badge', 'Shows the "UnTidl Moderator" badge on their profile. It lets them do nothing more.'],
+  ['badge', 'Moderator badge', 'Shows the "ReTidl Moderator" badge on their profile. It lets them do nothing more.'],
   ['stats', 'See the numbers', 'How many accounts, servers and banned accounts there are, and how many people are online.'],
-  ['tickets', 'Reports and support tickets', 'Read them, answer as UnTidl Staff, and mark them resolved or closed.'],
+  ['tickets', 'Reports and support tickets', 'Read them, answer as ReTidl Staff, and mark them resolved or closed.'],
   ['users', 'Look up accounts', 'Search accounts and open their page: profile, servers, reports about them, past moderation.'],
   ['emails', 'See email addresses', 'Of accounts and of people who wrote from the website. Without this they show as hidden.'],
   ['warn', 'Warn people', 'Send an official warning the person has to read.'],
   ['mute', 'Mute people', "Stop someone sending messages, reacting, adding friends or creating servers for a while."],
-  ['ban', 'Ban and unban', 'Lock an account out of UnTidl for some days or for good, and lift bans.'],
+  ['ban', 'Ban and unban', 'Lock an account out of ReTidl for some days or for good, and lift bans.'],
   ['ipBan', 'Block networks (IP ban)', "With a ban, also block the network the person connects from, so they can't simply make a new account."],
   ['reset', 'Reset profiles', "Remove someone's picture, name, banner, bio or status."],
   ['cosmetics', 'See cosmetics and Dalga', 'See the frames, effects, banners and packs someone owns. Only the founder can take them or Dalga away.'],
@@ -42,7 +42,7 @@ export const STAFF_PERMS = [
   ['messages', 'Look up messages', 'Read server messages by their ID. Direct messages: only the founder.'],
   ['deleteMessages', 'Delete messages', "Delete other people's messages anywhere."],
   ['log', 'See the audit log', 'The record of everything staff have done.'],
-  ['announcements', 'Announcements', 'Write, edit and delete UnTidl announcements.'],
+  ['announcements', 'Announcements', 'Write, edit and delete ReTidl announcements.'],
   ['awards', 'Awards', 'Create awards, draw winners and message them.'],
   ['frames', 'Frames', 'Share the custom frame they wear with everyone (name, category, tier), and edit or remove shared frames.'],
   ['contests', 'Competitions', 'Host art competitions: create and edit them, pick the winners and remove entries.'],
@@ -150,7 +150,7 @@ const reasonField = (label = 'Reason', hint = '') => `<label class="field-label"
 export function warnUser(uid, name) {
   return new Promise((res) => modal({
     title: t('Warn {name}', { name }), submit: 'Send Warning', danger: true,
-    body: reasonField('Warning message', 'The user sees this message the next time they open UnTidl.'),
+    body: reasonField('Warning message', 'The user sees this message the next time they open ReTidl.'),
     onSubmit: async (f) => { if (!f.reason.value.trim()) return { error: t('Please give a reason.') }; const r = await run('admin:warn', { userId: uid, reason: f.reason.value }, 'Warning sent'); if (r) res(true); return r ? undefined : false; },
     onClose: () => res(false),
   }));
@@ -247,7 +247,7 @@ function deleteMessages(channelId, ids) {
 async function refuseUser(uid, name) {
   const ok = await confirmModal({
     title: t('Refuse connection to {name}?', { name }),
-    body: t('Every network and device {name} used is refused: the connection is dropped and Cloudflare blocks the address, so they only get Cloudflare’s own error page. New networks they bring a refused device to are refused too. Nobody else on those networks can open UnTidl either.', { name }),
+    body: t('Every network and device {name} used is refused: the connection is dropped and Cloudflare blocks the address, so they only get Cloudflare’s own error page. New networks they bring a refused device to are refused too. Nobody else on those networks can open ReTidl either.', { name }),
     submit: t('Refuse connection'), danger: true,
   });
   if (!ok) return false;
@@ -472,12 +472,12 @@ async function ticketDetail(page, id) {
       ? `<div class="adm-author">${userRowHTML(tk.candidate)}${tk.candidate.ambassador
         ? `<div class="field-hint">${t('Already an ambassador.')}</div>`
         : staffCan('ambassadors') ? `<div class="adm-actions"><button class="btn btn-brand btn-sm" data-make-amb="${tk.candidate.id}">${icon('megaphone', 16)} ${t('Make ambassador')}</button></div>` : ''}</div>`
-      : `<div class="field-hint">${t('No UnTidl account with that username.')}</div>`}` : ''}
+      : `<div class="field-hint">${t('No ReTidl account with that username.')}</div>`}` : ''}
     ${x ? `<h3>${t('Reported content')}</h3>${targetHTML(x, tk.live)}<h3>${t('Actions')}</h3><div class="adm-quick">${quick}</div>` : ''}
     ${tk.dmShare ? `<h3>${t('Shared DMs')}</h3><button class="btn btn-grey btn-sm" data-sharedms>${icon('chat', 16)} ${t('Open {n} shared messages', { n: tk.dmShare.count })}</button><div class="field-hint">${t('Only you can open these. Opening them is written in the audit log.')}</div>` : ''}
     <h3>${t('Conversation')}</h3>
     ${threadHTML(tk, { staffView: true })}
-    <textarea class="input tk-reply" rows="3" maxlength="2000" placeholder="${t('Reply to the user as UnTidl Staff…')}"></textarea>
+    <textarea class="input tk-reply" rows="3" maxlength="2000" placeholder="${t('Reply to the user as ReTidl Staff…')}"></textarea>
     <div class="tk-actions">
       ${tk.status !== 'resolved' ? `<button class="btn btn-green btn-sm" data-setstatus="resolved">${t('Mark Resolved')}</button>` : ''}
       ${tk.status !== 'closed' ? `<button class="btn btn-grey btn-sm" data-setstatus="closed">${t('Close')}</button>` : ''}
@@ -654,7 +654,7 @@ async function userDetail(page, uid) {
       <select class="input" data-sub-tier>${[[0, 'None'], [1, 'Tide Basic'], [2, 'Tide Plus'], [3, 'Tide Pro']].map(([v, l]) => `<option value="${v}" ${(u.sub?.tier || 0) === v ? 'selected' : ''}>${v ? l : t(l)}</option>`).join('')}</select>
       <input class="input" type="number" min="1" max="3660" value="30" data-sub-days aria-label="${t('Days')}"><span class="field-hint">${t('days')}</span>
       <button type="button" class="btn btn-brand btn-sm" data-sub-apply>${t('Apply')}</button></div>` : ''}
-    <div class="adm-links">${!u.deleted && staffCan('verify') ? `<button class="btn-link" data-verify>${icon('verified', 16)} ${u.verified ? t('Remove verification') : t('Verify account')}</button><button class="btn-link" data-guide>${icon('compass', 16)} ${u.guide ? t('Remove Guide badge') : t('Give Guide badge')}</button><button class="btn-link" data-nominate>${icon('star', 16)} ${u.nominated ? t("Remove \"UnTidl's Pick\"") : t("Give \"UnTidl's Pick\"")}</button>` : ''}
+    <div class="adm-links">${!u.deleted && staffCan('verify') ? `<button class="btn-link" data-verify>${icon('verified', 16)} ${u.verified ? t('Remove verification') : t('Verify account')}</button><button class="btn-link" data-guide>${icon('compass', 16)} ${u.guide ? t('Remove Guide badge') : t('Give Guide badge')}</button><button class="btn-link" data-nominate>${icon('star', 16)} ${u.nominated ? t("Remove \"ReTidl's Pick\"") : t("Give \"ReTidl's Pick\"")}</button>` : ''}
     ${!u.deleted && staffCan('ambassadors') ? `<button class="btn-link" data-amb>${icon('megaphone', 16)} ${u.ambassador ? t('Remove ambassador') : t('Make ambassador')}</button>` : ''}
     ${u.ban && staffCan('ipBan') && !u.founder ? `<button class="btn-link" data-ipban="${u.ipBanUntil ? 0 : 1}">${icon('block', 16)} ${u.ipBanUntil ? t('Lift the network block') : t('Block their network too')}</button>` : ''}
     ${u.ft && staffCan('ban') && !u.deleted ? `<button class="btn-link" data-birth>${icon('clock', 16)} ${t('Change date of birth')}</button><button class="btn-link" data-ftban="${u.ft.ftBanned ? 0 : 1}">${icon('block', 16)} ${u.ft.ftBanned ? t('Let back into FriendTidl') : t('Keep out of FriendTidl')}</button>` : ''}
@@ -772,7 +772,7 @@ async function userDetail(page, uid) {
       return;
     }
     if (e.target.closest('[data-amb]')) {
-      if (u.ambassador && !(await confirmModal({ title: t('Remove ambassador'), body: t('Their codes will stop working. Everyone who joined with their codes and has no email will have to add and verify an email before they can use UnTidl again.'), submit: 'Remove', danger: true }))) return;
+      if (u.ambassador && !(await confirmModal({ title: t('Remove ambassador'), body: t('Their codes will stop working. Everyone who joined with their codes and has no email will have to add and verify an email before they can use ReTidl again.'), submit: 'Remove', danger: true }))) return;
       const r = await run('admin:ambassador', { userId: uid, on: !u.ambassador });
       if (!r) return;
       toast(u.ambassador ? t('Ambassador role removed · {n} accounts must add an email', { n: r.affected || 0 }) : t('Now an ambassador'));
@@ -781,7 +781,7 @@ async function userDetail(page, uid) {
     }
     if (e.target.closest('[data-staff]')) {
       const make = !u.staff;
-      if (make && !(await confirmModal({ title: t('Make staff'), body: t('{name} becomes UnTidl staff with nothing allowed yet. You then tick what they may do on this page.', { name: `<b>${esc(u.username)}</b>` }), submit: 'Make Staff' }))) return;
+      if (make && !(await confirmModal({ title: t('Make staff'), body: t('{name} becomes ReTidl staff with nothing allowed yet. You then tick what they may do on this page.', { name: `<b>${esc(u.username)}</b>` }), submit: 'Make Staff' }))) return;
       if (await run('admin:staff', { userId: uid, staff: make })) refresh();
     }
   };
@@ -811,7 +811,7 @@ async function serverDetail(page, sid) {
     <div class="adm-user-head">${serverIcon(s, 72)}<div><h2 data-nt>${esc(s.name)}</h2><div class="tk-meta">${t('{n} Members', { n: s.memberCount })} · ${t('Created {date}', { date: when(s.createdAt) })}</div></div></div>
     <div class="adm-actions">${staffCan('deleteServer') ? `<button class="btn btn-red-outline btn-sm" data-delserver>${icon('trash', 16)} ${t('Delete Server')}</button>` : ''}${staffCan('warn') ? `<button class="btn btn-grey btn-sm" data-warnowner>${icon('warning', 16)} ${t('Warn Owner')}</button>` : ''}</div>
     <label class="toggle-row"><div><div class="tr-label">${icon('verified', 16)} ${t('Official server')}</div><div class="tr-desc">${t('A blue tick next to the server name, everywhere the name is shown.')}</div></div><input type="checkbox" data-mark="official" ${s.official ? 'checked' : ''}><span class="switch"></span></label>
-    <label class="toggle-row"><div><div class="tr-label">${icon('sparkle', 16)} ${t('Made by UnTidl')}</div><div class="tr-desc">${t('A "Made by UnTidl" badge on the server. For servers UnTidl itself runs.')}</div></div><input type="checkbox" data-mark="byUntidl" ${s.byUntidl ? 'checked' : ''}><span class="switch"></span></label>
+    <label class="toggle-row"><div><div class="tr-label">${icon('sparkle', 16)} ${t('Made by ReTidl')}</div><div class="tr-desc">${t('A "Made by ReTidl" badge on the server. For servers ReTidl itself runs.')}</div></div><input type="checkbox" data-mark="byUntidl" ${s.byUntidl ? 'checked' : ''}><span class="switch"></span></label>
     <label class="toggle-row"><div><div class="tr-label">${t('Never allow in Discover')}</div><div class="tr-desc">${t('Takes this server out of Discover and stops its owner from making it public again, until you turn this off.')} ${s.public ? `<b>${t('It is public right now.')}</b>` : ''}</div></div><input type="checkbox" data-nopublic ${s.noPublic ? 'checked' : ''}><span class="switch"></span></label>
     ${staffCan('vanity') ? vanityHTML(s) : ''}
     <h3>${t('Owner')}</h3>
@@ -892,7 +892,7 @@ function logRow(l, removable = false) {
   const detail = l.detail && l.targetType === 'user' ? ` (${esc(l.detail)})` : l.targetType === 'channel' ? ` (${esc(l.detail)})` : '';
   return `<div class="adm-log-row"><span><b data-nt>${esc(l.byUser?.username || '?')}</b> ${t(ACTION_LABEL[l.action] || l.action)} ${target}${detail}</span><span data-nt>${esc(l.reason || '')}</span><small>${when(l.at)}</small>${removable ? `<button class="adm-log-x" data-rmlog="${l.id}" data-tip="${t('Remove entry')}" aria-label="${t('Remove entry')}">${icon('trash', 16)}</button>` : ''}</div>`;
 }
-// ---------------------------------------------------------------- admins (the UnTidl team)
+// ---------------------------------------------------------------- admins (the ReTidl team)
 
 const PERM_LABEL = Object.fromEntries(STAFF_PERMS.map(([k, label]) => [k, label]));
 async function admins(page) {
@@ -913,7 +913,7 @@ async function admins(page) {
       <button type="button" class="btn btn-red-outline btn-sm" data-unstaff>${t('Remove from staff')}</button></details>` : ''}
   </div>`;
   page.innerHTML = `<h2>${t('Admins')} — ${r.staff.length}</h2>
-    <p class="field-hint" style="margin:-8px 0 14px">${t('The UnTidl team: what each person may do, and how active they have been.')}</p>
+    <p class="field-hint" style="margin:-8px 0 14px">${t('The ReTidl team: what each person may do, and how active they have been.')}</p>
     ${r.canEdit ? `<div class="row-gap adm-add"><input class="input" data-add-admin placeholder="${esc(t('Username'))}" spellcheck="false"><button type="button" class="btn btn-brand btn-sm" data-act="add-admin">${icon('plus', 16)} ${t('Add admin')}</button></div>
       <p class="field-hint">${t('A new admin starts with no permissions: tick what they may do.')}</p>` : ''}
     <div class="adm-cards">${r.staff.map(card).join('')}</div>`;
@@ -964,7 +964,7 @@ let supFilter = 'all';
 // Banned networks (IP bans): each one with the account it came from, who blocked it, until when and why. Only a short
 // code of the network is known (the address itself is never kept). "Unban" lifts one, "Unban all" every one of
 // that account.
-// Best Mod of the Month (founder only): one UnTidl moderator a month wears a gold badge until the month ends; it can't
+// Best Mod of the Month (founder only): one ReTidl moderator a month wears a gold badge until the month ends; it can't
 // go to last month's Best Mod. The list helps choose: how many moderation actions each took in the last 30 days.
 // ---------------------------------------------------------------- alt accounts (the founder only)
 // A ready account with a random password and a made-up email (never mailed), logged in at once on this device. Your own
@@ -1180,8 +1180,8 @@ async function evasion(page) {
     <p class="field-hint">${t('Every ban also blocks the networks, devices and email of the account. Here is who tried to get back in, and who looks like a banned account.')}</p>
     <div class="ev-stats"><div><b>${r.counts.devices}</b><small>${t('blocked devices')}</small></div><div><b>${r.counts.networks}</b><small>${t('blocked networks')}</small></div><div><b>${r.counts.emails}</b><small>${t('blocked emails')}</small></div><div><b>${(r.lists.vpn + r.lists.hosting + r.lists.tor).toLocaleString(LOCALE)}</b><small>${t('known VPN and server ranges')}</small></div></div>
     <div class="ev-settings">
-      <label class="toggle-row"><div><div class="tr-label">${t('Watch for VPNs, proxies and Tor')}</div><div class="tr-desc">${t('People can use UnTidl on a VPN, but at most 3 new accounts a day come from one VPN network, none through Tor. Banned devices, networks and emails are stopped whether or not they use a VPN.')}</div></div><input type="checkbox" data-set="blockVpn" ${r.settings.blockVpn ? 'checked' : ''} ${r.canSettings ? '' : 'disabled'}><span class="switch"></span></label>
-      <label class="toggle-row"><div><div class="tr-label">${t('Strict: block every VPN')}</div><div class="tr-desc">${t('Nobody on a VPN, proxy or Tor can sign up, log in or use UnTidl (staff and the accounts below excepted). Many people in Turkey keep a VPN on, so this turns real people away: only for a raid.')}</div></div><input type="checkbox" data-set="strictVpn" ${r.settings.strictVpn ? 'checked' : ''} ${r.canSettings ? '' : 'disabled'}><span class="switch"></span></label>
+      <label class="toggle-row"><div><div class="tr-label">${t('Watch for VPNs, proxies and Tor')}</div><div class="tr-desc">${t('People can use ReTidl on a VPN, but at most 3 new accounts a day come from one VPN network, none through Tor. Banned devices, networks and emails are stopped whether or not they use a VPN.')}</div></div><input type="checkbox" data-set="blockVpn" ${r.settings.blockVpn ? 'checked' : ''} ${r.canSettings ? '' : 'disabled'}><span class="switch"></span></label>
+      <label class="toggle-row"><div><div class="tr-label">${t('Strict: block every VPN')}</div><div class="tr-desc">${t('Nobody on a VPN, proxy or Tor can sign up, log in or use ReTidl (staff and the accounts below excepted). Many people in Turkey keep a VPN on, so this turns real people away: only for a raid.')}</div></div><input type="checkbox" data-set="strictVpn" ${r.settings.strictVpn ? 'checked' : ''} ${r.canSettings ? '' : 'disabled'}><span class="switch"></span></label>
       <label class="toggle-row"><div><div class="tr-label">${t('Block servers and hosting networks')}</div><div class="tr-desc">${t('Connections from data centers (cloud servers, hosting companies): almost always a VPN or a bot.')}</div></div><input type="checkbox" data-set="blockHosting" ${r.settings.blockHosting ? 'checked' : ''} ${r.canSettings ? '' : 'disabled'}><span class="switch"></span></label>
       <div class="field-hint">${t('Lists updated {date}', { date: r.lists.at ? when(r.lists.at) : '—' })}${r.canSettings ? ` · <a data-refresh>${t('Update now')}</a>` : ''}</div>
       ${r.vpnOk.length ? `<div class="field-hint">${t('Allowed to use a VPN')}: ${r.vpnOk.map((u) => `<b data-nt>@${esc(u.username)}</b>`).join(', ')}</div>` : ''}
@@ -1232,7 +1232,7 @@ async function networks(page) {
     if (u) { view.users.open = u.dataset.userOpen; return L.go('users'); }
     const k = e.target.closest('[data-ipb-key], [data-ipb-user]');
     if (!k) return;
-    if (!(await confirmModal({ title: t('Unban network'), body: t('Anyone on this network can use UnTidl again (the account itself stays banned until you lift that).'), submit: 'Unban' }))) return;
+    if (!(await confirmModal({ title: t('Unban network'), body: t('Anyone on this network can use ReTidl again (the account itself stays banned until you lift that).'), submit: 'Unban' }))) return;
     const x = await req('admin:ipbans:remove', k.dataset.ipbKey ? { key: k.dataset.ipbKey } : { userId: k.dataset.ipbUser });
     if (x.error) return toast(t(x.error), 'error');
     toast(t('{n} network(s) unbanned.', { n: x.removed }));
@@ -1300,7 +1300,7 @@ async function ftNamesPage(page) {
   if (r.error) return (page.innerHTML = `<h2>${t('FriendTidl Names')}</h2>${esc(t(r.error))}`);
   const { avatarUri } = await import('./ftavatar.js');
   page.innerHTML = `<h2>${t('FriendTidl Names')}</h2>
-    <p class="field-hint" style="margin:-8px 0 12px">${t('First names on FriendTidl cards that UnTidl does not know yet. A real first name: Approve (the same name is then accepted for everyone). Not a real first name (a nickname, a joke, letters): Refuse, and they are asked for their real one. The card is hidden until it is approved.')}</p>
+    <p class="field-hint" style="margin:-8px 0 12px">${t('First names on FriendTidl cards that ReTidl does not know yet. A real first name: Approve (the same name is then accepted for everyone). Not a real first name (a nickname, a joke, letters): Refuse, and they are asked for their real one. The card is hidden until it is approved.')}</p>
     ${r.names.map((n) => `<div class="ag-check" data-ftn="${esc(n.userId)}">
       <div class="ag-head">${avatar(n.user, 28)}<b data-nt>${nameHTML(n.user)}</b><small>${n.age != null ? t('{n} years old', { n: n.age }) : ''}</small></div>
       <div class="ag-body"><img src="${avatarUri(n.avatar)}" alt="" style="width:96px;height:96px;border-radius:20px">

@@ -3,7 +3,7 @@
   "version": "0.321.0",
   "private": true,
   "license": "AGPL-3.0-only",
-  "description": "UnTidl Server: the Node.js server behind the UnTidl web app, desktop app and mobile app.",
+  "description": "ReTidl Server: the Node.js server behind the ReTidl web app, desktop app and mobile app.",
   "scripts": {
     "start": "node scripts/run.js",
     "restart": "node scripts/restart.js",

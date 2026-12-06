@@ -1,8 +1,8 @@
 // Art (Sosyal → Art, and "Your Art" on profiles): people show their art (one photo + a caption each) and sell
-// commissions: what they can draw and the price in Dalga. Ordering pays at once; the Dalga is held by UnTidl until the
+// commissions: what they can draw and the price in Dalga. Ordering pays at once; the Dalga is held by ReTidl until the
 // artist delivers (a photo of the finished art + a note) and the buyer accepts it, or 3 days pass after delivery with no
-// report. Then the artist gets 70% (UnTidl keeps 30%: CUT). The buyer can report "not completed" any time before that:
-// the order waits for UnTidl staff, who pay the artist or give the buyer their Dalga back (Admin → the report ticket).
+// report. Then the artist gets 70% (ReTidl keeps 30%: CUT). The buyer can report "not completed" any time before that:
+// the order waits for ReTidl staff, who pay the artist or give the buyer their Dalga back (Admin → the report ticket).
 // The artist can also cancel an order they haven't delivered: the buyer gets everything back.
 //   D.art.pieces[id] = { id, uid, photo, caption, at, deleted }
 //   D.art.offers[id] = { id, uid, title, desc, price (Dalga), days, at, closed }
@@ -66,7 +66,7 @@ module.exports = function art({ D, store, fail, str, pub, rels, clips, dalga, no
     return o;
   };
 
-  /** the artist gets 70% (UnTidl keeps 30%) */
+  /** the artist gets 70% (ReTidl keeps 30%) */
   function release(o, why = 'accepted') {
     if (!['paid', 'delivered', 'disputed'].includes(o.status)) return;
     const get = Math.round(o.units * (1 - CUT));
@@ -321,7 +321,7 @@ module.exports = function art({ D, store, fail, str, pub, rels, clips, dalga, no
       release(o, 'accepted');
       return { order: orderView(o, uid) };
     });
-    // the buyer: "not completed" (a scam, nothing delivered, not what was ordered): UnTidl staff decide
+    // the buyer: "not completed" (a scam, nothing delivered, not what was ordered): ReTidl staff decide
     on('art:report', (d) => {
       const o = getOrder(d?.id, uid);
       if (o.buyer !== uid) fail('Only the buyer can report it.');

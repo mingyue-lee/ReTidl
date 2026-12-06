@@ -77,7 +77,7 @@ export function NotifsView({ tab = false }) {
         const [ic, color, what] = KIND[n.kind] || ['notifications', C.muted, n.text || ''];
         const who = n.users.length ? `${uname(n.users[0])}${n.users.length > 1 ? ' ' + t('and {n} others', { n: n.users.length - 1 }) : ''} ` : '';
         return (
-          <Row onPress={() => open(n)} style={[st.row, n.unread && { backgroundColor: 'rgba(135,163,48,0.08)' }]}>
+          <Row onPress={() => open(n)} style={[st.row, n.unread && { backgroundColor: 'rgba(139,92,246,0.08)' }]}>
             <View style={{ padding: 4 }}>
               {n.users[0] ? <Avatar u={n.users[0]} size={46} /> : <View style={[st.icon, { backgroundColor: color }]}><Icon name={ic} size={24} color="#fff" /></View>}
               {n.users[0] ? <View style={[st.badge, { backgroundColor: color }]}><Icon name={ic} size={12} color="#fff" /></View> : null}

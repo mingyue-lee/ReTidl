@@ -25,13 +25,13 @@ export default function GroupAdd() {
     .filter((u) => !q || low(uname(u)).includes(low(q)) || low(u.username).includes(low(q))).sort((a, b) => uname(a).localeCompare(uname(b)));
   const toggle = (id) => {
     haptic.select();
-    setPicked((l) => (l.includes(id) ? l.filter((x) => x !== id) : l.length >= room ? (Alert.alert('UnTidl', t('Group DMs can have at most 15 members.')), l) : [...l, id]));
+    setPicked((l) => (l.includes(id) ? l.filter((x) => x !== id) : l.length >= room ? (Alert.alert('ReTidl', t('Group DMs can have at most 15 members.')), l) : [...l, id]));
   };
   const add = async () => {
     setBusy(true);
     const r = await req('group:add', { channelId: cid, userIds: picked });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     router.back();
   };

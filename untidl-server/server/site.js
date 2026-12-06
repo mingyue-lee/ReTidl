@@ -1,4 +1,4 @@
-// The address this UnTidl runs at: accord.config.json { "domain": "chat.example.com" } (or the ACCORD_DOMAIN environment
+// The address this ReTidl runs at: accord.config.json { "domain": "chat.example.com" } (or the ACCORD_DOMAIN environment
 // variable). Without either it is untidl.com. Links in emails, invites, redirects, the website's pages and the
 // sign-in providers' return addresses are all made from it.
 const fs = require('fs');

@@ -1,5 +1,5 @@
-// UnReads: short text posts ("reads"), a little app of its own inside UnTidl, signed in to with your UnTidl account.
-// You join once (a bio and a link, and who to follow: the people you follow on UnTidl), then post reads of up to
+// UnReads: short text posts ("reads"), a little app of its own inside ReTidl, signed in to with your ReTidl account.
+// You join once (a bio and a link, and who to follow: the people you follow on ReTidl), then post reads of up to
 // 500 characters with up to 4 pictures and one topic, reply, like, repost and quote. Two feeds: For You (what people
 // are liking and answering, newest first among the good ones) and Following. Its own follows and its own activity list.
 //   D.unreads = {
@@ -88,7 +88,7 @@ module.exports = function unreads({ D, store, io, fail, str, pub, rels, imageDat
     while (list.length > 200) list.shift();
     const n = unread(to);
     io.to('user:' + to).emit('reads:activity', { unread: n });
-    // every 5 not yet seen (5, 10, 15…): UnTidl's own notifications say so too (one entry, the newest count)
+    // every 5 not yet seen (5, 10, 15…): ReTidl's own notifications say so too (one entry, the newest count)
     if (n > 0 && n % 5 === 0) notify?.add(to, 'unreads_activity', null, {}, { text: String(n) });
   }
   const unactivity = (to, kind, from, postId = null) => {
@@ -154,7 +154,7 @@ module.exports = function unreads({ D, store, io, fail, str, pub, rels, imageDat
   const cleanTag = (v) => str(v, 50).replace(/^#/, '').replace(/[\n\r]/g, ' ').trim().slice(0, 50);
 
   function attach(socket, on, uid) {
-    // "Log in with UnTidl ID": the username (or email) and password of an account, checked. Your own: in you go; another
+    // "Log in with ReTidl ID": the username (or email) and password of an account, checked. Your own: in you go; another
     // one: its id, for the app to switch to it (saved on this device) or to log in to it
     on('reads:login', (d) => {
       const now = Date.now();
@@ -183,7 +183,7 @@ module.exports = function unreads({ D, store, io, fail, str, pub, rels, imageDat
       joined: joined(uid), profile: profileView(uid, uid), unread: unread(uid),
     }));
 
-    // the people to follow when joining: the ones you follow on UnTidl and your friends
+    // the people to follow when joining: the ones you follow on ReTidl and your friends
     on('reads:suggest', () => {
       const ids = new Set([...follows.followingOf(uid), ...Object.entries(rels(uid) || {}).filter(([, r]) => r === 'friend').map(([id]) => id)]);
       return { users: [...ids].filter((id) => id !== uid && alive(id) && !blocked(uid, id) && !D.users[id].bot).slice(0, 300)
@@ -202,11 +202,11 @@ module.exports = function unreads({ D, store, io, fail, str, pub, rels, imageDat
         activity(id, 'follow', uid);
       }
       store.save();
-      if (!was) changed(uid); // (the UnReads link on their UnTidl profile: see pub)
+      if (!was) changed(uid); // (the UnReads link on their ReTidl profile: see pub)
       return { profile: profileView(uid, uid) };
     });
 
-    // Delete my UnReads profile: my reads, follows, likes and activity go; my UnTidl account stays as it is
+    // Delete my UnReads profile: my reads, follows, likes and activity go; my ReTidl account stays as it is
     on('reads:leave', () => {
       const x = U();
       if (!x.p[uid]) return { ok: true };

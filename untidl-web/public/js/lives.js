@@ -162,7 +162,7 @@ async function camera() {
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
     });
   } catch {
-    toast(t('Could not open your camera and microphone. Allow them for UnTidl and try again.'), 'error');
+    toast(t('Could not open your camera and microphone. Allow them for ReTidl and try again.'), 'error');
     return null;
   }
 }
@@ -189,7 +189,7 @@ export async function openGoLive() {
     title: t('Go LIVE'), cls: 'lv-start-modal', submit: t('Go LIVE'),
     body: `<div class="lv-preview"><video autoplay muted playsinline></video><span class="lv-badge">${t('LIVE')}</span></div>
       <label class="field-label">${t('Title')}</label><input class="input" name="title" maxlength="80" placeholder="${esc(t('What are you up to?'))}">
-      ${can.giftsAllowed ? `<label class="toggle-row"><div><div class="tr-label">${icon('wave', 16)} ${t('Take gifts')}</div><div class="tr-desc">${t("I'm 13 or over. Viewers can send me wave gifts with Dalga (UnTidl keeps 20%).")}</div></div><input type="checkbox" name="adult"><span class="switch"></span></label>` : ''}
+      ${can.giftsAllowed ? `<label class="toggle-row"><div><div class="tr-label">${icon('wave', 16)} ${t('Take gifts')}</div><div class="tr-desc">${t("I'm 13 or over. Viewers can send me wave gifts with Dalga (ReTidl keeps 20%).")}</div></div><input type="checkbox" name="adult"><span class="switch"></span></label>` : ''}
       <p class="field-hint">${t('Your friends get a notification. Keep it friendly: lives that break the rules are ended and can lose you live access.')}</p>`,
     onOpen: (f) => { const v = $('video', f); v.srcObject = stream; v.play().catch(() => {}); f.title.focus(); },
     onClose: () => { if (!started) stream.getTracks().forEach((x) => x.stop()); },
@@ -449,7 +449,7 @@ function like(c, n) {
 }
 function shareLive(c) {
   const url = liveUrl(c.id);
-  if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) return navigator.share({ title: 'UnTidl LIVE', url }).catch(() => {});
+  if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) return navigator.share({ title: 'ReTidl LIVE', url }).catch(() => {});
   copy(url);
   toast(t('Link copied.'));
 }

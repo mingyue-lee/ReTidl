@@ -55,11 +55,11 @@ export default function Menu() {
         </View>
       ))}
       <View style={x.group}>
-        <Row style={x.row} onPress={() => Alert.alert(t('Log Out'), t('Log out of UnTidl?'), [{ text: t('Cancel'), style: 'cancel' }, { text: t('Log Out'), style: 'destructive', onPress: () => { sendWeb({ type: 'logout' }); logout(); } }])}>
+        <Row style={x.row} onPress={() => Alert.alert(t('Log Out'), t('Log out of ReTidl?'), [{ text: t('Cancel'), style: 'cancel' }, { text: t('Log Out'), style: 'destructive', onPress: () => { sendWeb({ type: 'logout' }); logout(); } }])}>
           <View style={[x.rowMain, { justifyContent: 'center' }]}><Text style={[x.label, { color: C.red, flex: 0 }]}>{t('Log Out')}</Text></View>
         </Row>
       </View>
-      <Text style={x.ver}>UnTidl {VERSION}</Text>
+      <Text style={x.ver}>ReTidl {VERSION}</Text>
     </ScrollView>
   );
 }

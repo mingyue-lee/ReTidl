@@ -1,4 +1,4 @@
-// What this device is known by, so a ban from UnTidl also keeps the device out (server/guard.js):
+// What this device is known by, so a ban from ReTidl also keeps the device out (server/guard.js):
 // - a random device id, kept in localStorage and IndexedDB (clearing one brings it back from the other)
 // - a fingerprint: a hash of how this browser draws and what it reports (screen, language, time zone, graphics).
 //   It is not unique (phones of the same model look alike), so the server only uses it as a hint.
@@ -55,8 +55,8 @@ function canvasPart() {
     g.textBaseline = 'top';
     g.font = '16px Arial';
     g.fillStyle = '#f60'; g.fillRect(100, 1, 62, 20);
-    g.fillStyle = '#069'; g.fillText('UnTidl çğüşıö 😀', 2, 15);
-    g.fillStyle = 'rgba(102, 204, 0, 0.7)'; g.fillText('UnTidl çğüşıö 😀', 4, 17);
+    g.fillStyle = '#069'; g.fillText('ReTidl çğüşıö 😀', 2, 15);
+    g.fillStyle = 'rgba(102, 204, 0, 0.7)'; g.fillText('ReTidl çğüşıö 😀', 4, 17);
     return c.toDataURL();
   } catch { return ''; }
 }

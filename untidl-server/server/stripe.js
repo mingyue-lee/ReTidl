@@ -2,14 +2,14 @@
 //   "stripe": { "secretKey": "sk_…", "webhookSecret": "whsec_…", "baseUrl": "https://untidl.com" }
 // (use the sk_test_… key first: test mode takes Stripe's test cards and moves no money).
 //
-// UnTidl never sees a card. Buying opens Stripe's own checkout page; Stripe then tells us what happened by calling
+// ReTidl never sees a card. Buying opens Stripe's own checkout page; Stripe then tells us what happened by calling
 // POST /api/stripe/webhook, and only that (checked with the webhook secret) gives or ends a tier.
 //   subscription   a tier, monthly, in Turkish lira. Switching tiers and cancelling are done on the subscription
 //                  at Stripe; what comes back through the webhook is what we show.
 //   gift           a one-off payment for one month of a tier for someone else.
-//   donate         a one-off payment of any amount to support UnTidl (the Donate button under Tutorials).
+//   donate         a one-off payment of any amount to support ReTidl (the Donate button under Tutorials).
 //   boostpack      server boosts bought on their own: each counts for 30 days (server/boosts.js).
-//   dalga          Dalga, UnTidl's own currency (server/dalga.js): 10 TL each.
+//   dalga          Dalga, ReTidl's own currency (server/dalga.js): 10 TL each.
 // Besides Stripe's page, Dalga and a first subscription can be paid in the app (public/js/pay.js, Stripe's own card boxes):
 // intent / subscribe make the payment here, the app confirms it with Stripe, and settle checks with Stripe that it was paid.
 // What we keep: users[id].stripe = { customer, subscription } (Stripe's ids, nothing else) and the tier itself.
@@ -74,7 +74,7 @@ module.exports = function stripe({ config = {}, D, store, TIERS, YEAR_MONTHS = 1
     const found = await api('GET', '/prices', { lookup_keys: [lookup(tier, yearly)], active: true, limit: 1 });
     const p = found.data?.[0] || await api('POST', '/prices', {
       currency: 'try', unit_amount: amountOf(tier, yearly) * 100, recurring: { interval: yearly ? 'year' : 'month' }, lookup_key: lookup(tier, yearly),
-      product_data: { name: `UnTidl ${TIERS[tier].name}${yearly ? ' (yıllık)' : ''}`, tax_code: TAX_CODE },
+      product_data: { name: `ReTidl ${TIERS[tier].name}${yearly ? ' (yıllık)' : ''}`, tax_code: TAX_CODE },
     });
     return (priceIds[k] = p.id);
   }
@@ -105,7 +105,7 @@ module.exports = function stripe({ config = {}, D, store, TIERS, YEAR_MONTHS = 1
     paused();
     const s = await api('POST', '/checkout/sessions', {
       mode: 'payment', client_reference_id: uid,
-      line_items: [{ quantity: 1, price_data: { currency: 'try', unit_amount: TIERS[tier].price * 100, product_data: { name: `UnTidl ${TIERS[tier].name} — hediye (1 ay)`, tax_code: TAX_CODE } } }],
+      line_items: [{ quantity: 1, price_data: { currency: 'try', unit_amount: TIERS[tier].price * 100, product_data: { name: `ReTidl ${TIERS[tier].name} — hediye (1 ay)`, tax_code: TAX_CODE } } }],
       metadata: { ...meta, from: uid, tier },
       success_url: `${BASE}/app?sub=gift`, cancel_url: `${BASE}/app?sub=back`,
     });
@@ -116,18 +116,18 @@ module.exports = function stripe({ config = {}, D, store, TIERS, YEAR_MONTHS = 1
     paused();
     const s = await api('POST', '/checkout/sessions', {
       mode: 'payment', client_reference_id: uid,
-      line_items: [{ quantity: count, price_data: { currency: 'try', unit_amount: price * 100, product_data: { name: 'UnTidl sunucu boostu (30 gün)', tax_code: TAX_CODE } } }],
+      line_items: [{ quantity: count, price_data: { currency: 'try', unit_amount: price * 100, product_data: { name: 'ReTidl sunucu boostu (30 gün)', tax_code: TAX_CODE } } }],
       metadata: { kind: gift ? 'boostgift' : 'boostpack', uid, count, ...(channel ? { channel } : {}) },
       success_url: `${BASE}/app?boost=ok`, cancel_url: `${BASE}/app?boost=back`,
     });
     return s.url;
   }
-  /** a page at Stripe to give UnTidl `amount` lira, once */
+  /** a page at Stripe to give ReTidl `amount` lira, once */
   async function donateCheckout(uid, amount) {
     paused();
     const s = await api('POST', '/checkout/sessions', {
       mode: 'payment', client_reference_id: uid,
-      line_items: [{ quantity: 1, price_data: { currency: 'try', unit_amount: amount * 100, product_data: { name: "UnTidl'a destek (tek seferlik)", tax_code: TAX_CODE } } }],
+      line_items: [{ quantity: 1, price_data: { currency: 'try', unit_amount: amount * 100, product_data: { name: "ReTidl'a destek (tek seferlik)", tax_code: TAX_CODE } } }],
       metadata: { kind: 'donate', uid, amount },
       success_url: `${BASE}/app?donate=ok`, cancel_url: `${BASE}/app?donate=back`,
     });

@@ -27,19 +27,19 @@ export default function ArtOrders() {
   useFocusEffect(useCallback(() => { load(); }, [load]));
   useEffect(() => onEvent('art:order', () => load()), [load]);
   const open = (kind, o) => { setText(''); setPic(null); setSheet({ kind, o }); };
-  const act = async (ev, o, msg) => { const r = await req(ev, { id: o.id }); if (r.error) Alert.alert('UnTidl', t(r.error)); else { haptic.success(); if (msg) Alert.alert('UnTidl', t(msg)); } load(); };
+  const act = async (ev, o, msg) => { const r = await req(ev, { id: o.id }); if (r.error) Alert.alert('ReTidl', t(r.error)); else { haptic.success(); if (msg) Alert.alert('ReTidl', t(msg)); } load(); };
   const cancel = (o) => Alert.alert(t('Cancel this commission?'), t('{name} gets all {n} Dalga back.', { name: nm(o.buyer), n: o.price }), [{ text: t('Back'), style: 'cancel' }, { text: t('Cancel and refund'), style: 'destructive', onPress: () => act('art:cancel', o) }]);
   const accept = (o) => Alert.alert(t('Accept the art?'), t('{name} gets paid now. This cannot be undone.', { name: nm(o.artist) }), [{ text: t('Cancel'), style: 'cancel' }, { text: t('Accept'), onPress: () => act('art:accept', o, 'Done! Thanks for supporting an artist.') }]);
   const rate = async (o, stars) => {
     const r = await req('art:rate', { id: o.id, stars });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     setList((l) => l.map((x) => (x.id === o.id ? r.order : x)));
   };
   const showIt = async (o) => {
     haptic.select();
     const r = await req('art:public', { id: o.id, on: !o.public });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     setList((l) => l.map((x) => (x.id === o.id ? r.order : x)));
   };
   const submit = async () => {
@@ -48,19 +48,19 @@ export default function ArtOrders() {
     setBusy(true);
     let r;
     if (kind === 'deliver') {
-      if (!pic) { setBusy(false); return Alert.alert('UnTidl', t('Add a photo of the finished art.')); }
+      if (!pic) { setBusy(false); return Alert.alert('ReTidl', t('Add a photo of the finished art.')); }
       const up = await sendArt(pic);
       r = up.error ? up : await req('art:deliver', { id: o.id, photo: up.url, note: text });
     } else {
-      if (!text.trim()) { setBusy(false); return Alert.alert('UnTidl', t('What went wrong?')); }
+      if (!text.trim()) { setBusy(false); return Alert.alert('ReTidl', t('What went wrong?')); }
       r = await req('art:report', { id: o.id, reason: text });
       if (!r.error) req('report:create', { type: 'user', userId: o.artist.id, field: 'profile', category: 'other', artOrderId: o.id, details: `Art commission not completed: ${o.title}\n${text}` });
     }
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     setSheet(null);
-    Alert.alert('UnTidl', t(kind === 'deliver' ? 'Delivered!' : 'Reported. UnTidl staff will look at it.'));
+    Alert.alert('ReTidl', t(kind === 'deliver' ? 'Delivered!' : 'Reported. ReTidl staff will look at it.'));
     load();
   };
   return (
@@ -116,7 +116,7 @@ export default function ArtOrders() {
         {sheet ? (
           <View style={[st.sheet, { paddingBottom: insets.bottom + 16 }]}>
             <Text style={st.sheetTitle}>{sheet.kind === 'deliver' ? t('Deliver: {title}', { title: sheet.o.title }) : t('Report: not completed')}</Text>
-            <Text style={st.sub}>{sheet.kind === 'deliver' ? t('Add the finished art. {name} can accept it (you get paid) or report it; with no answer you are paid after 3 days.', { name: nm(sheet.o.buyer) }) : t('The Dalga stays held while UnTidl staff look at it. They give it back to you or pay the artist.')}</Text>
+            <Text style={st.sub}>{sheet.kind === 'deliver' ? t('Add the finished art. {name} can accept it (you get paid) or report it; with no answer you are paid after 3 days.', { name: nm(sheet.o.buyer) }) : t('The Dalga stays held while ReTidl staff look at it. They give it back to you or pay the artist.')}</Text>
             {sheet.kind === 'deliver' ? (
               <Pressable onPress={async () => { const p = await pickArt(); if (p) setPic(p); }} style={st.pick}>
                 {pic ? <Image source={{ uri: pic.uri }} style={StyleSheet.absoluteFill} contentFit="contain" /> : <><Icon name="add-photo-alternate" size={34} color={C.muted} /><Text style={{ color: C.muted, fontWeight: '700' }}>{t('Choose the finished art')}</Text></>}

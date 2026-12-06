@@ -1,4 +1,4 @@
-// Ordering a commission (server/art.js art:order): what you want, then you pay its price in Dalga now. UnTidl holds it
+// Ordering a commission (server/art.js art:order): what you want, then you pay its price in Dalga now. ReTidl holds it
 // until the artist delivers and you accept (or report it as not completed). ?offer: the offer (JSON).
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -22,16 +22,16 @@ export default function ArtOrder() {
   const name = o.user.displayName || o.user.username;
   const pay = () => {
     if (busy) return;
-    if (!details.trim()) return Alert.alert('UnTidl', t('Tell the artist what you want.'));
-    if (have < o.price) return Alert.alert('UnTidl', t('You do not have enough Dalga.'));
-    Alert.alert(t('Pay {n} Dalga', { n: o.price }), t('You pay {n} Dalga now. UnTidl holds it until {name} delivers the art and you accept it. If it never comes, report it as not completed and UnTidl staff will look.', { n: o.price, name }), [
+    if (!details.trim()) return Alert.alert('ReTidl', t('Tell the artist what you want.'));
+    if (have < o.price) return Alert.alert('ReTidl', t('You do not have enough Dalga.'));
+    Alert.alert(t('Pay {n} Dalga', { n: o.price }), t('You pay {n} Dalga now. ReTidl holds it until {name} delivers the art and you accept it. If it never comes, report it as not completed and ReTidl staff will look.', { n: o.price, name }), [
       { text: t('Cancel'), style: 'cancel' },
       {
         text: t('Pay {n} Dalga', { n: o.price }), onPress: async () => {
           setBusy(true);
           const r = await req('art:order', { offerId: o.id, details });
           setBusy(false);
-          if (r.error) return Alert.alert('UnTidl', t(r.error));
+          if (r.error) return Alert.alert('ReTidl', t(r.error));
           haptic.success();
           router.replace('/artorders');
         },

@@ -122,7 +122,7 @@ export function banFire(u, { force = false, onDone = null } = {}) {
   requestAnimationFrame(frame);
 }
 
-/** after a ban: the fire, then the link to send (`serverId` for a server's ban, none for UnTidl's) */
+/** after a ban: the fire, then the link to send (`serverId` for a server's ban, none for ReTidl's) */
 export function banned(u, userId, serverId) {
   banFire(u, { onDone: async () => {
     const { req } = await import('./net.js');
