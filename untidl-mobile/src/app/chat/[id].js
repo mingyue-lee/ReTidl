@@ -117,7 +117,7 @@ function Reactions({ m, c, flat, mine }) {
         const me = us.includes(S.me?.id);
         const custom = /^<:[a-z0-9_]{2,32}:([a-f0-9]{40}\.[a-z]+)>$/i.exec(e);
         return (
-          <Pressable key={e} onPress={() => { haptic.select(); req('reaction:toggle', { channelId: c.id, id: m.id, emoji: e }); }} style={[flat ? st.reactFlat : st.react, me && { borderColor: C.brand, backgroundColor: '#2f3a17' }]}>
+          <Pressable key={e} onPress={() => { haptic.select(); req('reaction:toggle', { channelId: c.id, id: m.id, emoji: e }); }} style={[flat ? st.reactFlat : st.react, me && { borderColor: C.brand, backgroundColor: '#231140' }]}>
             {custom ? <Image source={{ uri: emojiUrl(custom[1]) }} style={{ width: flat ? 20 : 16, height: flat ? 20 : 16 }} /> : <Emoji e={e} size={flat ? 20 : 16} />}
             {flat || us.length > 1 || me ? <Text style={[st.reactN, flat && { fontSize: 14.5 }, me && { color: C.strong }]}>{us.length}</Text> : null}
           </Pressable>
@@ -181,7 +181,7 @@ function PollCard({ m, c }) {
         const on = mine.includes(o.id);
         return (
           <Pressable key={o.id} onPress={() => vote(o.id)} style={[st.pollOpt, on && { borderColor: C.brand }]}>
-            <View style={[st.pollFill, { width: `${total ? (n / total) * 100 : 0}%` }, on && { backgroundColor: 'rgba(135,163,48,0.28)' }]} />
+            <View style={[st.pollFill, { width: `${total ? (n / total) * 100 : 0}%` }, on && { backgroundColor: 'rgba(139,92,246,0.28)' }]} />
             <Icon name={on ? (p.multi ? 'check-box' : 'radio-button-checked') : p.multi ? 'check-box-outline-blank' : 'radio-button-unchecked'} size={18} color={on ? C.brand : C.muted} />
             <Text style={st.pollText} numberOfLines={2}>{o.text}</Text>
             {total ? <Text style={st.pollN}>{Math.round((n / total) * 100)}%</Text> : null}
@@ -313,7 +313,7 @@ const firstPic = (m) => (m.attachments?.[0] ? url(m.attachments[0].url) : m.gif 
 let jumpTo = null;
 function Quote({ reply, c, mine, flat, onHold }) {
   const ru = user(reply.authorId);
-  const color = (c.serverId && nameColor(c.serverId, ru.id)) || (mine ? '#c5e17a' : C.brand);
+  const color = (c.serverId && nameColor(c.serverId, ru.id)) || (mine ? '#b691f6' : C.brand);
   const pic = firstPic(reply);
   return (
     <Pressable disabled={flat} onPress={() => { haptic.light(); jumpTo?.(reply.id); }} onLongPress={onHold} delayLongPress={260} style={({ pressed }) => [st.quote, { borderLeftColor: color }, flat && st.quoteFlat, pressed && { opacity: 0.7 }]}>
@@ -1478,7 +1478,7 @@ const st = StyleSheet.create({
   metaText: { fontSize: 11, fontWeight: '500' },
   tagLine: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 4 },
   tagLineText: { color: C.muted, fontSize: 13, fontWeight: '600' },
-  flash: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(161, 195, 73, 0.18)', borderRadius: 8 },
+  flash: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(167, 139, 250, 0.18)', borderRadius: 8 },
   quote: { minWidth: 190, alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', gap: 8, borderLeftWidth: 3.5, borderRadius: 8, backgroundColor: 'rgba(0,0,0,0.22)', paddingLeft: 8, paddingRight: 5, paddingVertical: 5, marginBottom: 5, marginTop: 1, overflow: 'hidden' },
   quoteFlat: { backgroundColor: C.bg1, alignSelf: 'stretch', maxWidth: 320, marginBottom: 2 },
   quotePic: { width: 38, height: 38, borderRadius: 6, backgroundColor: C.bg2 },

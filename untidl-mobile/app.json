@@ -7,7 +7,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#1e1f22",
+    "backgroundColor": "#0c0a14",
     "ios": {
       "bundleIdentifier": "com.untidl.app",
       "supportsTablet": true,
@@ -38,7 +38,7 @@
       "googleServicesFile": "./google-services.json",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#1e1f21",
+        "backgroundColor": "#12101c",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -66,7 +66,7 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#87a330",
+          "color": "#8b5cf6",
           "defaultChannel": "messages",
           "enableBackgroundRemoteNotifications": true
         }
@@ -77,7 +77,7 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
           "resizeMode": "contain",
-          "backgroundColor": "#1e1f22"
+          "backgroundColor": "#0c0a14"
         }
       ],
       "expo-router",

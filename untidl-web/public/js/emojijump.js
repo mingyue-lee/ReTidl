@@ -98,10 +98,10 @@ export function emojiJump(src) {
   function draw() {
     ctx.clearRect(0, 0, W, H);
     const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#1b2a3a'); sky.addColorStop(1, '#2c3b22');
+    sky.addColorStop(0, '#1b2a3a'); sky.addColorStop(1, '#2e1e3f');
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
     for (const p of plats) {
-      ctx.fillStyle = p.kind === 'spring' ? '#f0b232' : p.kind === 'move' ? '#4c8dff' : '#87a330';
+      ctx.fillStyle = p.kind === 'spring' ? '#f0b232' : p.kind === 'move' ? '#4c8dff' : '#8b5cf6';
       ctx.beginPath(); ctx.roundRect(p.x, p.y, p.w, p.h, 6); ctx.fill();
       if (p.kind === 'spring') { ctx.fillStyle = '#fff3c4'; ctx.fillRect(p.x + p.w / 2 - 6, p.y - 6, 12, 6); }
     }

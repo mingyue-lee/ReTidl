@@ -56,11 +56,11 @@ const MAINT_OPEN = ['/api/stripe/webhook', '/api/mail/resend', '/didit/webhook',
 const bypassKey = () => (D.settings ||= {}, D.settings.bypassKey ||= crypto.randomBytes(18).toString('hex'));
 const hasBypass = (cookie) => String(cookie || '').split(/;\s*/).includes('untidl_bypass=' + bypassKey());
 const MAINT_HTML = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UnTidl · Bakım Modu</title>
-<style>html,body{margin:0;height:100%;background:#1e1f21;color:#dfe3d6;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+<style>html,body{margin:0;height:100%;background:#12101c;color:#dbd6e3;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 .m{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
-.m svg{width:88px;height:88px}.m h1{margin:6px 0 0;font-size:32px;color:#f3f5ee}.m p{margin:0;max-width:440px;line-height:1.5;color:#9ca191}
-.m b{color:#a1c349}</style></head><body><div class="m">
-<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#25272a"/><g transform="translate(9 9) scale(1.25)" fill="#87a330"><path fill-rule="evenodd" d="M5 3.5h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6.2L8 22v-3.5H5a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM7.3 11a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0zm6 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0zM8.5 14.2c1 .9 2.2 1.3 3.5 1.3s2.5-.4 3.5-1.3l-.9-1c-.7.6-1.6.9-2.6.9s-1.9-.3-2.6-.9z"/></g></svg>
+.m svg{width:88px;height:88px}.m h1{margin:6px 0 0;font-size:32px;color:#f1eef5}.m p{margin:0;max-width:440px;line-height:1.5;color:#9ca191}
+.m b{color:#a78bfa}</style></head><body><div class="m">
+<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#181525"/><g transform="translate(9 9) scale(1.25)" fill="#8b5cf6"><path fill-rule="evenodd" d="M5 3.5h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6.2L8 22v-3.5H5a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM7.3 11a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0zm6 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0zM8.5 14.2c1 .9 2.2 1.3 3.5 1.3s2.5-.4 3.5-1.3l-.9-1c-.7.6-1.6.9-2.6.9s-1.9-.3-2.6-.9z"/></g></svg>
 <h1>Bakım Modu</h1><p><b>UnTidl şu an bakımda.</b> Kısa süre içinde geri döneceğiz. Anlayışın için teşekkürler.</p>
 <p style="font-size:14px">UnTidl is under maintenance. We'll be back soon.</p></div></body></html>`;
 app.use((req, res, next) => {
@@ -110,9 +110,9 @@ app.post('/didit/webhook', express.raw({ type: '*/*', limit: '2mb' }), (req, res
 // (where Didit's page sends people back when the scan is done)
 app.get('/didit/done', (req, res) => {
   res.set('Cache-Control', 'no-store').type('html').send('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UnTidl</title>'
-    + '<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1e1f22;color:#f2f3f5;font:17px system-ui,sans-serif;text-align:center;padding:24px">'
+    + '<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0c0a14;color:#f2f3f5;font:17px system-ui,sans-serif;text-align:center;padding:24px">'
     + '<div><div style="font-size:44px">✓</div><h1 style="font-size:22px">Done / Tamamlandı</h1><p>Go back to UnTidl. Your result shows there in a moment.<br>UnTidl\'a geri dön. Sonucun birazdan orada görünür.</p>'
-    + `<p><a href="untidl://" style="color:#87a330">Open the app / Uygulamayı aç</a> · <a href="/app" style="color:#87a330">${SITE_HOST}</a></p></div></body>`);
+    + `<p><a href="untidl://" style="color:#8b5cf6">Open the app / Uygulamayı aç</a> · <a href="/app" style="color:#8b5cf6">${SITE_HOST}</a></p></div></body>`);
 });
 // (handing over to the new server: what would change something waits for it; pages and files still load)
 let handingOver = false;
@@ -649,7 +649,7 @@ app.get('/human', (req, res) => {
   const action = HUMAN_ACTIONS.includes(req.query.a) ? req.query.a : null, state = humanState(req.query.s), tr = req.query.l !== 'en';
   if (!action || !state) return res.status(400).type('text').send('This link is not valid.');
   res.set('Cache-Control', 'no-store').type('html').send(`<!doctype html><html lang="${tr ? 'tr' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UnTidl</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;text-align:center;font:16px system-ui,sans-serif;background:#1e1f22;color:#f2f3f5}</style>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;text-align:center;font:16px system-ui,sans-serif;background:#0c0a14;color:#f2f3f5}</style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=go&render=explicit" async defer></script></head>
 <body><h2 id="t">${tr ? 'Güvenlik kontrolü' : 'Security check'}</h2><div id="w"></div>
 <script>function go(){turnstile.render('#w',{sitekey:${JSON.stringify(turnstile.siteKey)},action:${JSON.stringify(action)},callback:function(tok){fetch('/api/human',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:${JSON.stringify(state)},action:${JSON.stringify(action)},captcha:tok})}).then(function(r){return r.json()}).then(function(x){document.getElementById('w').remove();document.getElementById('t').textContent=x.error?x.error:${JSON.stringify(tr ? 'Tamam! UnTidl uygulamasına dönebilirsin.' : 'Done! You can go back to the UnTidl app.')};})}})}</script></body></html>`);

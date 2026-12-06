@@ -118,7 +118,7 @@ export default function MessageText({ text, style, mine, big, numberOfLines, ser
 }
 
 const st = {
-  mention: { color: C.brand, fontWeight: '700', backgroundColor: 'rgba(135,163,48,0.16)' },
+  mention: { color: C.brand, fontWeight: '700', backgroundColor: 'rgba(139,92,246,0.16)' },
   mentionMine: { color: '#fff', backgroundColor: 'rgba(255,255,255,0.18)' },
 };
 

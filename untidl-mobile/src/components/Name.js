@@ -72,7 +72,7 @@ export function Marks({ u, size = 18 }) {
   return (
     <>
       {u?.badges?.includes('verified') ? <Icon name="verified" size={size} color="#20d5ec" /> : null}
-      {u?.badges?.includes('mod') ? <Icon name="shield" size={size} color="#87a330" /> : null}
+      {u?.badges?.includes('mod') ? <Icon name="shield" size={size} color="#8b5cf6" /> : null}
       {sup ? <Icon name={sup[0]} size={size} color={sup[1]} /> : null}
     </>
   );

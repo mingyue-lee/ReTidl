@@ -177,14 +177,14 @@ export default function AgeLock() {
 
 const st = StyleSheet.create({
   wrap: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 24, gap: 12 },
-  ic: { width: 84, height: 84, borderRadius: 42, backgroundColor: 'rgba(135,163,48,0.16)', alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
+  ic: { width: 84, height: 84, borderRadius: 42, backgroundColor: 'rgba(139,92,246,0.16)', alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
   h: { color: C.strong, fontSize: 23, fontWeight: '800', textAlign: 'center' },
   p: { color: C.text, fontSize: 15, lineHeight: 21, textAlign: 'center' },
   warn: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', padding: 12, borderRadius: 12, backgroundColor: 'rgba(240,178,50,0.12)', alignSelf: 'stretch' },
   warnText: { color: '#f0b232', fontSize: 14, flex: 1 },
   q: { alignSelf: 'stretch', color: C.strong, fontSize: 15, fontWeight: '800', marginTop: 10 },
-  opt: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(135,163,48,0.55)', backgroundColor: 'rgba(135,163,48,0.10)' },
-  optIc: { width: 44, height: 44, borderRadius: 12, backgroundColor: 'rgba(135,163,48,0.16)', alignItems: 'center', justifyContent: 'center' },
+  opt: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(139,92,246,0.55)', backgroundColor: 'rgba(139,92,246,0.10)' },
+  optIc: { width: 44, height: 44, borderRadius: 12, backgroundColor: 'rgba(139,92,246,0.16)', alignItems: 'center', justifyContent: 'center' },
   optT: { color: C.strong, fontSize: 16, fontWeight: '800' },
   optS: { color: C.muted, fontSize: 13, lineHeight: 17, marginTop: 2 },
   didit: { alignSelf: 'stretch', paddingHorizontal: 12, paddingTop: 8, paddingBottom: 10, borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.22)', gap: 6 },

@@ -276,9 +276,9 @@ module.exports = function discord({ D, store, fail, str, R, imageData, channelNa
 
   // ---------------------------------------------------------------- the page Discord sends people back to
   const page = (title, text, ok, lang = 'en') => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${title} · UnTidl</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1e1f22;color:#dbdee1;font:16px/1.5 system-ui,sans-serif}
+<title>${title} · UnTidl</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0a14;color:#dbdee1;font:16px/1.5 system-ui,sans-serif}
 .box{max-width:440px;margin:24px;padding:32px;border-radius:14px;background:#2b2d31;text-align:center}h1{margin:0 0 10px;font-size:22px;color:#fff}
-p{margin:0 0 20px;color:#b5bac1}a{display:inline-block;padding:11px 22px;border-radius:8px;background:#87a330;color:#111;font-weight:700;text-decoration:none}
+p{margin:0 0 20px;color:#b5bac1}a{display:inline-block;padding:11px 22px;border-radius:8px;background:#8b5cf6;color:#111;font-weight:700;text-decoration:none}
 .ic{font-size:44px;margin-bottom:8px}</style></head><body><div class="box"><div class="ic">${ok ? '✅' : '⚠️'}</div><h1>${title}</h1><p>${text}</p><a href="/app">${lang === 'tr' ? "UnTidl'ı Aç" : 'Open UnTidl'}</a></div></body></html>`;
 
   function routes(app) {

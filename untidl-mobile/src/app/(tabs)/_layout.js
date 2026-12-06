@@ -23,7 +23,7 @@ export default function Tabs() {
   return (
     // (Android: the bar in the app's dark colour with every tab's name, as the iPhone's; Material's default is light)
     <NativeTabs tintColor={C.brand} iconColor={C.muted} badgeBackgroundColor={C.red} labelStyle={{ fontSize: 10.5, fontWeight: '600' }}
-      {...(Platform.OS === 'android' ? { backgroundColor: C.bg2, indicatorColor: 'rgba(135,163,48,0.22)', rippleColor: 'rgba(255,255,255,0.08)', labelVisibilityMode: 'labeled' } : {})}>
+      {...(Platform.OS === 'android' ? { backgroundColor: C.bg2, indicatorColor: 'rgba(139,92,246,0.22)', rippleColor: 'rgba(255,255,255,0.08)', labelVisibilityMode: 'labeled' } : {})}>
       {tab('chats', 'Chats', 'bubble.left.and.bubble.right', 'bubble.left.and.bubble.right.fill', 'chat', count(chats))}
       {tab('servers', 'Servers', 'square.stack.3d.up', 'square.stack.3d.up.fill', 'layers', undefined)}
       {tab('clips', 'Social', 'play.rectangle', 'play.rectangle.fill', 'smart-display', undefined)}

@@ -10,7 +10,7 @@ import { NO_PAY, wave } from './dalga.js';
 const KINDS = [['frame', 'Profile Frames'], ['banner', 'Banners'], ['effect', 'Profile Effects'], ['bundle', 'Bundles']];
 const KIND_ONE = { frame: 'Frame', banner: 'Banner', effect: 'Profile Effect', bundle: 'Bundle' };
 const TIER_NAMES = ['', 'Tide Basic', 'Tide Plus', 'Tide Pro'];
-const COLOR_CSS = { purple: '#9b59b6', blue: '#3498db', green: '#2ecc71', brown: '#8e5a2b', yellow: '#f1c40f', orange: '#e67e22', red: '#e74c3c', pink: '#e84393', white: '#f2f3f5', black: '#1e1f22' };
+const COLOR_CSS = { purple: '#9b59b6', blue: '#3498db', green: '#2ecc71', brown: '#8e5a2b', yellow: '#f1c40f', orange: '#e67e22', red: '#e74c3c', pink: '#e84393', white: '#f2f3f5', black: '#0c0a14' };
 const SORTS = [['high', 'Price: high to low'], ['low', 'Price: low to high'], ['new', 'Recently added'], ['name', 'Name']];
 
 let D = null;                 // what shop:list gave

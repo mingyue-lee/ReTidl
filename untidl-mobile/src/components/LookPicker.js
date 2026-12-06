@@ -158,7 +158,7 @@ const st = StyleSheet.create({
   demoLabel: { flex: 1, color: C.strong, fontSize: 16, fontWeight: '700' },
   demoBar: { flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line },
   demoTab: { alignItems: 'center', justifyContent: 'center', minWidth: 56, height: 44, borderRadius: 22 },
-  demoTabOn: { backgroundColor: 'rgba(135,163,48,0.16)', paddingHorizontal: 12, borderWidth: 2, borderColor: C.brand },
+  demoTabOn: { backgroundColor: 'rgba(139,92,246,0.16)', paddingHorizontal: 12, borderWidth: 2, borderColor: C.brand },
   demoTabT: { color: C.brand, fontSize: 11, fontWeight: '800' },
   path: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 6 },
   pathT: { color: C.strong, fontSize: 16, fontWeight: '800' },

@@ -23,7 +23,7 @@ export const BADGES = {
   sup2: { label: (u) => supLabel('Tide Plus', u), icon: 'heart', color: '#c0c7d1' },
   sup3: { label: (u) => supLabel('Tide Pro', u), icon: 'crown', color: '#ffd24a' },
   founder: { label: 'UnTidl Founder', icon: 'crown', color: '#f0b232' },
-  mod: { label: 'UnTidl Moderator', icon: 'shield', color: '#87a330' },
+  mod: { label: 'UnTidl Moderator', icon: 'shield', color: '#8b5cf6' },
   modmonth: { label: () => `${t('Best Mod of the Month')} · ${new Date().toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}`, icon: 'star', color: '#ffb300' }, // (one moderator a month, picked by the founder)
   ambassador: { label: 'UnTidl Ambassador', icon: 'megaphone', color: '#f0883e' },
   invited: { label: (u) => (u.invitedBy ? t("Joined via {name}'s Ambassador Code", { name: u.invitedBy }) : t('Joined via an Ambassador Code')), icon: 'id', color: '#4ea4ff' },
@@ -88,7 +88,7 @@ function tone(url) {
 /** profile colours: the class and the two colours for a profile card (nothing when the person has not chosen any) */
 export const themeCls = (u) => (u.themeColors ? 'themed' : '') + (/^[a-z]+$/.test(u.profileEffect || '') ? ` fx fx-${u.profileEffect}` : ''); // (+ the moving effect of an Tide Pro member)
 export const themeStyle = (u) => (u.themeColors ? `style="--pf1:${esc(u.themeColors[0])};--pf2:${esc(u.themeColors[1])}"` : '');
-export const bannerColor = (u) => u.bannerColor || tone(u.avatar) || u.avatarColor || '#87a330';
+export const bannerColor = (u) => u.bannerColor || tone(u.avatar) || u.avatarColor || '#8b5cf6';
 
 // ---------------------------------------------------------------- building blocks
 

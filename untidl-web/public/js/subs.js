@@ -354,7 +354,7 @@ function styleBoxesHTML(sub, colors, head = (x) => `<h2 class="nt-h">${x}</h2>`)
   return `${p.gradient || p.font ? `${head(t('YOUR NAME'))}<div class="nt-box">
       <div class="sub-name-preview"><span data-name-preview data-nt>${esc(uname(S.me))}</span></div>
       ${p.gradient ? `<label class="field-label">${t('Name colours')}</label>
-        <div class="theme-colors"><label><input type="color" data-nc="0" value="${colors?.[0] || '#a1c349'}"><span>${t('First colour')}</span></label><label><input type="color" data-nc="1" value="${colors?.[1] || '#4c8dff'}"><span>${t('Second colour')}</span></label><button type="button" class="btn-link" data-act="no-colors">${t('Remove')}</button></div>` : ''}
+        <div class="theme-colors"><label><input type="color" data-nc="0" value="${colors?.[0] || '#a78bfa'}"><span>${t('First colour')}</span></label><label><input type="color" data-nc="1" value="${colors?.[1] || '#4c8dff'}"><span>${t('Second colour')}</span></label><button type="button" class="btn-link" data-act="no-colors">${t('Remove')}</button></div>` : ''}
       ${p.font ? `<label class="field-label">${t('Name font')}</label><div class="sub-fonts">${FONTS.map(([k, n]) => `<button type="button" data-font="${k}" ${k ? `data-nf="${k}"` : ''}>${t(n)}</button>`).join('')}</div>
         <p class="field-hint">${t('These fonts come from the device that shows them, so they can look a little different on a phone.')}</p>
         <label class="field-label">${t('Name effect')}</label><div class="sub-fonts">${ANIMS.map(([k, n]) => `<button type="button" data-anim="${k}" ${k ? `data-na="${k}"` : ''}>${t(n)}</button>`).join('')}</div>` : ''}

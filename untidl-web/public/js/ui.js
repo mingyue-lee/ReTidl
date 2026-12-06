@@ -405,7 +405,7 @@ export function emojiPicker(anchor, onPick, { side = 'top', custom = 'token', st
 
 export function profileCard(uid, { full = false } = {}) {
   const u = user(uid);
-  const banner = u.bannerColor || u.avatarColor || '#87a330';
+  const banner = u.bannerColor || u.avatarColor || '#8b5cf6';
   const serverOwner = S.view.guild !== '@me' && S.servers[S.view.guild]?.ownerId === uid;
   return `<div class="profile-card ${full ? 'full' : ''}" style="--banner:${esc(banner)}">
     <div class="pc-banner"></div>
