@@ -637,7 +637,7 @@ export async function subPage(page, rerender) {
 // keep ReTidl free and without ads. Nothing is unlocked by it: it is a thank-you.
 const DONATE_AMOUNTS = [50, 100, 250, 500, 1000];
 export function openDonate() {
-  if (NO_MONEY) return;
+  if (NO_MONEY || S.me?.salesPaused) return; // (ReTidl: no donations)
   let amount = 100;
   modal({
     title: t('Support ReTidl'), submit: t('Donate'), cls: 'donate-modal',
@@ -688,7 +688,7 @@ export function mountDonateBanner() {
 }
 /** the pop-up: kind 'open' (the app opened) or 'call' (a call ended) */
 export function donateNag(kind = 'open', tries = 0) {
-  if (NO_MONEY || !S.me || donatedLately()) return;
+  if (NO_MONEY || !S.me || S.me.salesPaused || donatedLately()) return; // (ReTidl: no donations)
   const key = 'accord.dnAsk.' + kind;
   if (lsGet(key, 0) > Date.now() - 20 * 3600e3) return;
   if (waitForTour('donate-' + kind, () => donateNag(kind))) return; // (after the welcome tour)
