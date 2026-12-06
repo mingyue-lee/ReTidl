@@ -1219,7 +1219,7 @@ function bindChat(c) {
   };
   // channels that can be pointed to with "#": the ones this person can see in this server (a name with a space
   // in it cannot be written as one word, so voice channels like "Genel Sohbet" are left out)
-  // (and UnTidl's own pages, like #destekçi and #davet, in every chat: markdown.js)
+  // (and ReTidl's own pages, like #destekçi and #davet, in every chat: markdown.js)
   const linkable = () => [...(S.servers[c.serverId]?.channels || []).map((id) => S.channels[id])
     .filter((x) => x && !/\s/.test(x.name))
     .map((x) => ({ name: x.name, type: x.type, html: icon(x.type === 'voice' ? 'speaker' : x.type === 'forum' ? 'forum' : 'hash', 20) })),

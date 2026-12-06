@@ -1,5 +1,5 @@
 // A commission sent to a chat (its link, untidl.com/commission/ID, from the chat's + → Commission): a card with what it
-// is, who makes it and the price; Order opens app/artorder.js (you pay, UnTidl holds it). Gone: says so (art:offer:get).
+// is, who makes it and the price; Order opens app/artorder.js (you pay, ReTidl holds it). Gone: says so (art:offer:get).
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';

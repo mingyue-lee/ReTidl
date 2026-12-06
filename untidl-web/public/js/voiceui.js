@@ -158,7 +158,7 @@ export function showBubble({ userId, text, channelId }) {
   if (rtc.channelId !== channelId) return;
   // the phone app draws the voice channel itself: it shows the bubble over that person's tile
   if (window.accordMobile?.shell === 'native') window.ReactNativeWebView?.postMessage(JSON.stringify({ type: 'bubble', userId, text }));
-  // PC app: also on top of whatever you are doing (a game, another program) when UnTidl is not in front
+  // PC app: also on top of whatever you are doing (a game, another program) when ReTidl is not in front
   if (userId !== S.me?.id && prefs.overlay && native?.overlayBubble) {
     const u = who(userId);
     native.overlayBubble({ name: uname(u), avatar: new URL(avatarUrl(u), location.origin).href, color: u.avatarColor, text, origin: location.origin, pos: prefs.overlayPos });

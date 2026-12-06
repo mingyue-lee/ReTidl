@@ -9,14 +9,14 @@ export const staffCan = (perm) => !!S.me?.founder || !!S.me?.staffPerms?.include
 
 // What staff can be allowed to do: [key, name, what it means] (public/js/admin.js STAFF_PERMS)
 export const STAFF_PERMS = [
-  ['badge', 'Moderator badge', 'Shows the "UnTidl Moderator" badge on their profile. It lets them do nothing more.'],
+  ['badge', 'Moderator badge', 'Shows the "ReTidl Moderator" badge on their profile. It lets them do nothing more.'],
   ['stats', 'See the numbers', 'How many accounts, servers and banned accounts there are, and how many people are online.'],
-  ['tickets', 'Reports and support tickets', 'Read them, answer as UnTidl Staff, and mark them resolved or closed.'],
+  ['tickets', 'Reports and support tickets', 'Read them, answer as ReTidl Staff, and mark them resolved or closed.'],
   ['users', 'Look up accounts', 'Search accounts and open their page: profile, servers, reports about them, past moderation.'],
   ['emails', 'See email addresses', 'Of accounts and of people who wrote from the website. Without this they show as hidden.'],
   ['warn', 'Warn people', 'Send an official warning the person has to read.'],
   ['mute', 'Mute people', "Stop someone sending messages, reacting, adding friends or creating servers for a while."],
-  ['ban', 'Ban and unban', 'Lock an account out of UnTidl for some days or for good, and lift bans.'],
+  ['ban', 'Ban and unban', 'Lock an account out of ReTidl for some days or for good, and lift bans.'],
   ['ipBan', 'Block networks (IP ban)', "With a ban, also block the network the person connects from, so they can't simply make a new account."],
   ['reset', 'Reset profiles', "Remove someone's picture, name, banner, bio or status."],
   ['cosmetics', 'See cosmetics and Dalga', 'See the frames, effects, banners and packs someone owns. Only the founder can take them or Dalga away.'],
@@ -29,7 +29,7 @@ export const STAFF_PERMS = [
   ['messages', 'Look up messages', 'Read server messages by their ID. Direct messages: only the founder.'],
   ['deleteMessages', 'Delete messages', "Delete other people's messages anywhere."],
   ['log', 'See the audit log', 'The record of everything staff have done.'],
-  ['announcements', 'Announcements', 'Write, edit and delete UnTidl announcements.'],
+  ['announcements', 'Announcements', 'Write, edit and delete ReTidl announcements.'],
   ['awards', 'Awards', 'Create awards, draw winners and message them.'],
   ['frames', 'Frames', 'Share the custom frame they wear with everyone (name, category, tier), and edit or remove shared frames.'],
   ['contests', 'Competitions', 'Host art competitions: create and edit them, pick the winners and remove entries.'],

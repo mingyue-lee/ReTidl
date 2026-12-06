@@ -1,5 +1,5 @@
 // Runs before `npm run dist` (see package.json "predist"). Two things used to break the desktop build:
-//  1. UnTidl still open: Windows won't let the build replace files that are in use.
+//  1. ReTidl still open: Windows won't let the build replace files that are in use.
 //  2. electron-builder's code-signing tools: their archive contains two Mac-only symlinks, which Windows can't
 //     create without admin rights or Developer Mode, so unpacking "fails" and the build stops. We unpack it
 //     ourselves (ignoring those two files) into the place electron-builder looks first.
@@ -8,9 +8,9 @@ const fs = require('fs');
 const path = require('path');
 
 if (process.platform === 'win32') {
-  const running = execFileSync('tasklist', ['/FI', 'IMAGENAME eq UnTidl.exe', '/FO', 'CSV', '/NH'], { encoding: 'utf8' });
-  if (/UnTidl\.exe/i.test(running)) {
-    console.error('\n  UnTidl is still open. Quit it first (right-click its icon next to the clock -> Quit), then run "npm run dist" again.\n');
+  const running = execFileSync('tasklist', ['/FI', 'IMAGENAME eq ReTidl.exe', '/FO', 'CSV', '/NH'], { encoding: 'utf8' });
+  if (/ReTidl\.exe/i.test(running)) {
+    console.error('\n  ReTidl is still open. Quit it first (right-click its icon next to the clock -> Quit), then run "npm run dist" again.\n');
     process.exit(1);
   }
 

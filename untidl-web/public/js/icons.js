@@ -127,9 +127,9 @@ export function icon(name, size = 24, cls = '') {
   return `<svg class="ic ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path ${EVENODD.has(name) ? 'fill-rule="evenodd" ' : ''}d="${d}"/></svg>`;
 }
 
-/** The marks UnTidl staff give a server: a blue tick for "official", a small badge for "made by UnTidl". */
+/** The marks ReTidl staff give a server: a blue tick for "official", a small badge for "made by ReTidl". */
 export function serverMarks(s, size = 16) {
   if (!s) return '';
   return (s.official ? `<span class="verified-mark srv-mark" data-tip="Official" data-tip-pos="bottom">${icon('verified', size)}</span>` : '')
-    + (s.byUntidl ? `<span class="untidl-mark srv-mark" data-tip="Made by UnTidl" data-tip-pos="bottom">${icon('sparkle', Math.round(size * 0.75))}</span>` : '');
+    + (s.byUntidl ? `<span class="untidl-mark srv-mark" data-tip="Made by ReTidl" data-tip-pos="bottom">${icon('sparkle', Math.round(size * 0.75))}</span>` : '');
 }

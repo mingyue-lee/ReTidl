@@ -1,4 +1,4 @@
-// UnTidl Wrapped 2026 (server/wrapped.js): your year on UnTidl as full-screen story slides, like the stories: bars at
+// ReTidl Wrapped 2026 (server/wrapped.js): your year on ReTidl as full-screen story slides, like the stories: bars at
 // the top, tap the right side (or →) for the next, the left (←) for the one before, hold to pause; each slide moves on
 // by itself. Slides without anything to show are left out. The last one is a card to share: a link (/wrapped/<code>,
 // only numbers and the title) or a picture of it.
@@ -25,10 +25,10 @@ const hh = (h) => `${String(h).padStart(2, '0')}:00`;
 function slides(x) {
   const out = [];
   const title = TITLES[x.title] || TITLES.butterfly;
-  out.push(`<div class="wr-center"><div class="wr-kicker">UNTIDL WRAPPED</div><div class="wr-year">${x.year}</div><h1>${esc(t('Your year on UnTidl'))}</h1><p>${esc(t("Let's see how {year} went, {name}.", { year: x.year, name: x.name }))}</p><div class="wr-float">💬 🔥 🎮 ✨ 🌊</div></div>`);
+  out.push(`<div class="wr-center"><div class="wr-kicker">RETIDL WRAPPED</div><div class="wr-year">${x.year}</div><h1>${esc(t('Your year on ReTidl'))}</h1><p>${esc(t("Let's see how {year} went, {name}.", { year: x.year, name: x.name }))}</p><div class="wr-float">💬 🔥 🎮 ✨ 🌊</div></div>`);
   if (x.messages) {
     const pages = Math.max(1, Math.round(x.chars / 1800));
-    out.push(`<div class="wr-center"><p class="wr-pre">${esc(t('This year you sent'))}</p><div class="wr-big" data-count="${x.messages}">0</div><h2>${esc(t('messages'))}</h2><p>${esc(t("That's about {n} pages of a book.", { n: num(pages) }))}</p>${x.percentile ? `<div class="wr-pill">${esc(t('More than {p}% of UnTidlers', { p: x.percentile }))}</div>` : ''}</div>`);
+    out.push(`<div class="wr-center"><p class="wr-pre">${esc(t('This year you sent'))}</p><div class="wr-big" data-count="${x.messages}">0</div><h2>${esc(t('messages'))}</h2><p>${esc(t("That's about {n} pages of a book.", { n: num(pages) }))}</p>${x.percentile ? `<div class="wr-pill">${esc(t('More than {p}% of ReTidlers', { p: x.percentile }))}</div>` : ''}</div>`);
     const max = Math.max(...x.hours, 1);
     out.push(`<div class="wr-center"><p class="wr-pre">${esc(t('You write most at'))}</p><div class="wr-big">${hh(x.topHour)}</div><div class="wr-bars">${x.hours.map((n, h) => `<i style="--h:${Math.round((n / max) * 100)}%;--d:${h * 25}ms" class="${h === x.topHour ? 'on' : ''}"></i>`).join('')}</div><div class="wr-hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div><p>${esc(t('And {day} are your days.', { day: t(DAYS[x.topDay]) }))}</p>${x.busiestDay ? `<div class="wr-pill">${esc(t('Your biggest day: {date}, {n} messages', { date: new Date(x.busiestDay.day + 'T12:00:00Z').toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' }), n: num(x.busiestDay.n) }))}</div>` : ''}</div>`);
   }
@@ -39,17 +39,17 @@ function slides(x) {
   if (x.clips || x.reads) out.push(`<div class="wr-center"><p class="wr-pre">${esc(t('You made things'))}</p><div class="wr-grid">${x.clips ? `<div><b data-count="${x.clips.count}">0</b><span>${esc(t('clips'))}</span></div><div><b data-count="${x.clips.views}">0</b><span>${esc(t('views'))}</span></div><div><b data-count="${x.clips.likes}">0</b><span>${esc(t('likes'))}</span></div>` : ''}${x.reads ? `<div><b data-count="${x.reads}">0</b><span>${esc(t('reads'))}</span></div>` : ''}</div></div>`);
   out.push(`<div class="wr-center"><p class="wr-pre">${esc(t('Your circle'))}</p><div class="wr-grid"><div><b data-count="${x.friendsCount}">0</b><span>${esc(t('friends'))}</span></div><div><b data-count="${x.followers}">0</b><span>${esc(t('followers'))}</span></div>${x.ftFound ? `<div><b data-count="${x.ftFound}">0</b><span>${esc(t('found on FriendTidl'))}</span></div>` : ''}</div>${x.newThisYear ? `<p>${esc(t('And you only joined this year. Welcome!'))}</p>` : ''}</div>`);
   out.push(`<div class="wr-center wr-reveal"><p class="wr-pre">${esc(t('Your {year} title', { year: x.year }))}</p><h1 class="wr-title">${esc(t(title[0]))}</h1><p>${esc(t(title[1]))}</p></div>`);
-  out.push(`<div class="wr-center"><div class="wr-card" data-card><div class="wr-ck">UNTIDL WRAPPED</div><div class="wr-cy">${x.year}</div><div class="wr-cn" data-nt>${esc(x.name)}${x.emoji[0] ? ` ${esc(x.emoji[0].e)}` : ''}</div><div class="wr-ct">${esc(t(title[0]))}</div><div class="wr-cbig">${num(x.messages)}</div><div class="wr-cl">${esc(t('messages'))}</div><div class="wr-cg">${x.streak?.best ? `<div><b>${x.streak.best}</b><span>${esc(t('day streak'))}</span></div>` : ''}<div><b>${x.servers.length}</b><span>${esc(t('servers'))}</span></div>${x.topHour != null ? `<div><b>${hh(x.topHour)}</b><span>${esc(t('favourite hour'))}</span></div>` : ''}</div></div>
+  out.push(`<div class="wr-center"><div class="wr-card" data-card><div class="wr-ck">RETIDL WRAPPED</div><div class="wr-cy">${x.year}</div><div class="wr-cn" data-nt>${esc(x.name)}${x.emoji[0] ? ` ${esc(x.emoji[0].e)}` : ''}</div><div class="wr-ct">${esc(t(title[0]))}</div><div class="wr-cbig">${num(x.messages)}</div><div class="wr-cl">${esc(t('messages'))}</div><div class="wr-cg">${x.streak?.best ? `<div><b>${x.streak.best}</b><span>${esc(t('day streak'))}</span></div>` : ''}<div><b>${x.servers.length}</b><span>${esc(t('servers'))}</span></div>${x.topHour != null ? `<div><b>${hh(x.topHour)}</b><span>${esc(t('favourite hour'))}</span></div>` : ''}</div></div>
     <div class="wr-share"><button type="button" class="wr-btn" data-share>${icon('share', 18)} ${esc(t('Share'))}</button><button type="button" class="wr-btn ghost" data-image>${icon('download', 18)} ${esc(t('Save picture'))}</button></div></div>`);
   return out;
 }
 
-/** on the website, the PC app and Phone web: Wrapped is only in the UnTidl phone app's new look */
+/** on the website, the PC app and Phone web: Wrapped is only in the ReTidl phone app's new look */
 export function onlyInApp() {
   const inApp = !!window.accordMobile;
   modal({
-    title: t('UnTidl Wrapped is in the phone app'), cls: 'modal-center wr-only', submit: inApp ? t('Switch to the new look') : t('Get the app'), cancel: t('Close'),
-    body: `<div class="wr-only-art">2026</div><p>${esc(t('UnTidl Wrapped 2026 is only in the UnTidl phone app, in its new look. Open the app on your phone and find it at the top of Chats or in the Menu.'))}</p>${inApp ? `<p>${esc(t('You are using the old Phone web look: switch to the new look to see your Wrapped.'))}</p>` : ''}`,
+    title: t('ReTidl Wrapped is in the phone app'), cls: 'modal-center wr-only', submit: inApp ? t('Switch to the new look') : t('Get the app'), cancel: t('Close'),
+    body: `<div class="wr-only-art">2026</div><p>${esc(t('ReTidl Wrapped 2026 is only in the ReTidl phone app, in its new look. Open the app on your phone and find it at the top of Chats or in the Menu.'))}</p>${inApp ? `<p>${esc(t('You are using the old Phone web look: switch to the new look to see your Wrapped.'))}</p>` : ''}`,
     onSubmit: () => { if (inApp) window.ReactNativeWebView?.postMessage(JSON.stringify({ type: 'uiMode', mode: 'native' })); else window.open('/download', '_blank'); },
   });
 }
@@ -95,7 +95,7 @@ export async function openWrapped() {
   document.addEventListener('keydown', key);
   const link = `${location.origin}/wrapped/${x.code}`;
   async function share() {
-    const text = t('My UnTidl Wrapped {year}', { year: x.year });
+    const text = t('My ReTidl Wrapped {year}', { year: x.year });
     if (navigator.share) { try { await navigator.share({ title: text, text, url: link }); return; } catch { /* cancelled */ } }
     copy(link);
     toast(t('Link copied'));
@@ -121,7 +121,7 @@ function picture(x) {
   g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.arc(950, 120, 330, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#fff';
   const f = (w, s) => `${w} ${s}px Inter, system-ui, sans-serif`;
-  g.font = f(900, 38); g.fillText('UNTIDL WRAPPED', 90, 150);
+  g.font = f(900, 38); g.fillText('RETIDL WRAPPED', 90, 150);
   g.font = f(900, 200); g.fillText(String(x.year), 80, 360);
   g.font = f(800, 60); g.fillText(`${x.name}${x.emoji[0] ? ' ' + x.emoji[0].e : ''}`, 90, 470);
   g.fillStyle = 'rgba(0,0,0,0.28)'; const tt = t(title[0]); g.font = f(900, 52); const tw = g.measureText(tt).width; g.beginPath(); g.roundRect(80, 520, tw + 70, 96, 48); g.fill();
@@ -138,7 +138,7 @@ function picture(x) {
   c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `untidl-wrapped-${x.year}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, 'image/png');
 }
 
-/** "Your UnTidl Wrapped is ready": once per account, a little after the app opens */
+/** "Your ReTidl Wrapped is ready": once per account, a little after the app opens */
 export async function wrappedIntro() {
   const key = `accord.wrapSeen.${S.me?.id}`;
   if (!S.me || lsGet(key, false) || window.accordMobile?.shell === 'page' || window.accordMobile?.shell === 'native') return;
@@ -147,7 +147,7 @@ export async function wrappedIntro() {
   lsSet(key, true);
   const m = modal({
     cls: 'wr-intro', footer: false,
-    body: `<div class="wr-intro-art"><span>2026</span><i>💬</i><i>🔥</i><i>🎮</i><i>✨</i></div><h2>${esc(t('Your UnTidl Wrapped 2026 is here'))}</h2><p>${esc(t('Your year on UnTidl: your messages, your people, your streaks, your emoji and the title of your year.'))}</p><p><b>${esc(t('Only in the UnTidl phone app, in its new look.'))}</b></p>
+    body: `<div class="wr-intro-art"><span>2026</span><i>💬</i><i>🔥</i><i>🎮</i><i>✨</i></div><h2>${esc(t('Your ReTidl Wrapped 2026 is here'))}</h2><p>${esc(t('Your year on ReTidl: your messages, your people, your streaks, your emoji and the title of your year.'))}</p><p><b>${esc(t('Only in the ReTidl phone app, in its new look.'))}</b></p>
       <div class="ft-intro-btns"><button type="button" class="btn btn-grey" data-later>${esc(t('Later'))}</button><button type="button" class="btn ft-intro-go" data-go>${esc(t('See my Wrapped'))}</button></div>`,
     onOpen: (f) => f.addEventListener('click', (e) => { if (e.target.closest('[data-later]')) m.close?.(); if (e.target.closest('[data-go]')) { m.close?.(); openWrapped(); } }),
   });

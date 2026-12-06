@@ -5,7 +5,7 @@ import { S } from './state.js';
 import { icon } from './icons.js';
 import { t as tr, LANG } from './i18n.js';
 
-// "#destekçi", "#invite", …: links to UnTidl's own pages, in any chat (a server's own channel with the same name wins).
+// "#destekçi", "#invite", …: links to ReTidl's own pages, in any chat (a server's own channel with the same name wins).
 //   [Home tab, label, icon, words that point to it (Turkish and English)]
 export const APP_LINKS = [
   ['sub', 'Tide', 'heart', ['destekçi', 'destekci', 'supporter']],
@@ -19,7 +19,7 @@ export const APP_LINKS = [
   ['unreads', 'UnReads', 'at', ['unreads', 'unread', 'reads']],
   ['friendtidl', 'FriendTidl', 'personAdd', ['arkadaşbul', 'arkadasbul', 'friendtidl']],
   ['wrapped', 'Wrapped 2026', 'sparkle', ['wrapped', 'yılım']],
-  ['studio', 'UnTidl Studio', 'dashboard', ['stüdyo', 'studyo', 'studio']],
+  ['studio', 'ReTidl Studio', 'dashboard', ['stüdyo', 'studyo', 'studio']],
   ...(window.accordMobile?.platform === 'ios' ? [] : [['omtidl', 'OmTidl', 'shuffle', ['omtidl']]]), // (not in the iPhone app)
   ['tutorials', 'Tutorials', 'book', ['eğitimler', 'egitimler', 'tutorials']],
   ['download', 'Download', 'computer', ['indir', 'download']],

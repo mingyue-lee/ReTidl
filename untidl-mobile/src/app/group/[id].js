@@ -44,14 +44,14 @@ export default function GroupPage() {
   const mute = async (kind, minutes) => {
     haptic.light();
     const r = await req('chat:mute', { channelId: c.id, kind, minutes });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     // (the server sends 'me' with it, which redraws this page)
   };
   const save = async (data) => {
     setBusy(true);
     const r = await req('group:update', { channelId: c.id, ...data });
     setBusy(false);
-    if (r?.error) { Alert.alert('UnTidl', t(r.error)); return false; }
+    if (r?.error) { Alert.alert('ReTidl', t(r.error)); return false; }
     haptic.success();
     return true;
   };
@@ -60,16 +60,16 @@ export default function GroupPage() {
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.45, base64: true, preferredAssetRepresentationMode: 'compatible' });
     const a = r.canceled ? null : r.assets?.[0];
     if (!a?.base64) return;
-    if (a.base64.length > 3.9e6) return Alert.alert('UnTidl', t('That picture is too big. Try another one.'));
+    if (a.base64.length > 3.9e6) return Alert.alert('ReTidl', t('That picture is too big. Try another one.'));
     if (await save({ icon: `data:${a.mimeType && /png|webp/.test(a.mimeType) ? a.mimeType : 'image/jpeg'};base64,${a.base64}` })) setEdit(false);
   };
   const leave = () => Alert.alert(t('Leave group'), t('Are you sure you want to leave this group? You won’t be able to rejoin unless you are re-invited.'), [
     { text: t('Cancel'), style: 'cancel' },
-    { text: t('Leave group'), style: 'destructive', onPress: async () => { const r = await req('group:leave', { channelId: c.id }); if (r?.error) return Alert.alert('UnTidl', t(r.error)); router.dismissAll?.(); router.replace('/'); } },
+    { text: t('Leave group'), style: 'destructive', onPress: async () => { const r = await req('group:leave', { channelId: c.id }); if (r?.error) return Alert.alert('ReTidl', t(r.error)); router.dismissAll?.(); router.replace('/'); } },
   ]);
   const removePerson = (u) => Alert.alert(t('Remove {name}', { name: uname(u) }), t('They leave the group. You can add them back later.'), [
     { text: t('Cancel'), style: 'cancel' },
-    { text: t('Remove'), style: 'destructive', onPress: async () => { const r = await req('group:remove', { channelId: c.id, userId: u.id }); if (r?.error) Alert.alert('UnTidl', t(r.error)); } },
+    { text: t('Remove'), style: 'destructive', onPress: async () => { const r = await req('group:remove', { channelId: c.id, userId: u.id }); if (r?.error) Alert.alert('ReTidl', t(r.error)); } },
   ]);
   const action = (icon, label, onPress) => (
     <Pressable onPress={() => { haptic.light(); onPress(); }} style={({ pressed }) => [st.action, pressed && { opacity: 0.6 }]}>

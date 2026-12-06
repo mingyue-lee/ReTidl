@@ -2,7 +2,7 @@
 //
 // A clip goes:  upload → "processing" (converted to WebM, one at a time) → "review" (only its uploader sees it)
 //   → "approved" by a moderator (feed + public profile) or "rejected" with a reason (stays visible to the uploader).
-// UnTidl staff who review clips (and tutorials) skip the review, and so does anyone "trusted": 5 or more approved
+// ReTidl staff who review clips (and tutorials) skip the review, and so does anyone "trusted": 5 or more approved
 // clips and none rejected (a rejection takes it away until staff approve it on appeal).
 // A clip that several different people report goes back to "review" until a moderator looks.
 //
@@ -70,7 +70,7 @@ module.exports = function clips(ctx) {
   D.clipSaves ||= {}; // saved clips: D.clipSaves[uid] = { clipId: when it was saved } (only that person sees them)
   // what each person likes (For You): learned from what they watch, like, comment on, share, dislike, skip
   const taste = require('./cliptaste')({ D, store, tagsOf: HT.tagsOf });
-  D.clipDays ||= {}; // UnTidl Studio: uploaderId -> { 'YYYY-MM-DD' (Türkiye): views that day } (the last 90 days)
+  D.clipDays ||= {}; // ReTidl Studio: uploaderId -> { 'YYYY-MM-DD' (Türkiye): views that day } (the last 90 days)
 
   // ---- the clip editor (the app's Post a Clip): a part of the video (start / end, in seconds), a filter, a song
   //   c.edit = { start, end, filter }   used while converting (the clip really is cut, and the colours are in it)
@@ -294,7 +294,7 @@ module.exports = function clips(ctx) {
   const tmpOf = (c) => path.join(TMP, c.id);
   const rm = (f) => fs.promises.unlink(f).catch(() => {});
   const commentSpam = require('./commentspam')();
-  const isStaff = (uid) => safety.can(uid, 'clips'); // UnTidl staff who were given "clips": they review, and their own clips skip the review
+  const isStaff = (uid) => safety.can(uid, 'clips'); // ReTidl staff who were given "clips": they review, and their own clips skip the review
   const mine = (uid) => Object.values(D.clips).filter((c) => c.userId === uid);
   // a repost as saved: { at, text } (or just the time, from before reposts could carry text)
   const rpAt = (v) => (typeof v === 'number' ? v : v?.at || 0);
@@ -675,7 +675,7 @@ module.exports = function clips(ctx) {
   function checkMayUpload(uid) {
     const u = D.users[uid];
     safety.checkNotMuted(uid);
-    if (u.needsEmail) fail('Add an email address to keep using UnTidl.');
+    if (u.needsEmail) fail('Add an email address to keep using ReTidl.');
     if (!isStaff(uid) && Date.now() - (u.createdAt || 0) < LIMITS.minAccountMs) fail(`New accounts can post clips after their first ${Math.round(LIMITS.minAccountMs / 3600e3)} hours.`);
     const list = mine(uid);
     if (list.filter((c) => c.status === 'processing' || c.status === 'review').length >= LIMITS.waiting) fail('You already have clips waiting. Wait until they are reviewed.');
@@ -973,7 +973,7 @@ module.exports = function clips(ctx) {
   }
   /** a day in Türkiye's time, "2026-10-26" */
   const dayKey = (ts) => new Date(ts + 3 * 3600e3).toISOString().slice(0, 10);
-  // The blue tick: what an UnTiddler needs before they can ask for it (UnTidl staff still decide). Each with how
+  // The blue tick: what an UnTiddler needs before they can ask for it (ReTidl staff still decide). Each with how
   // far along they are.
   const VERIFY_NEEDS = { followers: 500, clips: 3, days: 30 };
   function verifyState(u, followers, clips) {
@@ -1214,7 +1214,7 @@ module.exports = function clips(ctx) {
       if (!dalga()?.allowed(uid)) fail('Dalga is not open yet.');
       return c;
     };
-    // UnTidl Studio → Öne Çıkarma: boosts running now, the ones that ended, and the clips that could be boosted
+    // ReTidl Studio → Öne Çıkarma: boosts running now, the ones that ended, and the clips that could be boosted
     const myBoostable = () => mine(uid).filter((c) => c.status === 'approved' && !c.tutorial && !liveBoost(c)).sort((x, y) => y.stats.views - x.stats.views);
     on('clips:boosts:mine', () => {
       const mineB = D.clipBoosts.filter((b) => b.uid === uid).sort((x, y) => y.at - x.at);
@@ -1328,7 +1328,7 @@ module.exports = function clips(ctx) {
         if (part < 0.15) c.stats.skips++;
         if (part >= 0.5 && !viaBoost) act('view', uid, c);
         taste.learn(uid, c, 'view', part);
-        // (UnTidl Studio's views per day: one number per UnTiddler per day, not per clip)
+        // (ReTidl Studio's views per day: one number per UnTiddler per day, not per clip)
         const days = (D.clipDays[c.userId] ||= {}), day = dayKey(Date.now());
         days[day] = (days[day] || 0) + 1;
         if (Object.keys(days).length > 90) for (const k of Object.keys(days).sort().slice(0, -90)) delete days[k];
@@ -1545,7 +1545,7 @@ module.exports = function clips(ctx) {
       taste.forget(uid); // (and what the feed learned about them)
       store.save();
     });
-    // --- UnTidl Studio: an UnTiddler's numbers, their clips, and the way to the blue tick
+    // --- ReTidl Studio: an UnTiddler's numbers, their clips, and the way to the blue tick
     on('studio:overview', () => {
       const u = D.users[uid];
       const mine = Object.values(D.clips).filter((c) => c.userId === uid && !c.tutorial);
@@ -1577,12 +1577,12 @@ module.exports = function clips(ctx) {
       const info = follows ? follows.info(uid, uid) : { followers: 0 };
       const st = verifyState(u, info.followers || 0, Object.values(D.clips).filter((c) => c.userId === uid && !c.tutorial && c.status === 'approved').length);
       if (st.verified) fail('You already have the blue tick.');
-      if (st.pending) fail('Your request is already waiting for UnTidl staff.');
+      if (st.pending) fail('Your request is already waiting for ReTidl staff.');
       if (!st.ready) fail('You don’t meet every requirement yet.');
       const liveCount = st.reqs.find((r) => r.key === 'clips').have;
       const why = str(d.text, 600);
       const t = safety.createTicket({ category: 'verification', reporterId: uid, subject: `Mavi tik başvurusu: @${u.username}` },
-        `UnTidl Studio'dan mavi tik başvurusu.\n${info.followers} takipçi · ${st.reqs.find((r) => r.key === 'clips').have} klip${why ? `\n\n${why}` : ''}`);
+        `ReTidl Studio'dan mavi tik başvurusu.\n${info.followers} takipçi · ${st.reqs.find((r) => r.key === 'clips').have} klip${why ? `\n\n${why}` : ''}`);
       return { ticketId: t.id, number: t.number, verify: verifyState(u, info.followers || 0, liveCount) };
     });
     // --- tutorials: everyone sees the live ones; whoever may post them also sees the ones still converting
@@ -1619,7 +1619,7 @@ module.exports = function clips(ctx) {
       try { file = await dl.get({ id: c.id, src, username: creator?.username || 'untidl', stamp: c.key }); } catch (e) { console.error('[clips] download failed', c.id, e.message); fail("We couldn't make the download. Try again."); }
       for (const [k, v] of dlLinks) if (v.exp < Date.now()) dlLinks.delete(k);
       const token = crypto.randomBytes(18).toString('base64url');
-      dlLinks.set(token, { file, name: `UnTidl-${creator?.username || 'clip'}-${c.id}.mp4`, exp: Date.now() + 10 * 60e3 });
+      dlLinks.set(token, { file, name: `ReTidl-${creator?.username || 'clip'}-${c.id}.mp4`, exp: Date.now() + 10 * 60e3 });
       return { url: `/clipdl/${token}` };
     });
     // the creator turns downloads of one clip on or off (Privacy settings can turn them off for all their clips)

@@ -299,7 +299,7 @@ function ClipItem({ clip, active: chosen, near = true, shrunk, height, muted, se
     setNoting(false);
     onChange((c) => ({ ...c, myRepostText: text }));
     const r = await req('clips:repost', { id: clip.id, on: true, text });
-    if (r.error) Alert.alert('UnTidl', t(r.error));
+    if (r.error) Alert.alert('ReTidl', t(r.error));
     else { haptic.success(); onChange((c) => ({ ...c, reposts: r.reposts, reposted: r.reposted, myRepostText: r.repostText ?? text })); }
   };
   const repost = async () => {
@@ -315,7 +315,7 @@ function ClipItem({ clip, active: chosen, near = true, shrunk, height, muted, se
     haptic[on ? 'success' : 'light']();
     onChange((c) => ({ ...c, saved: on }));
     const r = await req('clips:save', { id: clip.id, on });
-    if (r.error) { onChange((c) => ({ ...c, saved: !on })); Alert.alert('UnTidl', t(r.error)); }
+    if (r.error) { onChange((c) => ({ ...c, saved: !on })); Alert.alert('ReTidl', t(r.error)); }
   };
   const follow = async () => {
     haptic.success();
@@ -527,7 +527,7 @@ function ClipItem({ clip, active: chosen, near = true, shrunk, height, muted, se
         </View>
       </Sheet>
       <Sheet visible={reporting} onClose={() => setReporting(false)} title={t('Why are you reporting this clip?')} actions={[['nudity', 'Nudity', 'visibility-off'], ['violence', 'Violence', 'error-outline'], ['harassment', 'Harassment', 'block'], ['spam', 'Spam', 'not-interested'], ['lowquality', 'Low quality', 'thumb-down'], ['other', 'Another reason', 'more-horiz']].map(([k, label, icon]) => ({
-        label: t(label), icon, onPress: async () => { const r = await req('clips:report', { id: clip.id, reason: k }); Alert.alert('UnTidl', r.error ? t(r.error) : t('Thanks, we will look at it.')); },
+        label: t(label), icon, onPress: async () => { const r = await req('clips:report', { id: clip.id, reason: k }); Alert.alert('ReTidl', r.error ? t(r.error) : t('Thanks, we will look at it.')); },
       }))} />
       <ShareSheet clip={clip} visible={sharing} onClose={() => setSharing(false)} onRepost={repost} onMenu={() => setTimeout(() => setMenu(true), 280)} />
       <Sheet visible={menu} onClose={() => setMenu(false)} actions={[
@@ -539,7 +539,7 @@ function ClipItem({ clip, active: chosen, near = true, shrunk, height, muted, se
         !me && { label: clip.disliked ? t('Remove dislike') : t('Dislike'), icon: 'thumb-down', onPress: dislike },
         !me && { label: t('Not interested'), icon: 'not-interested', onPress: () => { req('clips:skip', { id: clip.id }); haptic.light(); } },
         !me && { label: t('Report'), icon: 'flag', danger: true, onPress: report },
-        (me || staffCan('clips')) && { label: me ? t('Delete') : t('Delete (staff)'), icon: 'delete', danger: true, onPress: () => Alert.alert(t('Delete this clip?'), me ? t('This cannot be undone.') : t('This removes it for everyone. It cannot be undone.'), [{ text: t('Cancel'), style: 'cancel' }, { text: t('Delete'), style: 'destructive', onPress: async () => { const r = await req('clips:delete', { id: clip.id }); if (r?.error) Alert.alert('UnTidl', t(r.error)); else if (!me) { haptic.success(); Alert.alert('UnTidl', t('Deleted.')); } } }]) },
+        (me || staffCan('clips')) && { label: me ? t('Delete') : t('Delete (staff)'), icon: 'delete', danger: true, onPress: () => Alert.alert(t('Delete this clip?'), me ? t('This cannot be undone.') : t('This removes it for everyone. It cannot be undone.'), [{ text: t('Cancel'), style: 'cancel' }, { text: t('Delete'), style: 'destructive', onPress: async () => { const r = await req('clips:delete', { id: clip.id }); if (r?.error) Alert.alert('ReTidl', t(r.error)); else if (!me) { haptic.success(); Alert.alert('ReTidl', t('Deleted.')); } } }]) },
       ].filter(Boolean)} />
       {src && length ? <Animated.View pointerEvents="box-none" style={[StyleSheet.absoluteFill, over]}><TimeBar part={progress} length={length} width={width} bottom={bottom} onSeek={seek} /></Animated.View> : null}
     </View>

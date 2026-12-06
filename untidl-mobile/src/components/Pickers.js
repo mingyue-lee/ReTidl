@@ -67,7 +67,7 @@ export function GifSheet({ visible, onClose, onPick, inline = false }) {
 }
 
 /**
- * Stickers: your own, UnTidl's pack and your servers' packs, as rounded tiles; a bar of the packs at the bottom
+ * Stickers: your own, ReTidl's pack and your servers' packs, as rounded tiles; a bar of the packs at the bottom
  * jumps to one (its first sticker is its picture); the search finds them by name. Tapping one sends it.
  */
 /** a picture or GIF from the phone as one of your stickers */
@@ -78,7 +78,7 @@ async function addSticker() {
   if (r.canceled || !a?.base64) return;
   const mime = /gif|png|webp/.test(a.mimeType || '') ? a.mimeType : 'image/jpeg';
   const x = await req('sticker:add', { name: 'sticker', image: `data:${mime};base64,${a.base64}` });
-  if (x.error) return Alert.alert('UnTidl', t(x.error));
+  if (x.error) return Alert.alert('ReTidl', t(x.error));
   haptic.success();
   S.me.stickers = x.stickers; // eslint-disable-line react-hooks/immutability -- (when picked)
   changed();
@@ -95,7 +95,7 @@ export function StickerSheet({ visible, onClose, onPick, officialStickers, inlin
     const servers = Object.values(S.servers).filter((x) => x.stickers?.length);
     return [
       { id: 'mine', name: t('My stickers'), list: S.me?.stickers || [] },
-      { id: 'untidl', name: 'UnTidl', list: officialStickers || [] },
+      { id: 'untidl', name: 'ReTidl', list: officialStickers || [] },
       ...servers.map((x) => ({ id: x.id, name: x.name, list: x.stickers })),
     ].filter((p) => p.list.length);
   }, [visible]);

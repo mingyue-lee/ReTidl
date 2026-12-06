@@ -5,32 +5,32 @@ import { LANG } from './i18n.js';
 
 export const THEME_GROUPS = [
   ['Backgrounds', [
-    ['bg-3', 'Server list & title bar', '#161718'],
-    ['bg-2', 'Sidebar & panels', '#1e1f21'],
-    ['bg-1', 'Chat area', '#25272a'],
-    ['bg-4', 'User panel', '#1a1b1d'],
-    ['bg-float', 'Menus & popups', '#101112'],
-    ['bg-input', 'Message box', '#2d3033'],
-    ['bg-input-dark', 'Text fields', '#161718'],
+    ['bg-3', 'Server list & title bar', '#0c0a14'],
+    ['bg-2', 'Sidebar & panels', '#12101c'],
+    ['bg-1', 'Chat area', '#181525'],
+    ['bg-4', 'User panel', '#0f0d18'],
+    ['bg-float', 'Menus & popups', '#08070e'],
+    ['bg-input', 'Message box', '#221e33'],
+    ['bg-input-dark', 'Text fields', '#0c0a14'],
   ]],
   ['Accent', [
-    ['brand', 'Accent', '#87a330'],
-    ['brand-hover', 'Accent (hover)', '#74902a'],
-    ['on-brand', 'Text on accent', '#17210a'],
-    ['brand-text', 'Accent text', '#cad593'],
-    ['link', 'Links', '#a1c349'],
+    ['brand', 'Accent', '#8b5cf6'],
+    ['brand-hover', 'Accent (hover)', '#7c3aed'],
+    ['on-brand', 'Text on accent', '#ffffff'],
+    ['brand-text', 'Accent text', '#c4b5fd'],
+    ['link', 'Links', '#67e8f9'],
   ]],
   ['Text', [
-    ['text-strong', 'Headings', '#f3f5ee'],
-    ['text', 'Text', '#dfe3d6'],
-    ['muted', 'Muted text', '#9ca191'],
-    ['faint', 'Faint text', '#80857a'],
-    ['icon', 'Icons', '#b4b9a9'],
-    ['tint', 'Hover & divider tint', '#c9cfbc'],
+    ['text-strong', 'Headings', '#f7f5ff'],
+    ['text', 'Text', '#e2def2'],
+    ['muted', 'Muted text', '#a39cc0'],
+    ['faint', 'Faint text', '#7d7699'],
+    ['icon', 'Icons', '#b5aed4'],
+    ['tint', 'Hover & divider tint', '#c4b5fd'],
   ]],
   ['Status', [
-    ['green', 'Online & speaking', '#a1c349'],
-    ['green-btn', 'Success buttons', '#5f7f1f'],
+    ['green', 'Online & speaking', '#34d399'],
+    ['green-btn', 'Success buttons', '#6d28d9'],
     ['red', 'Danger', '#f23f43'],
     ['yellow', 'Idle & mentions', '#f0b232'],
   ]],
@@ -39,22 +39,27 @@ export const KEYS = THEME_GROUPS.flatMap(([, rows]) => rows.map(([k]) => k));
 export const DEFAULTS = Object.fromEntries(THEME_GROUPS.flatMap(([, rows]) => rows.map(([k, , d]) => [k, d])));
 
 export const PRESETS = [
-  { id: 'graphite', name: 'Graphite Olive', theme: {} },
-  // (Settings → Themes' big "Light" card; "Dark" is Graphite Olive, the default)
+  { id: 'graphite', name: 'Nebula', theme: {} },
+  { id: 'synthwave', name: 'Synthwave', theme: {
+    'bg-3': '#0d0221', 'bg-2': '#140433', 'bg-1': '#1b0a3f', 'bg-4': '#11032a', 'bg-float': '#08011a', 'bg-input': '#241152', 'bg-input-dark': '#0d0221',
+    brand: '#ff2bd6', 'brand-hover': '#e011bb', 'on-brand': '#ffffff', 'brand-text': '#ff9ef0', link: '#22e4ff',
+    'text-strong': '#fff5fe', text: '#f0dcff', muted: '#b49bd6', faint: '#8a74ad', icon: '#c8b2ea', tint: '#e2b8ff', green: '#22e4ff', 'green-btn': '#c0149f',
+  } },
+  // (Settings → Themes' big "Light" card; "Dark" is Nebula, the default)
   { id: 'light', name: 'Light', theme: {
     'bg-3': '#e3e5e8', 'bg-2': '#f2f3f5', 'bg-1': '#ffffff', 'bg-4': '#ebedef', 'bg-float': '#ffffff', 'bg-input': '#ebedef', 'bg-input-dark': '#e3e5e8',
-    brand: '#5f7f1f', 'brand-hover': '#4f6b19', 'on-brand': '#ffffff', 'brand-text': '#4a6416', link: '#3f6b0f',
+    brand: '#4d11ac', 'brand-hover': '#3d0c89', 'on-brand': '#ffffff', 'brand-text': '#36097c', link: '#3c0580',
     'text-strong': '#060607', text: '#2e3338', muted: '#5c5e66', faint: '#80848e', icon: '#4e5058', tint: '#4e5058',
-    green: '#4f8a1f', 'green-btn': '#4f6b19', red: '#da373c', yellow: '#b07a0c',
+    green: '#620fbe', 'green-btn': '#3d0c89', red: '#da373c', yellow: '#b07a0c',
   } },
-  { id: 'treesap', name: 'Tree Sap', theme: {
-    'bg-3': '#243010', 'bg-2': '#2a3c24', 'bg-1': '#32462b', 'bg-4': '#26361c', 'bg-float': '#1a2409', 'bg-input': '#3a4f32', 'bg-input-dark': '#243010',
-    'text-strong': '#f4f7e6', text: '#e6ecd0', muted: '#a9b584', faint: '#8f9a78', icon: '#bcc79a', tint: '#cad593',
+  { id: 'treesap', name: 'Amethyst', theme: {
+    'bg-3': '#1c0a36', 'bg-2': '#322040', 'bg-1': '#3e284f', 'bg-4': '#29173b', 'bg-float': '#130429', 'bg-input': '#4a325e', 'bg-input-dark': '#1c0a36',
+    'text-strong': '#ece6f7', text: '#d9d0ec', muted: '#b1a1d0', faint: '#a497b9', icon: '#bfafdc', tint: '#c4b5fd',
   } },
-  { id: 'forest', name: 'Deep Forest', theme: {
-    'bg-3': '#141c0c', 'bg-2': '#1b2616', 'bg-1': '#22301c', 'bg-4': '#182212', 'bg-float': '#0f1509', 'bg-input': '#2b3b24', 'bg-input-dark': '#141c0c',
-    'text-strong': '#f4f7e6', text: '#e6ecd0', muted: '#a9b584', faint: '#8f9a78', icon: '#bcc79a', tint: '#cad593',
-    brand: '#a1c349', 'brand-hover': '#8aab3a', link: '#cad593',
+  { id: 'forest', name: 'Deep Space', theme: {
+    'bg-3': '#13091f', 'bg-2': '#1f1329', 'bg-1': '#271834', 'bg-4': '#1a0f25', 'bg-float': '#0e0717', 'bg-input': '#30203f', 'bg-input-dark': '#13091f',
+    'text-strong': '#ece6f7', text: '#d9d0ec', muted: '#b1a1d0', faint: '#a497b9', icon: '#bfafdc', tint: '#c4b5fd',
+    brand: '#a78bfa', 'brand-hover': '#7c44da', link: '#c4b5fd',
   } },
   { id: 'classic', name: 'Classic Dark', theme: {
     'bg-3': '#1e1f22', 'bg-2': '#2b2d31', 'bg-1': '#313338', 'bg-4': '#232428', 'bg-float': '#111214', 'bg-input': '#383a40', 'bg-input-dark': '#1e1f22',

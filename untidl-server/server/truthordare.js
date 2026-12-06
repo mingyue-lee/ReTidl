@@ -1,4 +1,4 @@
-// The questions of the Doğruluk Cesaret bot (botkit.js: /dogruluk, /cesaret, /dc). Many people on UnTidl are young:
+// The questions of the Doğruluk Cesaret bot (botkit.js: /dogruluk, /cesaret, /dc). Many people on ReTidl are young:
 // nothing about sex, drugs, alcohol, self-harm, money, or anything dangerous or humiliating; nothing that makes
 // someone share where they live, their school or their accounts. Server owners can add their own in the bot's settings.
 module.exports = {

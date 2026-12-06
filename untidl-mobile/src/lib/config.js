@@ -1,4 +1,4 @@
-// Where UnTidl is, the colours of the app (the same as the web app's dark theme), and small helpers.
+// Where ReTidl is, the colours of the app (the same as the web app's dark theme), and small helpers.
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 import * as SecureStore from 'expo-secure-store';
@@ -9,29 +9,32 @@ export const IOS = Platform.OS === 'ios';
 let saved = {};
 try { saved = JSON.parse(SecureStore.getItem('untidl.prefs') || '{}') || {}; } catch { saved = {}; }
 export const PREFS = saved;
-// English only (server/lockdown.js englishOnly): the founder's switch. false = Turkish comes back
-const ENGLISH_ONLY = true;
-export const LANG = ENGLISH_ONLY ? 'en' : saved.lang === 'tr' || saved.lang === 'en' ? saved.lang : /^tr/i.test(Intl.DateTimeFormat().resolvedOptions().locale) ? 'tr' : 'en';
+// the languages ReTidl speaks (the same codes as public/js/i18n.js LANGS)
+export const LANGS = ['en', 'zh', 'tr', 'ja', 'ko', 'es', 'ru'];
+// English only (server/lockdown.js englishOnly): UnTidl's switch. ReTidl turns it off: every language is on.
+const ENGLISH_ONLY = false;
+const DEVICE_LANG = (Intl.DateTimeFormat().resolvedOptions().locale || '').slice(0, 2).toLowerCase();
+export const LANG = ENGLISH_ONLY ? 'en' : LANGS.includes(saved.lang) ? saved.lang : LANGS.includes(DEVICE_LANG) ? DEVICE_LANG : 'en';
 export const VERSION = Constants.expoConfig?.version || '';
 
-// the web app's default theme, "Graphite Olive" (public/css/app.css :root), or the one picked in its Settings
+// the web app's default theme, "Nebula" (public/css/app.css :root), or the one picked in its Settings
 const th = saved.theme || {};
 const hex = (k, d) => (/^#[0-9a-f]{6}$/i.test(th[k] || '') ? th[k] : d);
 const rgba = (h, a) => `rgba(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ')}, ${a})`;
 export const C = {
-  bg: hex('bg-3', '#161718'),      // screens
-  bg2: hex('bg-2', '#1e1f21'),     // cards, sheets
-  bg1: hex('bg-1', '#25272a'),     // inputs, rows
-  line: rgba(hex('tint', '#c9cfbc'), 0.1),
-  text: hex('text', '#dfe3d6'),
-  strong: hex('text-strong', '#f3f5ee'),
-  muted: hex('muted', '#9ca191'),
-  faint: hex('faint', '#80857a'),
-  brand: hex('brand', '#87a330'),
-  onBrand: hex('on-brand', '#17210a'),
-  mine: hex('green-btn', '#5f7f1f'), // my chat bubbles
+  bg: hex('bg-3', '#0c0a14'),      // screens
+  bg2: hex('bg-2', '#12101c'),     // cards, sheets
+  bg1: hex('bg-1', '#181525'),     // inputs, rows
+  line: rgba(hex('tint', '#c4b5fd'), 0.1),
+  text: hex('text', '#e2def2'),
+  strong: hex('text-strong', '#f7f5ff'),
+  muted: hex('muted', '#a39cc0'),
+  faint: hex('faint', '#7d7699'),
+  brand: hex('brand', '#8b5cf6'),
+  onBrand: hex('on-brand', '#ffffff'),
+  mine: hex('green-btn', '#6d28d9'), // my chat bubbles
   red: hex('red', '#f23f43'),
-  green: hex('green', '#a1c349'),
+  green: hex('green', '#34d399'),
   yellow: hex('yellow', '#f0b232'),
 };
 // (a light theme from Settings, e.g. Automatic on a phone in light mode: the native iOS lists, the keyboard and the

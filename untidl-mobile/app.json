@@ -1,26 +1,26 @@
 {
   "expo": {
-    "name": "UnTidl",
+    "name": "ReTidl",
     "slug": "untidl",
     "scheme": "untidl",
     "version": "1.5.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#1e1f22",
+    "backgroundColor": "#0c0a14",
     "ios": {
       "bundleIdentifier": "com.untidl.app",
       "supportsTablet": true,
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "UnTidl uses the microphone for voice calls.",
-        "NSCameraUsageDescription": "UnTidl uses the camera for video calls and photos.",
-        "NSPhotoLibraryUsageDescription": "UnTidl lets you send photos from your library.",
+        "NSMicrophoneUsageDescription": "ReTidl uses the microphone for voice calls.",
+        "NSCameraUsageDescription": "ReTidl uses the camera for video calls and photos.",
+        "NSPhotoLibraryUsageDescription": "ReTidl lets you send photos from your library.",
         "UIBackgroundModes": [
           "audio",
           "remote-notification",
           "voip"
         ],
-        "NSPhotoLibraryAddUsageDescription": "UnTidl saves photos and clips you download to your library.",
+        "NSPhotoLibraryAddUsageDescription": "ReTidl saves photos and clips you download to your library.",
         "RTCAppGroupIdentifier": "group.com.untidl.app",
         "RTCScreenSharingExtension": "com.untidl.app.broadcast"
       },
@@ -38,7 +38,7 @@
       "googleServicesFile": "./google-services.json",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#1e1f21",
+        "backgroundColor": "#12101c",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -66,7 +66,7 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#87a330",
+          "color": "#8b5cf6",
           "defaultChannel": "messages",
           "enableBackgroundRemoteNotifications": true
         }
@@ -77,7 +77,7 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
           "resizeMode": "contain",
-          "backgroundColor": "#1e1f22"
+          "backgroundColor": "#0c0a14"
         }
       ],
       "expo-router",
@@ -86,15 +86,15 @@
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "UnTidl uses the camera for video calls and going live.",
-          "microphonePermission": "UnTidl uses the microphone for voice calls and going live."
+          "cameraPermission": "ReTidl uses the camera for video calls and going live.",
+          "microphonePermission": "ReTidl uses the microphone for voice calls and going live."
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "UnTidl lets you send photos from your library.",
-          "cameraPermission": "UnTidl uses the camera for video calls and photos."
+          "photosPermission": "ReTidl lets you send photos from your library.",
+          "cameraPermission": "ReTidl uses the camera for video calls and photos."
         }
       ],
       [
@@ -113,7 +113,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "UnTidl uses the camera for video calls, photos and scanning QR codes.",
+          "cameraPermission": "ReTidl uses the camera for video calls, photos and scanning QR codes.",
           "recordAudioAndroid": false
         }
       ],

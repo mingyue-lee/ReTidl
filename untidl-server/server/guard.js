@@ -1,4 +1,4 @@
-// Keeping banned people out: when UnTidl bans an account, everything it was known from is blocked with it.
+// Keeping banned people out: when ReTidl bans an account, everything it was known from is blocked with it.
 //   - its networks: every network it used lately (as fingerprints, see ipKey in index.js; addresses are never kept)
 //   - its devices: a random device id the app keeps (localStorage + IndexedDB) and a cookie the server sets ("utd"),
 //     both stored as keyed hashes. A banned device can't sign up, log in or connect, and an account that shows up
@@ -180,8 +180,8 @@ module.exports = function guard({ D, store, dataDir, config = {}, hash, isStaff,
    * A device that a staff account uses is never shut out (so a moderator on a shared, blocked network still gets in).
    */
   const staffDevs = { at: 0, set: new Set(), nets: new Set() };
-  // the networks (home internet…) UnTidl staff use are never blocked: someone banned who once used a moderator's wifi
-  // would lock the moderator out of UnTidl (their banned devices stay blocked)
+  // the networks (home internet…) ReTidl staff use are never blocked: someone banned who once used a moderator's wifi
+  // would lock the moderator out of ReTidl (their banned devices stay blocked)
   const staffNets = () => new Set(Object.values(D.users).filter((u) => isStaff(u.id)).flatMap((u) => [...Object.keys(u.seen?.nets || {}), u.ipk]).filter(Boolean));
   function hardBlocked(ip, ipk, headers) {
     ip = String(ip || '').replace(/^::ffff:/, '').trim();
@@ -203,7 +203,7 @@ module.exports = function guard({ D, store, dataDir, config = {}, hash, isStaff,
   // ---------------------------------------------------------------- refused (the founder's own ban)
   // The founder alone can make the server refuse an account outright: every network and device it was known from get
   // nothing but what looks like the browser's own "refused to connect" page (ERR_CONNECTION_REFUSED), with no word of
-  // UnTidl, a ban or support. It spreads: a refused device on a new network refuses that network too, and the other
+  // ReTidl, a ban or support. It spreads: a refused device on a new network refuses that network too, and the other
   // way round. Staff networks and devices never match (the founder can't lock themself out).
   //   D.refused[userId] = { by, at, nets: [key], devs: [key] }
   D.refused ||= {};
@@ -286,7 +286,7 @@ module.exports = function guard({ D, store, dataDir, config = {}, hash, isStaff,
     if (u && isStaff(u.id)) { remember(u, keys, ctx.ipk); if (keys.devs.some((d) => !staffDevs.set.has(d))) staffDevs.at = 0; return null; }
     const stop = (kind, msg, bannedId) => { note(kind, ctx.action, ctx.uid, bannedId, true); if (soft) return { kind, msg }; fail(msg); };
     const s = settings();
-    const vpnMsg = "UnTidl can't be used through a VPN, proxy or Tor. Turn it off and try again.";
+    const vpnMsg = "ReTidl can't be used through a VPN, proxy or Tor. Turn it off and try again.";
     const nk = netKind(ctx.ip);
     // Cloudflare marks Tor as country "T1"; and a device whose clock is set to Turkey but connects from another
     // country is almost always on a VPN (people abroad have their phone's time zone change with them)
@@ -313,12 +313,12 @@ module.exports = function guard({ D, store, dataDir, config = {}, hash, isStaff,
       if (!active(b) || b.userId === ctx.uid) continue;
       if (u) remember(u, keys, ctx.ipk);
       if (u && !(u.bannedUntil > Date.now()) && ban) ban(u.id, b.until, `Ban evasion: same device as @${D.users[b.userId]?.username || '?'}`, b.userId);
-      return stop('device', 'This device is blocked from UnTidl.', b.userId);
+      return stop('device', 'This device is blocked from ReTidl.', b.userId);
     }
     const ib = ctx.ipk && D.ipBans[ctx.ipk];
-    if (active(ib) && ib.userId !== ctx.uid) return stop('network', 'This network is blocked from UnTidl.', ib.userId);
+    if (active(ib) && ib.userId !== ctx.uid) return stop('network', 'This network is blocked from ReTidl.', ib.userId);
     const mk = ctx.email && mailKey(ctx.email), mb = mk && D.mailBans[mk];
-    if (active(mb) && mb.userId !== ctx.uid) return stop('email', 'This email address is blocked from UnTidl.', mb.userId);
+    if (active(mb) && mb.userId !== ctx.uid) return stop('email', 'This email address is blocked from ReTidl.', mb.userId);
     // softer signs: noted for the moderators
     const fb = keys.fp && D.fpBans[keys.fp], sb = keys.sub && D.subBans[keys.sub];
     if (u && !(u.bannedUntil > Date.now())) {
@@ -422,7 +422,7 @@ module.exports = function guard({ D, store, dataDir, config = {}, hash, isStaff,
   {
     const keep = staffNets();
     const lifted = Object.keys(D.ipBans || {}).filter((k) => keep.has(k));
-    for (const k of lifted) { log?.(null, 'unban_net', 'network', k.slice(0, 8), 'A network UnTidl staff use', `was blocked for @${D.users[D.ipBans[k].userId]?.username || '?'}`); delete D.ipBans[k]; }
+    for (const k of lifted) { log?.(null, 'unban_net', 'network', k.slice(0, 8), 'A network ReTidl staff use', `was blocked for @${D.users[D.ipBans[k].userId]?.username || '?'}`); delete D.ipBans[k]; }
     if (lifted.length) { console.log(`[guard] lifted ${lifted.length} network block(s) on networks staff use`); store.save(); }
   }
 

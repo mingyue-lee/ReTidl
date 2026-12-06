@@ -1,4 +1,4 @@
-// Settings → Reports & Tickets: follow your reports and talk to the UnTidl team in tickets, with screenshots and videos.
+// Settings → Reports & Tickets: follow your reports and talk to the ReTidl team in tickets, with screenshots and videos.
 // Those go up first (POST /api/tickets/upload, server/ticketfiles.js), and the ticket or reply carries their ids.
 import { S, uname } from './state.js';
 import { req } from './net.js';
@@ -20,7 +20,7 @@ const STATUS = { open: 'Open', resolved: 'Resolved', closed: 'Closed' };
 const FIELD_LABEL = { profile: 'Profile', name: 'Display Name', avatar: 'Profile Picture', banner: 'Banner', bio: 'About Me' };
 export const when = (ts) => new Date(+ts).toLocaleString(LOCALE, { dateStyle: 'medium', timeStyle: 'short' });
 export const statusPill = (s) => `<span class="tk-status s-${s}">${t(STATUS[s] || s)}</span>`;
-// (a blue tick request is opened from UnTidl Studio, not picked here)
+// (a blue tick request is opened from ReTidl Studio, not picked here)
 export const categoryLabel = (tk) => (tk.kind === 'report' ? reasonLabel(tk.category) : tk.category === 'verification' ? t('Blue tick request') : t(SUPPORT_CATEGORIES.find(([k]) => k === tk.category)?.[1] || 'Something else'));
 
 export function targetText(x) {
@@ -131,7 +131,7 @@ export function threadHTML(tk, { staffView = false } = {}) {
       return `<div class="tk-sys">${icon('history', 14)} ${t(text)} · ${when(m.at)}</div>`;
     }
     const guest = !m.staff && !m.authorId; // sent from the website support page
-    const who = m.staff ? (staffView && m.author ? `${esc(uname(m.author))} · ${t('Staff')}` : t('UnTidl Staff')) : guest ? t(m.via === 'email' ? 'By email' : 'Website visitor') : m.authorId === S.me.id ? t('You') : esc(uname(m.author || {}));
+    const who = m.staff ? (staffView && m.author ? `${esc(uname(m.author))} · ${t('Staff')}` : t('ReTidl Staff')) : guest ? t(m.via === 'email' ? 'By email' : 'Website visitor') : m.authorId === S.me.id ? t('You') : esc(uname(m.author || {}));
     return `<div class="tk-post ${m.staff ? 'staff' : ''}">
       <div class="tk-post-h">${m.staff ? `<span class="tk-staff-ic">${icon('shield', 14)}</span>` : guest ? `<span class="tk-staff-ic">${icon('mail', 14)}</span>` : avatar(m.author || S.me, 20)}<b data-nt>${who}</b><small>${when(m.at)}</small></div>
       ${m.text ? `<div class="tk-post-text" data-nt>${esc(m.text)}</div>` : ''}${filesHTML(m.files)}</div>`;
@@ -142,7 +142,7 @@ export function openNewTicket(onDone, preset = {}) {
   let attach;
   modal({
     title: 'Open a Ticket',
-    desc: t('Tell the UnTidl team what you need help with. We usually reply within a few days.'),
+    desc: t('Tell the ReTidl team what you need help with. We usually reply within a few days.'),
     submit: 'Send',
     body: `<label class="field-label">${t('Category')}</label>
       <select class="input" name="category">${SUPPORT_CATEGORIES.map(([k, l]) => `<option value="${k}">${t(l)}</option>`).join('')}</select>
@@ -181,7 +181,7 @@ export function ticketsPage(page) {
     if (r.error) return toast(r.error, 'error');
     const rows = r.tickets.filter((x) => filter === 'all' || x.kind === filter);
     page.innerHTML = `<div class="tk-head"><h2>${t('Reports & Tickets')}</h2><button class="btn btn-brand btn-sm" data-act="new">${icon('plus', 16)} ${t('New Ticket')}</button></div>
-      <p class="field-hint" style="margin:-8px 0 16px">${t('Follow up on reports you sent and get help from the UnTidl team.')}</p>
+      <p class="field-hint" style="margin:-8px 0 16px">${t('Follow up on reports you sent and get help from the ReTidl team.')}</p>
       <div class="tk-tabs">${[['all', 'All'], ['report', 'Reports'], ['support', 'Support']].map(([k, l]) => `<button class="tk-tab ${filter === k ? 'active' : ''}" data-filter="${k}">${t(l)}</button>`).join('')}</div>
       <div class="tk-list">${rows.map((x) => `<button class="tk-row ${x.unread ? 'unread' : ''}" data-open="${x.id}">
         <span class="tk-ic">${icon(x.kind === 'report' ? 'flag' : 'ticket', 18)}</span>

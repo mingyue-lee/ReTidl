@@ -1,4 +1,4 @@
-// The website's new home page (untidl.com): one big hero panel with streaks of light, a bento of UnTidl's facts, a
+// The website's new home page (untidl.com): one big hero panel with streaks of light, a bento of ReTidl's facts, a
 // statement, a bright "join" block, a Tide strip, and a download pill that stays at the bottom. The previous home
 // page is still there at /klasik (landing.js BODIES.classic), not deleted.
 const COPY = {
@@ -6,7 +6,7 @@ const COPY = {
     badge: "Türkiye'de yapıldı",
     h1: ['Bütün sosyal medyan,', 'tek', 'uygulamada.'],
     lead: "Sunucular ve ses kanalları, kısa video klipler, hikayeler, kısa gönderiler ve mesajlar: ayrı ayrı uygulamalar yerine hepsi tek hesapta, aynı arkadaşlarla. Reklamsız ve ücretsiz.",
-    appsKicker: 'HEPSİ TEK UYGULAMADA', appsTitle: 'Bir sohbet uygulamasından çok daha fazlası', appsLead: 'Normalde beş ayrı uygulamada yaptığın her şey, UnTidl\'da aynı yerde.', instead: 'yerine',
+    appsKicker: 'HEPSİ TEK UYGULAMADA', appsTitle: 'Bir sohbet uygulamasından çok daha fazlası', appsLead: 'Normalde beş ayrı uygulamada yaptığın her şey, ReTidl\'da aynı yerde.', instead: 'yerine',
     apps: [
       ['chat', 'Sohbet ve sunucular', 'Konulara göre kanallar, roller, özel mesajlar ve gruplar.', 'Discord, WhatsApp'],
       ['clips', 'Klipler', 'Sana Özel akışı, etiketler, sesler ve düzenleyiciyle kısa videolar.', 'TikTok, Reels'],
@@ -25,16 +25,16 @@ const COPY = {
       ['white', 'DERS ODALARI', '25:5', 'Bütün odaya ortak bir Pomodoro sayacı: çalışırken herkes sessizde, molada sohbet.', 'study'],
       ['dark', 'GİZLİLİK', 'IP gizli', 'Aramalar aktarıcı bir sunucudan geçer; aradığın kişiler IP adresini göremez. İki adımlı giriş de var.', 'privacy'],
     ],
-    statement: "UnTidl, iki kişilik bir sohbetten bütün bir okula kadar her ölçekte çalışır: ses kanalları, ekran paylaşımı, sunucular, klipler, hikayeler ve UnReads, reklamsız ve ücretsiz, tek bir yerde.",
+    statement: "ReTidl, iki kişilik bir sohbetten bütün bir okula kadar her ölçekte çalışır: ses kanalları, ekran paylaşımı, sunucular, klipler, hikayeler ve UnReads, reklamsız ve ücretsiz, tek bir yerde.",
     compare: 'Karşılaştır:',
     ctaTitle: ['Arkadaşların', 'seni bekliyor.'], ctaText: "Bir dakikadan kısa sürede ücretsiz hesap oluştur. Sesli odada takıl, sunucunu kur, anlarını paylaş.",
-    supTitle: "UnTidl'ı ayakta tut", supText: 'Reklam yok. Sunucuları ve yeni özellikleri, isteğe bağlı Tide paketleriyle siz ayakta tutuyorsunuz.', supBtn: 'Tide al',
+    supTitle: "ReTidl'ı ayakta tut", supText: 'Reklam yok. Sunucuları ve yeni özellikleri, isteğe bağlı Tide paketleriyle siz ayakta tutuyorsunuz.', supBtn: 'Tide al',
   },
   en: {
     badge: 'Made in Türkiye',
     h1: ['All your social media,', 'one', 'app.'],
     lead: 'Servers and voice channels, short video clips, stories, short posts and messages: instead of separate apps, all on one account, with the same friends. No ads, free.',
-    appsKicker: 'ALL IN ONE APP', appsTitle: 'Much more than a chat app', appsLead: 'Everything you would do in five different apps, in one place on UnTidl.', instead: 'instead of',
+    appsKicker: 'ALL IN ONE APP', appsTitle: 'Much more than a chat app', appsLead: 'Everything you would do in five different apps, in one place on ReTidl.', instead: 'instead of',
     apps: [
       ['chat', 'Chat and servers', 'Channels by topic, roles, direct messages and groups.', 'Discord, WhatsApp'],
       ['clips', 'Clips', 'Short videos with a For You feed, hashtags, sounds and an editor.', 'TikTok, Reels'],
@@ -53,10 +53,10 @@ const COPY = {
       ['white', 'STUDY ROOMS', '25:5', 'One shared Pomodoro timer for the whole room: muted while working, talking in the break.', 'study'],
       ['dark', 'PRIVACY', 'IP hidden', "Calls go through a relay server, so the people you call can't see your IP address. Two-step login too.", 'privacy'],
     ],
-    statement: 'UnTidl works at every size, from a chat between two people to a whole school: voice channels, screen sharing, servers, clips, stories and UnReads, without ads and free, in one place.',
+    statement: 'ReTidl works at every size, from a chat between two people to a whole school: voice channels, screen sharing, servers, clips, stories and UnReads, without ads and free, in one place.',
     compare: 'Compare:',
     ctaTitle: ['Your friends', 'are waiting.'], ctaText: 'Create a free account in less than a minute. Hang out in a voice room, set up your server, share your moments.',
-    supTitle: 'Keep UnTidl going', supText: 'No ads. The servers and new features are kept going by people like you, with optional Tide tiers.', supBtn: 'Get Tide',
+    supTitle: 'Keep ReTidl going', supText: 'No ads. The servers and new features are kept going by people like you, with optional Tide tiers.', supBtn: 'Get Tide',
   },
 };
 
@@ -76,7 +76,7 @@ function body(lang, ctx, href, h) {
   const clipInner = `<div class="nw-clip"><span class="nw-play">${icon('play', 34)}</span><div class="nw-cap"><b>@deniz</b><p>${tr ? '#ders molası' : '#study break'} 📚</p></div><div class="nw-acts"><span>${icon('heart', 22)}<small>12K</small></span><span>${icon('chat', 20)}<small>312</small></span></div></div>`;
   const phoneClip = `<div class="nw-phone nw-shot-phone" aria-hidden="true"><i class="nw-notch"></i>${clipInner}</div>`;
   const ring = (l, c, label, on = true) => `<span class="nw-st ${on ? 'ring' : ''}">${av(l, c, 46)}<small>${esc(label)}</small></span>`;
-  const storyRow = `<div class="nw-shot-stories" aria-hidden="true">${ring('S', '#87a330', tr ? 'Sen' : 'You', false)}${ring('A', '#4f9cf0', 'Ali')}${ring('Z', '#eb5ea4', 'Zeynep')}${ring('M', '#f0b232', 'Mert')}</div>`;
+  const storyRow = `<div class="nw-shot-stories" aria-hidden="true">${ring('S', '#8b5cf6', tr ? 'Sen' : 'You', false)}${ring('A', '#4f9cf0', 'Ali')}${ring('Z', '#eb5ea4', 'Zeynep')}${ring('M', '#f0b232', 'Mert')}</div>`;
   const readCard = `<div class="nw-read nw-shot-read" aria-hidden="true">${av('D', '#9b6cf0')}<div><b>deniz <small>2${tr ? 'dk' : 'm'}</small></b><p>${tr ? 'yeni ders odasının ilk günü ve gerçekten işe yarıyor' : 'first day of the new study room and it actually works'} <em>#${tr ? 'günaydın' : 'goodmorning'}</em></p><span>${icon('heart', 14)} 48 &nbsp; ${icon('chat', 14)} 7</span></div></div>`;
   const pics = {
     chat: `<div class="nw-mini-chat"><div class="nw-mc-side"><span class="on">${icon('hash', 14)} ${tr ? 'genel' : 'general'}</span><span>${icon('hash', 14)} ${tr ? 'ödev' : 'homework'}</span><span>${icon('speaker', 14)} ${tr ? 'ders odası' : 'study room'}</span></div><div class="nw-mc-msgs"><p>${av('A', '#4f9cf0', 24)}<span>${tr ? '4. soruyu çözen var mı?' : 'anyone solved question 4?'}</span></p><p>${av('D', '#9b6cf0', 24)}<span>${tr ? 'evet, atıyorum 👍' : 'yes, posting it 👍'}</span></p></div></div>`,
@@ -84,7 +84,7 @@ function body(lang, ctx, href, h) {
     stories: `<div class="nw-story-card"><div class="nw-story-bars"><i class="on"></i><i></i><i></i></div><div class="nw-story-who">${av('Z', '#eb5ea4', 26)}<b>Zeynep</b><small>3${tr ? 'sa' : 'h'}</small></div><span class="nw-story-sticker">${tr ? 'Sınav bitti!' : 'Exams over!'} 🎉</span></div>`,
     reads: `<div class="nw-read">${av('D', '#9b6cf0')}<div><b>deniz <small>2${tr ? 'dk' : 'm'}</small></b><p>${tr ? 'reklamsız bir akış ne kadar rahatlatıcıymış' : 'a feed with no ads is so relaxing'} <em>#UnReads</em></p><span>${icon('heart', 14)} 128 &nbsp; ${icon('chat', 14)} 14</span></div></div>`,
     calls: `<div class="nw-call"><div class="nw-tile big"><span class="nw-live">${tr ? 'CANLI' : 'LIVE'}</span><div class="nw-scr"><i></i><i></i><i></i></div></div><div class="nw-tile" style="background:#2d74c4">${av('A', '#4f9cf0', 36)}</div><div class="nw-tile" style="background:#a83c79">${av('Z', '#eb5ea4', 36)}</div><div class="nw-tile" style="background:#a8761a">${av('M', '#f0b232', 36)}</div></div>`,
-    one: `<div class="nw-one">${av('E', '#87a330', 64)}<div class="nw-one-links">${['chat', 'play', 'camera', 'speaker', 'hash'].map((i) => `<span>${icon(i, 18)}</span>`).join('')}</div></div>`,
+    one: `<div class="nw-one">${av('E', '#8b5cf6', 64)}<div class="nw-one-links">${['chat', 'play', 'camera', 'speaker', 'hash'].map((i) => `<span>${icon(i, 18)}</span>`).join('')}</div></div>`,
   };
   const extra = {
     ads: '',
@@ -103,7 +103,7 @@ function body(lang, ctx, href, h) {
         <div class="nw-ctas">${dl}${rounds}</div>
         ${n ? `<p class="nw-meta">${icon('person', 15)} ${esc(fill(W.users))} · ${esc(W.where)}</p>` : `<p class="nw-meta">${esc(W.where)}</p>`}
       </div>
-      <div class="nw-shot"><div class="nw-real"><div class="nw-real-bar"><i></i><i></i><i></i></div><img src="/img/site/app-${lang === 'tr' ? 'tr' : 'en'}-1x.webp" srcset="/img/site/app-${lang === 'tr' ? 'tr' : 'en'}-1x.webp 1x, /img/site/app-${lang === 'tr' ? 'tr' : 'en'}.webp 2x" width="1440" height="860" alt="${esc(tr ? 'UnTidl uygulaması: bir sunucunun kanalları, sohbet ve ses odasındakiler' : 'The UnTidl app: the channels of a server, the chat and who is in the voice room')}" fetchpriority="high"></div>${phoneClip}${storyRow}${readCard}</div>
+      <div class="nw-shot"><div class="nw-real"><div class="nw-real-bar"><i></i><i></i><i></i></div><img src="/img/site/app-${lang === 'tr' ? 'tr' : 'en'}-1x.webp" srcset="/img/site/app-${lang === 'tr' ? 'tr' : 'en'}-1x.webp 1x, /img/site/app-${lang === 'tr' ? 'tr' : 'en'}.webp 2x" width="1440" height="860" alt="${esc(tr ? 'ReTidl uygulaması: bir sunucunun kanalları, sohbet ve ses odasındakiler' : 'The ReTidl app: the channels of a server, the chat and who is in the voice room')}" fetchpriority="high"></div>${phoneClip}${storyRow}${readCard}</div>
     </section>
     <section class="nw-sec"><div class="nw-wrap">
       <div class="nw-head"><small>${esc(W.appsKicker)}</small><h2>${esc(W.appsTitle)}</h2><p>${esc(W.appsLead)}</p></div>

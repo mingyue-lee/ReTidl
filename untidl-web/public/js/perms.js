@@ -45,7 +45,7 @@ export function rolesOf(s, uid) {
 export function permsOf(s, uid = S.me?.id) {
   if (!s || !s.members?.includes(uid)) return new Set();
   if (s.ownerId === uid) return new Set(ALL);
-  if (uid === S.me?.id && S.me?.founder) return new Set(ALL); // (UnTidl's founder: an administrator everywhere, as server/roles.js)
+  if (uid === S.me?.id && S.me?.founder) return new Set(ALL); // (ReTidl's founder: an administrator everywhere, as server/roles.js)
   const out = new Set(s.everyonePerms || []);
   for (const r of rolesOf(s, uid)) r.perms.forEach((p) => out.add(p));
   return out.has('administrator') ? new Set(ALL) : timedOut(s, uid, out);

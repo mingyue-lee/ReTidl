@@ -1,4 +1,4 @@
-// Help: questions and answers about every part of UnTidl, with a search box. Home → Yardım, or Settings → Yardım.
+// Help: questions and answers about every part of ReTidl, with a search box. Home → Yardım, or Settings → Yardım.
 // The texts live here (Turkish and English side by side) instead of in i18n.js, because they are long.
 // When a feature changes, change its answer here too.
 import { $, $$, esc } from './util.js';
@@ -8,15 +8,15 @@ import { t, LANG } from './i18n.js';
 
 const TR = [
   ['Başlarken', [
-    ['UnTidl nedir?', 'Arkadaşlarınla yazışabildiğin, sesli ve görüntülü arayabildiğin, sunucular kurabildiğin bir sohbet uygulaması. Reklam yok ve ücretsiz (isteğe bağlı Tide paketleri ekstralar ekler). Tarayıcıda, Windows uygulamasında ve Android uygulamasında çalışır.'],
-    ['Ekranın solundaki simgeler ne işe yarıyor?', 'En üstteki UnTidl simgesi ana sayfan: arkadaşların ve direkt mesajların. Altındaki oynat simgesi Klipler. Onun altında katıldığın sunucular sıralanır. "+" yeni sunucu kurar ya da bir sunucuya katılır, pusula simgesi davetle katılmak içindir.'],
+    ['ReTidl nedir?', 'Arkadaşlarınla yazışabildiğin, sesli ve görüntülü arayabildiğin, sunucular kurabildiğin bir sohbet uygulaması. Reklam yok ve ücretsiz (isteğe bağlı Tide paketleri ekstralar ekler). Tarayıcıda, Windows uygulamasında ve Android uygulamasında çalışır.'],
+    ['Ekranın solundaki simgeler ne işe yarıyor?', 'En üstteki ReTidl simgesi ana sayfan: arkadaşların ve direkt mesajların. Altındaki oynat simgesi Klipler. Onun altında katıldığın sunucular sıralanır. "+" yeni sunucu kurar ya da bir sunucuya katılır, pusula simgesi davetle katılmak içindir.'],
     ['Birini ya da bir sohbeti nasıl hızlıca bulurum?', 'Ana sayfada en üstteki "Sohbet bul ya da başlat" kutusuna tıkla ve yazmaya başla. Arkadaşların, grupların ve sunucu kanalların arasında arar.'],
     ['Dili nasıl değiştiririm?', 'Sol alttaki dişli simgesiyle Ayarlar\'ı aç, "Dil" bölümüne gir. Türkçe ve İngilizce var.'],
     ['Telefonda nasıl kullanırım?', `Android için uygulama var: İndir sayfasından APK'yı indir. iPhone'da ${location.host}'u Safari'de aç, Paylaş'a dokun, "Ana Ekrana Ekle"yi seç. Telefonda ekranı sağa kaydırarak listeye, sola kaydırarak sohbete geçebilirsin.`],
   ]],
   ['Arkadaşlar', [
     ['Nasıl arkadaş eklerim?', 'Ana sayfa → Arkadaşlar → "Arkadaş Ekle". Kişinin kullanıcı adını yaz ve isteği gönder. Kabul ettiğinde arkadaş olursunuz.'],
-    ['Gelen arkadaşlık isteklerini nerede görürüm?', 'Arkadaşlar → "Bekleyen" sekmesinde. Yeşil tik kabul eder, çarpı reddeder. Bekleyen istek sayısı UnTidl simgesinin üzerinde kırmızı rozet olarak görünür.'],
+    ['Gelen arkadaşlık isteklerini nerede görürüm?', 'Arkadaşlar → "Bekleyen" sekmesinde. Yeşil tik kabul eder, çarpı reddeder. Bekleyen istek sayısı ReTidl simgesinin üzerinde kırmızı rozet olarak görünür.'],
     ['Bir arkadaşı nasıl çıkarırım ya da engellerim?', 'Kişinin adına sağ tıkla (telefonda basılı tut) ve "Arkadaşı Çıkar" ya da "Engelle"yi seç. Engellediğin kişi sana yazamaz ve seni arayamaz. Engellediklerin Arkadaşlar → "Engellenen" sekmesinde durur.'],
     ['Ortak arkadaşları ve ortak sunucuları nasıl görürüm?', 'Birinin profilini aç ve "Tüm Profili Görüntüle"ye bas. "Ortak Sunucular" ve "Ortak Arkadaşlar" sekmeleri orada.'],
   ]],
@@ -51,7 +51,7 @@ const TR = [
     ['Sunucu nasıl kurarım?', 'Soldaki "+" simgesine bas, "Kendim Oluşturayım"ı seç, bir ad ve istersen bir resim ver. Sunucu bir metin ve bir ses kanalıyla açılır.'],
     ['Bir sunucuya nasıl katılırım?', 'Sana gönderilen davet bağlantısına tıkla ya da "+" → "Bir Sunucuya Katıl"a bağlantıyı yapıştır. "QR Kod Okut" ile kamerayla da katılabilirsin.'],
     ['İnsanları sunucuma nasıl davet ederim?', 'Sunucunun adına tıkla → "İnsanları Davet Et". Bağlantıyı kopyalayabilir, arkadaşlarına tek tıkla gönderebilir ya da QR kodunu gösterebilirsin. Davet bağlantılarının süresi dolmaz.'],
-    ['Discord sunucumu UnTidl\'a taşıyabilir miyim?', 'Evet. "+" → "Sunucuyu Discord\'dan taşı". Roller, kategoriler, kanallar ve izinler kopyalanır; mesajlar kopyalanmaz. İstersen Discord\'daki kanallara "UnTidl\'a taşındık" mesajı bırakılır ve yazışma kilitlenir.'],
+    ['Discord sunucumu ReTidl\'a taşıyabilir miyim?', 'Evet. "+" → "Sunucuyu Discord\'dan taşı". Roller, kategoriler, kanallar ve izinler kopyalanır; mesajlar kopyalanmaz. İstersen Discord\'daki kanallara "ReTidl\'a taşındık" mesajı bırakılır ve yazışma kilitlenir.'],
     ['Kanal ve kategori nasıl oluştururum?', 'Sunucunun adına tıkla → "Kanal Oluştur" ya da "Kategori Oluştur". Metin, ses ve soru-cevap kanalı açabilirsin. Kanalları sürükleyerek sıralayabilirsin.'],
     ['Ders odası (Pomodoro) nedir?', 'Bir ses kanalını oluştururken ya da düzenlerken "Ders Modu"nu açarsan, kanaldaki herkesin birlikte gördüğü bir Pomodoro sayacı olur: çalışma ve mola süreleri sırayla sayar.'],
     ['Soru-cevap kanalı nedir?', 'Soruların başlık olarak açıldığı, cevapların oylandığı kanal türü. En çok oy alan cevap üste çıkar ve soruyu soran, işine yarayan cevabı kabul edilmiş olarak işaretleyebilir.'],
@@ -72,10 +72,10 @@ const TR = [
     ['Sevdiğim film ve dizileri nasıl eklerim?', 'Ayarlar → Profiller → "Sevdiğim Filmler ve Diziler" → "+". Adını ara ya da haftanın popülerlerinden seç. En fazla 20 tane ekleyebilirsin.'],
     ['"Oynuyor" yazısı nasıl çıkıyor?', 'Windows uygulaması, bildiği bir oyunu açtığında bunu fark eder ve profilinde "Oynuyor" kartını süresiyle gösterir. Ayarlar → Oyun Etkinliği\'nden kapatabilir ya da tanımadığı bir oyunu öğretebilirsin. Yalnızca oyunun adı paylaşılır.'],
     ['Profil beğenileri nedir?', 'Arkadaşların profilini beğenebilir ya da beğenmeyebilir. Sayıyı gizlemek için Ayarlar → Profiller\'de "Beğenileri gizle"yi aç.'],
-    ['Rozetler ne anlama geliyor?', 'Rozetin üzerine gelince adını görürsün. Örneğin Erken Destekçi rozeti UnTidl\'a ilk katılan 50 kişiye verilir; bazıları da ödüllerden ya da elçilikten gelir.'],
+    ['Rozetler ne anlama geliyor?', 'Rozetin üzerine gelince adını görürsün. Örneğin Erken Destekçi rozeti ReTidl\'a ilk katılan 50 kişiye verilir; bazıları da ödüllerden ya da elçilikten gelir.'],
   ]],
   ['Klipler', [
-    ['Klipler nedir, nerede?', 'Kısa, dikey videoların akışı. Soldaki UnTidl simgesinin hemen altındaki oynat simgesine bas. Aşağı kaydırarak, ok tuşlarıyla ya da sağdaki oklarla sonraki klibe geçersin.'],
+    ['Klipler nedir, nerede?', 'Kısa, dikey videoların akışı. Soldaki ReTidl simgesinin hemen altındaki oynat simgesine bas. Aşağı kaydırarak, ok tuşlarıyla ya da sağdaki oklarla sonraki klibe geçersin.'],
     ['Klip nasıl paylaşırım?', 'Klipler → "Klip Paylaş". En fazla 60 saniye ve 60 MB. Yeni hesaplar ilk 12 saatten sonra paylaşabilir. Her klip bir moderatör onaylayana kadar yalnızca sana görünür.'],
     ['Klibim neden "İncelemede"?', 'Yeni paylaşanların klipleri önce bir moderatör tarafından izlenir. Onaylanınca akışta ve profilinde görünür. Reddedilirse nedenini "Kliplerim" sekmesinde görürsün.'],
     ['Beğenme, yorum ve yeniden paylaşma nasıl çalışır?', 'Klibin sağındaki sütun: kalp beğenir (sayıya tıklarsan beğenenleri görürsün), konuşma balonu yorumları açar, iki oklu simge yeniden paylaşır (istersen bir yazı ekleyerek), ok simgesi klibi arkadaşlarına ya da gruplarına gönderir.'],
@@ -113,7 +113,7 @@ const TR = [
     ['Bildirimleri nasıl açar ya da kapatırım?', 'Ayarlar → Bildirimler. Masaüstü bildirimlerini ve sesleri buradan ayarlarsın. Tarayıcı izin isterse "İzin ver"e bas.'],
     ['Tuş ataması nasıl yaparım?', 'Windows uygulamasında Ayarlar → Tuş Atamaları. Susturma, sağırlaştırma ve arama cevaplama için oyun içindeyken de çalışan tuşlar seçebilirsin.'],
     ['Oyun içi arayüz nedir?', 'Windows uygulamasında, oyun oynarken kimin konuştuğunu gösteren ve aramaları oyundan çıkmadan cevaplamanı sağlayan küçük katman. Ayarlar → Oyun İçi Arayüz\'den açılır.'],
-    ['Uygulama güncellendiğinde ne yapmalıyım?', 'Üstte "UnTidl güncellendi" çubuğu çıkarsa "Yenile"ye bas. Windows uygulaması için güncelleme penceresi çıkarsa yeni sürümü indirip kur; hesabın açık kalır.'],
+    ['Uygulama güncellendiğinde ne yapmalıyım?', 'Üstte "ReTidl güncellendi" çubuğu çıkarsa "Yenile"ye bas. Windows uygulaması için güncelleme penceresi çıkarsa yeni sürümü indirip kur; hesabın açık kalır.'],
   ]],
   ['Hesap, güvenlik ve gizlilik', [
     ['İki faktörlü doğrulamayı nasıl açarım?', 'Ayarlar → Hesabım. Açınca şifreyle girerken e-postana gelen ya da doğrulama uygulamandaki kodu da girersin.'],
@@ -123,11 +123,11 @@ const TR = [
     ['Hesabımı nasıl kapatır ya da silerim?', 'Ayarlar → Hesabım. Devre dışı bırakırsan tekrar giriş yapınca geri gelir. Silersen hesap hemen kapanır ve 14 gün sonra kalıcı olarak silinir; o süre içinde giriş yaparsan iptal olur.'],
     ['Birini ya da bir mesajı nasıl bildiririm?', 'Mesaja, kişiye ya da sunucuya sağ tıkla (telefonda basılı tut) ve "Raporla"yı seç. Kliplerde üç noktadan, yorumlarda "Bildir"den. Bildirdiğin kişiye senin bildirdiğin söylenmez.'],
     ['Destek ekibine nasıl yazarım?', 'Ayarlar → Raporlar ve Destek Talepleri → yeni talep. Cevaplar aynı yerde görünür.'],
-    ['UnTidl hakkımda neleri saklıyor?', `Hesap bilgilerin, yazdıkların ve paylaştıkların. IP adresin saklanmaz; aramalar kaydedilmez. Ayrıntıların tamamı ${location.host}/privacy sayfasında.`],
+    ['ReTidl hakkımda neleri saklıyor?', `Hesap bilgilerin, yazdıkların ve paylaştıkların. IP adresin saklanmaz; aramalar kaydedilmez. Ayrıntıların tamamı ${location.host}/privacy sayfasında.`],
   ]],
   ['Diğer', [
-    ['Ödüller nedir?', 'Ana sayfa → Ödüller. UnTidl ekibinin açtığı etkinlikler: bir kuralı yerine getirenler (örneğin belirli gün aktif olmak) ödül kazanır ya da çekilişe girer.'],
-    ['Duyurular nerede?', 'Ana sayfa → Duyurular. UnTidl\'daki yenilikler burada yayınlanır; okunmamış duyuru varsa yanında nokta olur.'],
+    ['Ödüller nedir?', 'Ana sayfa → Ödüller. ReTidl ekibinin açtığı etkinlikler: bir kuralı yerine getirenler (örneğin belirli gün aktif olmak) ödül kazanır ya da çekilişe girer.'],
+    ['Duyurular nerede?', 'Ana sayfa → Duyurular. ReTidl\'daki yenilikler burada yayınlanır; okunmamış duyuru varsa yanında nokta olur.'],
     ['Elçi kodu nedir?', 'E-postası olmayanların kayıt olabilmesi için elçilerin verdiği kod. Kayıt ekranında e-posta yerine kodu yazarsın. Elçi olmak istersen destek talebi açabilirsin.'],
     ['Bir şey çalışmıyor, ne yapmalıyım?', 'Önce sayfayı yenile (Ctrl+R; uygulamayı kapatıp aç). Sürerse Ayarlar → Raporlar ve Destek Talepleri\'nden ne yaptığını ve ne olduğunu yaz.'],
   ]],
@@ -135,15 +135,15 @@ const TR = [
 
 const EN = [
   ['Getting started', [
-    ['What is UnTidl?', 'A chat app where you can message friends, make voice and video calls and run servers. No ads, and free to use (the optional Tide tiers add extras). It works in the browser, in the Windows app and in the Android app.'],
-    ['What are the icons on the left for?', 'The UnTidl icon at the top is your home: friends and direct messages. The play icon under it is Clips. Below that are the servers you are in. "+" creates or joins a server, and the compass is for joining with an invite.'],
+    ['What is ReTidl?', 'A chat app where you can message friends, make voice and video calls and run servers. No ads, and free to use (the optional Tide tiers add extras). It works in the browser, in the Windows app and in the Android app.'],
+    ['What are the icons on the left for?', 'The ReTidl icon at the top is your home: friends and direct messages. The play icon under it is Clips. Below that are the servers you are in. "+" creates or joins a server, and the compass is for joining with an invite.'],
     ['How do I find a person or a chat quickly?', 'On Home, click "Find or start a conversation" at the top and start typing. It searches your friends, groups and server channels.'],
     ['How do I change the language?', 'Open Settings with the gear at the bottom left and go to "Language". Turkish and English are available.'],
     ['How do I use it on my phone?', `There is an Android app: get the APK from the Download page. On an iPhone, open ${location.host} in Safari, tap Share, then "Add to Home Screen". On a phone, swipe right for the list and left for the chat.`],
   ]],
   ['Friends', [
     ['How do I add a friend?', 'Home → Friends → "Add Friend". Type their username and send the request. You are friends once they accept.'],
-    ['Where do I see friend requests?', 'Friends → "Pending". The green tick accepts, the cross declines. The number of waiting requests shows as a red badge on the UnTidl icon.'],
+    ['Where do I see friend requests?', 'Friends → "Pending". The green tick accepts, the cross declines. The number of waiting requests shows as a red badge on the ReTidl icon.'],
     ['How do I remove or block someone?', 'Right-click their name (long-press on a phone) and choose "Remove Friend" or "Block". A blocked person cannot message or call you. People you blocked are listed under Friends → "Blocked".'],
     ['How do I see mutual friends and servers?', 'Open someone\'s profile and press "View Full Profile". The "Mutual Servers" and "Mutual Friends" tabs are there.'],
   ]],
@@ -178,7 +178,7 @@ const EN = [
     ['How do I create a server?', 'Press "+" on the left, choose "Create My Own", give it a name and, if you like, a picture. It starts with one text and one voice channel.'],
     ['How do I join a server?', 'Click the invite link you were sent, or paste it into "+" → "Join a Server". "Scan a QR Code" lets you join with your camera.'],
     ['How do I invite people to my server?', 'Click the server name → "Invite People". You can copy the link, send it to friends with one click, or show its QR code. Invite links never expire.'],
-    ['Can I move my Discord server to UnTidl?', 'Yes. "+" → "Migrate server from Discord". Roles, categories, channels and permissions are copied; messages are not. If you want, a "we moved to UnTidl" message is left in the Discord channels and writing there is locked.'],
+    ['Can I move my Discord server to ReTidl?', 'Yes. "+" → "Migrate server from Discord". Roles, categories, channels and permissions are copied; messages are not. If you want, a "we moved to ReTidl" message is left in the Discord channels and writing there is locked.'],
     ['How do I create channels and categories?', 'Click the server name → "Create Channel" or "Create Category". You can make text, voice and Q&A channels, and drag channels into the order you want.'],
     ['What is a study room (Pomodoro)?', 'Turn on "Study Mode" when creating or editing a voice channel, and everyone in it shares one Pomodoro timer that counts work and break periods in turn.'],
     ['What is a Q&A channel?', 'A channel where questions are opened as posts and answers are voted on. The best-voted answer rises to the top, and the asker can mark the answer that helped as accepted.'],
@@ -199,10 +199,10 @@ const EN = [
     ['How do I add films and series I love?', 'Settings → Profiles → "Films and Series I Love" → "+". Search by title or pick from this week\'s popular ones. Up to 20.'],
     ['How does "Playing" appear?', 'The Windows app notices when you open a game it knows and shows a "Playing" card with the time on your profile. Turn it off, or teach it a game it does not know, in Settings → Game Activity. Only the game\'s name is shared.'],
     ['What are profile likes?', 'Your friends can like or dislike your profile. To hide the number, turn on "Hide likes" in Settings → Profiles.'],
-    ['What do the badges mean?', 'Hover a badge to see its name. For example, Early Supporter goes to the first 50 people who joined UnTidl; others come from awards or from being an ambassador.'],
+    ['What do the badges mean?', 'Hover a badge to see its name. For example, Early Supporter goes to the first 50 people who joined ReTidl; others come from awards or from being an ambassador.'],
   ]],
   ['Clips', [
-    ['What are Clips and where are they?', 'A feed of short vertical videos. Press the play icon right under the UnTidl icon on the left. Scroll down, use the arrow keys or the arrows on the right to move to the next clip.'],
+    ['What are Clips and where are they?', 'A feed of short vertical videos. Press the play icon right under the ReTidl icon on the left. Scroll down, use the arrow keys or the arrows on the right to move to the next clip.'],
     ['How do I answer a message quickly on my phone?', 'Swipe the message to the right and let go: the reply box opens on that message.'],
     ['Can I like a story or answer it with a GIF?', 'Yes. While watching a friend\'s story, press the heart to like it, or "GIF" in the reply box to answer with a GIF. Only the owner sees who liked their story, in the "seen" list.'],
     ['Can my profile picture be a GIF?', 'Yes. Choose a GIF of up to 2 MB as your profile picture and it stays animated.'],
@@ -240,7 +240,7 @@ const EN = [
     ['How do I turn notifications on or off?', 'Settings → Notifications. Desktop notifications and sounds are set here. If the browser asks for permission, press "Allow".'],
     ['How do I set keybinds?', 'In the Windows app, Settings → Keybinds. You can choose keys for mute, deafen and answering calls that work even inside a game.'],
     ['What is the game overlay?', 'In the Windows app, a small layer that shows who is talking while you play and lets you answer calls without leaving the game. Turn it on in Settings → Game Overlay.'],
-    ['What should I do when the app is updated?', 'If a "UnTidl was updated" bar appears at the top, press "Refresh". If the Windows app shows an update window, download and install the new version; you stay logged in.'],
+    ['What should I do when the app is updated?', 'If a "ReTidl was updated" bar appears at the top, press "Refresh". If the Windows app shows an update window, download and install the new version; you stay logged in.'],
   ]],
   ['Account, safety and privacy', [
     ['How do I turn on two-factor authentication?', 'Settings → My Account. With it on, logging in with your password also asks for a code from your email or your authenticator app.'],
@@ -250,11 +250,11 @@ const EN = [
     ['How do I disable or delete my account?', 'Settings → My Account. A disabled account comes back when you log in again. A deleted account is closed at once and permanently removed after 14 days; logging in during that time cancels it.'],
     ['How do I report a person or a message?', 'Right-click the message, person or server (long-press on a phone) and choose "Report". On clips use the three dots, on comments "Report". The person is never told who reported them.'],
     ['How do I write to the support team?', 'Settings → Reports & Tickets → new ticket. Answers appear in the same place.'],
-    ['What does UnTidl keep about me?', `Your account details and what you write and post. Your IP address is not stored and calls are not recorded. The full details are at ${location.host}/privacy.`],
+    ['What does ReTidl keep about me?', `Your account details and what you write and post. Your IP address is not stored and calls are not recorded. The full details are at ${location.host}/privacy.`],
   ]],
   ['Other', [
-    ['What are Awards?', 'Home → Awards. Events run by the UnTidl team: people who meet a rule (for example being active for some days) win a prize or enter a draw.'],
-    ['Where are Announcements?', 'Home → Announcements. News about UnTidl is posted here; a dot shows when there is one you have not read.'],
+    ['What are Awards?', 'Home → Awards. Events run by the ReTidl team: people who meet a rule (for example being active for some days) win a prize or enter a draw.'],
+    ['Where are Announcements?', 'Home → Announcements. News about ReTidl is posted here; a dot shows when there is one you have not read.'],
     ['What is an ambassador code?', 'A code ambassadors give out so people without an email address can sign up. You type it instead of an email on the sign-up screen. To become an ambassador, open a support ticket.'],
     ['Something is not working. What should I do?', 'Refresh first (Ctrl+R, or close and reopen the app). If it continues, write what you did and what happened in Settings → Reports & Tickets.'],
   ]],
@@ -275,7 +275,7 @@ export function openHelp() {
     body: `<input class="input search" data-help-q data-no-emoji placeholder="${esc(t('Search the help…'))}" autocomplete="off" spellcheck="false">
       <div class="help-topics"><button type="button" class="on" data-topic="-1">${t('All')}</button>${topics.map(([name], i) => `<button type="button" data-topic="${i}" data-nt>${esc(name)}</button>`).join('')}</div>
       <div class="help-list"></div>
-      <p class="field-hint help-foot">${t('Could not find it? Settings → Reports & Tickets reaches the UnTidl team.')}</p>`,
+      <p class="field-hint help-foot">${t('Could not find it? Settings → Reports & Tickets reaches the ReTidl team.')}</p>`,
   });
   const list = $('.help-list', m.el);
   const draw = () => {

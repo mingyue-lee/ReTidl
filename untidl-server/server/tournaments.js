@@ -201,7 +201,7 @@ module.exports = function tournaments(ctx) {
     on('tournaments:join', (d) => {
       const t = get(d.id);
       if (!signupOpen(t)) fail('Sign-ups for this tournament are closed.');
-      if (safety.can(uid, 'tournaments')) fail('UnTidl staff who run tournaments cannot join them.');
+      if (safety.can(uid, 'tournaments')) fail('ReTidl staff who run tournaments cannot join them.');
       safety.checkNotMuted(uid);
       const riotId = str(d.riotId, 40);
       if (!/^.{3,16}#.{2,5}$/.test(riotId)) fail('Enter your Riot ID like Name#TAG.');

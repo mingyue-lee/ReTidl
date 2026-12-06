@@ -14,11 +14,11 @@ import { emojiUrl } from './ui';
 
 const TOKEN = /(<:[a-z0-9_]{2,32}:[a-f0-9]{40}\.[a-z]+>|<@!?\d+>|<@&\d+>|<#\d+>|https?:\/\/[^\s<]+|@[a-z0-9_.]{2,32}|#[\p{L}\p{N}_-]{1,100}|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/giu;
 
-// "#destekçi", "#davet"…: UnTidl's own pages, as on the web (markdown.js APP_LINKS): [what opens, its name, words]
+// "#destekçi", "#davet"…: ReTidl's own pages, as on the web (markdown.js APP_LINKS): [what opens, its name, words]
 export const APP_LINKS = [
   ['sub', 'Tide', ['destekçi', 'destekci', 'supporter']], ['invites', 'Invite Friends', ['davet', 'invite']], ['awards', 'Awards', ['ödüller', 'oduller', 'awards']],
   ['contests', 'Competitions', ['yarışmalar', 'yarismalar', 'competitions']], ['news', 'Announcements', ['duyurular', 'announcements']], ['clips', 'Clips', ['klipler', 'clips']],
-  ['dalga', 'Dalga', ['dalga', 'waves']], ['store', 'Store', ['mağaza', 'magaza', 'store', 'shop']], ['unreads', 'UnReads', ['unreads', 'unread', 'reads']], ['friendtidl', 'FriendTidl', ['arkadaşbul', 'arkadasbul', 'friendtidl']], ['wrapped', 'Wrapped 2026', ['wrapped', 'yılım']], ['studio', 'UnTidl Studio', ['stüdyo', 'studyo', 'studio']], ['omtidl', 'OmTidl', ['omtidl']], ['tutorials', 'Tutorials', ['eğitimler', 'egitimler', 'tutorials']], ['download', 'Download', ['indir', 'download']],
+  ['dalga', 'Dalga', ['dalga', 'waves']], ['store', 'Store', ['mağaza', 'magaza', 'store', 'shop']], ['unreads', 'UnReads', ['unreads', 'unread', 'reads']], ['friendtidl', 'FriendTidl', ['arkadaşbul', 'arkadasbul', 'friendtidl']], ['wrapped', 'Wrapped 2026', ['wrapped', 'yılım']], ['studio', 'ReTidl Studio', ['stüdyo', 'studyo', 'studio']], ['omtidl', 'OmTidl', ['omtidl']], ['tutorials', 'Tutorials', ['eğitimler', 'egitimler', 'tutorials']], ['download', 'Download', ['indir', 'download']],
 ];
 const appLink = (w) => APP_LINKS.find(([, , words]) => words.includes(w.toLowerCase()) || words.includes(w.toLocaleLowerCase('tr-TR')));
 export function openAppLink(tab) {
@@ -30,7 +30,7 @@ export function openAppLink(tab) {
   openPage(tab);
 }
 
-/** a link tapped in a message: UnTidl's own (a gift, a clip, a story) stay in the app; the rest go to the browser */
+/** a link tapped in a message: ReTidl's own (a gift, a clip, a story) stay in the app; the rest go to the browser */
 export function openLink(u) {
   const rd = u.match(/(?:untidl\.com|localhost:\d+)\/(?:reads\/|#unreads\/)(\d{6,})/);
   if (rd) return router.push({ pathname: '/urthread', params: { id: rd[1] } });
@@ -118,7 +118,7 @@ export default function MessageText({ text, style, mine, big, numberOfLines, ser
 }
 
 const st = {
-  mention: { color: C.brand, fontWeight: '700', backgroundColor: 'rgba(135,163,48,0.16)' },
+  mention: { color: C.brand, fontWeight: '700', backgroundColor: 'rgba(139,92,246,0.16)' },
   mentionMine: { color: '#fff', backgroundColor: 'rgba(255,255,255,0.18)' },
 };
 

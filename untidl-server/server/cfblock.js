@@ -1,6 +1,6 @@
 // Refused (the founder's own ban, guard.js refusedReq) done by Cloudflare itself: the first time a refused network
 // reaches the server, its address is added to the zone's IP Access Rules as "block", so from then on Cloudflare stops
-// it before UnTidl is reached and shows its own error page (Access denied, error 1006). Until that rule exists, and
+// it before ReTidl is reached and shows its own error page (Access denied, error 1006). Until that rule exists, and
 // when no key is set, the server just drops the connection (Cloudflare shows its own 502 page).
 // accord.config.json:  { "firewall": { "accountId": "...", "apiToken": "..." } }
 //   the token: Cloudflare → API Tokens → Create Token → Custom, Entire Account: App Security · Account Firewall Access
@@ -31,7 +31,7 @@ module.exports = function cfblock({ D, store, cfg = {} }) {
     pending.add(ip);
     const v6 = ip.includes(':');
     const configuration = v6 ? { target: 'ip_range', value: ip.toLowerCase().split(':').slice(0, 4).join(':') + '::/64' } : { target: 'ip', value: ip };
-    call('POST', base, { mode: 'block', configuration, notes: `UnTidl refused ${String(userId).slice(-8)}` })
+    call('POST', base, { mode: 'block', configuration, notes: `ReTidl refused ${String(userId).slice(-8)}` })
       .then((x) => { done.add(ip); if (D.refused[userId]) { (D.refused[userId].cf ||= []).push(x.id); store.save(); } })
       .catch((e) => { if (/already exists|duplicate/i.test(e.message)) done.add(ip); else console.warn('[refuse] Cloudflare block failed:', e.message); })
       .finally(() => pending.delete(ip));

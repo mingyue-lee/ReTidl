@@ -155,7 +155,7 @@ function menu(p, onGone) {
       await req('irl:report', { id: p.id });
       req('report:create', { type: 'user', userId: p.user.id, field: 'profile', category: b.dataset.cat, irlId: p.id, details: `IRL post ${p.id}` });
       m.close(); onGone();
-      toast(t("Thanks. You won't see it again, and UnTidl staff will look at it."));
+      toast(t("Thanks. You won't see it again, and ReTidl staff will look at it."));
     }
   });
 }

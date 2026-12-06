@@ -16,7 +16,7 @@ const crypto = require('crypto');
 const DAY = 86400e3;
 const PERMANENT = 8.64e15; // max JS date
 const REPORT_CATEGORIES = ['child', 'spam', 'harassment', 'hate', 'sexual', 'violence', 'selfharm', 'impersonation', 'illegal', 'inappropriate', 'other'];
-const SUPPORT_CATEGORIES = ['account', 'bug', 'appeal', 'feedback', 'ambassador', 'verification', 'other']; // (verification: a blue tick request from UnTidl Studio)
+const SUPPORT_CATEGORIES = ['account', 'bug', 'appeal', 'feedback', 'ambassador', 'verification', 'other']; // (verification: a blue tick request from ReTidl Studio)
 const USER_FIELDS = ['profile', 'name', 'avatar', 'banner', 'bio', 'friendtidl'];
 
 module.exports = function safety(ctx) {
@@ -42,7 +42,7 @@ module.exports = function safety(ctx) {
   const isStaff = (uid) => !!D.users[uid] && !D.users[uid].deleted && (isFounder(uid) || !!D.users[uid].staff);
   // What a staff member may do. The founder has everything. For everyone else the founder ticks these one by one
   // (Admin Panel → the person's page). Staff from before this list existed have no list saved and keep everything.
-  // 'badge' is not something they can do: it shows the "UnTidl Moderator" badge on their profile
+  // 'badge' is not something they can do: it shows the "ReTidl Moderator" badge on their profile
   const STAFF_PERMS = ['badge', 'stats', 'tickets', 'users', 'emails', 'warn', 'mute', 'ban', 'ipBan', 'reset', 'cosmetics', 'deleteUser', 'verify', 'ambassadors',
     'servers', 'deleteServer', 'vanity', 'messages', 'deleteMessages', 'log', 'announcements', 'awards', 'contests', 'frames', 'tournaments', 'clips', 'subs', 'tutorials'];
   // what they were given (the founder's ticks), whether or not they may use it right now
@@ -433,7 +433,7 @@ module.exports = function safety(ctx) {
       const text = str(d.text, 2000);
       if (!subject) fail('Please add a subject.');
       if (!text) fail('Please describe your problem.');
-      // (a blue tick request only comes from UnTidl Studio, where the requirements are checked)
+      // (a blue tick request only comes from ReTidl Studio, where the requirements are checked)
       const t = newTicket({ kind: 'support', category: SUPPORT_CATEGORIES.includes(d.category) && d.category !== 'verification' ? d.category : 'other', reporterId: uid, subject });
       addTicketMessage(t, uid, false, text, false, ctx.ticketFiles.take(uid, d.files));
       store.save();
@@ -627,7 +627,7 @@ module.exports = function safety(ctx) {
           lastSeen: Math.max(0, ...sessions.map((x) => x.lastSeen || 0)) || null, sessions: sessions.length, online: ctx.online.has(u.id),
           notices: (u.notices || []).slice().reverse(),
           ft: ctx.ftInfo?.(u.id) || null, // (date of birth, age group, FriendTidl)
-          // (Didit: their id there (the UnTidl user id is Didit's vendor_data), status, the age check, the last scans)
+          // (Didit: their id there (the ReTidl user id is Didit's vendor_data), status, the age check, the last scans)
           didit: (u.didit || (D.ageScans || []).some((s) => s.userId === u.id)) ? {
             id: u.didit?.id || null, status: u.didit?.status || null, blocked: !!u.diditBlock, check: u.ageCheck?.status || null, closed: !!u.ageFailed,
             scans: (D.ageScans || []).filter((s) => s.userId === u.id).slice(-5).reverse().map((s) => ({ id: s.id, at: s.at, status: s.status, age: s.age ?? null, how: s.how || null })),
@@ -782,7 +782,7 @@ module.exports = function safety(ctx) {
       log(uid, d.verified ? 'verify' : 'unverify', 'user', u.id);
     });
     // The "Rehber" (guide) badge: for people who help others find their way around. Same permission as the verified badge.
-    // "UnTidl's Pick" (UnTidl'ın Seçimi): a badge staff give to people UnTidl loves and wants to point out. Same permission as the verified badge.
+    // "ReTidl's Pick" (ReTidl'ın Seçimi): a badge staff give to people ReTidl loves and wants to point out. Same permission as the verified badge.
     admin('admin:nominate', 'verify', (d) => {
       const u = D.users[d.userId];
       if (!u || u.deleted) fail('User not found.');
@@ -931,7 +931,7 @@ module.exports = function safety(ctx) {
       ctx.hooks?.serverChanged?.(s);
       return { noPublic: !!s.noPublic };
     });
-    // Marks only UnTidl staff can give a server: "official" (a blue tick next to its name) and "made by UnTidl" (a badge).
+    // Marks only ReTidl staff can give a server: "official" (a blue tick next to its name) and "made by ReTidl" (a badge).
     admin('admin:server:marks', 'servers', (d) => {
       const s = D.servers[d.serverId];
       if (!s) fail('Server not found.');
@@ -1077,7 +1077,7 @@ module.exports = function safety(ctx) {
   return {
     clipRemoved, clipAppealed, clipRestored, realReason,
     createGuestTicket, emailTicket,
-    /** a support ticket opened by the app itself for someone (a blue tick request from UnTidl Studio), with its first message */
+    /** a support ticket opened by the app itself for someone (a blue tick request from ReTidl Studio), with its first message */
     createTicket(fields, text) { const t = newTicket({ kind: 'support', ...fields }); addTicketMessage(t, fields.reporterId, false, text); store.save(); return t; },
     attach, banUser, mayLift, isStaff, isFounder, can, staffPerms, givenPerms, setTestGate: (fn) => { testPending = fn; }, STAFF_PERMS, canClearLogs, notify, log, bannedInfo, mutedInfo, checkNotMuted, reactivate, loginBlock, finalizeDelete, deactivate,
     unreadTickets: (uid) => Object.values(D.tickets).filter((t) => t.reporterId === uid && t.userUnread).length,

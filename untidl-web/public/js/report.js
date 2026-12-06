@@ -27,7 +27,7 @@ function reportModal({ title, preview, reasons, send, dmWith = null }) {
   modal({
     title,
     cls: 'report-modal',
-    desc: t('Reports are reviewed by the UnTidl team. The person you report will not know who reported them.'),
+    desc: t('Reports are reviewed by the ReTidl team. The person you report will not know who reported them.'),
     submit: 'Send Report',
     danger: true,
     body: `${preview ? `<div class="report-preview">${preview}</div>` : ''}

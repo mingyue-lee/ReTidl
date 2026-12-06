@@ -3,7 +3,7 @@
 //   users[id].boostPacks  = [{ until }]     extra boosts bought on their own (Stripe, 30 days each: subs.js)
 // How many boosts someone has: 1 / 2 / 3 with Tide Basic / Tide Plus / Tide Pro, plus the packs still running
 // (subs.boostSlots). Boosts beyond that (a tier ran out) stay listed but don't count until there is room again.
-// A server's level: 2 boosts → 1, 7 → 2, 14 → 3. UnTidl's own and official servers are level 3.
+// A server's level: 2 boosts → 1, 7 → 2, 14 → 3. ReTidl's own and official servers are level 3.
 //   servers[id].streak = { day, count, best, n }   the server streak (level 1): days in a row with 10+ messages
 //   servers[id].pet    = { kind }                  its pet (grows with the streak, like a DM's)
 const LEVELS = [0, 2, 7, 14];

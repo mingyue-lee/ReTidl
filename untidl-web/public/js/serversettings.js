@@ -97,7 +97,7 @@ export function openServerSettings(serverId, initial) {
           <input class="input" name="name" maxlength="100" value="${esc(s.name)}">
           ${can(s, 'manageServer') ? `<div class="settings-divider"></div>
           <label class="toggle-row ${s.noPublic ? 'disabled' : ''}"><div><div class="tr-label">${t('Public server')}</div><div class="tr-desc">${t('Show this server in Discover (the compass on the left). Anyone can find it there and join without an invite.')}</div></div><input type="checkbox" name="public" ${s.public ? 'checked' : ''} ${s.noPublic ? 'disabled' : ''}><span class="switch"></span></label>
-          ${s.noPublic ? `<p class="field-hint danger-text">${icon('warning', 14)} ${t('UnTidl has turned off public listing for this server.')}</p>` : ''}
+          ${s.noPublic ? `<p class="field-hint danger-text">${icon('warning', 14)} ${t('ReTidl has turned off public listing for this server.')}</p>` : ''}
           <label class="field-label">${t('Description')}</label>
           <textarea class="input" name="description" rows="2" maxlength="200" data-custom-emoji placeholder="${esc(t('What is this server about? Shown in Discover.'))}">${esc(plainEmoji(s.description || ''))}</textarea>
           <p class="field-hint">${t('A server with its whitelist on is not listed, even when it is public.')}</p>` : ''}
@@ -488,7 +488,7 @@ export function ban(s, uid) {
   const name = uname(user(uid));
   return new Promise((resolve) => modal({
     title: t("Ban '{name}' from {server}", { name, server: s.name }),
-    desc: t('They will be removed and cannot rejoin this server. This is not a ban from UnTidl: they can still use the rest of the app.'),
+    desc: t('They will be removed and cannot rejoin this server. This is not a ban from ReTidl: they can still use the rest of the app.'),
     submit: 'Ban', danger: true,
     body: `<label class="field-label">${t('Ban length')}</label>
       <select class="input" name="hours">${[[0, 'Permanent'], [1, '1 hour'], [24, '1 day'], [168, '1 week'], [720, '30 days']].map(([h, l]) => `<option value="${h}">${t(l)}</option>`).join('')}</select>

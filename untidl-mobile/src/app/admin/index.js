@@ -19,7 +19,7 @@ export default function Admin() {
   const open = (key) => (key === 'admintest' ? router.push('/admintest') : router.push(`/admin/${key}`));
   return (
     <Page title={t('Admin Panel')} onRefresh={load}>
-      {s.me?.adminTestPending ? <Hint>{t('Your admin tools and your UnTidl TR roles are paused until you pass it with at least 85%.')}</Hint> : null}
+      {s.me?.adminTestPending ? <Hint>{t('Your admin tools and your ReTidl TR roles are paused until you pass it with at least 85%.')}</Hint> : null}
       <Card style={{ padding: 0, gap: 0 }}>
         {list.map(([key, title, icon, color, badge], i) => (
           <View key={key} style={i ? { borderTopWidth: 0.5, borderTopColor: C.line } : null}>

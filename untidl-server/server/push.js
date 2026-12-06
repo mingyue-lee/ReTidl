@@ -1,4 +1,4 @@
-// Phone notifications for the UnTidl mobile app, sent through Expo's push service (which uses Firebase
+// Phone notifications for the ReTidl mobile app, sent through Expo's push service (which uses Firebase
 // Cloud Messaging on Android and APNs on iOS). A phone registers its Expo push token for the session it's
 // logged in with (D.sessions[token].push), so logging out of that session stops its notifications.
 //
@@ -9,7 +9,7 @@
 //             iPhone can't ring from a silent push (that needs CallKit), so there a call is a normal notification
 //             that opens the call's chat, and nothing is sent when it stops ringing.
 //
-// A phone that has UnTidl open in front of you gets nothing: the app shows it itself.
+// A phone that has ReTidl open in front of you gets nothing: the app shows it itself.
 const EXPO_PUSH = 'https://exp.host/--/api/v2/push/send';
 const TOKEN_RE = /^(ExponentPushToken|ExpoPushToken)\[[A-Za-z0-9_-]{10,}\]$/;
 
@@ -20,7 +20,7 @@ module.exports = function push({ D, store, rels, isDMish, R, desktopOpen = () =>
   const foreground = new Set(); // session tokens whose app is open on screen right now
 
   const L = (lang, en, tr) => (lang === 'tr' ? tr : en);
-  const uname = (u) => u?.displayName || u?.username || 'UnTidl';
+  const uname = (u) => u?.displayName || u?.username || 'ReTidl';
 
   /** The phones (logged-in sessions with a push token) of a user, except ones open on screen. */
   // uid -> session tokens with a phone token: scanning every session for each notification froze the server when
@@ -96,7 +96,7 @@ module.exports = function push({ D, store, rels, isDMish, R, desktopOpen = () =>
       pushIdx = null;
       s.pushLang = d.lang === 'tr' ? 'tr' : 'en';
       s.pushOS = d.platform === 'ios' ? 'ios' : 'android';
-      s.client = s.client || (d.platform === 'ios' ? 'UnTidl iOS' : 'UnTidl Android');
+      s.client = s.client || (d.platform === 'ios' ? 'ReTidl iOS' : 'ReTidl Android');
       store.touch(); // (light: the phone sends it again every time the app starts)
     });
     // the app tells us when it's on screen (then it shows things itself) or in the background
@@ -261,9 +261,9 @@ module.exports = function push({ D, store, rels, isDMish, R, desktopOpen = () =>
     const from = n.from ? D.users[n.from] : null;
     const list = [];
     for (const dev of devicesOf(to)) {
-      const line = L(dev.lang, k[1], k[2]).replace('{n}', from ? uname(from) : 'UnTidl').replace('{t}', String(n.text || '').slice(0, 140));
+      const line = L(dev.lang, k[1], k[2]).replace('{n}', from ? uname(from) : 'ReTidl').replace('{t}', String(n.text || '').slice(0, 140));
       list.push({
-        session: dev.session, to: dev.to, title: `${k[0]} UnTidl`, body: line, sound: 'default', priority: 'high',
+        session: dev.session, to: dev.to, title: `${k[0]} ReTidl`, body: line, sound: 'default', priority: 'high',
         channelId: 'messages', data: { type: 'notif', kind: n.kind, clip: (n.clip && typeof n.clip === 'object' ? n.clip.id : n.clip) || null, live: n.live || null, from: n.from || null },
       });
     }

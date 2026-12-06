@@ -1,5 +1,5 @@
 // Asking for the camera and microphone (going live, joining a live with your camera). If they were turned off for
-// UnTidl before, the phone won't ask again: then Settings is offered.
+// ReTidl before, the phone won't ask again: then Settings is offered.
 import { Linking } from 'react-native';
 import { Alert } from './alert';
 import { Camera } from 'expo-camera';
@@ -12,7 +12,7 @@ export async function askCall(camera = false) {
     const mic = await Camera.requestMicrophonePermissionsAsync();
     const cam = camera ? await Camera.requestCameraPermissionsAsync() : { granted: true };
     if (mic.granted && cam.granted) return true;
-    Alert.alert(t(camera ? 'Camera and microphone' : 'Microphone'), t(camera ? 'UnTidl needs your camera and microphone for video calls. Turn them on in Settings.' : 'UnTidl needs your microphone for calls. Turn it on in Settings.'), [
+    Alert.alert(t(camera ? 'Camera and microphone' : 'Microphone'), t(camera ? 'ReTidl needs your camera and microphone for video calls. Turn them on in Settings.' : 'ReTidl needs your microphone for calls. Turn it on in Settings.'), [
       { text: t('Cancel'), style: 'cancel' },
       { text: t('Open Settings'), onPress: () => Linking.openSettings().catch(() => {}) },
     ]);
@@ -27,7 +27,7 @@ export async function askMedia() {
     const cam = await Camera.requestCameraPermissionsAsync();
     const mic = await Camera.requestMicrophonePermissionsAsync();
     if (cam.granted && mic.granted) return true;
-    Alert.alert(t('Camera and microphone'), t('UnTidl needs your camera and microphone for lives. Turn them on in Settings.'), [
+    Alert.alert(t('Camera and microphone'), t('ReTidl needs your camera and microphone for lives. Turn them on in Settings.'), [
       { text: t('Cancel'), style: 'cancel' },
       { text: t('Open Settings'), onPress: () => Linking.openSettings().catch(() => {}) },
     ]);

@@ -17,7 +17,7 @@ export async function checkForUpdate({ quiet = false, onSplash } = {}) {
     if (onSplash?.()) return Updates.reloadAsync();
     if (asked && quiet) return;
     asked = true;
-    Alert.alert(t('An update is ready'), t('Restart UnTidl to use the new version.'), [
+    Alert.alert(t('An update is ready'), t('Restart ReTidl to use the new version.'), [
       { text: t('Later'), style: 'cancel' },
       { text: t('Restart'), onPress: () => Updates.reloadAsync().catch(() => {}) },
     ]);

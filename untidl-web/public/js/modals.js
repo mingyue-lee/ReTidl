@@ -35,13 +35,13 @@ export function openAddServer() {
   };
 }
 
-// Copies a Discord server's channels, categories and roles into a new UnTidl server (server/discord.js).
+// Copies a Discord server's channels, categories and roles into a new ReTidl server (server/discord.js).
 // The Discord part happens in the browser: the user adds our bot to their server there, and we get told when it's done.
 function openDiscordMigrate() {
   const li = (ic, text) => `<li>${icon(ic, 18)}<span>${text}</span></li>`;
   modal({
     title: 'Migrate server from Discord',
-    desc: t('Bring your Discord server over: UnTidl builds the same server here for you.'),
+    desc: t('Bring your Discord server over: ReTidl builds the same server here for you.'),
     cls: 'modal-center discord-migrate',
     back: 'Back',
     onBack: openAddServer,
@@ -52,8 +52,8 @@ function openDiscordMigrate() {
         ${li('check', t('Copied: server name and icon, categories, channels, roles and channel rules.'))}
         ${li('close', t('Not copied: messages, members, emoji and bans. Your friends join with the invite link.'))}
       </ul>
-      <label class="check-row"><input type="checkbox" name="lock" checked><span>${t('Post "This server has migrated to UnTidl" with the invite link on Discord, and turn off writing in every channel there')}</span></label>
-      <div class="field-hint">${t('Discord opens in your browser. Pick your server and allow the UnTidl bot; it needs the Administrator permission to read every channel, and it leaves your server when it is done.')}</div>`,
+      <label class="check-row"><input type="checkbox" name="lock" checked><span>${t('Post "This server has migrated to ReTidl" with the invite link on Discord, and turn off writing in every channel there')}</span></label>
+      <div class="field-hint">${t('Discord opens in your browser. Pick your server and allow the ReTidl bot; it needs the Administrator permission to read every channel, and it leaves your server when it is done.')}</div>`,
     onSubmit: async (f) => {
       const r = await req('discord:start', { lock: f.lock.checked, lang: LANG });
       if (r.error) return r;
@@ -445,7 +445,7 @@ export function openQuickSwitcher() {
 export function scanInvite() {
   import('./qr.js').then((q) => q.scanQR((text) => {
     const code = q.inviteFromText(text);
-    if (!code) return toast(t('That QR code is not an UnTidl invite.'), 'error');
+    if (!code) return toast(t('That QR code is not an ReTidl invite.'), 'error');
     promptInvite(code);
   }));
 }

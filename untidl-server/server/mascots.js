@@ -1,9 +1,9 @@
-// UnTidl's mascots: the smiling chat bubble of the logo as little characters, in a few colours, each with something of
+// ReTidl's mascots: the smiling chat bubble of the logo as little characters, in a few colours, each with something of
 // its own (headphones, a book, a party hat, a phone…). Drawn as SVG so they stay sharp at any size (website home page).
-const INK = '#17210a';
+const INK = '#130625';
 
 /** one mascot: `color` its body, `kind` what it has with it, `size` in px; `cls` for placing it on the page */
-function mascot({ color = '#87a330', kind = 'wave', size = 120, cls = '', flip = false } = {}) {
+function mascot({ color = '#8b5cf6', kind = 'wave', size = 120, cls = '', flip = false } = {}) {
   const shade = 'rgba(0,0,0,.14)', light = 'rgba(255,255,255,.28)';
   const extra = {
     // headphones over the top
@@ -13,7 +13,7 @@ function mascot({ color = '#87a330', kind = 'wave', size = 120, cls = '', flip =
     // a party hat
     party: `<path d="M48 12 62 -16 76 12z" fill="#f0b232"/><path d="M53 2 l18 -2 M57 -7 l10 -1" stroke="#eb5ea4" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="-17" r="5" fill="#eb5ea4"/>`,
     // a phone held up
-    phone: `<g transform="translate(78 58) rotate(12)"><rect width="26" height="44" rx="6" fill="#1e1f22"/><rect x="3" y="5" width="20" height="32" rx="3" fill="#5b8def"/><path d="M10 17l7 4-7 4z" fill="#fff"/></g>`,
+    phone: `<g transform="translate(78 58) rotate(12)"><rect width="26" height="44" rx="6" fill="#0c0a14"/><rect x="3" y="5" width="20" height="32" rx="3" fill="#5b8def"/><path d="M10 17l7 4-7 4z" fill="#fff"/></g>`,
     // a hand waving
     wave: `<g class="m-hand"><ellipse cx="106" cy="40" rx="9" ry="11" fill="${color}"/><ellipse cx="104" cy="37" rx="4" ry="5" fill="${light}"/></g>`,
     // a little crown
@@ -51,7 +51,7 @@ function pick({ kind = 'wave', color, size = 120, cls = '', flip = false } = {})
   const px = Math.round(size * 1.45);
   return `<img class="mascot mascot-img mi-${who} ${cls}" src="/img/mascots/${f}" alt="${NAMES[who]}" width="${px}" height="${px}" loading="lazy" decoding="async"${flip ? ' style="transform:scaleX(-1)"' : ''}>`;
 }
-const COLORS = { green: '#87a330', blue: '#4f9cf0', pink: '#eb5ea4', yellow: '#f0b232', purple: '#9b6cf0', teal: '#2bb8a3' };
+const COLORS = { green: '#8b5cf6', blue: '#4f9cf0', pink: '#eb5ea4', yellow: '#f0b232', purple: '#9b6cf0', teal: '#2bb8a3' };
 /** one of the hand-drawn mascots by name, standing on the ground (its shadow under it); '' while its picture is missing */
 function stand(name, size, cls = '') {
   const f = fileOf(name);

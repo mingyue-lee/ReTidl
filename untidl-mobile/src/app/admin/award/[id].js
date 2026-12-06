@@ -15,7 +15,7 @@ import { Btn, Btns, Card, Check, Field, Grid, H, Hint, Loading, Page, Tabs, User
 import { phasePill } from '../../../components/AdminBits';
 
 const RULES = [['friend_days', 'Message a friend on N days'], ['active_days', 'Send a message on N days'], ['messages', 'Send N messages'], ['friends', 'Have N friends']];
-const FINE = 'No purchase necessary. Free to join. UnTidl staff who run the awards cannot take part. Not affiliated with or endorsed by Riot Games.';
+const FINE = 'No purchase necessary. Free to join. ReTidl staff who run the awards cannot take part. Not affiliated with or endorsed by Riot Games.';
 export function ruleText(r) {
   const n = r.goal;
   if (r.type === 'friend_days') return r.streak ? t('Message a friend {n} days in a row', { n }) : t('Message a friend on {n} different days', { n });
@@ -136,7 +136,7 @@ function Editor({ a, done }) {
       <Tabs value={f.ruleType} onChange={set('ruleType')} options={RULES.map(([k, l]) => [k, t(l)])} />
       {L('N =', 'goal', { keyboardType: 'number-pad' })}
       {['friend_days', 'active_days'].includes(f.ruleType) ? <Check on={f.streak} label={t('Days must be in a row (a streak)')} onPress={() => set('streak')(!f.streak)} /> : null}
-      <Check on={f.appOnly} label={t('Only for people using the UnTidl PC app')} onPress={() => set('appOnly')(!f.appOnly)} />
+      <Check on={f.appOnly} label={t('Only for people using the ReTidl PC app')} onPress={() => set('appOnly')(!f.appOnly)} />
       <Card><Text style={st.bold}>{ruleText({ type: f.ruleType, goal: +f.goal || 1, streak: f.streak })} — {modeText({ mode: f.mode, winnersCount: +f.winnersCount || 1 })}</Text></Card>
       <Hint>{t('Times: like 2026-12-24 18:00')}</Hint>
       {L('Starts', 'startsAt', { autoCapitalize: 'none' })}

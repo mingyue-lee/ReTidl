@@ -13,7 +13,7 @@ import { t } from '../lib/i18n';
 /** "Chrome · Windows" from a browser's description */
 function what(ua) {
   const os = /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Mac OS X/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : '';
-  const app = /Electron/.test(ua) ? t('UnTidl for Windows') : /Expo|okhttp|CFNetwork|UnTidlApp/.test(ua) ? t('UnTidl app') : /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : t('Browser');
+  const app = /Electron/.test(ua) ? t('ReTidl for Windows') : /Expo|okhttp|CFNetwork|ReTidlApp/.test(ua) ? t('ReTidl app') : /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : t('Browser');
   return [app, os].filter(Boolean).join(' · ');
 }
 const phone = (ua) => /Android|iPhone|iPad|Expo|okhttp|CFNetwork/.test(ua) && !/Windows|Mac OS X(?!.*Mobile)/.test(ua);
@@ -37,7 +37,7 @@ export default function Devices() {
       <Stack.Screen options={{ headerShown: true, title: t('Linked Devices'), headerBackButtonDisplayMode: 'minimal', headerStyle: { backgroundColor: C.bg }, headerTintColor: C.strong, headerShadowVisible: false }} />
       <View style={st.hero}>
         <View style={st.heroIc}><Icon name="devices" size={44} color={C.brand} /></View>
-        <Text style={st.heroText}>{t('Use UnTidl on your computer: open untidl.com/app, then scan the QR code on the login page.')}</Text>
+        <Text style={st.heroText}>{t('Use ReTidl on your computer: open untidl.com/app, then scan the QR code on the login page.')}</Text>
         <Pressable onPress={() => { haptic.light(); router.push('/scan'); }} style={st.link}><Icon name="qr-code-scanner" size={20} color={C.onBrand} /><Text style={st.linkText}>{t('Link a device')}</Text></Pressable>
       </View>
       <Text style={st.h}>{t('Logged-in devices')}</Text>

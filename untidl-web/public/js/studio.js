@@ -1,6 +1,6 @@
-// UnTidl Studio (Home → Clips → Studio): the UnTiddler's dashboard, like YouTube Studio. Their numbers, charts
+// ReTidl Studio (Home → Clips → Studio): the UnTiddler's dashboard, like YouTube Studio. Their numbers, charts
 // of the last 28 days, their clips, a few tools, and the way to the blue tick (500 followers and the rest, with
-// how close they are; when everything is met they can ask, and UnTidl staff decide).
+// how close they are; when everything is met they can ask, and ReTidl staff decide).
 // The numbers come from studio:overview (server/clips.js); a blue tick request is a support ticket staff see.
 import { S, nameHTML } from './state.js';
 import { req } from './net.js';
@@ -120,7 +120,7 @@ const REQ_TEXT = {
 function verifyCard(v, { full = false } = {}) {
   const f = v.reqs.find((x) => x.key === 'followers');
   const state = v.verified ? `<div class="sd-vstate ok">${icon('verified', 20)} ${t('You have the blue tick. Well done, UnTiddler!')}</div>`
-    : v.pending ? `<div class="sd-vstate wait">${icon('hourglass', 18)} ${t('Your request is with UnTidl staff. You’ll get an answer in Support.')}</div>`
+    : v.pending ? `<div class="sd-vstate wait">${icon('hourglass', 18)} ${t('Your request is with ReTidl staff. You’ll get an answer in Support.')}</div>`
     : v.ready ? `<div class="sd-vstate ok">${icon('check', 18)} ${t('You meet every requirement. You can ask for the blue tick now!')}</div>`
     : `<div class="sd-vstate">${t('{n} more followers to go.', { n: num(Math.max(0, f.need - f.have)) })}</div>`;
   const rows = (full ? v.reqs : v.reqs.filter((x) => x.key === 'followers')).map((x) => {
@@ -171,7 +171,7 @@ function overview(main, r, api, show) {
 
 function analytics(main, r, api) {
   main.innerHTML = `<h2 class="sd-h">${t('Analytics')}</h2>
-    <p class="field-hint">${t('The last 28 days, day by day. Views are counted from the day UnTidl Studio opened; likes and followers go back further.')}</p>
+    <p class="field-hint">${t('The last 28 days, day by day. Views are counted from the day ReTidl Studio opened; likes and followers go back further.')}</p>
     <div class="sd-tiles">
       ${tile('Views', num(sum(r.views)), t('last 28 days'))}
       ${tile('Likes', num(sum(r.likes)), t('last 28 days'))}
@@ -189,7 +189,7 @@ function analytics(main, r, api) {
 function verify(main, r, show) {
   const v = r.verify;
   main.innerHTML = `<h2 class="sd-h">${icon('verified', 24)} ${t('Blue tick')}</h2>
-    <p class="field-hint">${t('The blue tick next to your name shows people it’s really you. UnTiddlers can ask for it once they meet everything below; UnTidl staff look at every request.')}</p>
+    <p class="field-hint">${t('The blue tick next to your name shows people it’s really you. UnTiddlers can ask for it once they meet everything below; ReTidl staff look at every request.')}</p>
     <div class="sd-card sd-vfull">${verifyCard(v, { full: true })}
       ${!v.verified && !v.pending ? `<button type="button" class="btn btn-brand" data-apply ${v.ready ? '' : 'disabled'}>${icon('verified', 18)} ${t('Ask for the blue tick')}</button>` : ''}</div>
     ${v.reqs.find((x) => x.key === 'twofa' && !x.ok) ? `<p class="field-hint">${t('Turn on two-factor authentication in Settings → My Account.')}</p>` : ''}`;
@@ -197,7 +197,7 @@ function verify(main, r, show) {
     if (!e.target.closest('[data-apply]')) return;
     modal({
       title: t('Ask for the blue tick'), submit: t('Send request'),
-      body: `<p class="modal-text">${t('UnTidl staff will look at your channel and answer you in Support.')}</p>
+      body: `<p class="modal-text">${t('ReTidl staff will look at your channel and answer you in Support.')}</p>
         <label class="field-label">${t('Anything you want to add (optional)')}</label><textarea class="input" name="text" rows="3" maxlength="600" placeholder="${esc(t('Who you are, what you post…'))}"></textarea>`,
       onSubmit: async (f) => {
         const x = await req('studio:verify:apply', { text: f.text.value });

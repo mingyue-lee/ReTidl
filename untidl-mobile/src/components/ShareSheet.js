@@ -25,7 +25,7 @@ function Round({ icon, label, onPress, color = C.bg1, on }) {
 
 function Chip({ icon, label, onPress, on }) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [st.chip, on && { backgroundColor: 'rgba(161,195,73,0.18)' }, pressed && { opacity: 0.7 }]}>
+    <Pressable onPress={onPress} style={({ pressed }) => [st.chip, on && { backgroundColor: 'rgba(167,139,250,0.18)' }, pressed && { opacity: 0.7 }]}>
       <Icon name={icon} size={18} color={on ? C.green : C.strong} />
       <Text style={[st.chipText, on && { color: C.green }]}>{label}</Text>
     </Pressable>
@@ -52,11 +52,11 @@ export default function ShareSheet({ clip, visible, onClose, onRepost, inline, o
     let channelId = r.channelId;
     if (!channelId) {
       const d = await req('dm:open', { userId: r.userId });
-      if (d.error) { setSent((x) => ({ ...x, [r.key]: '' })); return Alert.alert('UnTidl', t(d.error)); }
+      if (d.error) { setSent((x) => ({ ...x, [r.key]: '' })); return Alert.alert('ReTidl', t(d.error)); }
       channelId = d.channelId;
     }
     const x = await req('message:send', { channelId, content: link, nonce: channelId + Date.now() }); // eslint-disable-line react-hooks/purity -- (when Send is pressed, not while drawing)
-    if (x.error) { setSent((s) => ({ ...s, [r.key]: '' })); return Alert.alert('UnTidl', t(x.error)); }
+    if (x.error) { setSent((s) => ({ ...s, [r.key]: '' })); return Alert.alert('ReTidl', t(x.error)); }
     haptic.success();
     setSent((s) => ({ ...s, [r.key]: 'sent' }));
   };
@@ -64,13 +64,13 @@ export default function ShareSheet({ clip, visible, onClose, onRepost, inline, o
     if (story) return;
     setStory('adding');
     const r = await req('story:post', { clipId: clip.id });
-    if (r.error) { setStory(''); return Alert.alert('UnTidl', t(r.error)); }
+    if (r.error) { setStory(''); return Alert.alert('ReTidl', t(r.error)); }
     haptic.success();
     setStory('added');
   };
   const download = async () => {
     const r = await req('clips:download', { id: clip.id });
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     Linking.openURL(SERVER + r.url).catch(() => {});
   };
 
@@ -118,9 +118,9 @@ export default function ShareSheet({ clip, visible, onClose, onRepost, inline, o
 
 const st = StyleSheet.create({
   title: { color: C.strong, fontSize: 17, fontWeight: '800', textAlign: 'center', marginBottom: 10 },
-  story: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 16, backgroundColor: 'rgba(135,163,48,0.14)', borderWidth: 1, borderColor: 'rgba(135,163,48,0.35)' },
+  story: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 16, backgroundColor: 'rgba(139,92,246,0.14)', borderWidth: 1, borderColor: 'rgba(139,92,246,0.35)' },
   repost: { backgroundColor: C.bg2, borderColor: C.line },
-  reposted: { backgroundColor: 'rgba(161,195,73,0.12)', borderColor: 'rgba(161,195,73,0.4)' },
+  reposted: { backgroundColor: 'rgba(167,139,250,0.12)', borderColor: 'rgba(167,139,250,0.4)' },
   storyIc: { width: 42, height: 42, borderRadius: 21, backgroundColor: C.brand, alignItems: 'center', justifyContent: 'center' },
   storyTitle: { color: C.strong, fontSize: 15.5, fontWeight: '800' },
   storySub: { color: C.muted, fontSize: 12.5, marginTop: 1 },
@@ -128,7 +128,7 @@ const st = StyleSheet.create({
   name: { color: C.strong, fontSize: 15.5, fontWeight: '700' },
   sub: { color: C.muted, fontSize: 13 },
   send: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 16, height: 34, borderRadius: 10, borderWidth: 1.5, borderColor: C.green },
-  sentBtn: { borderColor: 'transparent', backgroundColor: 'rgba(161,195,73,0.14)' },
+  sentBtn: { borderColor: 'transparent', backgroundColor: 'rgba(167,139,250,0.14)' },
   sendText: { color: C.green, fontWeight: '800', fontSize: 14 },
   empty: { color: C.muted, textAlign: 'center', marginTop: 20 },
   label: { color: C.muted, fontSize: 12.5, fontWeight: '700', textTransform: 'uppercase', marginLeft: 4 },

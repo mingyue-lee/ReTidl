@@ -1,6 +1,6 @@
 // Admin Panel → a ticket (public/js/admin.js ticketDetail): who sent it, what was reported (with quick actions on it:
 // delete the messages, act on the author, the reported account or server), blue tick and ambassador requests,
-// shared DMs, the conversation, a reply as UnTidl Staff, and resolve / close / reopen.
+// shared DMs, the conversation, a reply as ReTidl Staff, and resolve / close / reopen.
 import { useCallback, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -97,7 +97,7 @@ export default function AdminTicket() {
           <H>{t('Ambassador request')}</H>
           {tk.candidate ? <Card><UserRow u={tk.candidate} sub={`@${tk.candidate.username}`} onPress={() => openUser(tk.candidate.id)} />
             {tk.candidate.ambassador ? <Hint>{t('Already an ambassador.')}</Hint> : staffCan('ambassadors') ? <Btn kind="brand" icon="campaign" label={t('Make ambassador')} onPress={async () => { if (await run('admin:ambassador', { userId: tk.candidate.id, on: true }, 'Now an ambassador')) load(); }} /> : null}</Card>
-            : <Hint>{t('No UnTidl account with that username.')}</Hint>}
+            : <Hint>{t('No ReTidl account with that username.')}</Hint>}
         </>
       ) : null}
       {x ? <><H>{t('Reported content')}</H><Target x={x} live={tk.live} /><H>{t('Actions')}</H>{quick}</> : null}
@@ -110,7 +110,7 @@ export default function AdminTicket() {
       ) : null}
       <H>{t('Conversation')}</H>
       <Thread tk={tk} />
-      <Field value={reply} onChangeText={setReply} placeholder={t('Reply to the user as UnTidl Staff…')} multiline maxLength={2000} style={{ minHeight: 80, textAlignVertical: 'top' }} />
+      <Field value={reply} onChangeText={setReply} placeholder={t('Reply to the user as ReTidl Staff…')} multiline maxLength={2000} style={{ minHeight: 80, textAlignVertical: 'top' }} />
       <Btns>
         <Btn kind="brand" icon="send" label={t('Send Reply')} onPress={async () => { if (reply.trim() && (await run('admin:ticket:reply', { id, text: reply }, tk.guest ? 'Reply sent by email' : 'Reply sent'))) { setReply(''); load(); } }} />
         {tk.status !== 'resolved' ? <Btn kind="green" label={t('Mark Resolved')} onPress={() => status('resolved')} /> : null}

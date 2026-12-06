@@ -9,7 +9,7 @@
 //   accord.config.json → realtime: { appId, appToken }   (Cloudflare dashboard → Realtime → SFU → Create application)
 //
 // Rules (decided 2026-10-31): going live needs 50 followers (200 until 2026-11-21) and a 13+ account; gifts reach the host only when they
-// said they are 13 or over when going live (and take tips: dalga.mayReceive), and UnTidl keeps 20% (dalga.js CUT).
+// said they are 13 or over when going live (and take tips: dalga.mayReceive), and ReTidl keeps 20% (dalga.js CUT).
 // Songs cost SONG_PRICE Dalga; with gifts on, the host gets their share of that too. Lives live in memory only: a
 // server restart ends them.
 const GIFTS = [ // (Dalga; c: the colour of its wave and card)

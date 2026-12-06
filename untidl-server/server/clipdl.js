@@ -1,4 +1,4 @@
-// A clip as a download: the video with a watermark that glides from corner to corner (the UnTidl logo, "UnTidl"
+// A clip as a download: the video with a watermark that glides from corner to corner (the ReTidl logo, "ReTidl"
 // and the creator's @username), so a clip reposted somewhere else still says where it came from and who made it.
 // The server's ffmpeg has no drawtext, so the watermark is drawn once as a picture (logo + text through libass)
 // and then laid over the video, moving. Finished files are kept for a day, so the same download is made once.
@@ -41,7 +41,7 @@ module.exports = function clipdl({ ffmpeg, dir }) {
       `[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n` +
       `Style: D,Inter,${big},&H00FFFFFF,&H00FFFFFF,&H00000000,&H60000000,0,0,0,0,100,100,0,0,1,1,1,4,0,0,0,1\n\n` +
       `[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n` +
-      `Dialogue: 0,0:00:00.00,0:00:10.00,D,,0,0,0,,{\\pos(${pad},${Math.round(h * 0.3)})}${style(big, true)}UnTidl\n` +
+      `Dialogue: 0,0:00:00.00,0:00:10.00,D,,0,0,0,,{\\pos(${pad},${Math.round(h * 0.3)})}${style(big, true)}ReTidl\n` +
       `Dialogue: 0,0:00:00.00,0:00:10.00,D,,0,0,0,,{\\pos(${pad},${Math.round(h * 0.74)})}${style(small, false)}${name}\n`);
     const r = await run(['-hide_banner', '-y', '-f', 'lavfi', '-i', `color=c=black@0.0:s=${w}x${h},format=rgba`, '-i', LOGO,
       '-filter_complex', `[1:v]scale=${L}:${L}[l];[0:v][l]overlay=0:0:format=auto,format=rgba,ass=${path.basename(ass)}:fontsdir=${FONTS_REL}:alpha=1`,

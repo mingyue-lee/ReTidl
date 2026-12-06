@@ -48,7 +48,7 @@ export async function uploadSticker(file, serverId = null) {
 export const stickerHTML = (s) => `<img class="sticker" data-sticker-info="${esc(s.url)}" data-name="${esc(s.name || '')}" src="${esc(s.url)}" alt="${esc(s.name || 'sticker')}" data-tip="${esc(t('Sticker'))} · :${esc(s.name || 'sticker')}:" data-nt draggable="false" loading="lazy">`;
 
 // The sticker picker, laid out like Discord's: a search on top, the packs down the left (recently used, favourites,
-// your own, UnTidl's official pack, then each server's), big tiles, and the sticker you point at shown large at the
+// your own, ReTidl's official pack, then each server's), big tiles, and the sticker you point at shown large at the
 // bottom with its name and pack. ☆ on a tile keeps it in Favourites. (Recent and favourites stay on this device.)
 const RECENT_MAX = 4;
 const remember = (st) => {
@@ -80,7 +80,7 @@ export function stickerPicker(anchor, onPick) {
       { id: 'recent', name: t('Recently Used'), icon: icon('clock', 20), list: keep(prefs.stickerRecent || []).slice(0, RECENT_MAX) },
       { id: 'favs', name: t('Favourites'), icon: icon('star', 20), list: keep(prefs.stickerFavs || []) },
       { id: 'mine', name: t('My stickers'), icon: `<span class="sp2-av">${avatar(S.me, 28, { frame: false })}</span>`, list: mine, own: true },
-      official.length && { id: 'untidl', name: 'UnTidl', icon: `<span class="sp2-logo">${icon('logo', 20)}</span>`, list: official },
+      official.length && { id: 'untidl', name: 'ReTidl', icon: `<span class="sp2-logo">${icon('logo', 20)}</span>`, list: official },
       ...servers.map((v) => ({ id: 'srv-' + v.id, name: v.name, icon: v.icon ? `<img src="${esc(v.icon)}" alt="">` : `<span class="sp2-srv">${esc(v.name.slice(0, 2))}</span>`, list: v.stickers })),
     ].filter(Boolean);
   };
@@ -170,7 +170,7 @@ export function stickerPicker(anchor, onPick) {
 async function stickerInfo(url, name) {
   const x = await req('sticker:info', { url, name });
   if (x.error) return toast(t(x.error), 'error');
-  const from = x.official ? 'UnTidl' : x.server ? esc(x.server.name) : t(x.serverGone ? 'A server that no longer has it' : 'A profile');
+  const from = x.official ? 'ReTidl' : x.server ? esc(x.server.name) : t(x.serverGone ? 'A server that no longer has it' : 'A profile');
   const m = modal({
     title: x.name ? `:${x.name}:` : t('Sticker'), footer: false, cls: 'sticker-info',
     body: `<div class="sti-pic"><img src="${esc(url)}" alt=""></div>

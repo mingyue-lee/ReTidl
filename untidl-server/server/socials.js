@@ -1,4 +1,4 @@
-// Social profiles on a UnTidl profile: links only (nothing is connected or checked). People type their username
+// Social profiles on a ReTidl profile: links only (nothing is connected or checked). People type their username
 // or paste the link to their page; what is kept is only the username part, and the app builds the link from it,
 // so a profile can never link anywhere but these five sites.
 //

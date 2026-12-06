@@ -75,7 +75,7 @@ export default function AdminTest() {
           </View>
         </View>
         <Text style={st.small}>{t('Only your first answer to each question counts. After you answer, you see why each choice is right or wrong.')}</Text>
-        <Text style={st.small}>{t('Until you pass, your admin tools and your roles in the UnTidl TR server are paused. If you score below {pct}%, your admin permissions are removed.', { pct: r.pass })}</Text>
+        <Text style={st.small}>{t('Until you pass, your admin tools and your roles in the ReTidl TR server are paused. If you score below {pct}%, your admin permissions are removed.', { pct: r.pass })}</Text>
         <Pressable onPress={start} style={st.btn}><Text style={st.btnText}>{r.started ? t('Go on with the test') : t('I read the Terms, start the test')}</Text></Pressable>
         <Pressable onPress={close} style={st.later}><Text style={st.laterText}>{t('Later')}</Text></Pressable>
       </View>
@@ -109,7 +109,7 @@ export default function AdminTest() {
         <Text style={st.h}>{result.passed ? t('You passed!') : t('Not passed')}</Text>
         <Text style={st.score}>{result.pct}%</Text>
         <Text style={st.p}>{t('{a} of {b} right. You needed {pct}%.', { a: result.score, b: result.total, pct: result.pass })}</Text>
-        <Text style={[st.small, { textAlign: 'center' }]}>{result.passed ? t('Your admin tools and your UnTidl TR roles are back.') : result.retryAt ? t('Your admin permissions were removed. You can try again in 24 hours, with different questions.') : t('Your admin permissions were removed. The founder will look at your answers.')}</Text>
+        <Text style={[st.small, { textAlign: 'center' }]}>{result.passed ? t('Your admin tools and your ReTidl TR roles are back.') : result.retryAt ? t('Your admin permissions were removed. You can try again in 24 hours, with different questions.') : t('Your admin permissions were removed. The founder will look at your answers.')}</Text>
         <Pressable onPress={close} style={[st.btn, { alignSelf: 'stretch' }]}><Text style={st.btnText}>{t('Close')}</Text></Pressable>
       </View>
     );

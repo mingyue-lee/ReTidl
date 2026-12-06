@@ -108,14 +108,14 @@ export async function joinCall(channelId, { video = false } = {}) {
   try {
     if (E.channelId) await leaveCall(true);
     UntidlCall.cancelIncomingCall(channelId);
-    if (!(await openMic())) Alert.alert('UnTidl', t('Could not access your microphone. You joined without it.'));
+    if (!(await openMic())) Alert.alert('ReTidl', t('Could not access your microphone. You joined without it.'));
     await loadIce();
     const r = await req('voice:join', { channelId, muted: E.muted, deafened: E.deafened, sa: true });
     if (r.error) {
       stopMedia();
       S.outgoing = null;
       changed();
-      Alert.alert('UnTidl', t(r.error));
+      Alert.alert('ReTidl', t(r.error));
       return false;
     }
     E.channelId = channelId;
@@ -124,7 +124,7 @@ export async function joinCall(channelId, { video = false } = {}) {
     for (const uid of r.peers || []) { E.present.add(uid); createPeer(uid, true); }
     startTimer();
     const c = S.channels[channelId];
-    UntidlCall.startOngoingCall({ title: c ? (c.serverId ? c.name : channelTitle(c)) : 'UnTidl', text: t('In a call'), muted: E.muted, since: E.since, hangupLabel: t('Hang up'), muteLabel: t('Mute'), unmuteLabel: t('Unmute') });
+    UntidlCall.startOngoingCall({ title: c ? (c.serverId ? c.name : channelTitle(c)) : 'ReTidl', text: t('In a call'), muted: E.muted, since: E.since, hangupLabel: t('Hang up'), muteLabel: t('Mute'), unmuteLabel: t('Unmute') });
     publish();
     if (video) setCamera(true);
     return true;
@@ -338,7 +338,7 @@ export async function toggleMute() {
   for (const uid of E.peers.keys()) applyAudio(uid);
   publish();
   const r = await sendState();
-  if (r?.talk) { E.muted = false; E.deafened = false; applyMute(); publish(); Alert.alert('UnTidl', t(r.error)); }
+  if (r?.talk) { E.muted = false; E.deafened = false; applyMute(); publish(); Alert.alert('ReTidl', t(r.error)); }
 }
 export async function toggleDeafen() {
   if (!E.channelId) return;
@@ -347,7 +347,7 @@ export async function toggleDeafen() {
   for (const uid of E.peers.keys()) applyAudio(uid);
   publish();
   const r = await sendState();
-  if (r?.talk) { E.muted = false; E.deafened = false; applyMute(); for (const uid of E.peers.keys()) applyAudio(uid); publish(); Alert.alert('UnTidl', t(r.error)); }
+  if (r?.talk) { E.muted = false; E.deafened = false; applyMute(); for (const uid of E.peers.keys()) applyAudio(uid); publish(); Alert.alert('ReTidl', t(r.error)); }
 }
 
 /** the microphone again (the phone took it away: another app, a phone call) */
@@ -364,7 +364,7 @@ export async function setCamera(on) {
     sendState();
     return publish();
   }
-  if (silenced()) return Alert.alert('UnTidl', t('You are muted and cannot do that right now.'));
+  if (silenced()) return Alert.alert('ReTidl', t('You are muted and cannot do that right now.'));
   if (!(await askCall(true))) return;
   try {
     const s = await W.mediaDevices.getUserMedia({ audio: false, video: { facingMode: E.facing, width: 1280, height: 720, frameRate: 30 } });
@@ -372,9 +372,9 @@ export async function setCamera(on) {
     for (const p of E.peers.values()) { p.videoSender?.replaceTrack(vidTrack()).catch?.(() => {}); tune(p); }
     publish();
     const r = await sendState();
-    if (r?.error) { setCamera(false); Alert.alert('UnTidl', t(r.error, { days: S.me?.videoMinDays ?? 7 })); }
+    if (r?.error) { setCamera(false); Alert.alert('ReTidl', t(r.error, { days: S.me?.videoMinDays ?? 7 })); }
   } catch {
-    Alert.alert('UnTidl', t('Could not access your camera.'));
+    Alert.alert('ReTidl', t('Could not access your camera.'));
   }
 }
 export const toggleCamera = () => setCamera(!E.cam);
@@ -392,8 +392,8 @@ export async function setScreen(on) {
     return publish();
   }
   if (E.screen) return;
-  if (!canShareScreen()) return Alert.alert(t('Screen sharing'), t('Update UnTidl to share your screen from the phone.'));
-  if (silenced()) return Alert.alert('UnTidl', t('You are muted and cannot do that right now.'));
+  if (!canShareScreen()) return Alert.alert(t('Screen sharing'), t('Update ReTidl to share your screen from the phone.'));
+  if (silenced()) return Alert.alert('ReTidl', t('You are muted and cannot do that right now.'));
   let s;
   try { s = await W.mediaDevices.getDisplayMedia({ video: true }); } catch { return; } // (said no)
   if (!E.channelId) { s.getTracks().forEach((x) => x.stop()); return; }
@@ -405,7 +405,7 @@ export async function setScreen(on) {
   if (Platform.OS === 'ios') setTimeout(() => { if (E.screen === s && !showScreenPicker()) { setScreen(false); Alert.alert(t('Screen sharing'), t('Could not start screen sharing.')); } }, 150);
   publish();
   const r = await sendState();
-  if (r?.error) { setScreen(false); Alert.alert('UnTidl', t(r.error, { days: S.me?.videoMinDays ?? 7 })); }
+  if (r?.error) { setScreen(false); Alert.alert('ReTidl', t(r.error, { days: S.me?.videoMinDays ?? 7 })); }
 }
 export function flipCamera() {
   const tr = camTrack();
@@ -421,7 +421,7 @@ export async function sayBubble(text) {
   changed();
   setTimeout(changed, 6200);
   const r = await req('voice:bubble', { text: v });
-  if (r?.error) Alert.alert('UnTidl', t(r.error));
+  if (r?.error) Alert.alert('ReTidl', t(r.error));
 }
 export function toggleSoundsOff() { E.soundsOff = !E.soundsOff; publish(); }
 function playSound(d) {

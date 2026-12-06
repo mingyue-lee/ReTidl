@@ -1,4 +1,4 @@
-// The public website: home, features, school, safety, UnTidl vs Discord and download pages.
+// The public website: home, features, school, safety, ReTidl vs Discord and download pages.
 // Rendered on the server in Turkish or English (/tr/..., /en/..., and auto-detected without a prefix)
 // so search engines index real text in both languages. The app itself lives at /app.
 const { SITE_URL, SITE_HOST } = require('./site'); // (the configured domain: server/site.js)
@@ -24,19 +24,19 @@ const NAV = ['features', 'compare', 'school', 'safety', 'download', 'support'];
 // ---------------------------------------------------------------- text
 const T = {
   en: {
-    nav: { features: "What's Inside", school: 'For Schools', safety: 'Safety', compare: 'Compare', 'vs-discord': 'UnTidl vs Discord', download: 'Download', support: 'Support' },
+    nav: { features: "What's Inside", school: 'For Schools', safety: 'Safety', compare: 'Compare', 'vs-discord': 'ReTidl vs Discord', download: 'Download', support: 'Support' },
     login: 'Log In', openWeb: 'Open in Browser', download: 'Download for Windows', downloadSoon: 'Windows app coming soon',
     dlMeta: 'Windows 10 / 11 · 64-bit · v{v} · {size}', menu: 'Menu',
     downloadAndroid: 'Download for Android • APK', apkMeta: 'Android 7 or newer · v{v} · {size}',
     pills: ['100% ad-free', 'Free for everyone', 'Optional supporter tiers'],
     ctaTitle: 'Your friends are waiting.', ctaText: 'Create a free account in less than a minute. No ads, no catch.',
-    more: 'Learn more', terms: 'Terms of Service', privacy: 'Privacy Policy', contact: 'Contact', other: 'Türkçe', rights: 'All rights reserved.',
-    trademark: 'Discord is a trademark of Discord Inc. UnTidl is not affiliated with Discord.',
+    more: 'Learn more', terms: 'Terms of Service', privacy: 'Privacy Policy', contact: 'Contact', other: 'Türkçe', rights: 'Open source under AGPL-3.0.', fork: 'ReTidl is a fork of UnTidl, an open-source project by Mwixy.', madeIn: 'Developed in China', source: 'Source code',
+    trademark: 'Discord is a trademark of Discord Inc. ReTidl is not affiliated with Discord.',
     mock: { server: 'Friend Group', text: 'Text Channels', voice: 'Voice Channels', general: 'general', qa: 'homework-help', study: 'study room', timer: 'Study · 24:12', a: 'Alex', b: 'Sam',
       m1: 'did anyone solve question 4 from math?', m2: 'yes! posting it in #homework-help', m3: 'study room at 8? 25 min + 5 break 📚' },
     pages: {
       '': {
-        title: 'UnTidl: Ad-Free Chat, Voice & Video Calls for Friends and School',
+        title: 'ReTidl: Ad-Free Chat, Voice & Video Calls for Friends and School',
         desc: 'Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free to use, with optional supporter tiers for extras. On the web, Windows and Android.',
         h1: "Your friends are here. Ads aren't.",
         lead: 'Chat, voice and video calls, screen sharing with sound, study rooms and servers for your class. Everything you need is free, for everyone.',
@@ -48,15 +48,15 @@ const T = {
         ],
         noAdsKicker: 'NO ADS. NO TRACKING. NO PAYWALL ON THE BASICS.',
         noAdsTitle: "You're never the product.",
-        noAdsText: "You'll never see an ad on UnTidl, and your data is never used for advertising. Chat, voice and video calls, screen sharing, servers and study rooms are free for everyone. If you'd like to support UnTidl, the optional Tide tiers add extras like longer clips, more stickers, profile styles and sharper screen sharing.",
+        noAdsText: "You'll never see an ad on ReTidl, and your data is never used for advertising. Chat, voice and video calls, screen sharing, servers and study rooms are free for everyone. If you'd like to support ReTidl, the optional Tide tiers add extras like longer clips, more stickers, profile styles and sharper screen sharing.",
         noAdsList: ['0 ads, banners or sponsored posts', 'Everything you need to talk with friends, free', 'Supporter tiers are optional extras, from ₺60 a month', 'Screen sharing without a 720p limit, free'],
-        miniCompareTitle: 'UnTidl vs Discord, at a glance', miniCompareLink: 'See the full comparison',
+        miniCompareTitle: 'ReTidl vs Discord, at a glance', miniCompareLink: 'See the full comparison',
       },
       features: {
-        title: "What's Inside UnTidl: Calls, Servers, Study Rooms & More",
+        title: "What's Inside ReTidl: Calls, Servers, Study Rooms & More",
         desc: 'Voice and video calls, screen sharing with sound, servers with roles and channel rules, Pomodoro study rooms, Reddit-style forums, GIFs and a Windows app with an in-game overlay.',
         h1: 'Everything you need, free.',
-        lead: "A tour of what's inside UnTidl: from late-night gaming calls to the night-before-the-exam study room.",
+        lead: "A tour of what's inside ReTidl: from late-night gaming calls to the night-before-the-exam study room.",
         spots: [
           ['speaker', 'VOICE & VIDEO', 'Like being in the same room', 'Clear voice, video calls and screen sharing for you and your friends, on any internet connection.',
             ["Share your screen with your computer's sound too (Windows app and Chrome)", 'Connects on any network, and reconnects by itself if your internet drops', 'See who is talking with a green ring, and set everyone\'s volume separately']],
@@ -73,12 +73,12 @@ const T = {
         ],
       },
       school: {
-        title: 'UnTidl for Schools: Study Rooms, Reddit-style forums and Class Servers',
-        desc: 'UnTidl is built for students: class servers, Pomodoro study rooms, Reddit-style forums, and sign-up with an ambassador code instead of email.',
+        title: 'ReTidl for Schools: Study Rooms, Reddit-style forums and Class Servers',
+        desc: 'ReTidl is built for students: class servers, Pomodoro study rooms, Reddit-style forums, and sign-up with an ambassador code instead of email.',
         h1: 'From one class to the whole school.',
-        lead: 'UnTidl started in a school and is built for students. Every class can have its own server, study room and Q&A channel, and joining takes seconds.',
+        lead: 'ReTidl started in a school and is built for students. Every class can have its own server, study room and Q&A channel, and joining takes seconds.',
         cards: [
-          ['id', 'Class ambassadors', 'One student per class becomes an UnTidl Ambassador. They create sign-up codes and see how many classmates joined with each one.'],
+          ['id', 'Class ambassadors', 'One student per class becomes an ReTidl Ambassador. They create sign-up codes and see how many classmates joined with each one.'],
           ['mail', 'No email? No problem.', 'Students can sign up with their ambassador\'s code instead of an email address. Their badge shows whose code they joined with.'],
           ['qr', 'QR invites', 'Show a QR code on the board and the whole class joins your server in seconds.'],
           ['book', 'Study rooms', 'Shared Pomodoro timers with auto-mute, so studying together actually means studying.'],
@@ -89,12 +89,12 @@ const T = {
         ambBtn: 'Become an ambassador',
       },
       safety: {
-        title: 'Safety & Privacy on UnTidl: No Ads, Hidden IP, Real Moderation',
+        title: 'Safety & Privacy on ReTidl: No Ads, Hidden IP, Real Moderation',
         desc: 'No ads means no ad tracking. Calls hide your IP address, two-factor login protects your account, and a moderation team handles reports.',
         h1: "Your privacy isn't up for negotiation.",
-        lead: "We don't sell ads, so we have no reason to track you. Here is everything UnTidl does to keep you and your account safe.",
+        lead: "We don't sell ads, so we have no reason to track you. Here is everything ReTidl does to keep you and your account safe.",
         cards: [
-          ['block', 'No ad tracking', 'There are no ads on UnTidl, so nothing you do is collected to build an advertising profile.'],
+          ['block', 'No ad tracking', 'There are no ads on ReTidl, so nothing you do is collected to build an advertising profile.'],
           ['lock', 'Your IP stays hidden', 'Calls go through a relay server by default, so the people you call can\'t see your IP address.'],
           ['shield', 'Two-factor login', 'Turn on 2FA and every login with your password also needs a code sent to your email.'],
           ['flag', 'Reports & real moderators', 'Report a user, a server or a message. A real moderation team reviews it and can warn, mute or ban.'],
@@ -102,14 +102,14 @@ const T = {
           ['trash', 'Delete means delete', 'Delete your account and, after 14 days, your email, password, profile and friends are removed for good.'],
         ],
         kidsTitle: 'For parents',
-        kidsText: `UnTidl is for ages 13 and up. Parents can ask us to see or delete their child's data at any time at support@${SITE_HOST}.`,
+        kidsText: `ReTidl is for ages 13 and up. Parents can ask us to see or delete their child's data at any time at support@${SITE_HOST}.`,
       },
       'vs-discord': {
-        title: 'UnTidl vs Discord: An Honest Comparison (2026)',
-        desc: 'How does UnTidl compare to Discord? No ads, works in Türkiye without a VPN, built-in study rooms and Reddit-style forums, and supporter tiers that cost less than Nitro. An honest side-by-side comparison.',
-        h1: 'UnTidl or Discord?',
+        title: 'ReTidl vs Discord: An Honest Comparison (2026)',
+        desc: 'How does ReTidl compare to Discord? No ads, works in Türkiye without a VPN, built-in study rooms and Reddit-style forums, and supporter tiers that cost less than Nitro. An honest side-by-side comparison.',
+        h1: 'ReTidl or Discord?',
         lead: "Discord is a great app. But it's been blocked in Türkiye since October 2024, and many of its best features cost money. Here is an honest, side-by-side comparison.",
-        colFeature: 'Feature', colUs: 'UnTidl', colThem: 'Discord',
+        colFeature: 'Feature', colUs: 'ReTidl', colThem: 'Discord',
         rows: [
           ['Access from Türkiye', 'Works, no VPN needed', 'Blocked by court order since October 2024', 'us'],
           ['Ads', 'None, ever', 'Sponsored "Quests"', 'us'],
@@ -126,58 +126,58 @@ const T = {
           ['Short video clips and text posts', 'Yes: Clips and UnReads', 'No', 'us'],
         ],
         noteTitle: 'Where Discord is still ahead',
-        note: "Discord has a huge bot ecosystem built over many years. We're honest about that. But if you want a place to talk with your friends and class without ads, without paying and without a VPN, with clips and posts in the same app, UnTidl is built exactly for that.",
+        note: "Discord has a huge bot ecosystem built over many years. We're honest about that. But if you want a place to talk with your friends and class without ads, without paying and without a VPN, with clips and posts in the same app, ReTidl is built exactly for that.",
         footnote: 'Comparison based on publicly available information as of November 2026. Discord\'s prices and features may change.',
       },
       support: {
-        faqTitle: 'Frequently asked questions', faqLead: 'Find a quick answer, or write to us below.', search: 'Search the help…', noResults: 'Nothing found. Write to us below and we will help.', contactTitle: 'Still need help?', contactLead: "Send a message to the UnTidl team. You don't need an account: we'll answer by email.", paid: 'Paid Services Terms',
-        faq: [["account", "person", "Account and login", [["How do I create an account?", `Open [${SITE_HOST}/app](/app) or the app, choose **Register**, and enter your email, a username and a password. UnTidl is for people aged 13 and over.`], ["I forgot my password.", "On the login screen press **Forgot your password?** and enter your email. We send you a link to choose a new one."], ["How do I turn on two-factor authentication?", "Go to **Settings → My Account** and turn on **Two-Factor Authentication**. When you log in with your password, you also need a code we send to your email."], ["Can I log in on my phone without typing my password?", `Yes. In the app choose **Log In via Code**, then get a code at ${SITE_HOST} while logged in and paste it into the app.`], ["How do I delete my account?", "In **Settings → My Account** press **Delete Account**. It is removed for good after 14 days, and logging in before then cancels it. [Full details](/delete-account)."], ["My account was banned. What can I do?", "You can see why on the screen that tells you about the ban. If you think it was a mistake, send an appeal with the form below (choose **Appeal a moderation decision**)."]]], ["dalga", "star", "Wave", [["What is Wave?", "Wave is UnTidl's in-app credit. You use it for tiers, Store items (frames, banners, profile effects, packs), gifts for friends and tips for creators."], ["How do I buy Wave?", "On the website: the **Wave** page, by card. In the Android app: the Wave page, through Google Play. In the iPhone app Wave can't be bought. Bigger packs include free extra Wave."], ["Can I turn Wave back into money?", "No. Wave can only be used inside UnTidl and can never be cashed out, sold or exchanged."], ["Can I get a refund?", "Wave that was bought or spent is not refunded, except where the law gives you a right to it. For purchases made through Google Play, Google's refund rules apply; if Google refunds a purchase, its Wave is taken back."], ["How can I get Wave for free?", "Invite friends (**Invite Friends** page), and sell your art as commissions in **Art**."], ["I paid but my Wave didn't arrive.", "Wait a few minutes and reopen the Wave page. If it still isn't there, write to us with the form below and include your username and the payment receipt."]]], ["tiers", "heart", "Tide tiers and the Store", [["What are Tide Basic, Tide Plus and Tide Pro?", "Supporter tiers with extras like name colours, profile effects, more profiles, higher screen share quality and server boosts. Compare them on the **Tide** page."], ["How do I cancel my subscription?", "On the **Tide** page press **Cancel subscription**. You keep your tier until the end of the period you paid for, and nothing more is charged."], ["Does a tier bought with Wave renew?", "No. A tier bought with Wave lasts 30 days and ends by itself."], ["Are Store items mine forever?", "Items you buy with Wave are yours for good. Items that come with a tier are only yours while you have that tier."], ["How do gift codes work?", "A gift code gives a tier, Wave or a Store item to whoever uses it first. Use one on the **Tide** page or by opening its link."], ["What happens to my tier if I am banned?", "A permanent ban for breaking the Terms ends the tier at once, with no refund except where the law requires one. A temporary ban doesn't: you keep your tier. See the [Paid Services Terms](/paid-terms)."]]], ["creators", "megaphone", "Clips", [["Why was my clip not approved?", "Clips are checked before they go public. The notification says why. Fix it and post again, or appeal with the form below."]]], ["calls", "speaker", "Calls and the apps", [["People can't hear me.", "Allow the microphone for UnTidl in your browser or phone settings, and check the input device in **Settings → Voice & Video**."], ["Where can I get the apps?", `Windows and Android on the [Download page](/download), or simply use [${SITE_HOST}/app](/app) in your browser. An iPhone app is coming.`], ["Calls keep cutting out.", "Try another network or turn off a VPN. On Android, allow UnTidl to run in the background in the battery settings."]]], ["safety", "shield", "Safety", [["How do I report someone?", "Right-click (or hold) the person, the message or the clip and choose **Report**. Our staff look at every report."], ["How do I block someone?", "Open their profile and choose **Block**. They can't message you or see your profile and clips, and you won't see theirs."], ["Who can use UnTidl?", `People aged 13 and over. Parents can ask us to see or delete their child's data by writing to support@${SITE_HOST}.`]]]],
-        title: 'UnTidl Support: Get Help or Become an Ambassador',
-        desc: 'Contact the UnTidl team: account help, bug reports, appeals, feedback, or ask to become the UnTidl Ambassador of your class. No account needed.',
+        faqTitle: 'Frequently asked questions', faqLead: 'Find a quick answer, or write to us below.', search: 'Search the help…', noResults: 'Nothing found. Write to us below and we will help.', contactTitle: 'Still need help?', contactLead: "Send a message to the ReTidl team. You don't need an account: we'll answer by email.", paid: 'Paid Services Terms',
+        faq: [["account", "person", "Account and login", [["How do I create an account?", `Open [${SITE_HOST}/app](/app) or the app, choose **Register**, and enter your email, a username and a password. ReTidl is for people aged 13 and over.`], ["I forgot my password.", "On the login screen press **Forgot your password?** and enter your email. We send you a link to choose a new one."], ["How do I turn on two-factor authentication?", "Go to **Settings → My Account** and turn on **Two-Factor Authentication**. When you log in with your password, you also need a code we send to your email."], ["Can I log in on my phone without typing my password?", `Yes. In the app choose **Log In via Code**, then get a code at ${SITE_HOST} while logged in and paste it into the app.`], ["How do I delete my account?", "In **Settings → My Account** press **Delete Account**. It is removed for good after 14 days, and logging in before then cancels it. [Full details](/delete-account)."], ["My account was banned. What can I do?", "You can see why on the screen that tells you about the ban. If you think it was a mistake, send an appeal with the form below (choose **Appeal a moderation decision**)."]]], ["dalga", "star", "Wave", [["What is Wave?", "Wave is ReTidl's in-app credit. You use it for tiers, Store items (frames, banners, profile effects, packs), gifts for friends and tips for creators."], ["How do I buy Wave?", "On the website: the **Wave** page, by card. In the Android app: the Wave page, through Google Play. In the iPhone app Wave can't be bought. Bigger packs include free extra Wave."], ["Can I turn Wave back into money?", "No. Wave can only be used inside ReTidl and can never be cashed out, sold or exchanged."], ["Can I get a refund?", "Wave that was bought or spent is not refunded, except where the law gives you a right to it. For purchases made through Google Play, Google's refund rules apply; if Google refunds a purchase, its Wave is taken back."], ["How can I get Wave for free?", "Invite friends (**Invite Friends** page), and sell your art as commissions in **Art**."], ["I paid but my Wave didn't arrive.", "Wait a few minutes and reopen the Wave page. If it still isn't there, write to us with the form below and include your username and the payment receipt."]]], ["tiers", "heart", "Tide tiers and the Store", [["What are Tide Basic, Tide Plus and Tide Pro?", "Supporter tiers with extras like name colours, profile effects, more profiles, higher screen share quality and server boosts. Compare them on the **Tide** page."], ["How do I cancel my subscription?", "On the **Tide** page press **Cancel subscription**. You keep your tier until the end of the period you paid for, and nothing more is charged."], ["Does a tier bought with Wave renew?", "No. A tier bought with Wave lasts 30 days and ends by itself."], ["Are Store items mine forever?", "Items you buy with Wave are yours for good. Items that come with a tier are only yours while you have that tier."], ["How do gift codes work?", "A gift code gives a tier, Wave or a Store item to whoever uses it first. Use one on the **Tide** page or by opening its link."], ["What happens to my tier if I am banned?", "A permanent ban for breaking the Terms ends the tier at once, with no refund except where the law requires one. A temporary ban doesn't: you keep your tier. See the [Paid Services Terms](/paid-terms)."]]], ["creators", "megaphone", "Clips", [["Why was my clip not approved?", "Clips are checked before they go public. The notification says why. Fix it and post again, or appeal with the form below."]]], ["calls", "speaker", "Calls and the apps", [["People can't hear me.", "Allow the microphone for ReTidl in your browser or phone settings, and check the input device in **Settings → Voice & Video**."], ["Where can I get the apps?", `Windows and Android on the [Download page](/download), or simply use [${SITE_HOST}/app](/app) in your browser. An iPhone app is coming.`], ["Calls keep cutting out.", "Try another network or turn off a VPN. On Android, allow ReTidl to run in the background in the battery settings."]]], ["safety", "shield", "Safety", [["How do I report someone?", "Right-click (or hold) the person, the message or the clip and choose **Report**. Our staff look at every report."], ["How do I block someone?", "Open their profile and choose **Block**. They can't message you or see your profile and clips, and you won't see theirs."], ["Who can use ReTidl?", `People aged 13 and over. Parents can ask us to see or delete their child's data by writing to support@${SITE_HOST}.`]]]],
+        title: 'ReTidl Support: Get Help or Become an Ambassador',
+        desc: 'Contact the ReTidl team: account help, bug reports, appeals, feedback, or ask to become the ReTidl Ambassador of your class. No account needed.',
         h1: 'How can we help?',
-        lead: 'Quick answers to common questions, and a direct line to the UnTidl team if you need more.',
+        lead: 'Quick answers to common questions, and a direct line to the ReTidl team if you need more.',
         cats: [['account', 'Account help'], ['bug', 'Report a bug'], ['appeal', 'Appeal a moderation decision'], ['feedback', 'Feedback or idea'], ['ambassador', 'Ask to be an Ambassador'], ['other', 'Something else']],
         category: 'What is it about?', email: 'Your email', emailHint: 'We send our answer here.',
-        username: 'Your UnTidl username', usernameHint: 'The account that will become an ambassador. No account yet? Create one first.',
+        username: 'Your ReTidl username', usernameHint: 'The account that will become an ambassador. No account yet? Create one first.',
         school: 'School', className: 'Class', classPh: 'e.g. 10-B',
         subject: 'Subject', text: 'Message', textPh: 'Tell us as much as you can.', ambTextPh: 'Why would you be a good ambassador for your class?',
         send: 'Send', sending: 'Sending…', done: 'Thanks! Your ticket #{n} was created. We usually answer within a few days, by email.',
         error: `Something went wrong. Please try again, or email support@${SITE_HOST}.`,
         inApp: 'Have an account? You can also open a ticket in the app (Settings → Reports & Tickets) and follow the answers there.',
         ambInfo: 'Ambassadors get the Ambassador badge and a panel to create sign-up codes for their class.',
-        defaultSubject: 'I want to be an UnTidl Ambassador',
+        defaultSubject: 'I want to be an ReTidl Ambassador',
       },
       download: {
-        title: 'Download UnTidl for Windows, Android and iPhone, or Open It in Your Browser',
-        desc: 'Get UnTidl for free: download the Windows or Android app, or use it right in your browser. No ads.',
-        h1: 'Download UnTidl. Free.',
-        lead: 'Download the Windows or Android app, or just open UnTidl in your browser. Your account works everywhere.',
+        title: 'Download ReTidl for Windows, Android and iPhone, or Open It in Your Browser',
+        desc: 'Get ReTidl for free: download the Windows or Android app, or use it right in your browser. No ads.',
+        h1: 'Download ReTidl. Free.',
+        lead: 'Download the Windows or Android app, or just open ReTidl in your browser. Your account works everywhere.',
         win: ['Windows', 'The full experience: in-game overlay, global shortcuts and screen sharing with your computer\'s sound.', 'Windows 10 or 11, 64-bit'],
         web: ['Browser', 'No download needed. Works in Chrome, Edge, Firefox and Safari.', 'Open in Browser'],
-        android: ['Android', 'The UnTidl app for Android phones: calls that ring like real calls, notifications for messages, and calls that keep going in the background.', 'Android 7 or newer', 'Download for Android', 'Android app coming soon', 'Android · v{v} · {size} · APK file: allow "install from this source" when your phone asks'],
-        phone: ['iPhone', 'The UnTidl iPhone app is in public beta on TestFlight, Apple\'s app for trying apps early. Anyone can join.', 'iPhone · public beta', 'Join on TestFlight', 'How to install and update'],
+        android: ['Android', 'The ReTidl app for Android phones: calls that ring like real calls, notifications for messages, and calls that keep going in the background.', 'Android 7 or newer', 'Download for Android', 'Android app coming soon', 'Android · v{v} · {size} · APK file: allow "install from this source" when your phone asks'],
+        phone: ['iPhone', 'The ReTidl iPhone app is in public beta on TestFlight, Apple\'s app for trying apps early. Anyone can join.', 'iPhone · public beta', 'Join on TestFlight', 'How to install and update'],
       },
     },
   },
 
   tr: {
-    nav: { features: 'Neler Var', school: 'Okullar İçin', safety: 'Güvenlik', compare: 'Karşılaştır', 'vs-discord': 'UnTidl vs Discord', download: 'İndir', support: 'Destek' },
+    nav: { features: 'Neler Var', school: 'Okullar İçin', safety: 'Güvenlik', compare: 'Karşılaştır', 'vs-discord': 'ReTidl vs Discord', download: 'İndir', support: 'Destek' },
     login: 'Giriş Yap', openWeb: 'Tarayıcıda Aç', download: 'Windows için İndir', downloadSoon: 'Windows uygulaması yakında',
     dlMeta: 'Windows 10 / 11 · 64-bit · v{v} · {size}', menu: 'Menü',
     downloadAndroid: 'Android için İndir • APK', apkMeta: 'Android 7 veya üzeri · v{v} · {size}',
     pills: ['%100 reklamsız', 'Herkese ücretsiz', 'İsteğe bağlı Tide paketleri'],
     ctaTitle: 'Arkadaşların seni bekliyor.', ctaText: 'Bir dakikadan kısa sürede ücretsiz hesap oluştur. Reklam yok, gizli bir şart yok.',
-    more: 'Daha fazlası', terms: 'Hizmet Şartları', privacy: 'Gizlilik Politikası', contact: 'İletişim', other: 'English', rights: 'Tüm hakları saklıdır.',
-    trademark: "Discord, Discord Inc.'in ticari markasıdır. UnTidl'ın Discord ile bir bağlantısı yoktur.",
+    more: 'Daha fazlası', terms: 'Hizmet Şartları', privacy: 'Gizlilik Politikası', contact: 'İletişim', other: 'English', rights: 'AGPL-3.0 lisansıyla açık kaynak.', fork: 'ReTidl, Mwixy’nin açık kaynaklı projesi UnTidl’ın bir çatalıdır.', madeIn: 'Çin’de geliştirildi', source: 'Kaynak kodu',
+    trademark: "Discord, Discord Inc.'in ticari markasıdır. ReTidl'ın Discord ile bir bağlantısı yoktur.",
     mock: { server: 'Arkadaş Grubu', text: 'Metin Kanalları', voice: 'Ses Kanalları', general: 'genel', qa: 'soru-cevap', study: 'ders odası', timer: 'Çalışma · 24:12', a: '@', b: 'Ali',
       m1: 'matematikte 4. soruyu çözen var mı?', m2: "evet! #soru-cevap'a atıyorum", m3: 'akşam 8de ders odası? 25 dk + 5 mola 📚' },
     pages: {
       '': {
-        title: 'UnTidl: Reklamsız, Ücretsiz Sohbet, Sesli ve Görüntülü Arama',
+        title: 'ReTidl: Reklamsız, Ücretsiz Sohbet, Sesli ve Görüntülü Arama',
         desc: "Sohbet, sesli ve görüntülü arama, ekran paylaşımı, ders çalışma odaları ve sınıfın için sunucular. %100 reklamsız ve ücretsiz; ekstralar için isteğe bağlı Tide paketleri. Web'de, Windows'ta ve Android'de.",
         h1: 'Arkadaşların burada. Reklamlar değil.',
         lead: 'Sohbet, sesli ve görüntülü arama, sesli ekran paylaşımı, ders odaları ve sınıfın için sunucular. İhtiyacın olan her şey ücretsiz, herkes için.',
-        reasonsTitle: "İnsanların UnTidl'a geçmesinin üç nedeni",
+        reasonsTitle: "İnsanların ReTidl'a geçmesinin üç nedeni",
         reasons: [
           ['speaker', 'Konuş, oyna, paylaş', 'Pürüzsüz aramalar, sesli ekran paylaşımı ve oyun için yapılmış bir Windows uygulaması.', 'features'],
           ['book', 'Sınıfın için yapıldı', 'Ortak Pomodoro sayaçlı ders odaları, Reddit tarzı forumlar ve e-postasız kayıt.', 'school'],
@@ -185,15 +185,15 @@ const T = {
         ],
         noAdsKicker: 'REKLAM YOK. TAKİP YOK. TEMEL ÖZELLİKLERDE ÖDEME DUVARI YOK.',
         noAdsTitle: 'Ürün asla sen değilsin.',
-        noAdsText: "UnTidl'da asla reklam görmezsin ve verilerin reklam için kullanılmaz. Sohbet, sesli ve görüntülü arama, ekran paylaşımı, sunucular ve ders odaları herkes için ücretsiz. UnTidl'a destek olmak istersen, isteğe bağlı Tide paketleri daha uzun klipler, daha fazla çıkartma, profil stilleri ve daha net ekran paylaşımı gibi ekstralar ekler.",
+        noAdsText: "ReTidl'da asla reklam görmezsin ve verilerin reklam için kullanılmaz. Sohbet, sesli ve görüntülü arama, ekran paylaşımı, sunucular ve ders odaları herkes için ücretsiz. ReTidl'a destek olmak istersen, isteğe bağlı Tide paketleri daha uzun klipler, daha fazla çıkartma, profil stilleri ve daha net ekran paylaşımı gibi ekstralar ekler.",
         noAdsList: ['0 reklam, banner veya sponsorlu gönderi', 'Arkadaşlarınla konuşmak için gereken her şey ücretsiz', 'Tide paketleri isteğe bağlı ekstralar, aylık ₺60\'tan başlayan', '720p sınırı olmadan ekran paylaşımı, ücretsiz'],
-        miniCompareTitle: 'Bir bakışta UnTidl ve Discord', miniCompareLink: 'Tam karşılaştırmayı gör',
+        miniCompareTitle: 'Bir bakışta ReTidl ve Discord', miniCompareLink: 'Tam karşılaştırmayı gör',
       },
       features: {
-        title: "UnTidl'da Neler Var: Aramalar, Sunucular, Ders Odaları ve Daha Fazlası",
+        title: "ReTidl'da Neler Var: Aramalar, Sunucular, Ders Odaları ve Daha Fazlası",
         desc: 'Sesli ve görüntülü arama, sesli ekran paylaşımı, roller ve kanal kuralları olan sunucular, Pomodoro ders odaları, Reddit tarzı forumlar, GIF\'ler ve oyun içi arayüzlü Windows uygulaması.',
         h1: 'İhtiyacın olan her şey, ücretsiz.',
-        lead: "UnTidl'ın içinde neler var: gece yarısı oyun aramalarından sınav öncesi ders odasına kadar.",
+        lead: "ReTidl'ın içinde neler var: gece yarısı oyun aramalarından sınav öncesi ders odasına kadar.",
         spots: [
           ['speaker', 'SES VE GÖRÜNTÜ', 'Sanki aynı odadaymışsınız gibi', 'Net ses, görüntülü arama ve ekran paylaşımı. Hangi internete bağlı olursanız olun.',
             ['Ekranını bilgisayarının sesiyle birlikte paylaş (Windows uygulaması ve Chrome)', 'Her ağda bağlanır; internetin koparsa kendiliğinden geri bağlanır', 'Konuşanı yeşil halkadan gör, herkesin sesini ayrı ayarla']],
@@ -210,12 +210,12 @@ const T = {
         ],
       },
       school: {
-        title: 'Okullar İçin UnTidl: Ders Odaları, Ödev Soru-Cevap ve Sınıf Sunucuları',
-        desc: 'UnTidl öğrenciler için yapıldı: sınıf sunucuları, Pomodoro ders odaları, Reddit tarzı forumlar ve e-posta yerine elçi koduyla kayıt.',
+        title: 'Okullar İçin ReTidl: Ders Odaları, Ödev Soru-Cevap ve Sınıf Sunucuları',
+        desc: 'ReTidl öğrenciler için yapıldı: sınıf sunucuları, Pomodoro ders odaları, Reddit tarzı forumlar ve e-posta yerine elçi koduyla kayıt.',
         h1: 'Bir sınıftan bütün okula.',
-        lead: 'UnTidl bir okulda başladı ve öğrenciler için yapılıyor. Her sınıfın kendi sunucusu, ders odası ve soru-cevap kanalı olabilir; katılmak saniyeler sürer.',
+        lead: 'ReTidl bir okulda başladı ve öğrenciler için yapılıyor. Her sınıfın kendi sunucusu, ders odası ve soru-cevap kanalı olabilir; katılmak saniyeler sürer.',
         cards: [
-          ['id', 'Sınıf elçileri', 'Her sınıftan bir öğrenci UnTidl Elçisi olur. Kayıt kodları oluşturur ve her kodla kaç sınıf arkadaşının katıldığını görür.'],
+          ['id', 'Sınıf elçileri', 'Her sınıftan bir öğrenci ReTidl Elçisi olur. Kayıt kodları oluşturur ve her kodla kaç sınıf arkadaşının katıldığını görür.'],
           ['mail', 'E-postan yok mu? Sorun değil.', 'Öğrenciler e-posta yerine elçilerinin koduyla kaydolabilir. Rozetlerinde kimin koduyla katıldıkları yazar.'],
           ['qr', 'QR ile davet', 'Tahtada bir QR kod göster; bütün sınıf saniyeler içinde sunucuna katılsın.'],
           ['book', 'Ders odaları', 'Otomatik sessize almalı ortak Pomodoro sayaçları; birlikte ders çalışmak gerçekten ders çalışmak olsun.'],
@@ -226,12 +226,12 @@ const T = {
         ambBtn: 'Elçi ol',
       },
       safety: {
-        title: "UnTidl'da Güvenlik ve Gizlilik: Reklam Yok, Gizli IP, Gerçek Moderasyon",
+        title: "ReTidl'da Güvenlik ve Gizlilik: Reklam Yok, Gizli IP, Gerçek Moderasyon",
         desc: 'Reklam olmadığı için reklam takibi de yok. Aramalarda IP adresin gizli, iki adımlı giriş hesabını korur, şikâyetlere moderasyon ekibi bakar.',
         h1: 'Gizliliğin pazarlık konusu değil.',
-        lead: 'Reklam satmıyoruz, bu yüzden seni takip etmek için bir nedenimiz yok. İşte seni ve hesabını korumak için UnTidl\'ın yaptığı her şey.',
+        lead: 'Reklam satmıyoruz, bu yüzden seni takip etmek için bir nedenimiz yok. İşte seni ve hesabını korumak için ReTidl\'ın yaptığı her şey.',
         cards: [
-          ['block', 'Reklam takibi yok', "UnTidl'da reklam yok; yaptığın hiçbir şey reklam profili çıkarmak için toplanmaz."],
+          ['block', 'Reklam takibi yok', "ReTidl'da reklam yok; yaptığın hiçbir şey reklam profili çıkarmak için toplanmaz."],
           ['lock', 'IP adresin gizli', 'Aramalar varsayılan olarak bir aktarıcı sunucu üzerinden geçer; aradığın kişiler IP adresini göremez.'],
           ['shield', 'İki adımlı giriş', "2FA'yı aç; şifrenle yapılan her giriş, e-postana gönderilen bir kodu da ister."],
           ['flag', 'Şikâyet ve gerçek moderatörler', 'Bir kullanıcıyı, sunucuyu ya da mesajı şikâyet et. Gerçek bir moderasyon ekibi inceler; uyarabilir, susturabilir ya da yasaklayabilir.'],
@@ -239,14 +239,14 @@ const T = {
           ['trash', 'Silmek, silmek demek', 'Hesabını sil; 14 gün sonra e-postan, şifren, profilin ve arkadaşların tamamen kaldırılır.'],
         ],
         kidsTitle: 'Veliler için',
-        kidsText: `UnTidl 13 yaş ve üzeri içindir. Veliler çocuklarının verilerini görmeyi ya da silmeyi istedikleri zaman support@${SITE_HOST} adresinden isteyebilir.`,
+        kidsText: `ReTidl 13 yaş ve üzeri içindir. Veliler çocuklarının verilerini görmeyi ya da silmeyi istedikleri zaman support@${SITE_HOST} adresinden isteyebilir.`,
       },
       'vs-discord': {
-        title: 'UnTidl ve Discord: Dürüst Bir Karşılaştırma (2026)',
-        desc: "UnTidl, Discord'la nasıl karşılaştırılır? Reklam yok, Türkiye'de VPN'siz çalışır, ders odaları ve Reddit tarzı forumlar dahili, Tide paketleri Nitro'dan ucuz. Dürüst ve yan yana bir karşılaştırma.",
-        h1: 'UnTidl mi, Discord mu?',
+        title: 'ReTidl ve Discord: Dürüst Bir Karşılaştırma (2026)',
+        desc: "ReTidl, Discord'la nasıl karşılaştırılır? Reklam yok, Türkiye'de VPN'siz çalışır, ders odaları ve Reddit tarzı forumlar dahili, Tide paketleri Nitro'dan ucuz. Dürüst ve yan yana bir karşılaştırma.",
+        h1: 'ReTidl mi, Discord mu?',
         lead: "Discord harika bir uygulama. Ama Ekim 2024'ten beri Türkiye'de erişime kapalı ve en iyi özelliklerinin çoğu para istiyor. İşte dürüst, yan yana bir karşılaştırma.",
-        colFeature: 'Özellik', colUs: 'UnTidl', colThem: 'Discord',
+        colFeature: 'Özellik', colUs: 'ReTidl', colThem: 'Discord',
         rows: [
           ["Türkiye'den erişim", "Çalışır, VPN gerekmez", "Ekim 2024'ten beri mahkeme kararıyla erişim engelli", 'us'],
           ['Reklamlar', 'Hiç yok', 'Sponsorlu "Görevler" (Quests)', 'us'],
@@ -263,36 +263,36 @@ const T = {
           ['Kısa video klipler ve yazı gönderileri', 'Var: Klipler ve UnReads', 'Yok', 'us'],
         ],
         noteTitle: 'Discord\'un hâlâ önde olduğu yerler',
-        note: "Discord'un telefon uygulamaları ve devasa bir bot ekosistemi var; bunu açıkça söylüyoruz. Ama arkadaşlarınla ve sınıfınla reklamsız, para ödemeden ve VPN'siz konuşabileceğin bir yer istiyorsan, UnTidl tam olarak bunun için yapıldı.",
+        note: "Discord'un telefon uygulamaları ve devasa bir bot ekosistemi var; bunu açıkça söylüyoruz. Ama arkadaşlarınla ve sınıfınla reklamsız, para ödemeden ve VPN'siz konuşabileceğin bir yer istiyorsan, ReTidl tam olarak bunun için yapıldı.",
         footnote: "Karşılaştırma, Kasım 2026 itibarıyla herkese açık bilgilere dayanır. Discord'un fiyatları ve özellikleri değişebilir.",
       },
       support: {
-        faqTitle: 'Sıkça sorulan sorular', faqLead: 'Hızlı bir cevap bul ya da aşağıdan bize yaz.', search: 'Yardımda ara…', noResults: 'Bir şey bulunamadı. Aşağıdan bize yaz, yardım edelim.', contactTitle: 'Hâlâ yardıma mı ihtiyacın var?', contactLead: 'UnTidl ekibine mesaj gönder. Hesaba gerek yok: e-postayla yanıt veririz.', paid: 'Ücretli Hizmet Şartları',
-        faq: [["account", "person", "Hesap ve giriş", [["Nasıl hesap açarım?", `[${SITE_HOST}/app](/app) adresini ya da uygulamayı aç, **Kaydol**'u seç ve e-postanı, bir kullanıcı adı ve şifre gir. UnTidl 13 yaş ve üzeri içindir.`], ["Şifremi unuttum.", "Giriş ekranında **Şifreni mi unuttun?**'a bas ve e-postanı gir. Yeni şifre seçmen için bir bağlantı göndeririz."], ["İki faktörlü doğrulamayı nasıl açarım?", "**Ayarlar → Hesabım**'da **İki Faktörlü Doğrulama**'yı aç. Şifrenle giriş yaptığında e-postana gönderdiğimiz bir kod da gerekir."], ["Telefonda şifre yazmadan giriş yapabilir miyim?", `Evet. Uygulamada **Kodla giriş yap**'ı seç, sonra ${SITE_HOST}'da giriş yapmışken bir kod al ve uygulamaya yapıştır.`], ["Hesabımı nasıl silerim?", "**Ayarlar → Hesabım**'da **Hesabı Sil**'e bas. 14 gün sonra kalıcı olarak silinir; o zamana kadar giriş yaparsan iptal olur. [Ayrıntılar](/delete-account)."], ["Hesabım yasaklandı. Ne yapabilirim?", "Nedenini yasağı bildiren ekranda görebilirsin. Hata olduğunu düşünüyorsan aşağıdaki formla itiraz gönder (**Bir moderasyon kararına itiraz et**'i seç)."]]], ["dalga", "star", "Dalga", [["Dalga nedir?", "Dalga, UnTidl'ın uygulama içi kredisidir. Paketler, Mağaza ürünleri (çerçeveler, afişler, profil efektleri, paketler), arkadaşlarına hediye ve yaratıcılara bahşiş için kullanılır."], ["Nasıl Dalga alırım?", "Web sitesinde: **Dalga** sayfasından kartla. Android uygulamasında: Dalga sayfasından Google Play ile. iPhone uygulamasında Dalga alınamaz. Büyük paketlerde ücretsiz ek Dalga vardır."], ["Dalgayı paraya çevirebilir miyim?", "Hayır. Dalga yalnızca UnTidl içinde kullanılır; asla nakde çevrilemez, satılamaz veya takas edilemez."], ["İade alabilir miyim?", "Satın alınan veya harcanan Dalga, yasanın hak tanıdığı durumlar dışında iade edilmez. Google Play ile yapılan alımlarda Google'ın iade kuralları geçerlidir; Google bir alımı iade ederse o Dalga geri alınır."], ["Nasıl ücretsiz Dalga kazanırım?", "Arkadaşlarını davet et (**Davet Et** sayfası) ve **Sanat**'ta sanatını sipariş olarak sat."], ["Ödeme yaptım ama Dalgam gelmedi.", "Birkaç dakika bekleyip Dalga sayfasını yeniden aç. Hâlâ yoksa aşağıdaki formla kullanıcı adını ve ödeme makbuzunu ekleyerek bize yaz."]]], ["tiers", "heart", "Tide paketleri ve Mağaza", [["Tide Basic, Tide Plus ve Tide Pro nedir?", "İsim renkleri, profil efektleri, daha fazla profil, daha yüksek ekran paylaşımı kalitesi ve sunucu takviyesi gibi ekstralar veren destekçi paketleri. **Tide** sayfasında karşılaştırabilirsin."], ["Aboneliğimi nasıl iptal ederim?", "**Tide** sayfasında **Aboneliği iptal et**'e bas. Ödediğin dönemin sonuna kadar paketin devam eder ve daha fazla ücret alınmaz."], ["Dalga ile alınan paket yenilenir mi?", "Hayır. Dalga ile alınan paket 30 gün sürer ve kendiliğinden biter."], ["Mağaza ürünleri sonsuza dek benim mi?", "Dalga ile aldığın ürünler sonsuza dek senindir. Bir paketle gelen ürünler ise yalnızca o paket sende olduğu sürece senindir."], ["Hediye kodları nasıl çalışır?", "Bir hediye kodu, onu ilk kullanana bir paket, Dalga veya Mağaza ürünü verir. **Tide** sayfasından ya da bağlantısını açarak kullanabilirsin."], ["Yasaklanırsam paketime ne olur?", "Şartları ihlal ettiğin için gelen kalıcı bir yasak paketi hemen bitirir; yasanın gerektirdiği durumlar dışında iade yapılmaz. Geçici bir yasak bitirmez: paketin sende kalır. [Ücretli Hizmet Şartları](/paid-terms)'na bak."]]], ["creators", "megaphone", "Klipler", [["Klibim neden onaylanmadı?", "Klipler herkese açılmadan önce kontrol edilir. Bildirimde nedeni yazar. Düzeltip yeniden paylaş ya da aşağıdaki formla itiraz et."]]], ["calls", "speaker", "Aramalar ve uygulamalar", [["Beni duymuyorlar.", "Tarayıcının veya telefonunun ayarlarında UnTidl'a mikrofon izni ver ve **Ayarlar → Ses ve Görüntü**'de giriş cihazını kontrol et."], ["Uygulamaları nereden indiririm?", `Windows ve Android [İndir sayfasında](/download); ya da tarayıcında [${SITE_HOST}/app](/app) adresini kullan. iPhone uygulaması yolda.`], ["Aramalar kopuyor.", "Başka bir ağ dene veya VPN'i kapat. Android'de pil ayarlarından UnTidl'ın arka planda çalışmasına izin ver."]]], ["safety", "shield", "Güvenlik", [["Birini nasıl bildiririm?", "Kişiye, mesaja veya klibe sağ tıkla (ya da basılı tut) ve **Raporla**'yı seç. Ekibimiz her bildirime bakar."], ["Birini nasıl engellerim?", "Profilini aç ve **Engelle**'yi seç. Sana mesaj atamaz, profilini ve kliplerini göremez; sen de onunkileri görmezsin."], ["UnTidl'ı kimler kullanabilir?", `13 yaş ve üzeri kişiler. Veliler, support@${SITE_HOST} adresine yazarak çocuklarının verilerini görmeyi veya silmeyi isteyebilir.`]]]],
-        title: 'UnTidl Destek: Yardım Al ya da Elçi Ol',
-        desc: "UnTidl ekibine ulaş: hesap yardımı, hata bildirimi, itiraz, öneri ya da sınıfının UnTidl Elçisi olmak için başvur. Hesap gerekmez.",
+        faqTitle: 'Sıkça sorulan sorular', faqLead: 'Hızlı bir cevap bul ya da aşağıdan bize yaz.', search: 'Yardımda ara…', noResults: 'Bir şey bulunamadı. Aşağıdan bize yaz, yardım edelim.', contactTitle: 'Hâlâ yardıma mı ihtiyacın var?', contactLead: 'ReTidl ekibine mesaj gönder. Hesaba gerek yok: e-postayla yanıt veririz.', paid: 'Ücretli Hizmet Şartları',
+        faq: [["account", "person", "Hesap ve giriş", [["Nasıl hesap açarım?", `[${SITE_HOST}/app](/app) adresini ya da uygulamayı aç, **Kaydol**'u seç ve e-postanı, bir kullanıcı adı ve şifre gir. ReTidl 13 yaş ve üzeri içindir.`], ["Şifremi unuttum.", "Giriş ekranında **Şifreni mi unuttun?**'a bas ve e-postanı gir. Yeni şifre seçmen için bir bağlantı göndeririz."], ["İki faktörlü doğrulamayı nasıl açarım?", "**Ayarlar → Hesabım**'da **İki Faktörlü Doğrulama**'yı aç. Şifrenle giriş yaptığında e-postana gönderdiğimiz bir kod da gerekir."], ["Telefonda şifre yazmadan giriş yapabilir miyim?", `Evet. Uygulamada **Kodla giriş yap**'ı seç, sonra ${SITE_HOST}'da giriş yapmışken bir kod al ve uygulamaya yapıştır.`], ["Hesabımı nasıl silerim?", "**Ayarlar → Hesabım**'da **Hesabı Sil**'e bas. 14 gün sonra kalıcı olarak silinir; o zamana kadar giriş yaparsan iptal olur. [Ayrıntılar](/delete-account)."], ["Hesabım yasaklandı. Ne yapabilirim?", "Nedenini yasağı bildiren ekranda görebilirsin. Hata olduğunu düşünüyorsan aşağıdaki formla itiraz gönder (**Bir moderasyon kararına itiraz et**'i seç)."]]], ["dalga", "star", "Dalga", [["Dalga nedir?", "Dalga, ReTidl'ın uygulama içi kredisidir. Paketler, Mağaza ürünleri (çerçeveler, afişler, profil efektleri, paketler), arkadaşlarına hediye ve yaratıcılara bahşiş için kullanılır."], ["Nasıl Dalga alırım?", "Web sitesinde: **Dalga** sayfasından kartla. Android uygulamasında: Dalga sayfasından Google Play ile. iPhone uygulamasında Dalga alınamaz. Büyük paketlerde ücretsiz ek Dalga vardır."], ["Dalgayı paraya çevirebilir miyim?", "Hayır. Dalga yalnızca ReTidl içinde kullanılır; asla nakde çevrilemez, satılamaz veya takas edilemez."], ["İade alabilir miyim?", "Satın alınan veya harcanan Dalga, yasanın hak tanıdığı durumlar dışında iade edilmez. Google Play ile yapılan alımlarda Google'ın iade kuralları geçerlidir; Google bir alımı iade ederse o Dalga geri alınır."], ["Nasıl ücretsiz Dalga kazanırım?", "Arkadaşlarını davet et (**Davet Et** sayfası) ve **Sanat**'ta sanatını sipariş olarak sat."], ["Ödeme yaptım ama Dalgam gelmedi.", "Birkaç dakika bekleyip Dalga sayfasını yeniden aç. Hâlâ yoksa aşağıdaki formla kullanıcı adını ve ödeme makbuzunu ekleyerek bize yaz."]]], ["tiers", "heart", "Tide paketleri ve Mağaza", [["Tide Basic, Tide Plus ve Tide Pro nedir?", "İsim renkleri, profil efektleri, daha fazla profil, daha yüksek ekran paylaşımı kalitesi ve sunucu takviyesi gibi ekstralar veren destekçi paketleri. **Tide** sayfasında karşılaştırabilirsin."], ["Aboneliğimi nasıl iptal ederim?", "**Tide** sayfasında **Aboneliği iptal et**'e bas. Ödediğin dönemin sonuna kadar paketin devam eder ve daha fazla ücret alınmaz."], ["Dalga ile alınan paket yenilenir mi?", "Hayır. Dalga ile alınan paket 30 gün sürer ve kendiliğinden biter."], ["Mağaza ürünleri sonsuza dek benim mi?", "Dalga ile aldığın ürünler sonsuza dek senindir. Bir paketle gelen ürünler ise yalnızca o paket sende olduğu sürece senindir."], ["Hediye kodları nasıl çalışır?", "Bir hediye kodu, onu ilk kullanana bir paket, Dalga veya Mağaza ürünü verir. **Tide** sayfasından ya da bağlantısını açarak kullanabilirsin."], ["Yasaklanırsam paketime ne olur?", "Şartları ihlal ettiğin için gelen kalıcı bir yasak paketi hemen bitirir; yasanın gerektirdiği durumlar dışında iade yapılmaz. Geçici bir yasak bitirmez: paketin sende kalır. [Ücretli Hizmet Şartları](/paid-terms)'na bak."]]], ["creators", "megaphone", "Klipler", [["Klibim neden onaylanmadı?", "Klipler herkese açılmadan önce kontrol edilir. Bildirimde nedeni yazar. Düzeltip yeniden paylaş ya da aşağıdaki formla itiraz et."]]], ["calls", "speaker", "Aramalar ve uygulamalar", [["Beni duymuyorlar.", "Tarayıcının veya telefonunun ayarlarında ReTidl'a mikrofon izni ver ve **Ayarlar → Ses ve Görüntü**'de giriş cihazını kontrol et."], ["Uygulamaları nereden indiririm?", `Windows ve Android [İndir sayfasında](/download); ya da tarayıcında [${SITE_HOST}/app](/app) adresini kullan. iPhone uygulaması yolda.`], ["Aramalar kopuyor.", "Başka bir ağ dene veya VPN'i kapat. Android'de pil ayarlarından ReTidl'ın arka planda çalışmasına izin ver."]]], ["safety", "shield", "Güvenlik", [["Birini nasıl bildiririm?", "Kişiye, mesaja veya klibe sağ tıkla (ya da basılı tut) ve **Raporla**'yı seç. Ekibimiz her bildirime bakar."], ["Birini nasıl engellerim?", "Profilini aç ve **Engelle**'yi seç. Sana mesaj atamaz, profilini ve kliplerini göremez; sen de onunkileri görmezsin."], ["ReTidl'ı kimler kullanabilir?", `13 yaş ve üzeri kişiler. Veliler, support@${SITE_HOST} adresine yazarak çocuklarının verilerini görmeyi veya silmeyi isteyebilir.`]]]],
+        title: 'ReTidl Destek: Yardım Al ya da Elçi Ol',
+        desc: "ReTidl ekibine ulaş: hesap yardımı, hata bildirimi, itiraz, öneri ya da sınıfının ReTidl Elçisi olmak için başvur. Hesap gerekmez.",
         h1: 'Nasıl yardımcı olabiliriz?',
-        lead: 'Sık sorulan sorulara hızlı cevaplar, daha fazlası gerekirse de UnTidl ekibine doğrudan ulaşma yolu.',
+        lead: 'Sık sorulan sorulara hızlı cevaplar, daha fazlası gerekirse de ReTidl ekibine doğrudan ulaşma yolu.',
         cats: [['account', 'Hesap yardımı'], ['bug', 'Hata bildir'], ['appeal', 'Moderasyon kararına itiraz et'], ['feedback', 'Geri bildirim veya fikir'], ['ambassador', 'Elçi olmak için başvur'], ['other', 'Başka bir şey']],
         category: 'Konu ne hakkında?', email: 'E-posta adresin', emailHint: 'Cevabımızı buraya göndeririz.',
-        username: 'UnTidl kullanıcı adın', usernameHint: 'Elçi olacak hesap. Henüz hesabın yok mu? Önce bir tane oluştur.',
+        username: 'ReTidl kullanıcı adın', usernameHint: 'Elçi olacak hesap. Henüz hesabın yok mu? Önce bir tane oluştur.',
         school: 'Okul', className: 'Sınıf', classPh: 'örn. 10-B',
         subject: 'Konu', text: 'Mesaj', textPh: 'Olabildiğince ayrıntılı anlat.', ambTextPh: 'Neden sınıfın için iyi bir elçi olursun?',
         send: 'Gönder', sending: 'Gönderiliyor…', done: 'Teşekkürler! #{n} numaralı destek talebin oluşturuldu. Genellikle birkaç gün içinde e-postayla cevap veririz.',
         error: `Bir şeyler ters gitti. Tekrar dene ya da support@${SITE_HOST} adresine yaz.`,
         inApp: 'Hesabın var mı? Uygulamada da (Ayarlar → Raporlar ve Destek Talepleri) talep açıp cevapları oradan takip edebilirsin.',
         ambInfo: 'Elçiler Elçi rozeti ve sınıfları için kayıt kodları oluşturabilecekleri bir panel alır.',
-        defaultSubject: 'UnTidl Elçisi olmak istiyorum',
+        defaultSubject: 'ReTidl Elçisi olmak istiyorum',
       },
       download: {
-        title: "UnTidl'ı İndir: Windows, Android ve iPhone Uygulaması ya da Tarayıcıda Aç",
-        desc: "UnTidl'ı ücretsiz al: Windows ya da Android uygulamasını indir veya doğrudan tarayıcında kullan. Reklam yok.",
-        h1: "UnTidl'ı İndir. Ücretsiz.",
-        lead: "Windows ya da Android uygulamasını indir veya UnTidl'ı tarayıcında aç. Hesabın her yerde çalışır.",
+        title: "ReTidl'ı İndir: Windows, Android ve iPhone Uygulaması ya da Tarayıcıda Aç",
+        desc: "ReTidl'ı ücretsiz al: Windows ya da Android uygulamasını indir veya doğrudan tarayıcında kullan. Reklam yok.",
+        h1: "ReTidl'ı İndir. Ücretsiz.",
+        lead: "Windows ya da Android uygulamasını indir veya ReTidl'ı tarayıcında aç. Hesabın her yerde çalışır.",
         win: ['Windows', 'Tam deneyim: oyun içi arayüz, genel kısayollar ve bilgisayarının sesiyle ekran paylaşımı.', 'Windows 10 veya 11, 64-bit'],
         web: ['Tarayıcı', "İndirme gerekmez. Chrome, Edge, Firefox ve Safari'de çalışır.", 'Tarayıcıda Aç'],
-        android: ['Android', "Android telefonlar için UnTidl uygulaması: gerçek arama gibi çalan aramalar, mesaj bildirimleri ve arka planda devam eden aramalar.", 'Android 7 veya üzeri', 'Android için İndir', 'Android uygulaması yakında', 'Android · v{v} · {size} · APK dosyası: telefonun sorduğunda "bu kaynaktan yüklemeye" izin ver'],
-        phone: ['iPhone', "UnTidl'ın iPhone uygulaması, Apple'ın uygulamaları erken deneme uygulaması TestFlight'ta herkese açık betada. Herkes katılabilir.", 'iPhone · herkese açık beta', "TestFlight'ta katıl", 'Nasıl yüklenir ve güncellenir'],
+        android: ['Android', "Android telefonlar için ReTidl uygulaması: gerçek arama gibi çalan aramalar, mesaj bildirimleri ve arka planda devam eden aramalar.", 'Android 7 veya üzeri', 'Android için İndir', 'Android uygulaması yakında', 'Android · v{v} · {size} · APK dosyası: telefonun sorduğunda "bu kaynaktan yüklemeye" izin ver'],
+        phone: ['iPhone', "ReTidl'ın iPhone uygulaması, Apple'ın uygulamaları erken deneme uygulaması TestFlight'ta herkese açık betada. Herkes katılabilir.", 'iPhone · herkese açık beta', "TestFlight'ta katıl", 'Nasıl yüklenir ve güncellenir'],
       },
     },
   },
@@ -385,7 +385,7 @@ function vsArticle(L, P, ctx, href, slug) {
     <section><div class="wrap">${compareTable(P, P.rows)}</div></section>
     <section><div class="wrap vs-article">
       ${P.sections.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('')}
-      ${P.steps?.length ? `<h2>${esc(L === T.tr ? `${P.fromName} UnTidl'a geçmek` : `Moving from ${P.name} to UnTidl`)}</h2><ol class="vs-steps">${P.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+      ${P.steps?.length ? `<h2>${esc(L === T.tr ? `${P.fromName} ReTidl'a geçmek` : `Moving from ${P.name} to ReTidl`)}</h2><ol class="vs-steps">${P.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
       <div class="note"><h3>${esc(L === T.tr ? 'Sonuç' : 'The verdict')}</h3><p>${esc(P.verdict)}</p></div>
       <h2>${esc(L === T.tr ? 'Sık sorulanlar' : 'Questions people ask')}</h2>
       <div class="vs-faq">${P.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
@@ -413,7 +413,7 @@ const BODIES = {
     const win = `<div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i></div><div class="hm-body">
         <div class="hm-rail"><b class="on">${icon('logo', 22)}</b><b style="background:#4f9cf0">9A</b><b style="background:#eb5ea4">🎮</b><b style="background:#f0b232">📚</b></div>
         <div class="hm-side"><h5>${esc(m.server)}</h5><small>${esc(m.text)}</small><span class="on">${icon('hash', 16)}${esc(m.general)}</span><span>${icon('forum', 16)}${esc(m.qa)}</span><small>${esc(m.voice)}</small><span>${icon('speaker', 16)}${esc(m.study)}</span>
-          <div class="hm-vc">${av('A', '#87a330')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}</div><em>${esc(m.timer)}</em></div>
+          <div class="hm-vc">${av('A', '#8b5cf6')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}</div><em>${esc(m.timer)}</em></div>
         <div class="hm-chat">
           <div class="hm-msg">${av('D', '#9b6cf0')}<div><b>deniz <small>14:02</small></b><p>${esc(m.m1)}</p></div></div>
           <div class="hm-msg">${av(m.b[0], '#4f9cf0')}<div><b>${esc(m.b)} <small>14:03</small></b><p>${esc(m.m2)}</p></div></div>
@@ -430,10 +430,10 @@ const BODIES = {
           <div class="hm-tile" style="--t:#a8761a">${av('M', '#f0b232')}<small>Mert</small></div></div></div>`,
       clip: `<div class="hm-card hm-g3">${phone(clip)}</div>`,
       social: `<div class="hm-card hm-g4"><div class="hm-social">
-          <div class="hm-stories"><b>${esc(P.storyTitle)}</b><div>${c.story.map((n, k) => `<span class="${k ? 'ring' : 'me'}">${av(n[0], ['#87a330', '#4f9cf0', '#eb5ea4', '#f0b232'][k])}<small>${esc(n)}</small></span>`).join('')}</div></div>
+          <div class="hm-stories"><b>${esc(P.storyTitle)}</b><div>${c.story.map((n, k) => `<span class="${k ? 'ring' : 'me'}">${av(n[0], ['#8b5cf6', '#4f9cf0', '#eb5ea4', '#f0b232'][k])}<small>${esc(n)}</small></span>`).join('')}</div></div>
           <div class="hm-read">${av(c.user[0].toUpperCase(), '#9b6cf0')}<div><b>${esc(c.user)} <small>2s</small></b><p>${esc(c.read).replace(/#(\S+)/g, '<em>#$1</em>')}</p><span>${icon('heart', 15)} ${esc(c.like)} &nbsp; ${icon('chat', 15)} 7</span></div></div></div></div>`,
-      study: `<div class="hm-card hm-g5">${MASCOT.stand('sadcan', 150, 'hm-card-m')}<div class="hm-study"><div class="hm-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#a1c349" stroke-width="10" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="90" transform="rotate(-90 60 60)"/></svg><div><b>24:12</b><small>${esc(P.study[0])}</small></div></div>
-          <div class="hm-study-r"><b>${icon('book', 18)} ${esc(P.study[2])}</b><small>${esc(P.study[1])}</small><div class="hm-row">${av('A', '#87a330')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}${av('D', '#9b6cf0')}</div></div></div></div>`,
+      study: `<div class="hm-card hm-g5">${MASCOT.stand('sadcan', 150, 'hm-card-m')}<div class="hm-study"><div class="hm-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#a78bfa" stroke-width="10" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="90" transform="rotate(-90 60 60)"/></svg><div><b>24:12</b><small>${esc(P.study[0])}</small></div></div>
+          <div class="hm-study-r"><b>${icon('book', 18)} ${esc(P.study[2])}</b><small>${esc(P.study[1])}</small><div class="hm-row">${av('A', '#8b5cf6')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}${av('D', '#9b6cf0')}</div></div></div></div>`,
     };
     const PEEK = { server: ['wave', 'green'], call: ['headphones', 'pink'], clip: ['phone', 'blue'], social: ['party', 'yellow'], study: ['book', 'purple'] };
     return `<div class="hm">
@@ -452,7 +452,7 @@ const BODIES = {
         <div class="one"><div class="one-row one-head"><span></span><span>${esc(P.oneUs)}</span><span>${esc(P.oneThem)}</span></div>
           ${P.oneRows.map(([f, apps]) => `<div class="one-row"><span class="one-f">${esc(f)}</span><span class="one-us">${icon('check', 20)}</span><span class="one-them">${esc(apps)}</span></div>`).join('')}</div></div></section>
       <section class="hm-sec"><div class="wrap hm-cmpbox"><h2>${esc(P.cmpTitle)}</h2><p class="hm-sub">${esc(P.cmpLead)}</p>
-        <div class="vs-more">${ALL_VS.map(([sl, n]) => `<a class="vs-chip" href="${href('vs-' + sl)}">UnTidl vs ${esc(n)}</a>`).join('')}</div>
+        <div class="vs-more">${ALL_VS.map(([sl, n]) => `<a class="vs-chip" href="${href('vs-' + sl)}">ReTidl vs ${esc(n)}</a>`).join('')}</div>
         <a class="btn btn-white btn-lg" href="${href('compare')}">${esc(P.cmpBtn)} ${icon('arrow', 18)}</a></div></section>
       <section class="hm-sec"><div class="wrap noads hm-noads">${MASCOT.stand('sinircan', 190, 'hm-noads-m')}
         <div><div class="kicker">${esc(P.noAdsKicker)}</div><h2>${esc(P.noAdsTitle)}</h2><p class="sub">${esc(P.noAdsText)}</p></div>
@@ -466,13 +466,13 @@ const BODIES = {
     const win = `<div class="hm-win nw-win"><div class="hm-bar"><i></i><i></i><i></i></div><div class="hm-body">
         <div class="hm-rail"><b class="on">${icon('logo', 22)}</b><b style="background:#4f9cf0">9A</b><b style="background:#eb5ea4">🎮</b><b style="background:#f0b232">📚</b></div>
         <div class="hm-side"><h5>${esc(m.server)}</h5><small>${esc(m.text)}</small><span class="on">${icon('hash', 16)}${esc(m.general)}</span><span>${icon('forum', 16)}${esc(m.qa)}</span><small>${esc(m.voice)}</small><span>${icon('speaker', 16)}${esc(m.study)}</span>
-          <div class="hm-vc">${av('A', '#87a330')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}</div><em>${esc(m.timer)}</em></div>
+          <div class="hm-vc">${av('A', '#8b5cf6')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}</div><em>${esc(m.timer)}</em></div>
         <div class="hm-chat">
           <div class="hm-msg">${av('D', '#9b6cf0')}<div><b>deniz <small>14:02</small></b><p>${esc(m.m1)}</p></div></div>
           <div class="hm-msg">${av(m.b[0], '#4f9cf0')}<div><b>${esc(m.b)} <small>14:03</small></b><p>${esc(m.m2)}</p></div></div>
           <div class="hm-msg">${av('D', '#9b6cf0')}<div><b>deniz <small>14:05</small></b><p>${esc(m.m3)}</p></div></div>
           <div class="hm-input">${icon('plus', 16)}<span>#${esc(m.general)}</span></div></div>
-        <div class="nw-members"><small>${lang === 'tr' ? 'ÇEVRİMİÇİ — 4' : 'ONLINE — 4'}</small>${[['A', '#87a330', 'Ayşe'], ['Z', '#eb5ea4', 'Zeynep'], ['M', '#4f9cf0', 'Mert'], ['D', '#9b6cf0', 'deniz']].map(([x, c2, nm]) => `<span>${av(x, c2)}<b>${esc(nm)}</b></span>`).join('')}</div></div></div>`;
+        <div class="nw-members"><small>${lang === 'tr' ? 'ÇEVRİMİÇİ — 4' : 'ONLINE — 4'}</small>${[['A', '#8b5cf6', 'Ayşe'], ['Z', '#eb5ea4', 'Zeynep'], ['M', '#4f9cf0', 'Mert'], ['D', '#9b6cf0', 'deniz']].map(([x, c2, nm]) => `<span>${av(x, c2)}<b>${esc(nm)}</b></span>`).join('')}</div></div></div>`;
     return HOME2.body(lang, ctx, href, { esc, icon, win, stand: (n2, s2, c2) => MASCOT.stand(n2, s2, c2), vs: ALL_VS });
   },
   features(L, P, ctx, href) {
@@ -562,7 +562,7 @@ const BODIES = {
       <div class="table-wrap mx-wrap"><table class="mx"><thead><tr><th></th>${M.apps.map((a, k) => `<th class="${k ? '' : 'mx-us'}">${k ? `<a href="${href('vs-' + slugOf(a))}">${esc(a)}</a>` : `${icon('logo', 18)} ${esc(a)}`}</th>`).join('')}</tr></thead>
         <tbody>${M.rows.map(([key, v]) => `<tr><th scope="row">${esc(W.labels[key])}</th>${[...v].map(cell).join('')}</tr>`).join('')}</tbody></table></div>
       <p class="fine">${icon('check', 14)} ${esc(W.yes)} · ${icon('minus', 14)} ${esc(W.part)} · ${icon('close', 12)} ${esc(W.no)}. ${esc(W.note)}</p></div></section>
-    <section><div class="wrap"><div class="vs-grid">${ALL_VS.map(([sl, n]) => { const X = L.pages['vs-' + sl]; return `<a class="card vs-card" href="${href('vs-' + sl)}"><span class="vs-names">${icon('logo', 22)} UnTidl <i>vs</i> ${esc(n)}</span><h3>${esc(X.h1)}</h3><p>${esc(X.lead)}</p><span class="text-link">${esc(P.read)} ${icon('arrow', 16)}</span></a>`; }).join('')}</div></div></section>`;
+    <section><div class="wrap"><div class="vs-grid">${ALL_VS.map(([sl, n]) => { const X = L.pages['vs-' + sl]; return `<a class="card vs-card" href="${href('vs-' + sl)}"><span class="vs-names">${icon('logo', 22)} ReTidl <i>vs</i> ${esc(n)}</span><h3>${esc(X.h1)}</h3><p>${esc(X.lead)}</p><span class="text-link">${esc(P.read)} ${icon('arrow', 16)}</span></a>`; }).join('')}</div></div></section>`;
   },
   'vs-whatsapp'(L, P, ctx, href) { return vsArticle(L, P, ctx, href, 'whatsapp'); },
   'vs-instagram'(L, P, ctx, href) { return vsArticle(L, P, ctx, href, 'instagram'); },
@@ -672,14 +672,14 @@ const SUPPORT_JS = `(function () {
 for (const lang of ['en', 'tr']) {
   for (const slug of COMPARE.SLUGS) T[lang].pages['vs-' + slug] = COMPARE.pageFor(slug, lang);
   T[lang].pages.compare = lang === 'tr' ? {
-    title: 'UnTidl Karşılaştırmaları: Discord, WhatsApp, Instagram, TikTok ve Fazlası (2026)',
-    desc: 'UnTidl\'ı Discord, WhatsApp, Instagram, TikTok, Telegram, Snapchat, Threads ve X ile karşılaştır: reklamsız, telefon numarası gerekmez, sunucular, ses kanalları, klipler ve UnReads tek uygulamada.',
-    h1: 'UnTidl ile karşılaştır', lead: 'Sohbet, arama, klip ve gönderi: her biri için ayrı bir uygulama mı, yoksa hepsi tek yerde mi? Her uygulamayla dürüst bir karşılaştırma.',
+    title: 'ReTidl Karşılaştırmaları: Discord, WhatsApp, Instagram, TikTok ve Fazlası (2026)',
+    desc: 'ReTidl\'ı Discord, WhatsApp, Instagram, TikTok, Telegram, Snapchat, Threads ve X ile karşılaştır: reklamsız, telefon numarası gerekmez, sunucular, ses kanalları, klipler ve UnReads tek uygulamada.',
+    h1: 'ReTidl ile karşılaştır', lead: 'Sohbet, arama, klip ve gönderi: her biri için ayrı bir uygulama mı, yoksa hepsi tek yerde mi? Her uygulamayla dürüst bir karşılaştırma.',
     more: 'Diğer karşılaştırmalar', read: 'Karşılaştırmayı oku',
   } : {
-    title: 'UnTidl Comparisons: Discord, WhatsApp, Instagram, TikTok and More (2026)',
-    desc: 'Compare UnTidl with Discord, WhatsApp, Instagram, TikTok, Telegram, Snapchat, Threads and X: no ads, no phone number needed, servers, voice channels, clips and UnReads in one app.',
-    h1: 'Compare UnTidl', lead: 'Chat, calls, clips and posts: a different app for each, or all of them in one place? An honest comparison with each app.',
+    title: 'ReTidl Comparisons: Discord, WhatsApp, Instagram, TikTok and More (2026)',
+    desc: 'Compare ReTidl with Discord, WhatsApp, Instagram, TikTok, Telegram, Snapchat, Threads and X: no ads, no phone number needed, servers, voice channels, clips and UnReads in one app.',
+    h1: 'Compare ReTidl', lead: 'Chat, calls, clips and posts: a different app for each, or all of them in one place? An honest comparison with each app.',
     more: 'More comparisons', read: 'Read the comparison',
   };
 }
@@ -697,16 +697,16 @@ for (const lang of ['en', 'tr']) {
   S.help = H;
   Object.assign(S, { h1: lang === 'tr' ? 'Nasıl yardımcı olabiliriz?' : 'How can we help?', lead: lang === 'tr' ? 'Bir konu seç ya da aradığını yaz.' : 'Pick a topic, or type what you are looking for.' });
   for (const [k, ic, title, qs] of S.faq) {
-    P['support/' + k] = { title: `${title} · UnTidl ${H.name}`, desc: qs.slice(0, 3).map((q) => q[0]).join(' '), h1: title, lead: H.topicLead.replace('{n}', qs.length), topic: k, ic, qs, S };
+    P['support/' + k] = { title: `${title} · ReTidl ${H.name}`, desc: qs.slice(0, 3).map((q) => q[0]).join(' '), h1: title, lead: H.topicLead.replace('{n}', qs.length), topic: k, ic, qs, S };
   }
-  P['support/contact'] = { ...S, title: `${S.contactTitle} · UnTidl ${H.name}`, desc: S.contactLead, h1: S.contactTitle, lead: S.contactLead, S };
+  P['support/contact'] = { ...S, title: `${S.contactTitle} · ReTidl ${H.name}`, desc: S.contactLead, h1: S.contactTitle, lead: S.contactLead, S };
 }
 /** [text](url) links and **bold** in the help answers */
 const rich = (x, href) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u.startsWith('/') && !/^\/(app|delete-account|paid-terms|terms|privacy|developers|legal)/.test(u) ? href(u.slice(1)) : u}">${t}</a>`);
 /** links to the other comparisons (at the bottom of each one) */
 function moreCompares(L, href, except) {
   const C = L.pages.compare;
-  return `<section><div class="wrap"><h2>${esc(C.more)}</h2><div class="vs-more">${ALL_VS.filter(([s]) => s !== except).map(([s, n]) => `<a class="vs-chip" href="${href('vs-' + s)}">UnTidl vs ${esc(n)}</a>`).join('')}</div></div></section>`;
+  return `<section><div class="wrap"><h2>${esc(C.more)}</h2><div class="vs-more">${ALL_VS.filter(([s]) => s !== except).map(([s, n]) => `<a class="vs-chip" href="${href('vs-' + s)}">ReTidl vs ${esc(n)}</a>`).join('')}</div></div></section>`;
 }
 
 // ---------------------------------------------------------------- page shell
@@ -723,14 +723,14 @@ function render(lang, { page = '', installer = null, apk = null, turnstile = '',
     '@graph': [
       { '@type': 'WebPage', name: P.title, description: P.desc, url: url(lang), inLanguage: lang },
       ...(page === '' ? [
-        { '@type': 'WebSite', name: 'UnTidl', alternateName: ['UnTidl App', SITE_HOST], url: `${SITE_URL}/`, inLanguage: ['tr', 'en'] },
-        { '@type': 'Organization', name: 'UnTidl', url: `${SITE_URL}/`, logo: `${SITE_URL}/logo-512.png`, email: `support@${SITE_HOST}` },
+        { '@type': 'WebSite', name: 'ReTidl', alternateName: ['ReTidl App', SITE_HOST], url: `${SITE_URL}/`, inLanguage: ['tr', 'en'] },
+        { '@type': 'Organization', name: 'ReTidl', url: `${SITE_URL}/`, logo: `${SITE_URL}/logo-512.png`, email: `support@${SITE_HOST}` },
       ] : []),
       ...(P.qs || (page.startsWith('vs-') && P.faq) ? [{ '@type': 'FAQPage', mainEntity: (P.qs || P.faq).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/\*\*|\[|\]\([^)]*\)/g, '') } })) }] : []),
       ...(page.startsWith('support/') ? [{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: L.pages.support.help.name, item: url(lang).replace(/\/support\/.*/, '/support') }, { '@type': 'ListItem', position: 2, name: P.h1, item: url(lang) }] }] : []),
-      ...(page.startsWith('vs-') ? [{ '@type': 'Article', headline: P.title, description: P.desc, inLanguage: lang, author: { '@type': 'Organization', name: 'UnTidl' }, publisher: { '@type': 'Organization', name: 'UnTidl', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo-512.png` } }, dateModified: '2026-11-05', mainEntityOfPage: url(lang) }] : []),
+      ...(page.startsWith('vs-') ? [{ '@type': 'Article', headline: P.title, description: P.desc, inLanguage: lang, author: { '@type': 'Organization', name: 'ReTidl' }, publisher: { '@type': 'Organization', name: 'ReTidl', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo-512.png` } }, dateModified: '2026-11-05', mainEntityOfPage: url(lang) }] : []),
       ...(page === '' || page === 'download' ? [{
-        '@type': 'SoftwareApplication', name: 'UnTidl', url: `${SITE_URL}/`, description: P.desc,
+        '@type': 'SoftwareApplication', name: 'ReTidl', url: `${SITE_URL}/`, description: P.desc,
         applicationCategory: 'CommunicationApplication', operatingSystem: 'Windows, Web, Android, iOS',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
       }] : []),
@@ -750,9 +750,9 @@ function render(lang, { page = '', installer = null, apk = null, turnstile = '',
 <link rel="alternate" hreflang="tr" href="${url('tr')}">
 <link rel="alternate" hreflang="x-default" href="${SITE_URL}/${page}">
 <meta name="robots" content="${page === 'klasik' ? 'noindex, follow' : 'index, follow'}">
-<meta name="theme-color" content="#1e1f21">
+<meta name="theme-color" content="#12101c">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="UnTidl">
+<meta property="og:site_name" content="ReTidl">
 <meta property="og:url" content="${url(lang)}">
 <meta property="og:title" content="${esc(P.title)}">
 <meta property="og:description" content="${esc(P.desc)}">
@@ -781,7 +781,7 @@ function render(lang, { page = '', installer = null, apk = null, turnstile = '',
 <body class="${page === '' ? 'home2 nw-site' : page === 'klasik' ? 'home' : 'nw-site'}">
 <header>
   <div class="wrap nav">
-    <a class="brand" href="${href('')}">${icon('logo', 30)}UnTidl</a>
+    <a class="brand" href="${href('')}">${icon('logo', 30)}ReTidl</a>
     <nav class="nav-links" aria-label="${esc(L.menu)}">${navItems}</nav>
     <div class="nav-right">
       <a class="lang" href="${url(other).replace(SITE_URL, '')}" hreflang="${other}">${esc(L.other)}</a>
@@ -797,11 +797,12 @@ ${page.startsWith('support') || page === '' ? '' : page === 'klasik' ? `<section
 </main>
 <footer>
   <div class="wrap foot">
-    <div class="foot-brand"><a class="brand" href="${href('')}">${icon('logo', 24)}UnTidl</a><p>${esc(L.pills.join(' · '))}</p></div>
+    <div class="foot-brand"><a class="brand" href="${href('')}">${icon('logo', 24)}ReTidl</a><p>${esc(L.pills.join(' · '))}</p></div>
     <nav class="foot-links">${navItems}</nav>
     <nav class="foot-links"><a href="/legal">${lang === 'tr' ? 'Yasal' : 'Legal'}</a><a href="/terms">${esc(L.terms)}</a><a href="/privacy">${esc(L.privacy)}</a><a href="/paid-terms">${lang === 'tr' ? 'Ücretli Hizmet Şartları' : 'Paid Services Terms'}</a><a href="mailto:support@untidl.com">${esc(L.contact)}</a><a href="${url(other).replace(SITE_URL, '')}" hreflang="${other}">${esc(L.other)}</a></nav>
   </div>
-  <div class="wrap copy">© ${new Date().getFullYear()} UnTidl. ${esc(L.rights)}</div>
+  <div class="wrap copy">© ${new Date().getFullYear()} ReTidl. ${esc(L.rights)}</div>
+  <div class="wrap copy fork-note">${esc(L.fork)} <a href="https://github.com/Mwixy/untidl" target="_blank" rel="noopener">UnTidl</a> · <a href="https://github.com/mingyue-lee/ReTidl" target="_blank" rel="noopener">${esc(L.source)}</a> · ${esc(L.madeIn)} 🇨🇳</div>
 </footer>
 <script>${ANDROID_JS}</script>
 </body>

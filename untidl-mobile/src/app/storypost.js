@@ -32,7 +32,7 @@ export default function StoryPost() {
     const mime = photo.mimeType && /png|webp/.test(photo.mimeType) ? photo.mimeType : 'image/jpeg';
     const r = await req('story:post', { image: `data:${mime};base64,${photo.base64}` });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', r.error);
+    if (r.error) return Alert.alert('ReTidl', r.error);
     haptic.success();
     router.back();
   };

@@ -1,4 +1,4 @@
-// UnTidl Wrapped 2026 (server/wrapped.js), as in the website (public/js/wrapped.js): your year as full-screen story
+// ReTidl Wrapped 2026 (server/wrapped.js), as in the website (public/js/wrapped.js): your year as full-screen story
 // slides. Bars at the top fill as each slide plays; tap the right side for the next, the left for the one before,
 // hold to pause. Slides with nothing to show are left out. The last one is a card to share (a link to
 // untidl.com/wrapped/<code>: only numbers and the title).
@@ -48,9 +48,9 @@ function slidesOf(x, width) {
   const out = [];
   out.push(
     <View style={st.center}>
-      <Text style={st.kicker}>UNTIDL WRAPPED</Text>
+      <Text style={st.kicker}>RETIDL WRAPPED</Text>
       <Animated.Text entering={ZoomIn.delay(150).springify().damping(9)} style={st.year}>{x.year}</Animated.Text>
-      <Text style={st.h1}>{t('Your year on UnTidl')}</Text>
+      <Text style={st.h1}>{t('Your year on ReTidl')}</Text>
       <Text style={st.p}>{t("Let's see how {year} went, {name}.", { year: x.year, name: x.name })}</Text>
       <Text style={st.float}>💬  🔥  🎮  ✨</Text>
     </View>,
@@ -62,7 +62,7 @@ function slidesOf(x, width) {
         <Count to={x.messages} style={st.big} />
         <Text style={st.h2}>{t('messages')}</Text>
         <Text style={st.p}>{t("That's about {n} pages of a book.", { n: num(Math.max(1, Math.round(x.chars / 1800))) })}</Text>
-        {x.percentile ? <Animated.View entering={FadeInDown.delay(500)} style={st.pill}><Text style={st.pillText}>{t('More than {p}% of UnTidlers', { p: x.percentile })}</Text></Animated.View> : null}
+        {x.percentile ? <Animated.View entering={FadeInDown.delay(500)} style={st.pill}><Text style={st.pillText}>{t('More than {p}% of ReTidlers', { p: x.percentile })}</Text></Animated.View> : null}
       </View>,
     );
     const max = Math.max(...x.hours, 1);
@@ -199,7 +199,7 @@ export default function Wrapped() {
       anim.current.start(({ finished }) => { if (finished) setI((k) => Math.min(list.length - 1, k + 1)); });
     });
   };
-  const share = () => Share.share({ message: `${t('My UnTidl Wrapped {year}', { year: x.year })} ${SERVER}/wrapped/${x.code}` }).catch(() => {});
+  const share = () => Share.share({ message: `${t('My ReTidl Wrapped {year}', { year: x.year })} ${SERVER}/wrapped/${x.code}` }).catch(() => {});
   const bg = BGS[i % BGS.length];
   const title = x ? (TITLES[x.title] || TITLES.butterfly) : null;
   return (
@@ -222,7 +222,7 @@ export default function Wrapped() {
             {list[i] === 'card' ? (
               <View style={st.center}>
                 <LinearGradient colors={['#ff5fa2', '#7b5cff', '#2bb3c0']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={st.card}>
-                  <Text style={st.ck}>UNTIDL WRAPPED</Text>
+                  <Text style={st.ck}>RETIDL WRAPPED</Text>
                   <Text style={st.cy}>{x.year}</Text>
                   <Text style={st.cn} numberOfLines={1}>{x.name}{x.emoji[0] ? ` ${x.emoji[0].e}` : ''}</Text>
                   <View style={st.ct}><Text style={st.ctText}>{t(title[0])}</Text></View>

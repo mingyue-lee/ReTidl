@@ -68,11 +68,11 @@ export default function AdminUser() {
           <>
             <Btn icon="verified" label={u.verified ? t('Remove verification') : t('Verify account')} onPress={() => toggle('admin:verify', { verified: !u.verified }, u.verified ? 'Verification removed' : 'Account verified')} />
             <Btn icon="explore" label={u.guide ? t('Remove Guide badge') : t('Give Guide badge')} onPress={() => toggle('admin:guide', { guide: !u.guide }, u.guide ? 'Guide badge removed' : 'Guide badge given')} />
-            <Btn icon="star" label={u.nominated ? t("Remove \"UnTidl's Pick\"") : t("Give \"UnTidl's Pick\"")} onPress={() => toggle('admin:nominate', { nominated: !u.nominated }, u.nominated ? 'Badge removed' : 'Badge given')} />
+            <Btn icon="star" label={u.nominated ? t("Remove \"ReTidl's Pick\"") : t("Give \"ReTidl's Pick\"")} onPress={() => toggle('admin:nominate', { nominated: !u.nominated }, u.nominated ? 'Badge removed' : 'Badge given')} />
           </>
         ) : null}
         {!u.deleted && staffCan('ambassadors') ? <Btn icon="campaign" label={u.ambassador ? t('Remove ambassador') : t('Make ambassador')} onPress={async () => {
-          if (u.ambassador && !(await confirm(t('Remove ambassador'), t('Their codes will stop working. Everyone who joined with their codes and has no email will have to add and verify an email before they can use UnTidl again.'), 'Remove', true))) return;
+          if (u.ambassador && !(await confirm(t('Remove ambassador'), t('Their codes will stop working. Everyone who joined with their codes and has no email will have to add and verify an email before they can use ReTidl again.'), 'Remove', true))) return;
           const x = await run('admin:ambassador', { userId: id, on: !u.ambassador });
           if (x) { toast(u.ambassador ? t('Ambassador role removed · {n} accounts must add an email', { n: x.affected || 0 }) : t('Now an ambassador')); load(); }
         }} /> : null}
@@ -89,7 +89,7 @@ export default function AdminUser() {
         }} /> : null}
         {u.ft && staffCan('ban') && !u.deleted ? <Btn icon="block" label={u.ft.ftBanned ? t('Let back into FriendTidl') : t('Keep out of FriendTidl')} onPress={async () => { const x = await run('admin:ft', { userId: id, banned: !u.ft.ftBanned }, t('Changes saved')); if (x) load(); }} /> : null}
         {me.founder && !u.founder && !u.deleted ? <Btn icon="shield" label={u.staff ? t('Remove from staff') : t('Make staff')} onPress={async () => {
-          if (!u.staff && !(await confirm(t('Make staff'), t('{name} becomes UnTidl staff with nothing allowed yet. You then tick what they may do on this page.', { name: u.username }), 'Make Staff'))) return;
+          if (!u.staff && !(await confirm(t('Make staff'), t('{name} becomes ReTidl staff with nothing allowed yet. You then tick what they may do on this page.', { name: u.username }), 'Make Staff'))) return;
           toggle('admin:staff', { staff: !u.staff });
         }} /> : null}
       </Btns>

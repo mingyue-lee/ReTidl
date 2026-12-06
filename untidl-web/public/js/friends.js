@@ -199,13 +199,13 @@ function listBody(tab) {
 function addHTML() {
   return `<div class="add-friend">
     <h2>Add Friend</h2>
-    <p>You can add friends with their UnTidl username.</p>
+    <p>You can add friends with their ReTidl username.</p>
     <form id="add-friend-form" class="add-friend-box ${addState.msg ? (addState.ok ? 'ok' : 'err') : ''}">
-      <input id="add-friend-input" placeholder="You can add friends with their UnTidl username." maxlength="32" spellcheck="false" autocomplete="off">
+      <input id="add-friend-input" placeholder="You can add friends with their ReTidl username." maxlength="32" spellcheck="false" autocomplete="off">
       <button class="btn btn-brand btn-sm" id="add-friend-btn" ${addState.value.trim() ? '' : 'disabled'}>Send Friend Request</button>
     </form>
     ${addState.msg ? `<div class="add-friend-msg ${addState.ok ? 'ok' : 'err'}">${esc(addState.msg)}</div>` : ''}
-    <div class="add-friend-empty">${icon('logo', 120)}<p>UnTidl is waiting on friends. You don't have to though!</p></div>
+    <div class="add-friend-empty">${icon('logo', 120)}<p>ReTidl is waiting on friends. You don't have to though!</p></div>
   </div>`;
 }
 
@@ -214,7 +214,7 @@ let urNow = { html: '', at: 0, busy: false };
 const urAgo = (ts) => { const m = Math.max(1, Math.round((Date.now() - ts) / 60000)); return m < 60 ? t('{n}m', { n: m }) : m < 1440 ? t('{n}h', { n: Math.round(m / 60) }) : t('{n}d', { n: Math.round(m / 1440) }); };
 function urNowDraw(r) {
   if (!r) return '';
-  if (r.joined === false) return `<div class="urn-join"><b>${esc(t('See what your friends are saying'))}</b><p>${esc(t('UnReads: short posts from your people, right in UnTidl. One tap to join with your account.'))}</p><button class="btn btn-brand btn-sm" data-urn-open>${esc(t('Join UnReads'))}</button></div>`;
+  if (r.joined === false) return `<div class="urn-join"><b>${esc(t('See what your friends are saying'))}</b><p>${esc(t('UnReads: short posts from your people, right in ReTidl. One tap to join with your account.'))}</p><button class="btn btn-brand btn-sm" data-urn-open>${esc(t('Join UnReads'))}</button></div>`;
   const items = (r.items || []).filter((p) => p && p.user && (p.text || p.images?.length)).slice(0, 4);
   return `<button class="urn-write" data-urn-write>${avatar(S.me, 28)}<span>${esc(t("What's on your mind?"))}</span><b>${esc(t('Post'))}</b></button>
     ${items.map((p) => `<div class="urn-read" data-urn-post="${esc(p.id)}">${avatar(p.user, 28)}<div class="urn-body"><div class="urn-top"><b data-nt>${esc(p.user.displayName || p.user.username)}</b><small>${esc(urAgo(p.at))}</small></div><p data-nt>${esc((p.text || '').slice(0, 160))}${(p.text || '').length > 160 ? '…' : ''}</p><div class="urn-meta">${icon('heart', 13)} ${p.likes || 0}<span></span>${icon('chat', 13)} ${p.replies || 0}</div></div></div>`).join('')

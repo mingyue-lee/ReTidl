@@ -1,6 +1,6 @@
-// UnReads ("reads", as in "I read it"): short text posts, a little app of its own inside UnTidl, with its own look.
-// It opens over everything: a sign-in screen ("Log in with UnTidl ID", the accounts saved on this device), a profile to
-// set up (bio, link, "Import from UnTidl"), the people you follow on UnTidl to follow here, how UnReads works, then the
+// UnReads ("reads", as in "I read it"): short text posts, a little app of its own inside ReTidl, with its own look.
+// It opens over everything: a sign-in screen ("Log in with ReTidl ID", the accounts saved on this device), a profile to
+// set up (bio, link, "Import from ReTidl"), the people you follow on ReTidl to follow here, how UnReads works, then the
 // feeds. Server: server/unreads.js. Styles: .ur in app.css (light or dark with the device, not themeable on purpose).
 import { S, tickHTML } from './state.js';
 import { req, socket } from './net.js';
@@ -11,7 +11,7 @@ import { t } from './i18n.js';
 import { previewSlots, fillPreviews } from './linkpreview.js';
 
 const MAX = 500;
-// unreads.untidl.com: UnReads is the whole app there (no way back into UnTidl, it can't be closed)
+// unreads.untidl.com: UnReads is the whole app there (no way back into ReTidl, it can't be closed)
 const ALONE = document.documentElement.classList.contains('standalone-unreads');
 const I = {
   logo: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4C12.4 4 4 12.2 4 23.4c0 6 2.5 11 6.6 14.4L9 44l7.4-3.4c2.4.8 4.9 1.2 7.6 1.2 11.6 0 20-8.2 20-19.4S35.6 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><path d="M15.5 17v8.2c0 3.6 2.4 5.8 5.6 5.8s5.6-2.2 5.6-5.8V17M31.5 31V22.5c0-3 1.7-4.9 4.6-4.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>',
@@ -48,7 +48,7 @@ const ago = (ts) => {
   return new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short', ...(new Date(ts).getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
 };
 const num = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : String(n || 0));
-const pic = (u, size) => avatar(u, size, { still: true }); // (with their frame, as everywhere in UnTidl)
+const pic = (u, size) => avatar(u, size, { still: true }); // (with their frame, as everywhere in ReTidl)
 const handle = (u) => esc(u?.username || '');
 /** a read's text: links, @people, #hashtags and line breaks */
 function richText(s) {
@@ -115,7 +115,7 @@ export async function openUnreads(to = {}) {
   if (root) { root.remove(); unlayer?.(); }
   root = document.createElement('div');
   root.className = 'ur layer';
-  if (ALONE) document.documentElement.classList.add('ur-open'); // (UnTidl itself isn't shown under it)
+  if (ALONE) document.documentElement.classList.add('ur-open'); // (ReTidl itself isn't shown under it)
   root.innerHTML = `<div class="ur-splash">${I.logo}</div>`;
   (document.getElementById('layers') || document.body).append(root);
   unlayer = registerLayer({ close: () => back() });
@@ -230,7 +230,7 @@ async function onSubmit(e) {
   if (r.error) { err.hidden = false; err.textContent = t(r.error); f.password.value = ''; f.password.focus(); haptic('error'); return; }
   haptic('success');
   if (r.me) { setup = { bio: me.profile?.bio || '', link: me.profile?.link || '', follow: new Set() }; return show({ kind: 'profile-setup' }); }
-  // another account: the one saved on this device, or UnTidl's own login for it (and UnReads opens again after)
+  // another account: the one saved on this device, or ReTidl's own login for it (and UnReads opens again after)
   const a = savedAccounts().find((x) => x.id === r.id);
   lsSet('accord.openUnreads', 1);
   if (a) { lsSet('accord.token', a.token); return location.reload(); }
@@ -296,7 +296,7 @@ function draw(fresh = false) {
         ${[['home', I.home, t('Home')], ['search', I.search, t('Search')], ['write', I.write, t('New read')], ['activity', I.heart, t('Activity')], ['me', I.user, t('Profile')]]
           .map(([k, ic, label]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''} ${k === 'activity' && me.unread ? 'dot' : ''}" aria-label="${esc(label)}">${ic}</button>`).join('')}
       </div>
-      <button class="ur-nav-out" data-act="exit" ${ALONE ? 'hidden' : ''} aria-label="${esc(t('Back to UnTidl'))}" title="${esc(t('Back to UnTidl'))}">${I.close}</button>
+      <button class="ur-nav-out" data-act="exit" ${ALONE ? 'hidden' : ''} aria-label="${esc(t('Back to ReTidl'))}" title="${esc(t('Back to ReTidl'))}">${I.close}</button>
     </nav>
     <main class="ur-main"><div class="ur-col">${screenHTML(s)}</div></main>` : `<main class="ur-main ur-onb"><div class="ur-col">${screenHTML(s)}</div></main>`;
   const main = root.querySelector('.ur-main');
@@ -330,7 +330,7 @@ function screenHTML(s) {
         <h1>UnReads</h1>
         <p class="ur-muted">${esc(t('Say it in a few words. Read what your people are saying.'))}</p>
         <form class="ur-login" data-form="login" autocomplete="on">
-          <div class="ur-login-title">${I.logo}<span>${esc(t('Log in with UnTidl ID'))}</span></div>
+          <div class="ur-login-title">${I.logo}<span>${esc(t('Log in with ReTidl ID'))}</span></div>
           <input class="ur-field-in" name="login" autocomplete="username" spellcheck="false" placeholder="${esc(t('Username or email'))}" value="${esc(S.me.username)}">
           <input class="ur-field-in" name="password" type="password" autocomplete="current-password" placeholder="${esc(t('Password'))}">
           <div class="ur-login-err" hidden></div>
@@ -339,7 +339,7 @@ function screenHTML(s) {
           <div class="ur-login-title ur-small">${esc(t('Already logged in on this device'))}</div>
           <button type="button" class="ur-acc" data-act="login">${pic(S.me, 44)}<span><b>${esc(S.me.displayName || S.me.username)}</b><small>@${handle(S.me)} · ${esc(t('logged in'))}</small></span><i class="ur-chev">${I.next}</i></button>
           ${others.length ? `<button type="button" class="ur-link-btn" data-act="accounts">${esc(t('Switch accounts'))}</button>` : ''}
-          <button type="button" class="ur-link-btn ur-muted" data-act="another">${esc(t("Don't have an UnTidl ID? Sign up"))}</button>
+          <button type="button" class="ur-link-btn ur-muted" data-act="another">${esc(t("Don't have an ReTidl ID? Sign up"))}</button>
         </form>
         <button class="ur-link-btn ur-muted" data-act="exit">${esc(t('Not now'))}</button>
       </div>`;
@@ -348,17 +348,17 @@ function screenHTML(s) {
       return `${header(t('Choose an account'))}
         <div class="ur-card ur-accs">
           ${[{ ...S.me, current: true }, ...savedAccounts().filter((a) => a.id !== S.me.id)].map((a) => `<button class="ur-acc" data-act="${a.current ? 'login' : 'use-acc'}" data-id="${esc(a.id)}">${pic(a, 44)}<span><b>${esc(a.displayName || a.username)}</b><small>@${handle(a)}${a.current ? ` · ${esc(t('logged in'))}` : ''}</small></span><i class="ur-chev">${I.next}</i></button>`).join('')}
-          <button class="ur-acc ur-acc-add" data-act="another"><span class="ur-plus">${I.plus}</span><span><b>${esc(t('Use another UnTidl account'))}</b><small>${esc(t('Log in or create one'))}</small></span></button>
+          <button class="ur-acc ur-acc-add" data-act="another"><span class="ur-plus">${I.plus}</span><span><b>${esc(t('Use another ReTidl account'))}</b><small>${esc(t('Log in or create one'))}</small></span></button>
         </div>`;
     case 'profile-setup':
       return `<header class="ur-head"><button class="ur-back" data-act="back">${I.back}<span>${esc(t('Back'))}</span></button><span></span><button class="ur-skip" data-act="setup-next">${esc(t('Skip'))}${I.next}</button></header>
         <div class="ur-onb-title"><h2>${esc(t('Profile'))}</h2><p class="ur-muted">${esc(t('Customize your UnReads profile.'))}</p></div>
         ${profileForm(setup)}
-        <button class="ur-btn ur-btn-big" data-act="import">${I.import}<span>${esc(t('Import from UnTidl'))}</span></button>
+        <button class="ur-btn ur-btn-big" data-act="import">${I.import}<span>${esc(t('Import from ReTidl'))}</span></button>
         <button class="ur-btn ur-btn-big ur-btn-ghost" data-act="setup-next">${esc(t('Next'))}</button>`;
     case 'follow-setup':
       return `<header class="ur-head"><button class="ur-back" data-act="back">${I.back}<span>${esc(t('Back'))}</span></button><span></span><button class="ur-skip" data-act="setup-next">${esc(t('Next'))}${I.next}</button></header>
-        <div class="ur-onb-title"><h2>${esc(t('Follow the same people you follow on UnTidl?'))}</h2><button class="ur-link-btn ur-muted" data-act="how-follow">${esc(t('How it works'))}</button></div>
+        <div class="ur-onb-title"><h2>${esc(t('Follow the same people you follow on ReTidl?'))}</h2><button class="ur-link-btn ur-muted" data-act="how-follow">${esc(t('How it works'))}</button></div>
         <label class="ur-search">${I.search}<input data-in="follow-q" placeholder="${esc(t('Search'))}" value="${esc(s.q || '')}"></label>
         <div class="ur-list" data-list="suggest"><div class="ur-loading"></div></div>
         <div class="ur-bottom"><button class="ur-btn ur-btn-big ur-btn-dark" data-act="follow-all">${esc(t('Follow all'))}</button></div>`;
@@ -366,15 +366,15 @@ function screenHTML(s) {
       return `<header class="ur-head"><button class="ur-back" data-act="back">${I.back}<span>${esc(t('Back'))}</span></button><span></span><span></span></header>
         <div class="ur-how">
           <h2>${esc(t('How UnReads works'))}</h2>
-          <div class="ur-how-row">${I.logo}<div><b>${esc(t('Powered by UnTidl'))}</b><p>${esc(t('UnReads is part of UnTidl and uses your UnTidl account: your name, username and picture come from it. Change them on UnTidl and they change here too.'))}</p></div></div>
-          <div class="ur-how-row">${I.people}<div><b>${esc(t('Your own followers'))}</b><p>${esc(t('Who you follow on UnReads is separate from UnTidl. People you block on UnTidl can\'t see or answer your reads.'))}</p></div></div>
-          <div class="ur-how-row">${I.shield}<div><b>${esc(t('Your data'))}</b><p>${t('By joining UnReads you agree to the {terms} and acknowledge the {privacy}. Reads are public to everyone on UnTidl.', { terms: `<a href="/terms" target="_blank">${esc(t('UnTidl Terms'))}</a>`, privacy: `<a href="/privacy" target="_blank">${esc(t('Privacy Policy'))}</a>` })}</p></div></div>
+          <div class="ur-how-row">${I.logo}<div><b>${esc(t('Powered by ReTidl'))}</b><p>${esc(t('UnReads is part of ReTidl and uses your ReTidl account: your name, username and picture come from it. Change them on ReTidl and they change here too.'))}</p></div></div>
+          <div class="ur-how-row">${I.people}<div><b>${esc(t('Your own followers'))}</b><p>${esc(t('Who you follow on UnReads is separate from ReTidl. People you block on ReTidl can\'t see or answer your reads.'))}</p></div></div>
+          <div class="ur-how-row">${I.shield}<div><b>${esc(t('Your data'))}</b><p>${t('By joining UnReads you agree to the {terms} and acknowledge the {privacy}. Reads are public to everyone on ReTidl.', { terms: `<a href="/terms" target="_blank">${esc(t('ReTidl Terms'))}</a>`, privacy: `<a href="/privacy" target="_blank">${esc(t('Privacy Policy'))}</a>` })}</p></div></div>
         </div>
         <div class="ur-bottom"><button class="ur-btn ur-btn-big ur-btn-dark" data-act="join">${esc(t('Join UnReads'))}</button></div>`;
 
     // ---------------------------------------------------------- the app
     case 'home':
-      return `<div class="ur-top-logo"><button class="ur-icon-btn ur-top-out" data-act="exit" aria-label="${esc(t('Back to UnTidl'))}">${I.back}</button><span data-act="top">${I.logo}</span><span class="ur-top-sp"></span></div>
+      return `<div class="ur-top-logo"><button class="ur-icon-btn ur-top-out" data-act="exit" aria-label="${esc(t('Back to ReTidl'))}">${I.back}</button><span data-act="top">${I.logo}</span><span class="ur-top-sp"></span></div>
         <div class="ur-feedtabs"><button data-feed="foryou" class="${feedTab === 'foryou' ? 'on' : ''}">${esc(t('For you'))}</button><button data-feed="following" class="${feedTab === 'following' ? 'on' : ''}">${esc(t('Following'))}</button></div>
         <button class="ur-start" data-act="write">${pic(S.me, 36)}<span class="ur-muted">${esc(t("What's new?"))}</span><span class="ur-btn ur-btn-sm">${esc(t('Post'))}</span></button>
         <div class="ur-list" data-list="feed"><div class="ur-loading"></div></div>`;
@@ -386,7 +386,7 @@ function screenHTML(s) {
       return `${header(t('Activity'), { backBtn: false })}<div class="ur-list" data-list="activity"><div class="ur-loading"></div></div>`;
     case 'me':
     case 'user':
-      return `${s.kind === 'user' ? header('', { right: '' }) : `<header class="ur-head"><span></span><b></b><span class="ur-head-r"><button class="ur-icon-btn" data-act="exit" title="${esc(t('Back to UnTidl'))}">${I.close}</button></span></header>`}
+      return `${s.kind === 'user' ? header('', { right: '' }) : `<header class="ur-head"><span></span><b></b><span class="ur-head-r"><button class="ur-icon-btn" data-act="exit" title="${esc(t('Back to ReTidl'))}">${I.close}</button></span></header>`}
         <div data-slot="profile"><div class="ur-loading"></div></div>`;
     case 'thread':
       return `${header(t('Thread'))}<div data-slot="thread"><div class="ur-loading"></div></div>`;
@@ -536,7 +536,7 @@ function drawSuggest(s) {
   const q = (s.q || '').toLowerCase();
   const list = s.users.filter((u) => !q || u.username.includes(q) || (u.displayName || '').toLowerCase().includes(q));
   el.innerHTML = list.length ? list.map((u) => personRow(u, { on: setup.follow.has(u.id), sub: u.joined ? u.displayName || '' : t('Not on UnReads yet') })).join('')
-    : empty(s.users.length ? t('No one found.') : t("You don't follow anyone on UnTidl yet. You can find people on UnReads later."));
+    : empty(s.users.length ? t('No one found.') : t("You don't follow anyone on ReTidl yet. You can find people on UnReads later."));
 }
 
 let searchTimer = null;
@@ -579,7 +579,7 @@ async function drawProfile(s) {
       ${!r.joined ? `<div class="ur-note">${esc(t("{name} isn't on UnReads yet. If you follow them, you'll see their reads once they join.", { name: u.username }))}</div>` : ''}
       <div class="ur-prof-btns">${r.me
         ? `<button class="ur-btn ur-btn-ghost" data-act="edit-profile">${esc(t('Edit profile'))}</button><button class="ur-btn ur-btn-ghost" data-act="share-profile">${esc(t('Share profile'))}</button>`
-        : `<button class="ur-btn ${r.iFollow ? 'ur-btn-ghost' : 'ur-btn-dark'}" data-follow="${esc(u.id)}">${esc(r.iFollow ? t('Following') : r.followsMe ? t('Follow back') : t('Follow'))}</button><button class="ur-btn ur-btn-ghost" data-act="untidl-profile">${esc(t('UnTidl profile'))}</button>`}</div>
+        : `<button class="ur-btn ${r.iFollow ? 'ur-btn-ghost' : 'ur-btn-dark'}" data-follow="${esc(u.id)}">${esc(r.iFollow ? t('Following') : r.followsMe ? t('Follow back') : t('Follow'))}</button><button class="ur-btn ur-btn-ghost" data-act="untidl-profile">${esc(t('ReTidl profile'))}</button>`}</div>
       <div class="ur-ptabs">${[['reads', t('Reads')], ['replies', t('Replies')], ['reposts', t('Reposts')]].map(([k, l]) => `<button data-ptab="${k}" class="${s.ptab === k ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
       ${r.me && s.ptab === 'reads' ? `<button class="ur-start" data-act="write">${pic(S.me, 36)}<span class="ur-muted">${esc(t("What's new?"))}</span><span class="ur-btn ur-btn-sm">${esc(t('Post'))}</span></button>` : ''}
       <div class="ur-list" data-list="user"><div class="ur-loading"></div></div>
@@ -614,7 +614,7 @@ function compose({ parent = null, quote = null, edit = null } = {}) {
         </div>
       </div>
     </div>
-    <footer class="ur-sheet-foot"><span class="ur-muted">${esc(edit ? t('Reads can be edited for 15 minutes.') : parent ? '' : t('Anyone on UnTidl can see and reply'))}</span><span class="ur-count"></span><button class="ur-btn ur-btn-dark" data-act="send" disabled>${esc(edit ? t('Save') : t('Post'))}</button></footer>`, 'ur-composer');
+    <footer class="ur-sheet-foot"><span class="ur-muted">${esc(edit ? t('Reads can be edited for 15 minutes.') : parent ? '' : t('Anyone on ReTidl can see and reply'))}</span><span class="ur-count"></span><button class="ur-btn ur-btn-dark" data-act="send" disabled>${esc(edit ? t('Save') : t('Post'))}</button></footer>`, 'ur-composer');
   const ta = el.querySelector('textarea');
   const count = el.querySelector('.ur-count');
   const sendBtn = el.querySelector('[data-act=send]');
@@ -726,7 +726,7 @@ async function onClick(e) {
       return show({ kind: 'profile-setup' });
     case 'accounts': return show({ kind: 'accounts' });
     case 'use-acc': {
-      // another account saved on this device: UnTidl switches to it and UnReads opens again
+      // another account saved on this device: ReTidl switches to it and UnReads opens again
       const a = savedAccounts().find((x) => x.id === el.dataset.id);
       if (!a) return;
       lsSet('accord.openUnreads', 1);
@@ -742,7 +742,7 @@ async function onClick(e) {
       const site = Object.values(S.me.socials || {}).find((v) => typeof v === 'string' && /^https?:\/\//.test(v));
       if (site && !setup.link) setup.link = site;
       haptic('success');
-      toast(t('Imported from UnTidl'));
+      toast(t('Imported from ReTidl'));
       return draw();
     }
     case 'setup-next': {
@@ -750,7 +750,7 @@ async function onClick(e) {
       if (s.kind === 'profile-setup') return show({ kind: 'follow-setup' });
       return show({ kind: 'how' });
     }
-    case 'how-follow': return toast(t("Everyone you follow on UnTidl and your friends. Following them here doesn't change anything on UnTidl."));
+    case 'how-follow': return toast(t("Everyone you follow on ReTidl and your friends. Following them here doesn't change anything on ReTidl."));
     case 'follow-all': {
       const s = screens.at(-1);
       for (const u of s.users) setup.follow.add(u.id);
@@ -897,12 +897,12 @@ async function people(id, which) {
 function editProfile() {
   const v = { bio: me.profile.bio, link: me.profile.link };
   const el = sheet(`<header class="ur-sheet-head"><button class="ur-link-btn" data-act="sheet-x">${esc(t('Cancel'))}</button><b>${esc(t('Edit profile'))}</b><button class="ur-link-btn ur-strong" data-save>${esc(t('Done'))}</button></header>
-    <div class="ur-sheet-body">${profileForm(v)}<p class="ur-muted ur-small">${esc(t('Your name and picture come from UnTidl. Change them in UnTidl\'s profile settings.'))}</p>
+    <div class="ur-sheet-body">${profileForm(v)}<p class="ur-muted ur-small">${esc(t('Your name and picture come from ReTidl. Change them in ReTidl\'s profile settings.'))}</p>
       <button class="ur-danger-row" data-leave>${esc(t('Delete UnReads profile'))}</button></div>`);
-  // (only UnReads: the reads, follows, likes and activity there; the UnTidl account is not touched)
+  // (only UnReads: the reads, follows, likes and activity there; the ReTidl account is not touched)
   el.querySelector('[data-leave]').onclick = async () => {
     const { confirmModal } = await import('./ui.js');
-    if (!(await confirmModal({ title: t('Delete UnReads profile?'), body: esc(t('Your reads, replies, follows, likes and UnReads activity are deleted. This cannot be undone. Your UnTidl account, messages, clips and friends are not touched.')), submit: t('Delete'), danger: true }))) return;
+    if (!(await confirmModal({ title: t('Delete UnReads profile?'), body: esc(t('Your reads, replies, follows, likes and UnReads activity are deleted. This cannot be undone. Your ReTidl account, messages, clips and friends are not touched.')), submit: t('Delete'), danger: true }))) return;
     const r = await req('reads:leave');
     if (r.error) return toast(t(r.error), 'error');
     root.querySelector('.ur-sheet-wrap')?.remove();
@@ -923,7 +923,7 @@ function editProfile() {
 
 function report(p) {
   const el = sheet(`<header class="ur-sheet-head"><button class="ur-link-btn" data-act="sheet-x">${esc(t('Cancel'))}</button><b>${esc(t('Report'))}</b><span></span></header>
-    <div class="ur-sheet-body"><p class="ur-muted">${esc(t('Why are you reporting this read? The UnTidl team will look at it.'))}</p>
+    <div class="ur-sheet-body"><p class="ur-muted">${esc(t('Why are you reporting this read? The ReTidl team will look at it.'))}</p>
     ${[t('Spam'), t('Bullying or harassment'), t('Hate speech'), t('Nudity or sexual content'), t('Violence or dangerous things'), t('False information'), t('Something else')].map((x) => `<button class="ur-report-row" data-why="${esc(x)}">${esc(x)}${I.next}</button>`).join('')}</div>`);
   el.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-why]');
@@ -931,7 +931,7 @@ function report(p) {
     const r = await req('reads:report', { id: p.id, reason: b.dataset.why });
     if (r.error) return toast(t(r.error), 'error');
     root.querySelector('.ur-sheet-wrap')?.remove();
-    toast(t('Thanks. The UnTidl team will look at it.'));
+    toast(t('Thanks. The ReTidl team will look at it.'));
   });
 }
 
@@ -970,11 +970,11 @@ export async function unreadsIntro() {
         <span class="ur-intro-new">${esc(t('New'))}</span>
       </div>
       <h2>${esc(t('UnReads is here'))}</h2>
-      <p class="ur-intro-sub">${esc(t('A new app inside UnTidl for short posts: say what you think in 500 characters, and read what your people are saying.'))}</p>
+      <p class="ur-intro-sub">${esc(t('A new app inside ReTidl for short posts: say what you think in 500 characters, and read what your people are saying.'))}</p>
       <div class="ur-intro-steps">
         <div style="--i:0">${I.write}<span>${esc(t('Post reads with pictures and a topic.'))}</span></div>
         <div style="--i:1">${I.heart}<span>${esc(t('Like, reply, repost and quote.'))}</span></div>
-        <div style="--i:2">${I.people}<span>${esc(t('Log in with your UnTidl ID and follow the people you already follow.'))}</span></div>
+        <div style="--i:2">${I.people}<span>${esc(t('Log in with your ReTidl ID and follow the people you already follow.'))}</span></div>
       </div>
       <p class="ur-intro-where">${esc(t('Find it under Clips on the left, in the sidebar, in Sosyal on the phone, or write #unreads in a message.'))}</p>
       <div class="ur-intro-btns"><button type="button" class="btn btn-grey" data-later>${esc(t('Later'))}</button><button type="button" class="btn btn-brand" data-go>${esc(t('Open UnReads'))}</button></div>`,

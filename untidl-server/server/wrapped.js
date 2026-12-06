@@ -1,4 +1,4 @@
-// UnTidl Wrapped 2026: your year on UnTidl, as story slides (public/js/wrapped.js, mobile/src/app/wrapped.js).
+// ReTidl Wrapped 2026: your year on ReTidl, as story slides (public/js/wrapped.js, mobile/src/app/wrapped.js).
 // Everything is counted in one pass over the year's messages for everyone at once (kept an hour), so each person's
 // Wrapped is quick: messages you sent, when you write most, your top friends (messages between you in DMs), top servers,
 // your best streak, your top emoji, your clips and reads, friends found on FriendTidl, followers, and a title for your
@@ -13,7 +13,7 @@ module.exports = function wrapped({ D, store, fail, pub, rels, follows, isDMish,
   let cache = null; // { at, people: Map(uid -> stats), counts: sorted message counts }
 
   // The count runs in pieces (a few thousand messages, then the server answers everyone else, then on), so a big year
-  // of messages never stops UnTidl; it was one long count that froze the server for everyone while it ran.
+  // of messages never stops ReTidl; it was one long count that froze the server for everyone while it ran.
   let building = null;
   const blank = () => ({ n: 0, chars: 0, hours: new Array(24).fill(0), days: new Array(7).fill(0), perDay: new Map(), dm: new Map(), servers: new Map(), emoji: new Map() });
   function build() {

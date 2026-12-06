@@ -1,4 +1,4 @@
-// Dalga, UnTidl's own currency (server/dalga.js): its own page on Home (the balance, buying it, a code, frames, a tier,
+// Dalga, ReTidl's own currency (server/dalga.js): its own page on Home (the balance, buying it, a code, frames, a tier,
 // taking tips, the history), giving it to a friend, and a tip with a comment on a clip. The founder also makes gift links for Dalga or a frame here (gift codes, as for a tier: subs.js shows their card in a chat).
 // On iPhone only the balance shows: nothing can be bought or spent there (App Store rules).
 import { S, uname } from './state.js';
@@ -27,16 +27,16 @@ export const dalgaText = (units) => `${((units || 0) / 10).toLocaleString(LOCALE
 export const wave = (n) => `<span class="wv">${n}${icon('wave', 15)}</span>`;
 const TIER_NAMES = ['Tide Basic', 'Tide Plus', 'Tide Pro'];
 const TIER_COLORS = ['#cd7f32', '#c0c7d1', '#ffd24a'];
-const WHY = { slot: 'More room', invites: 'Invites', code: 'Code', buy: 'Bought', send: 'Sent to a friend', send_in: 'From a friend', tip: 'Tip', tip_in: 'Tip you got', sub: 'Tier', gift: 'Gift code', frame: 'Frame', staff: 'From UnTidl', boost: 'Clip boost', boost_back: 'Boost: back from what it didn’t reach' };
+const WHY = { slot: 'More room', invites: 'Invites', code: 'Code', buy: 'Bought', send: 'Sent to a friend', send_in: 'From a friend', tip: 'Tip', tip_in: 'Tip you got', sub: 'Tier', gift: 'Gift code', frame: 'Frame', staff: 'From ReTidl', boost: 'Clip boost', boost_back: 'Boost: back from what it didn’t reach' };
 const nice = (k) => k.charAt(0).toUpperCase() + k.slice(1);
 
 /** the page, from the wallet's button */
 export const openDalga = () => import('./app.js').then((m) => m.openDalgaTab());
 
 const heroHTML = (balance) => `<div class="dl-hero"><i class="dl-sea s1"></i><i class="dl-sea s2"></i>
-  <div class="dl-brand">${icon('wave', 20)} UnTidl Dalga</div>
+  <div class="dl-brand">${icon('wave', 20)} ReTidl Dalga</div>
   <div class="dl-amount"><b>${dalgaText(balance)}</b>${icon('wave', 44)}</div>
-  <p>${t('It can only be used inside UnTidl and can never be cashed out or refunded.')}</p>
+  <p>${t('It can only be used inside ReTidl and can never be cashed out or refunded.')}</p>
 </div>`;
 
 // (from the server, so the page never promises extra Dalga before the server gives it)
@@ -72,7 +72,7 @@ export async function dalgaPage(page) {
     ${shop.length ? section(t('Frames'), `<div class="dl-shop">${shop.map((x) => `<button type="button" class="dl-frameitem" data-buyframe="${esc(x.key)}" data-name="${esc(x.name)}" data-price="${x.price}">${avatar({ ...S.me, ...x.look }, 64)}<span data-nt>${esc(x.name)}</span>${wave(x.price)}</button>`).join('')}</div>`) : ''}
     ${section(t('More room'), `<div class="dl-cards">${[['stickers', 'sticker', 'One more sticker'], ['sounds', 'music', 'One more sound']].map(([k, ic, l]) => `<button type="button" class="dl-card" data-slot="${k}"><span class="dl-card-ic">${icon(ic, 26)}</span><b class="dl-tier" style="--tc:var(--text-strong)">${t(l)}</b>${wave(1)}<small>${t('2 months')}${r.slots?.[k] ? ` · ${t('{n} active', { n: r.slots[k] })}` : ''}</small></button>`).join('')}</div>`)}
     ${S.me.salesPaused ? '' : section(t('Get a tier with Dalga'), `<div class="dl-cards">${r.prices.map((p, i) => `<button type="button" class="dl-card" style="--tc:${TIER_COLORS[i]}" data-tier="${i + 1}" data-price="${p}"><b class="dl-tier">${esc(TIER_NAMES[i])}</b>${wave(p)}<small>${t('30 days')}</small></button>`).join('')}</div>`)}
-    ${section(t('Gifts'), `<div class="nt-box dl-box"><label class="check-row dl-adult"><input type="checkbox" data-adult ${r.adult ? 'checked' : ''}><span>${t('People can send me tips. UnTidl keeps 20%, and it can never be cashed out.')}</span></label></div>`)}
+    ${section(t('Gifts'), `<div class="nt-box dl-box"><label class="check-row dl-adult"><input type="checkbox" data-adult ${r.adult ? 'checked' : ''}><span>${t('People can send me tips. ReTidl keeps 20%, and it can never be cashed out.')}</span></label></div>`)}
     ${r.founder ? section(t('Founder'), `<div class="nt-box dl-box">
       <div class="dl-make">
         <select class="input" data-mk-kind><option value="dalga">Dalga</option><option value="frame">${t('Frame')}</option></select>
@@ -170,9 +170,9 @@ function payScreen(count, page, gift = false) {
     title: 'Payment', cls: 'pay-modal', paid: true, cancel: null, submit: 'Continue to payment',
     body: `<div class="pay-for"><button type="button" data-for="me" class="${gift ? '' : 'on'}">${icon('person', 18)} ${t('Get it for yourself')}</button><button type="button" data-for="code" class="${gift ? 'on' : ''}">${icon('gift', 18)} ${t('Get a code')}</button></div>
       <div class="pay-plan" style="--tc:#58c7ff">${icon(gift ? 'gift' : 'wave', 30)}<div><b>${wave(count + (bonus[count] || 0))}</b>${bonus[count] ? `<span class="dl-bonus">${t('{n} + {extra} free', { n: count, extra: bonus[count] })}</span>` : ''}<span>${t(gift ? 'A gift code: whoever uses it first gets it' : 'One time')}</span></div><b class="pay-amount">${price}</b></div>
-      <p class="field-hint">${t('Dalga can only be used inside UnTidl. It can never be cashed out, and it is not refunded except where the law says so.')}</p>
+      <p class="field-hint">${t('Dalga can only be used inside ReTidl. It can never be cashed out, and it is not refunded except where the law says so.')}</p>
       <div class="pay-total"><span>${t("Today's total")}</span><b>${price}</b></div>
-      <p class="field-hint pay-note">${icon('shield', 14)} ${t("You pay on Stripe's page. UnTidl never sees your card.")}</p>`,
+      <p class="field-hint pay-note">${icon('shield', 14)} ${t("You pay on Stripe's page. ReTidl never sees your card.")}</p>`,
     onOpen: async (f, api) => {
       f.addEventListener('click', (e) => {
         const b = e.target.closest('[data-for]');
@@ -202,7 +202,7 @@ function payScreen(count, page, gift = false) {
   async function toStripe() {
       const x = await req('dalga:buy', { count, gift });
       if (x.error) return { error: t(x.error) };
-      // (as for a tier: Stripe's page opens in this tab and comes back to UnTidl; the desktop app opens it in the browser)
+      // (as for a tier: Stripe's page opens in this tab and comes back to ReTidl; the desktop app opens it in the browser)
       if (window.accordNative) { window.open(x.url, '_blank', 'noopener'); toast(t('The payment page is open. Your Dalga arrives as soon as the payment goes through.')); return; }
       toast(t('Opening the payment page…'));
       location.assign(x.url);
