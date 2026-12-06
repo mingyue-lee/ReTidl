@@ -10,7 +10,7 @@ const TITLES = {
     school: ['ReTidl for Schools: Class Servers and Study Rooms', 'A server for every class, study rooms with a shared timer, Reddit-style forums, and sign-up with an ambassador code instead of an email.'],
     safety: ['Safety and Privacy on ReTidl', 'No ads and no ad tracking, your IP hidden in calls, two-step login, blocking, and a real moderation team that reviews reports.'],
     download: ['Download ReTidl for Windows, Android and the Web', 'Get the free Windows or Android app, or open ReTidl in your browser. One account everywhere.'],
-    support: ['ReTidl Help Center', 'Answers about your account, calls, Clips, UnReads, Wave, supporter tiers, safety and bots, and a way to reach the ReTidl team.'],
+    support: ['ReTidl Help Center', 'Answers about your account, calls, Clips, UnReads, Wave, safety and bots, and a way to reach the ReTidl team.'],
     compare: ['Compare ReTidl with Discord, WhatsApp, Instagram and More', 'See how ReTidl compares with Discord, WhatsApp, Instagram, TikTok, Telegram, Snapchat, Threads and X, side by side and one by one.'],
   },
   tr: {
@@ -19,7 +19,7 @@ const TITLES = {
     school: ['Okullar İçin ReTidl: Sınıf Sunucuları ve Ders Odaları', 'Her sınıfa bir sunucu, ortak sayaçlı ders odaları, Reddit tarzı forumlar ve e-posta yerine elçi koduyla kayıt.'],
     safety: ["ReTidl'da Güvenlik ve Gizlilik", 'Reklam ve reklam takibi yok, aramalarda IP adresin gizli, iki adımlı giriş, engelleme ve şikâyetlere bakan gerçek bir moderasyon ekibi.'],
     download: ["ReTidl'ı İndir: Windows, Android ve Web", "Ücretsiz Windows ya da Android uygulamasını indir veya ReTidl'ı tarayıcında aç. Tek hesap, her yerde."],
-    support: ['ReTidl Yardım Merkezi', 'Hesabın, aramalar, Klipler, UnReads, Dalga, Tide paketleri, güvenlik ve botlar hakkında cevaplar; bir de ReTidl ekibine ulaşmanın yolu.'],
+    support: ['ReTidl Yardım Merkezi', 'Hesabın, aramalar, Klipler, UnReads, Dalga, güvenlik ve botlar hakkında cevaplar; bir de ReTidl ekibine ulaşmanın yolu.'],
     compare: ["ReTidl'ı Discord, WhatsApp, Instagram ve Diğerleriyle Karşılaştır", "ReTidl'ı Discord, WhatsApp, Instagram, TikTok, Telegram, Snapchat, Threads ve X ile yan yana ve tek tek karşılaştır."],
   },
 };
@@ -46,7 +46,7 @@ const HOME = {
     oneRows: [['Group chats and servers', 'Discord, WhatsApp'], ['Voice hangouts and screen sharing', 'Discord'], ['Short videos', 'TikTok, Instagram Reels'], ['Stories', 'Instagram, Snapchat'], ['Short text posts', 'X, Threads'], ['Study rooms', 'a separate study app']],
     oneUs: 'In ReTidl', oneThem: 'Usually needs',
     cmpTitle: 'How does ReTidl compare?', cmpLead: 'Honest, side-by-side comparisons with the apps you already use: where ReTidl is better, and where they still are.', cmpBtn: 'See all comparisons',
-    collage: { clip: '#study break 📚', views: '12.4K', story: ['You', 'Ali', 'Zeynep', 'Mert'], user: 'deniz', read: 'first day of the new study room and it actually works #günaydın', like: '48' },
+    collage: { clip: '#study break 📚', views: '12.4K', story: ['You', '阿杰', '雨萱', '浩然'], user: '小林', read: 'first day of the new study room and it actually works #günaydın', like: '48' },
   },
   tr: {
     kicker: 'SOHBET · ARAMA · KLİP · HİKAYE · GÖNDERİ',
@@ -68,7 +68,7 @@ const HOME = {
     oneRows: [['Grup sohbetleri ve sunucular', 'Discord, WhatsApp'], ['Sesli takılmak ve ekran paylaşımı', 'Discord'], ['Kısa videolar', 'TikTok, Instagram Reels'], ['Hikayeler', 'Instagram, Snapchat'], ['Kısa yazı gönderileri', 'X, Threads'], ['Ders odaları', 'ayrı bir ders uygulaması']],
     oneUs: "ReTidl'da", oneThem: 'Genelde gereken',
     cmpTitle: 'ReTidl diğerlerine göre nasıl?', cmpLead: 'Zaten kullandığın uygulamalarla dürüst, yan yana karşılaştırmalar: ReTidl nerede daha iyi, onlar nerede hâlâ önde.', cmpBtn: 'Bütün karşılaştırmaları gör',
-    collage: { clip: '#ders molası 📚', views: '12,4B', story: ['Sen', 'Ali', 'Zeynep', 'Mert'], user: 'deniz', read: 'yeni ders odasının ilk günü ve gerçekten işe yarıyor #günaydın', like: '48' },
+    collage: { clip: '#ders molası 📚', views: '12,4B', story: ['Sen', '阿杰', '雨萱', '浩然'], user: '小林', read: 'yeni ders odasının ilk günü ve gerçekten işe yarıyor #günaydın', like: '48' },
   },
 };
 

@@ -189,7 +189,7 @@ export async function openGoLive() {
     title: t('Go LIVE'), cls: 'lv-start-modal', submit: t('Go LIVE'),
     body: `<div class="lv-preview"><video autoplay muted playsinline></video><span class="lv-badge">${t('LIVE')}</span></div>
       <label class="field-label">${t('Title')}</label><input class="input" name="title" maxlength="80" placeholder="${esc(t('What are you up to?'))}">
-      ${can.giftsAllowed ? `<label class="toggle-row"><div><div class="tr-label">${icon('wave', 16)} ${t('Take gifts')}</div><div class="tr-desc">${t("I'm 13 or over. Viewers can send me wave gifts with Dalga (ReTidl keeps 20%).")}</div></div><input type="checkbox" name="adult"><span class="switch"></span></label>` : ''}
+      ${can.giftsAllowed && !S.me?.noWave ? `<label class="toggle-row"><div><div class="tr-label">${icon('wave', 16)} ${t('Take gifts')}</div><div class="tr-desc">${t("I'm 13 or over. Viewers can send me wave gifts with Dalga (ReTidl keeps 20%).")}</div></div><input type="checkbox" name="adult"><span class="switch"></span></label>` : ''}
       <p class="field-hint">${t('Your friends get a notification. Keep it friendly: lives that break the rules are ended and can lose you live access.')}</p>`,
     onOpen: (f) => { const v = $('video', f); v.srcObject = stream; v.play().catch(() => {}); f.title.focus(); },
     onClose: () => { if (!started) stream.getTracks().forEach((x) => x.stop()); },
@@ -313,7 +313,7 @@ function drawActs(c) {
   const d = c.data;
   $('.lv-acts', c.el).innerHTML = `
     ${d.isHost ? '' : `<button class="lv-act" data-lv="like" aria-label="${t('Like')}">${icon('heart', 24)}</button>`}
-    ${!d.isHost && d.gifts && !NO_SPEND ? `<button class="lv-act lv-gift-btn" data-lv="gift" aria-label="${t('Gift')}">${icon('gift', 24)}</button>` : ''}
+    ${!d.isHost && d.gifts && !NO_SPEND && !S.me?.noWave ? `<button class="lv-act lv-gift-btn" data-lv="gift" aria-label="${t('Gift')}">${icon('gift', 24)}</button>` : ''}
     ${d.isHost ? `<button class="lv-act lv-req-btn" data-lv="requests" aria-label="${t('Join requests')}">${icon('personAdd', 22)}<span class="badge" ${d.requests?.length ? '' : 'hidden'}>${d.requests?.length || ''}</span></button>
       <button class="lv-act lv-end" data-lv="end">${t('End')}</button>`
       : d.isGuest || c.guestStream ? `<button class="lv-act lv-end" data-lv="guest-leave">${t('Leave')}</button>`

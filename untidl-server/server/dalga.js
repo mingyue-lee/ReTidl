@@ -42,7 +42,11 @@ module.exports = function dalga({ D, store, fail, str, safety, subs, rels, dmNot
   // (Dalga earned from clips, users[id].dalgaEarned, can't be sent to anyone or turned into a tier: farming it with
   // fake accounts must not pay. It is spent first on everything else)
   const LOCKED = ['send', 'gift', 'sub'];
+  // ReTidl (server/lockdown.js freeForever): what you get for yourself from ReTidl is free; only Dalga you give to
+  // someone else (a tip, a gift, a commission) still moves
+  const FREE = ['shop', 'shop_gift', 'frame', 'boost', 'slot', 'sub'];
   function spend(uid, n, why, other) {
+    if (require('./lockdown').freeForever && FREE.includes(why)) return;
     const u = D.users[uid], earned = Math.min(u.dalgaEarned || 0, balance(uid));
     if (balance(uid) < n) fail('You do not have enough Dalga.');
     if (LOCKED.includes(why) && balance(uid) - earned < n) fail('Dalga earned from clips can be spent in the Store and on tips, not sent or used for a tier.');

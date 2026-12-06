@@ -836,7 +836,7 @@ async function drawFeed(body, { following = false } = {}) {
     panel.dataset.clip = c.id;
     panel.hidden = false;
     body.classList.add('with-comments');
-    panel.innerHTML = `<div class="cm-top"><b>${t('Comments')} <span data-cm-count>${c.comments || 0}</span></b>${window.accordMobile?.platform === 'ios' ? '' : `<button type="button" class="cm-gift" data-cm-tip>${icon('wave', 16)} ${t('Send a gift')}</button>`}<button type="button" data-cm-close aria-label="${t('Close')}">${icon('close', 20)}</button></div>
+    panel.innerHTML = `<div class="cm-top"><b>${t('Comments')} <span data-cm-count>${c.comments || 0}</span></b>${window.accordMobile?.platform === 'ios' || S.me?.noWave ? '' : `<button type="button" class="cm-gift" data-cm-tip>${icon('wave', 16)} ${t('Send a gift')}</button>`}<button type="button" data-cm-close aria-label="${t('Close')}">${icon('close', 20)}</button></div>
       <div class="cm-list"><div class="cm-empty">${t('Loading…')}</div></div>
       <div class="cm-replying" hidden><span></span><button type="button" data-cm-noreply aria-label="${t('Cancel')}">${icon('close', 16)}</button></div>
       <form class="cm-form" data-custom-emoji><input class="input" name="text" maxlength="300" autocomplete="off" placeholder="${esc(t('Add a comment…'))}"><button type="button" class="cm-gif-btn" data-cm-image data-tip="${t('Send a photo')}">${icon('image', 18)}</button><button type="button" class="cm-gif-btn" data-cm-sticker data-keep-popout data-tip="${t('Send a sticker')}">${icon('sticker', 18)}</button><button type="button" class="cm-gif-btn" data-cm-gif data-keep-popout data-tip="${t('Send a GIF')}">GIF</button><button class="btn btn-brand btn-sm" aria-label="${t('Send')}">${icon('send', 18)}</button></form>`;
@@ -2184,7 +2184,7 @@ export function openUpload(done) {
       <button type="button" class="clip-pick" data-pick-photos>${icon('image', 28)}<span>${t('Choose photos')}</span></button></div>
       <div class="clip-thumbs" hidden></div>
       <div class="clip-editor" hidden></div>
-      ${S.me?.sub?.tier ? `<p class="field-hint sub-hint">${icon('heart', 14)} ${t('With your tier: videos up to {s} seconds and {mb} MB.', { s: S.me.sub.perks.clipSec, mb: S.me.sub.perks.clipMB })}</p>` : ''}
+      ${S.me?.sub?.tier ? `<p class="field-hint sub-hint">${icon('heart', 14)} ${t('Videos up to {s} seconds and {mb} MB.', { s: S.me.sub.perks.clipSec, mb: S.me.sub.perks.clipMB })}</p>` : ''}
       ${(S.me?.sub?.tier || 0) < 3 && window.accordMobile?.platform !== 'ios' ? `<button type="button" class="field-hint sub-hint efsane-hint" data-efsane>${icon('crown', 14)} ${t('With Tide Pro: clips up to 2 minutes (120 seconds).')} <u>${t('See tiers')}</u></button>` : ''}
       <label class="field-label">${t('Caption')}</label>
       <input class="input" name="caption" maxlength="150" data-custom-emoji placeholder="${esc(t('Say something about it (optional)'))}">

@@ -33,7 +33,7 @@ export function renderAuth(onToken, mode = (urlCode || urlRef) && !renderAuth.us
   const banNotice = lsGet('accord.banNotice', null);
   // (on a computer: the QR to scan with the phone app next to the form, as Discord's)
   const qr = login && !ALONE && !window.accordMobile;
-  const legal = (cls) => `<div class="${cls}"><a href="/terms" target="_blank" rel="noopener">${t('Terms of Service')}</a> · <a href="/privacy" target="_blank" rel="noopener">${t('Privacy Policy')}</a> · <a href="/paid-terms" target="_blank" rel="noopener">${t('Paid Item Terms')}</a></div>`;
+  const legal = (cls) => `<div class="${cls}"><a href="/terms" target="_blank" rel="noopener">${t('Terms of Service')}</a> · <a href="/privacy" target="_blank" rel="noopener">${t('Privacy Policy')}</a></div>`;
   const year = new Date().getFullYear();
   const months = Array.from({ length: 12 }, (_, i) => new Date(2000, i, 1).toLocaleString(LOCALE, { month: 'long' }));
   root.innerHTML = `
