@@ -45,7 +45,10 @@ export const LOCALE = LANG === 'en' ? undefined : LANGS[LANG].locale;
 export const CAPS = LANGS[LANG].locale;
 document.documentElement.lang = LANGS[LANG].locale;
 // every language but English and Turkish lives in its own file, loaded only when it's the one in use
-const EXTRA = LANG === 'en' || LANG === 'tr' ? null : (await import(`./locales/${LANG}.js`)).default;
+// (a locale file may also export PATTERNS: sentences with names/numbers, like the Turkish PATTERNS below)
+const EXTRA_MOD = LANG === 'en' || LANG === 'tr' ? null : await import(`./locales/${LANG}.js`);
+const EXTRA = EXTRA_MOD ? EXTRA_MOD.default : null;
+const EXTRA_PATTERNS = (EXTRA_MOD && EXTRA_MOD.PATTERNS) || [];
 
 const TR = {
   // ---------------------------------------------------------------- general
@@ -2397,6 +2400,10 @@ function tr(s) {
 function lookup(s) {
   if (LANG === 'tr') return tr(s);
   if (EXTRA && Object.prototype.hasOwnProperty.call(EXTRA, s)) return EXTRA[s];
+  for (const [re, fn] of EXTRA_PATTERNS) {
+    const m = s.match(re);
+    if (m) return fn(m, lookup);
+  }
   return null;
 }
 
