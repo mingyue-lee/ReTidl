@@ -15,6 +15,7 @@ const COMPARE = require('./compare');
 const COPY = require('./sitecopy');
 const MASCOT = require('./mascots');
 const HOME2 = require('./home2');
+const SL = require('./sitelang'); // the other languages: dictionaries over the English text (server/sitelocales)
 // the Help Center: a page for each topic, and one to write to the team
 const HELP_TOPICS = ['account', 'calls', 'creators', 'unreads', 'dalga', 'tiers', 'safety', 'bots'];
 const PAGES = ['', 'klasik', 'features', 'compare', 'school', 'safety', 'vs-discord', ...COMPARE.SLUGS.map((s) => 'vs-' + s), 'download', 'support', ...HELP_TOPICS.map((k) => 'support/' + k), 'support/contact'];
@@ -31,6 +32,7 @@ const T = {
     pills: ['100% ad-free', 'Free for everyone', 'Optional supporter tiers'],
     ctaTitle: 'Your friends are waiting.', ctaText: 'Create a free account in less than a minute. No ads, no catch.',
     more: 'Learn more', terms: 'Terms of Service', privacy: 'Privacy Policy', contact: 'Contact', other: 'Türkçe', rights: 'Open source under AGPL-3.0.', fork: 'ReTidl is a fork of UnTidl, an open-source project by Mwixy.', madeIn: 'Developed in China', source: 'Source code',
+    bannerMade: 'Made in China', bannerFork: 'An open-source fork of UnTidl', language: 'Language', legal: 'Legal', paidTerms: 'Paid Services Terms', online4: 'ONLINE — 4',
     trademark: 'Discord is a trademark of Discord Inc. ReTidl is not affiliated with Discord.',
     mock: { server: 'Friend Group', text: 'Text Channels', voice: 'Voice Channels', general: 'general', qa: 'homework-help', study: 'study room', timer: 'Study · 24:12', a: 'Alex', b: 'Sam',
       m1: 'did anyone solve question 4 from math?', m2: 'yes! posting it in #homework-help', m3: 'study room at 8? 25 min + 5 break 📚' },
@@ -168,6 +170,7 @@ const T = {
     pills: ['%100 reklamsız', 'Herkese ücretsiz', 'İsteğe bağlı Tide paketleri'],
     ctaTitle: 'Arkadaşların seni bekliyor.', ctaText: 'Bir dakikadan kısa sürede ücretsiz hesap oluştur. Reklam yok, gizli bir şart yok.',
     more: 'Daha fazlası', terms: 'Hizmet Şartları', privacy: 'Gizlilik Politikası', contact: 'İletişim', other: 'English', rights: 'AGPL-3.0 lisansıyla açık kaynak.', fork: 'ReTidl, Mwixy’nin açık kaynaklı projesi UnTidl’ın bir çatalıdır.', madeIn: 'Çin’de geliştirildi', source: 'Kaynak kodu',
+    bannerMade: 'Çin’de yapıldı', bannerFork: 'UnTidl’ın açık kaynaklı bir çatalı', language: 'Dil', legal: 'Yasal', paidTerms: 'Ücretli Hizmet Şartları', online4: 'ÇEVRİMİÇİ — 4',
     trademark: "Discord, Discord Inc.'in ticari markasıdır. ReTidl'ın Discord ile bir bağlantısı yoktur.",
     mock: { server: 'Arkadaş Grubu', text: 'Metin Kanalları', voice: 'Ses Kanalları', general: 'genel', qa: 'soru-cevap', study: 'ders odası', timer: 'Çalışma · 24:12', a: '@', b: 'Ali',
       m1: 'matematikte 4. soruyu çözen var mı?', m2: "evet! #soru-cevap'a atıyorum", m3: 'akşam 8de ders odası? 25 dk + 5 mola 📚' },
@@ -353,6 +356,20 @@ const ANDROID_JS = `(function () {
     if (meta) meta.textContent = a.getAttribute('data-android-meta');
   });
 })();`;
+// choosing a language in the menu also sets it for the app (the same setting as Settings → Language there), and
+// counts as the first-visit choice (js/langpick.js)
+const SETLANG_JS = `(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-setlang]');
+    if (!a) return;
+    try {
+      var p = JSON.parse(localStorage.getItem('accord.prefs') || '{}') || {};
+      p.lang = a.getAttribute('data-setlang');
+      localStorage.setItem('accord.prefs', JSON.stringify(p));
+      localStorage.setItem('retidl.langPicked', '1');
+    } catch (x) {}
+  });
+})();`;
 function downloadButtons(L, ctx, { big = true } = {}) {
   const cls = big ? ' btn-lg' : '';
   const dl = ctx.installer
@@ -472,7 +489,7 @@ const BODIES = {
           <div class="hm-msg">${av(m.b[0], '#4f9cf0')}<div><b>${esc(m.b)} <small>14:03</small></b><p>${esc(m.m2)}</p></div></div>
           <div class="hm-msg">${av('D', '#9b6cf0')}<div><b>deniz <small>14:05</small></b><p>${esc(m.m3)}</p></div></div>
           <div class="hm-input">${icon('plus', 16)}<span>#${esc(m.general)}</span></div></div>
-        <div class="nw-members"><small>${lang === 'tr' ? 'ÇEVRİMİÇİ — 4' : 'ONLINE — 4'}</small>${[['A', '#8b5cf6', 'Ayşe'], ['Z', '#eb5ea4', 'Zeynep'], ['M', '#4f9cf0', 'Mert'], ['D', '#9b6cf0', 'deniz']].map(([x, c2, nm]) => `<span>${av(x, c2)}<b>${esc(nm)}</b></span>`).join('')}</div></div></div>`;
+        <div class="nw-members"><small>${esc(L.online4)}</small>${[['A', '#8b5cf6', 'Ayşe'], ['Z', '#eb5ea4', 'Zeynep'], ['M', '#4f9cf0', 'Mert'], ['D', '#9b6cf0', 'deniz']].map(([x, c2, nm]) => `<span>${av(x, c2)}<b>${esc(nm)}</b></span>`).join('')}</div></div></div>`;
     return HOME2.body(lang, ctx, href, { esc, icon, win, stand: (n2, s2, c2) => MASCOT.stand(n2, s2, c2), vs: ALL_VS });
   },
   features(L, P, ctx, href) {
@@ -701,6 +718,8 @@ for (const lang of ['en', 'tr']) {
   }
   P['support/contact'] = { ...S, title: `${S.contactTitle} · ReTidl ${H.name}`, desc: S.contactLead, h1: S.contactTitle, lead: S.contactLead, S };
 }
+// every other language: the finished English text, string by string from its dictionary (English where there is none)
+for (const lg of SL.DICT_LANGS) T[lg] = SL.tree(T.en, lg);
 /** [text](url) links and **bold** in the help answers */
 const rich = (x, href) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u.startsWith('/') && !/^\/(app|delete-account|paid-terms|terms|privacy|developers|legal)/.test(u) ? href(u.slice(1)) : u}">${t}</a>`);
 /** links to the other comparisons (at the bottom of each one) */
@@ -717,7 +736,9 @@ function render(lang, { page = '', installer = null, apk = null, turnstile = '',
   const href = (pg) => `/${lang}${pg ? '/' + pg : ''}`;
   const ctx = { installer, apk, turnstile, stats, downloadPage: href('download') };
   const url = (lg) => `${SITE_URL}/${lg}${page ? '/' + page : ''}`;
-  const other = lang === 'tr' ? 'en' : 'tr';
+  const LG = SL.LANGS[lang] || SL.LANGS.en;
+  // the language menu: every language of the website, this page in each
+  const langMenu = (cls) => `<details class="langsel ${cls}"><summary aria-label="${esc(L.language)}">${icon('globe', 18)}<span>${esc(LG.name)}</span></summary><div class="langsel-list">${SL.CODES.map((c) => `<a href="${url(c).replace(SITE_URL, '')}" hreflang="${c}" lang="${c}" data-setlang="${c}"${c === lang ? ' aria-current="true"' : ''}><span class="langsel-flag">${SL.LANGS[c].flag}</span>${esc(SL.LANGS[c].name)}</a>`).join('')}</div></details>`;
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -739,15 +760,14 @@ function render(lang, { page = '', installer = null, apk = null, turnstile = '',
   const navItems = NAV.map((pg) => `<a href="${href(pg)}" ${pg === page || (pg === 'compare' && page.startsWith('vs-')) || (pg === 'support' && page.startsWith('support/')) ? 'aria-current="page"' : ''}>${esc(L.nav[pg])}</a>`).join('');
   const body = BODIES[page] || (page.startsWith('support/') ? BODIES['support/topic'] : null);
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${LG.locale}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(P.title)}</title>
 <meta name="description" content="${esc(P.desc)}">
 <link rel="canonical" href="${url(lang)}">
-<link rel="alternate" hreflang="en" href="${url('en')}">
-<link rel="alternate" hreflang="tr" href="${url('tr')}">
+${SL.CODES.map((c) => `<link rel="alternate" hreflang="${c}" href="${url(c)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${SITE_URL}/${page}">
 <meta name="robots" content="${page === 'klasik' ? 'noindex, follow' : 'index, follow'}">
 <meta name="theme-color" content="#12101c">
@@ -759,7 +779,7 @@ function render(lang, { page = '', installer = null, apk = null, turnstile = '',
 <meta property="og:image" content="${SITE_URL}/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="${lang === 'tr' ? 'tr_TR' : 'en_US'}">
+<meta property="og:locale" content="${LG.og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(P.title)}">
 <meta name="twitter:description" content="${esc(P.desc)}">
@@ -778,16 +798,17 @@ function render(lang, { page = '', installer = null, apk = null, turnstile = '',
 <link rel="preload" href="/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/site.css?v=${cssVersion()}">
 </head>
-<body class="${page === '' ? 'home2 nw-site' : page === 'klasik' ? 'home' : 'nw-site'}">
+<body class="${page === '' ? 'home2 nw-site' : page === 'klasik' ? 'home' : 'nw-site'} has-cn-banner">
+<div class="cn-banner"><span class="cn-flag">🇨🇳</span><b>${esc(L.bannerMade)}</b>${lang === 'zh' ? '' : '<span class="cn-zh" lang="zh-CN">中国制造</span>'}<span class="cn-sep">·</span><a href="https://github.com/mingyue-lee/ReTidl" target="_blank" rel="noopener">${esc(L.bannerFork)}</a></div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="${href('')}">${icon('logo', 30)}ReTidl</a>
     <nav class="nav-links" aria-label="${esc(L.menu)}">${navItems}</nav>
     <div class="nav-right">
-      <a class="lang" href="${url(other).replace(SITE_URL, '')}" hreflang="${other}">${esc(L.other)}</a>
+      ${langMenu('hide-sm')}
       <a class="btn btn-grey hide-sm" href="/app">${esc(L.login)}</a>
       <a class="btn btn-brand" href="/app">${esc(L.openWeb)}</a>
-      <details class="mnav"><summary aria-label="${esc(L.menu)}">${icon('menu')}</summary><nav>${navItems}<a href="/app">${esc(L.login)}</a><a href="${url(other).replace(SITE_URL, '')}" hreflang="${other}">${esc(L.other)}</a></nav></details>
+      <details class="mnav"><summary aria-label="${esc(L.menu)}">${icon('menu')}</summary><nav>${navItems}<a href="/app">${esc(L.login)}</a>${SL.CODES.filter((c) => c !== lang).map((c) => `<a href="${url(c).replace(SITE_URL, '')}" hreflang="${c}" lang="${c}" data-setlang="${c}">${SL.LANGS[c].flag} ${esc(SL.LANGS[c].name)}</a>`).join('')}</nav></details>
     </div>
   </div>
 </header>
@@ -799,12 +820,15 @@ ${page.startsWith('support') || page === '' ? '' : page === 'klasik' ? `<section
   <div class="wrap foot">
     <div class="foot-brand"><a class="brand" href="${href('')}">${icon('logo', 24)}ReTidl</a><p>${esc(L.pills.join(' · '))}</p></div>
     <nav class="foot-links">${navItems}</nav>
-    <nav class="foot-links"><a href="/legal">${lang === 'tr' ? 'Yasal' : 'Legal'}</a><a href="/terms">${esc(L.terms)}</a><a href="/privacy">${esc(L.privacy)}</a><a href="/paid-terms">${lang === 'tr' ? 'Ücretli Hizmet Şartları' : 'Paid Services Terms'}</a><a href="mailto:support@untidl.com">${esc(L.contact)}</a><a href="${url(other).replace(SITE_URL, '')}" hreflang="${other}">${esc(L.other)}</a></nav>
+    <nav class="foot-links"><a href="/legal">${esc(L.legal)}</a><a href="/terms">${esc(L.terms)}</a><a href="/privacy">${esc(L.privacy)}</a><a href="/paid-terms">${esc(L.paidTerms)}</a><a href="mailto:support@untidl.com">${esc(L.contact)}</a></nav>
+    <div class="foot-langs">${SL.CODES.map((c) => `<a href="${url(c).replace(SITE_URL, '')}" hreflang="${c}" lang="${c}" data-setlang="${c}"${c === lang ? ' aria-current="true"' : ''}>${esc(SL.LANGS[c].name)}</a>`).join('')}</div>
   </div>
   <div class="wrap copy">© ${new Date().getFullYear()} ReTidl. ${esc(L.rights)}</div>
   <div class="wrap copy fork-note">${esc(L.fork)} <a href="https://github.com/Mwixy/untidl" target="_blank" rel="noopener">UnTidl</a> · <a href="https://github.com/mingyue-lee/ReTidl" target="_blank" rel="noopener">${esc(L.source)}</a> · ${esc(L.madeIn)} 🇨🇳</div>
 </footer>
 <script>${ANDROID_JS}</script>
+<script>${SETLANG_JS}</script>
+<script src="/js/langpick.js"></script>
 </body>
 </html>`;
 }
