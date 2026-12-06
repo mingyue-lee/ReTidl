@@ -50,7 +50,7 @@
     '.rlp-card{width:min(520px,100%);max-height:100%;overflow:auto;background:#16131f;border:1px solid rgba(167,139,250,.22);' +
     'border-radius:20px;padding:28px 24px 20px;box-shadow:0 30px 80px rgba(0,0,0,.6)}' +
     '.rlp-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-bottom:14px;color:#fff}' +
-    '.rlp-logo i{width:30px;height:30px;border-radius:9px;background:#8b5cf6;display:block}' +
+    '.rlp-logo img{width:34px;height:34px;border-radius:10px;display:block;box-shadow:0 0 0 1px rgba(167,139,250,.3)}' +
     '.rlp h2{margin:0 0 4px;font-size:24px;color:#fff}.rlp p{margin:0 0 18px;color:#a69fc0;font-size:14px}' +
     '.rlp-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '@media (max-width:440px){.rlp-list{grid-template-columns:1fr}}' +
@@ -74,7 +74,7 @@
     wrap.setAttribute('data-nt', ''); // the app's translator leaves it alone
     var order = [guess].concat(LANGS.map(function (l) { return l[0]; }).filter(function (c) { return c !== guess; }));
     var byCode = {}; LANGS.forEach(function (l) { byCode[l[0]] = l; });
-    wrap.innerHTML = '<div class="rlp-card"><div class="rlp-logo"><i></i>ReTidl</div><h2></h2><p></p><div class="rlp-list"></div>' +
+    wrap.innerHTML = '<div class="rlp-card"><div class="rlp-logo"><img src="/favicon.svg" alt="">ReTidl</div><h2></h2><p></p><div class="rlp-list"></div>' +
       '<div class="rlp-foot"><span class="rlp-flag">🇨🇳</span>' + T[2] + (guess === 'zh' ? '' : ' · 中国制造') + '</div></div>';
     wrap.querySelector('h2').textContent = T[0];
     wrap.querySelector('p').textContent = T[1];
