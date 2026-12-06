@@ -873,9 +873,9 @@ export function renderRail() {
     <div class="rail-item ${home && !S.view.channel && S.view.friendsTab === 'tutorials' ? 'active' : ''}" data-act="tutorials" data-tip="${esc(tt('Tutorials'))}" data-tip-pos="right">
       <span class="pill"></span><div class="rail-icon rail-clips">${icon('book', 24)}</div>
     </div>
-    <div class="rail-item" data-act="donate" data-tip="${esc(tt('Donate'))}" data-tip-pos="right">
+    ${S.me.salesPaused ? '' : `<div class="rail-item" data-act="donate" data-tip="${esc(tt('Donate'))}" data-tip-pos="right">
       <span class="pill"></span><div class="rail-icon rail-donate">${icon('heart', 24)}</div>
-    </div>
+    </div>`}
     <div class="rail-item" data-act="lives" data-tip="${esc(tt('LIVE'))}" data-tip-pos="right">
       <span class="pill"></span><div class="rail-icon rail-live">${icon('video', 22)}</div><span class="rail-live-tag">${esc(tt('LIVE'))}</span>
     </div>
