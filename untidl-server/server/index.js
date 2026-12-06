@@ -200,7 +200,7 @@ async function sendLanding(req, res, page, lang) {
     if (LOCK.englishOnly) lang = 'en';
     if (!lang) {
       const country = await visitorCountry(req);
-      lang = country === 'TR' || /^tr\b/i.test(req.headers['accept-language'] || '') ? 'tr' : 'en';
+      lang = require('./sitelang').guess(country, req.headers['accept-language']);
     }
     res.set('Cache-Control', 'no-cache');
     res.set('Vary', 'Accept-Language');
@@ -215,7 +215,8 @@ async function sendLanding(req, res, page, lang) {
 app.use((req, res, next) => {
   if (!isUnreadsHost(req) || (req.method !== 'GET' && req.method !== 'HEAD')) return next();
   if (['/', '/app', '/login', '/index.html'].includes(req.path)) return sendIndex(req, res);
-  const site = new Set(landing.PAGES.filter(Boolean).flatMap((p) => ['/' + p, '/en/' + p, '/tr/' + p]).concat(['/en', '/tr', '/terms', '/privacy', '/download']));
+  const LGS = require('./sitelang').CODES;
+  const site = new Set(landing.PAGES.filter(Boolean).flatMap((p) => ['/' + p, ...LGS.map((c) => `/${c}/${p}`)]).concat(LGS.map((c) => '/' + c), ['/terms', '/privacy', '/download']));
   if (site.has(req.path)) return res.redirect(302, SITE_URL + req.originalUrl);
   next();
 });
@@ -224,7 +225,10 @@ for (const page of landing.PAGES) {
   const p = page ? '/' + page : '';
   app.get(p || '/', (req, res) => sendLanding(req, res, page));
   app.get('/en' + p, (req, res) => sendLanding(req, res, page, 'en'));
-  app.get('/tr' + p, (req, res) => (LOCK.englishOnly ? res.redirect(302, '/en' + p + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '')) : sendLanding(req, res, page, 'tr')));
+  // every other language of the website (server/sitelang.js): /tr/…, /zh/…, /ja/…, /ko/…, /es/…, /ru/…
+  for (const lg of require('./sitelang').CODES.filter((c) => c !== 'en')) {
+    app.get('/' + lg + p, (req, res) => (LOCK.englishOnly ? res.redirect(302, '/en' + p + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '')) : sendLanding(req, res, page, lg)));
+  }
 }
 app.get(['/app', '/index.html'], sendIndex);
 // Careers at ReTidl: one page (public/careers.html + js/careers.js) for the list, a role (/careers/<id>) and applying;

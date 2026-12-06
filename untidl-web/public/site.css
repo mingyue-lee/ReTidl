@@ -886,3 +886,35 @@ body.nw-site .foot-links a:hover { color: var(--lime); }
 /* ReTidl: fork notice under the footer */
 footer .copy.fork-note { margin-top: 6px; opacity: .85; }
 footer .copy.fork-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------------------------------------------------------------- ReTidl: "Made in China" banner, language menu */
+.cn-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 34px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; font-size: 13px; color: #efe9ff; white-space: nowrap; overflow: hidden; background: linear-gradient(90deg, #4c1d95, #7c3aed 35%, #de2910 65%, #7c3aed 85%, #4c1d95); background-size: 200% 100%; animation: cn-slide 14s linear infinite; box-shadow: 0 2px 18px rgba(124, 58, 237, .45); }
+@keyframes cn-slide { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .cn-banner { animation: none; } }
+.cn-banner b { font-weight: 800; letter-spacing: .02em; color: #fff; }
+.cn-banner .cn-flag { font-size: 16px; line-height: 1; }
+.cn-banner .cn-zh { color: #ffde00; font-weight: 700; }
+.cn-banner .cn-sep { opacity: .6; }
+.cn-banner a { color: #e9ddff; text-decoration: underline; text-underline-offset: 2px; overflow: hidden; text-overflow: ellipsis; }
+.cn-banner a:hover { color: #fff; }
+body.has-cn-banner { padding-top: 34px; }
+body.has-cn-banner header { top: 34px; }
+body.has-cn-banner.home2 header, body.has-cn-banner.nw-site header { top: 46px; }
+@media (max-width: 640px) {
+  .cn-banner { font-size: 12px; gap: 6px; }
+  .cn-banner .cn-sep, .cn-banner a { display: none; }
+  body.has-cn-banner.home2 header, body.has-cn-banner.nw-site header { top: 42px; }
+}
+
+.langsel { position: relative; }
+.langsel > summary { list-style: none; display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 7px 10px; border-radius: 10px; color: var(--muted); font-size: 14px; user-select: none; }
+.langsel > summary::-webkit-details-marker { display: none; }
+.langsel > summary:hover, .langsel[open] > summary { color: var(--strong); background: rgba(255, 255, 255, .07); }
+.langsel-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; min-width: 210px; padding: 6px; border-radius: 14px; background: rgba(20, 16, 32, .97); border: 1px solid rgba(167, 139, 250, .3); box-shadow: 0 18px 50px rgba(0, 0, 0, .55), 0 0 30px rgba(139, 92, 246, .2); backdrop-filter: blur(10px); }
+.langsel-list a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; color: #e9e5f5; text-decoration: none; font-size: 14px; }
+.langsel-list a:hover { background: rgba(139, 92, 246, .18); }
+.langsel-list a[aria-current] { background: rgba(139, 92, 246, .28); color: #fff; font-weight: 700; }
+.langsel-flag { font-size: 18px; line-height: 1; }
+.foot-langs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 13px; }
+.foot-langs a { color: var(--muted); text-decoration: none; }
+.foot-langs a:hover, .foot-langs a[aria-current] { color: var(--lime, #a78bfa); }
