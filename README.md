@@ -25,10 +25,15 @@
 
 ## What's different in ReTidl
 
-- **New look:** the "Nebula" theme. Near-black violet surfaces, an electric violet accent, cyan links, soft glows and gradients. The olive presets are now Amethyst, Deep Space and Synthwave.
+- **Free forever:** no tiers, no subscriptions, nothing to buy. Every account gets every feature (1080p/60 fps screen sharing, longer clips, more stickers, name styles, effects, server profiles, the bot builder), and everything in the Store is everyone's. There is no Paid Services Terms page any more.
+- **No Wave:** the in-app coin is gone from the app: no Wave page, tips, gifts or paid commissions.
+- **New look:** the "Nebula" theme. Near-black violet surfaces, an electric violet accent, cyan links and soft glows. The olive presets are now Amethyst, Deep Space and Synthwave.
 - **New name:** ReTidl everywhere people see it. Folder names and code identifiers keep `untidl`, so changes from upstream still merge cleanly.
-- **More languages:** Simplified Chinese and more, alongside English and Turkish.
+- **Seven languages:** English, 简体中文, Türkçe, 日本語, 한국어, Español and Русский on the website (every page, at `/en`, `/zh`, `/tr`, `/ja`, `/ko`, `/es`, `/ru`). The app is fully translated into Simplified Chinese as well as Turkish.
+- **Language picker** the first time someone opens the website or the app, and a **Made in China** banner on the site.
 - **Developed in China** 🇨🇳
+
+The switches for these are in [`server/lockdown.js`](untidl-server/server/lockdown.js): `freeForever`, `noWave`, `noSales` and `englishOnly`.
 
 ## What's in the repo
 
@@ -47,11 +52,13 @@ You need [Node.js](https://nodejs.org) 20 or later.
 git clone https://github.com/mingyue-lee/ReTidl.git
 cd ReTidl/untidl-server
 npm install
-cp accord.config.example.json accord.config.json
-npm run server
+npm start
 ```
 
 Then open **http://localhost:3000**. Data is stored as JSON files in `untidl-server/data/`, which is created the first time the server starts, so there is no database to set up.
+
+- **The first account you create is the owner** (the founder), with the admin tools. The built-in bots don't count.
+- **No email set up yet?** Start the server with `ACCORD_DEBUG_EMAIL=1` (PowerShell: `$env:ACCORD_DEBUG_EMAIL = '1'; npm start`). Sign-up and login codes are then printed in the server's terminal instead of being emailed. Only for testing on your own computer.
 
 To host it for other people, set `"domain"` in `accord.config.json` to your address (for example `"chat.example.com"`). Every link the server makes uses it: emails, invites, sign-in pages and the website. Each part's README has the details:
 [server](untidl-server/README.md) · [web and desktop](untidl-web/README.md) · [mobile](untidl-mobile/README.md).
@@ -94,7 +101,14 @@ To host it for other people, set `"domain"` in `accord.config.json` to your addr
 
 ## Configuration
 
-Everything outside the core is optional. Leave a section out of `accord.config.json` and that feature is turned off.
+Everything outside the core is optional. Create `untidl-server/accord.config.json` and leave a section out to keep that feature off. For example, to send sign-up and login codes by email through [Resend](https://resend.com) (free for about 3,000 emails a month; verify your domain in Resend first):
+
+```json
+{
+  "domain": "retidl.example.com",
+  "email": { "resendApiKey": "re_...", "from": "ReTidl <no-reply@retidl.example.com>" }
+}
+```
 
 | Section | Turns on |
 |---|---|
@@ -105,9 +119,17 @@ Everything outside the core is optional. Leave a section out of `accord.config.j
 | `klipy` | The GIF picker |
 | `apns` | iPhone call push |
 | `didit` | Age checks |
-| `stripe` | Paid features (tiers, coins, boosts). They are **paused** in [`server/lockdown.js`](untidl-server/server/lockdown.js) |
 
-Secrets can also come from environment variables (`RESEND_API_KEY`, `STRIPE_SECRET_KEY`, …). Never commit your `accord.config.json`: it is already listed in `.gitignore`.
+Secrets can also come from environment variables (`RESEND_API_KEY`, …). Never commit your `accord.config.json`: it is already listed in `.gitignore`.
+
+## Hosting
+
+ReTidl is one Node.js process that stays on, keeps live Socket.IO connections, saves its data to disk and runs ffmpeg. So it needs a small always-on server (a VPS); serverless platforms like Cloudflare Workers, Vercel or Netlify can't run it, and free tiers that sleep or wipe their disk (Render, Koyeb and the like) would lose accounts and messages.
+
+1. Get a Linux server with Node.js 20+ (1 GB of memory is enough to start).
+2. Clone the repo, `npm install` in `untidl-server`, and create `accord.config.json` with your `domain` and `email`.
+3. Run it with `npm start` under a process manager such as `pm2` or a systemd service, so it comes back after a reboot.
+4. Point your domain at the server and put HTTPS in front of port 3000 (Cloudflare's free plan, Caddy or nginx).
 
 ## How it's built
 
