@@ -12,7 +12,7 @@ import { syncOverlay, overlayText } from './voiceui.js';
 import * as KB from './keybinds.js';
 import { getBind, display } from './keybinds.js';
 import { SOCIALS, socialLogo, socialShown } from './socials.js';
-import { t, LANG, LOCALE, COUNTRY, detectLang } from './i18n.js';
+import { t, LANG, LANGS, LOCALE, COUNTRY, detectLang } from './i18n.js';
 import * as TH from './theme.js';
 import { ticketsPage } from './support.js';
 import { canDetect, detectOn, detectedGame, customGames, addCustomGame, removeCustomGame, checkActivityNow } from './activity.js';
@@ -1240,14 +1240,14 @@ function keybinds(page) {
 }
 
 function language(page) {
-  const cur = prefs.lang === 'tr' || prefs.lang === 'en' ? prefs.lang : 'auto';
-  const flags = { TR: '🇹🇷' };
+  const cur = LANGS[prefs.lang] ? prefs.lang : 'auto';
+  // (a country code's flag: two regional-indicator letters)
+  const flagOf = (cc) => (/^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((c) => 0x1f1a5 + c.charCodeAt(0))) : '🌍');
   const detected = detectLang();
-  const where = COUNTRY ? `${flags[COUNTRY] || '🌍'} ${COUNTRY}` : '';
+  const where = COUNTRY ? `${flagOf(COUNTRY)} ${COUNTRY}` : '';
   const opts = [
-    ['auto', t('Automatic'), '🌐', `${t('Based on your location')}${where ? ` · ${where}` : ''} → ${detected === 'tr' ? 'Türkçe' : 'English'}`],
-    ['en', 'English', '🇬🇧', 'English'],
-    ['tr', 'Türkçe', '🇹🇷', 'Turkish'],
+    ['auto', t('Automatic'), '🌐', `${t('Based on your location')}${where ? ` · ${where}` : ''} → ${LANGS[detected].name}`],
+    ...Object.entries(LANGS).map(([code, l]) => [code, l.name, l.flag, l.en]),
   ];
   page.innerHTML = `<h2>${t('Language')}</h2>
     <p class="field-hint" style="margin:-8px 0 16px">${t('Choose the language ReTidl uses. The app will reload.')}</p>

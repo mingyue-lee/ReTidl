@@ -1,4 +1,5 @@
-// Localization. English strings are the keys; TR maps them to Turkish.
+// Localization. English strings are the keys; TR (below) maps them to Turkish, and locales/<code>.js
+// to every other language. A string a language doesn't have yet stays in English.
 // Two mechanisms:
 //  1) t('text', { vars }) for code paths (titles, toasts, notifications, sentences with names).
 //  2) A DOM translator that swaps interface text/attributes as they're rendered, so every
@@ -6,28 +7,45 @@
 
 // Visitor country, injected by the server (from Cloudflare's CF-IPCountry header).
 export const COUNTRY = document.querySelector('meta[name="accord-country"]')?.content || '';
-const TURKISH_COUNTRIES = ['TR'];
+// The languages ReTidl speaks (Settings → Language lists them in this order).
+export const LANGS = {
+  en: { name: 'English', en: 'English', flag: '🇬🇧', locale: 'en-US' },
+  zh: { name: '简体中文', en: 'Chinese (Simplified)', flag: '🇨🇳', locale: 'zh-CN' },
+  tr: { name: 'Türkçe', en: 'Turkish', flag: '🇹🇷', locale: 'tr-TR' },
+  ja: { name: '日本語', en: 'Japanese', flag: '🇯🇵', locale: 'ja-JP' },
+  ko: { name: '한국어', en: 'Korean', flag: '🇰🇷', locale: 'ko-KR' },
+  es: { name: 'Español', en: 'Spanish', flag: '🇪🇸', locale: 'es-ES' },
+  ru: { name: 'Русский', en: 'Russian', flag: '🇷🇺', locale: 'ru-RU' },
+};
+const COUNTRY_LANG = {
+  TR: 'tr', CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', SG: 'zh', JP: 'ja', KR: 'ko', RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru',
+  ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', GT: 'es', CU: 'es', BO: 'es', DO: 'es',
+  HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es',
+};
 
-/** 'tr' | 'en' for automatic mode: location first, then the device language. */
+/** A code from LANGS for automatic mode: location first, then the device language. */
 export function detectLang() {
-  if (COUNTRY) return TURKISH_COUNTRIES.includes(COUNTRY) ? 'tr' : 'en';
-  return (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+  if (COUNTRY_LANG[COUNTRY]) return COUNTRY_LANG[COUNTRY];
+  const dev = (navigator.language || '').toLowerCase().slice(0, 2);
+  return LANGS[dev] ? dev : 'en';
 }
 
 function readLang() {
   try {
     const p = JSON.parse(localStorage.getItem('accord.prefs')) || {};
-    if (p.lang === 'tr' || p.lang === 'en') return p.lang; // an explicit choice always wins
+    if (LANGS[p.lang]) return p.lang; // an explicit choice always wins
   } catch {}
   return detectLang(); // 'auto' or never set
 }
-// English only (server/lockdown.js englishOnly): the founder's switch. false = Turkish comes back
-const ENGLISH_ONLY = true;
+// English only (server/lockdown.js englishOnly): UnTidl's switch. ReTidl turns it off: every language is on.
+const ENGLISH_ONLY = false;
 export const LANG = ENGLISH_ONLY ? 'en' : readLang();
-export const LOCALE = LANG === 'tr' ? 'tr-TR' : undefined;
+export const LOCALE = LANG === 'en' ? undefined : LANGS[LANG].locale;
 // (capitals follow the language of the text, not the computer's: on a Turkish computer "i" would become "İ" in English too)
-export const CAPS = LANG === 'tr' ? 'tr-TR' : 'en-US';
-document.documentElement.lang = LANG;
+export const CAPS = LANGS[LANG].locale;
+document.documentElement.lang = LANGS[LANG].locale;
+// every language but English and Turkish lives in its own file, loaded only when it's the one in use
+const EXTRA = LANG === 'en' || LANG === 'tr' ? null : (await import(`./locales/${LANG}.js`)).default;
 
 const TR = {
   // ---------------------------------------------------------------- general
@@ -2376,11 +2394,17 @@ function tr(s) {
   return null;
 }
 
+function lookup(s) {
+  if (LANG === 'tr') return tr(s);
+  if (EXTRA && Object.prototype.hasOwnProperty.call(EXTRA, s)) return EXTRA[s];
+  return null;
+}
+
 /** Translate a string. vars: {name} placeholders (values inserted as-is). */
 // English: the coin is called Wave (Dalga in Turkish)
 const en = (s) => (typeof s === 'string' && s.includes('Dalga') ? s.replace(/\bDalga\b/g, 'Wave') : s);
 export function t(s, vars) {
-  let out = LANG === 'tr' ? tr(s) ?? s : en(s);
+  let out = LANG === 'en' ? en(s) : lookup(s) ?? en(s);
   if (vars) out = out.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
   return out;
 }
@@ -2451,8 +2475,8 @@ function translateTree(root) {
   }
 }
 
-// (Turkish: the whole interface; English: only Dalga → Wave)
-const look = (x) => (LANG === 'tr' ? tr(x) : x.includes('Dalga') ? en(x) : null);
+// (other languages: the whole interface, falling back to English; English: only Dalga → Wave)
+const look = (x) => (LANG === 'en' ? null : lookup(x)) ?? (x.includes('Dalga') ? en(x) : null);
 {
   const start = () => {
     translateTree(document.body);
