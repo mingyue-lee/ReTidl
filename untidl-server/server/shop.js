@@ -48,6 +48,7 @@ module.exports = function shop({ D, store, fail, str, safety, imageData, release
   const find = (key) => all().find((x) => x.key === key);
   const has = (uid, key) => {
     const u = D.users[uid];
+    if (require('./lockdown').freeForever && u) return true; // (ReTidl: everything in the Store is everyone's, free)
     if (key.startsWith('frame:')) return !!u.frames?.includes(key.slice(6));
     return !!u.shopItems?.includes(key);
   };
