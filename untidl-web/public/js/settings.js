@@ -257,7 +257,7 @@ function profile(page) {
   const dirty = () => JSON.stringify(draft) !== JSON.stringify(orig);
 
   page.innerHTML = `<h2>Profiles</h2>
-    <div class="pe-slots">${slotsBarHTML()}<p class="field-hint">${t('Fast-Change: 5 profiles of your own (10 with any Tide tier). What you change is saved on the profile you are on; pick another to put it on at once (an empty one starts as a copy).')}</p></div>
+    <div class="pe-slots">${slotsBarHTML()}<p class="field-hint">${t('Fast-Change: 10 profiles of your own. What you change is saved on the profile you are on; pick another to put it on at once (an empty one starts as a copy).')}</p></div>
     ${serverProfilesHTML()}
     <div class="profile-editor">
       <div class="pe-form">

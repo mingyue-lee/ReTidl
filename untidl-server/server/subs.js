@@ -153,7 +153,7 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
     const u = D.users[uid], tier = realTier(uid);
     const f = u.freezes?.month === monthKey() ? u.freezes.used : 0;
     return {
-      payKey: D.settings.stripePublishableKey || '', tier: tierOf(uid), realTier: tier, boosts: boostSlots(uid), boostPrice: BOOST_PRICE, until: tier ? u.sub.until : 0, since: tier ? u.sub.since : 0, renews: !!(tier && u.sub.renews), yearly: !!(tier && u.sub.yearly), yearMonths: YEAR_MONTHS, canRenew: !!(tier && (u.sub.stripe || testBuy(u))), beta: canBuy(uid), visible: visible(uid), paid: !!(tier && u.sub.stripe), founder: safety.isFounder(uid),
+      payKey: D.settings.stripePublishableKey || '', tier: tierOf(uid), realTier: tier, boosts: boostSlots(uid), boostPrice: BOOST_PRICE, until: tier ? u.sub.until : 0, since: tier ? u.sub.since : 0, renews: !!(tier && u.sub.renews), yearly: !!(tier && u.sub.yearly), yearMonths: YEAR_MONTHS, canRenew: !!(tier && (u.sub.stripe || testBuy(u))), beta: canBuy(uid), visible: !LOCK.freeForever && visible(uid), paid: !!(tier && u.sub.stripe), founder: safety.isFounder(uid),
       pay: stripe.enabled ? (stripe.testMode ? 'stripe-test' : 'stripe') : 'none', effect: u.profileEffect || '',
       perks: perks(uid), freezesLeft: Math.max(0, perks(uid).freezes - f), free: !!LOCK.freeForever,
       noGift: !!(tier && u.sub.noGift), // (a tier from a free code can come without the monthly gift code)
