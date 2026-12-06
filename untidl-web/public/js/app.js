@@ -840,7 +840,7 @@ function serverIcon(s, size = 48) {
 export function dmIcon(c, size) {
   if (c.type === 'dm') return avatar(dmOther(c), size, { status: size <= 40 });
   if (c.icon) return `<div class="avatar" style="--s:${size}px"><img src="${esc(c.icon)}" alt=""></div>`;
-  const colors = ['#87a330', '#3ba55c', '#faa61a', '#ed4245', '#eb459e'];
+  const colors = ['#8b5cf6', '#3ba55c', '#faa61a', '#ed4245', '#eb459e'];
   const col = colors[parseInt(c.id.slice(-3), 10) % colors.length];
   return `<div class="avatar" style="--s:${size}px"><div class="avatar-default" style="background:${col}">${icon('friends', Math.round(size * 0.55))}</div></div>`;
 }

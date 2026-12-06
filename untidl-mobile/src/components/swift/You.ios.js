@@ -16,9 +16,9 @@ import { t } from '../../lib/i18n';
 // [SF Symbol, label, what it opens, the tile's colour] (white symbols on coloured tiles, as in Settings)
 const GROUPS = [
   [['sparkles', 'UnTidl Wrapped 2026', '/wrapped', '#ff2d92']],
-  [['pencil', 'Edit Profile', 'profile-edit', '#87a330'], ['person.2.fill', 'Friends', 'friends', '#34c759'], ['gearshape.fill', 'Settings', 'settings', '#8e8e93'], ['laptopcomputer.and.iphone', 'Linked Devices', '/devices', '#34c759']],
+  [['pencil', 'Edit Profile', 'profile-edit', '#8b5cf6'], ['person.2.fill', 'Friends', 'friends', '#34c759'], ['gearshape.fill', 'Settings', 'settings', '#8e8e93'], ['laptopcomputer.and.iphone', 'Linked Devices', '/devices', '#34c759']],
   [['bag.fill', 'Store', '/store', '#ff9f0a'], ['heart.fill', 'Tide', '/tide', '#ff2d55'], ['water.waves', 'Dalga', '/dalga', '#32ade6'], ['music.note', 'Sounds', 'sounds', '#ff375f'], ['gift.fill', 'Awards', 'awards', '#ff9500'], ['trophy.fill', 'Competitions', 'contests', '#ffcc00'], ['megaphone.fill', 'Announcements', 'news', '#007aff']],
-  [['book.fill', 'Tutorials', 'tutorials', '#30b0c7'], ['person.badge.plus', 'Invite Friends', 'invites', '#87a330'], ['questionmark.circle.fill', 'Help', 'help', '#5856d6'], ['ticket.fill', 'Reports & Tickets', 'tickets', '#ff9500']],
+  [['book.fill', 'Tutorials', 'tutorials', '#30b0c7'], ['person.badge.plus', 'Invite Friends', 'invites', '#8b5cf6'], ['questionmark.circle.fill', 'Help', 'help', '#5856d6'], ['ticket.fill', 'Reports & Tickets', 'tickets', '#ff9500']],
 ];
 
 function Row({ icon, label, color, onPress }) {

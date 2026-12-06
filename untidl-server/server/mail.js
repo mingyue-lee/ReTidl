@@ -82,16 +82,16 @@ function codeEmail(kind, code, lang, vars = {}) {
   const ignore = kind === 'parent' ? L.ignoreParent : L.ignore;
   const subject = `${code} — ${title} · UnTidl`;
   const text = `${title}\n\n${intro.replace(/<\/?b>/g, '')}\n\n${code}\n\n${expires}\n${ignore}`;
-  const html = `<!doctype html><html><body style="margin:0;background:#161718;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-style:normal">
+  const html = `<!doctype html><html><body style="margin:0;background:#0c0a14;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-style:normal">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:460px;background:#25272a;border-radius:12px;overflow:hidden">
-      <tr><td style="background:#1e1f21;padding:20px 28px;font-size:20px;font-weight:800;color:#f3f5ee">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:460px;background:#181525;border-radius:12px;overflow:hidden">
+      <tr><td style="background:#12101c;padding:20px 28px;font-size:20px;font-weight:800;color:#f1eef5">
         <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">UnTidl</span>
       </td></tr>
       <tr><td style="padding:28px">
-        <h1 style="margin:0 0 10px;font-style:normal;font-weight:700;font-size:22px;color:#f3f5ee">${title}</h1>
-        <p style="margin:0 0 22px;font-size:15px;line-height:1.5;color:#dfe3d6">${intro}</p>
-        <div style="background:#161718;border-radius:10px;padding:18px;text-align:center;font-size:34px;font-weight:800;letter-spacing:10px;color:#a1c349;font-family:Consolas,Menlo,monospace">${code}</div>
+        <h1 style="margin:0 0 10px;font-style:normal;font-weight:700;font-size:22px;color:#f1eef5">${title}</h1>
+        <p style="margin:0 0 22px;font-size:15px;line-height:1.5;color:#dbd6e3">${intro}</p>
+        <div style="background:#0c0a14;border-radius:10px;padding:18px;text-align:center;font-size:34px;font-weight:800;letter-spacing:10px;color:#a78bfa;font-family:Consolas,Menlo,monospace">${code}</div>
         <p style="margin:18px 0 0;font-size:13px;color:#9ca191">${expires}</p>
         <p style="margin:8px 0 0;font-size:13px;color:#80857a">${ignore}</p>
       </td></tr>
@@ -109,16 +109,16 @@ function ticketReplyEmail(number, subject, reply, lang) {
     ? `Yanıt vermek için bu e-postayı yanıtlaman yeterli (konu satırındaki #${number} kalsın).`
     : `To answer, just reply to this email (keep #${number} in the subject).`;
   const text = `${title}\n${subject}\n\n${reply}\n\n— UnTidl\n\n${note}`;
-  const html = `<!doctype html><html><body style="margin:0;background:#161718;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  const html = `<!doctype html><html><body style="margin:0;background:#0c0a14;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#25272a;border-radius:12px;overflow:hidden">
-      <tr><td style="background:#1e1f21;padding:20px 28px;font-size:20px;font-weight:800;color:#f3f5ee">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#181525;border-radius:12px;overflow:hidden">
+      <tr><td style="background:#12101c;padding:20px 28px;font-size:20px;font-weight:800;color:#f1eef5">
         <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">UnTidl</span>
       </td></tr>
       <tr><td style="padding:28px">
-        <h1 style="margin:0 0 6px;font-weight:700;font-size:20px;color:#f3f5ee">${e(title)}</h1>
+        <h1 style="margin:0 0 6px;font-weight:700;font-size:20px;color:#f1eef5">${e(title)}</h1>
         <p style="margin:0 0 18px;font-size:14px;color:#9ca191">${e(subject)}</p>
-        <div style="background:#161718;border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.55;color:#dfe3d6;white-space:pre-wrap">${e(reply)}</div>
+        <div style="background:#0c0a14;border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.55;color:#dbd6e3;white-space:pre-wrap">${e(reply)}</div>
         <p style="margin:18px 0 0;font-size:13px;color:#80857a">${e(note)}</p>
       </td></tr>
     </table>
@@ -130,15 +130,15 @@ function ticketReplyEmail(number, subject, reply, lang) {
 function noticeEmail(title, paras) {
   const e = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const text = `${title}\n\n${paras.join('\n\n')}\n\n— UnTidl`;
-  const html = `<!doctype html><html><body style="margin:0;background:#161718;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  const html = `<!doctype html><html><body style="margin:0;background:#0c0a14;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#25272a;border-radius:12px;overflow:hidden">
-      <tr><td style="background:#1e1f21;padding:20px 28px;font-size:20px;font-weight:800;color:#f3f5ee">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#181525;border-radius:12px;overflow:hidden">
+      <tr><td style="background:#12101c;padding:20px 28px;font-size:20px;font-weight:800;color:#f1eef5">
         <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">UnTidl</span>
       </td></tr>
       <tr><td style="padding:28px">
-        <h1 style="margin:0 0 14px;font-weight:700;font-size:20px;color:#f3f5ee">${e(title)}</h1>
-        ${paras.map((p, i) => `<p style="margin:0 0 12px;font-size:${i === paras.length - 1 ? 13 : 15}px;line-height:1.55;color:${i === paras.length - 1 ? '#9ca191' : '#dfe3d6'}">${e(p)}</p>`).join('')}
+        <h1 style="margin:0 0 14px;font-weight:700;font-size:20px;color:#f1eef5">${e(title)}</h1>
+        ${paras.map((p, i) => `<p style="margin:0 0 12px;font-size:${i === paras.length - 1 ? 13 : 15}px;line-height:1.55;color:${i === paras.length - 1 ? '#9ca191' : '#dbd6e3'}">${e(p)}</p>`).join('')}
       </td></tr>
     </table>
   </td></tr></table></body></html>`;
@@ -155,16 +155,16 @@ function ticketReceivedEmail(number, subject, lang) {
     ? 'Mesajın UnTidl destek ekibine ulaştı ve bir destek talebi açıldı. Ekibimiz en kısa sürede bu adrese yanıt verecek. Bir şey eklemek istersen bu e-postayı yanıtlaman yeterli.'
     : 'Your message reached the UnTidl support team and a support ticket was opened. We will answer you at this address as soon as we can. To add something, just reply to this email.';
   const text = `${title}\n${subject}\n\n${body}\n\n— UnTidl`;
-  const html = `<!doctype html><html><body style="margin:0;background:#161718;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  const html = `<!doctype html><html><body style="margin:0;background:#0c0a14;padding:32px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#25272a;border-radius:12px;overflow:hidden">
-      <tr><td style="background:#1e1f21;padding:20px 28px;font-size:20px;font-weight:800;color:#f3f5ee">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#181525;border-radius:12px;overflow:hidden">
+      <tr><td style="background:#12101c;padding:20px 28px;font-size:20px;font-weight:800;color:#f1eef5">
         <img src="${LOGO}" width="32" height="32" alt="" style="display:inline-block;width:32px;height:32px;border:0;vertical-align:middle;margin-right:10px"><span style="vertical-align:middle">UnTidl</span>
       </td></tr>
       <tr><td style="padding:28px">
-        <h1 style="margin:0 0 6px;font-weight:700;font-size:20px;color:#f3f5ee">${e(title)}</h1>
+        <h1 style="margin:0 0 6px;font-weight:700;font-size:20px;color:#f1eef5">${e(title)}</h1>
         <p style="margin:0 0 18px;font-size:14px;color:#9ca191">${e(subject)}</p>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:#dfe3d6">${e(body)}</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#dbd6e3">${e(body)}</p>
       </td></tr>
     </table>
   </td></tr></table></body></html>`;

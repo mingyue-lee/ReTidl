@@ -14,7 +14,7 @@ import Constants from 'expo-constants';
 import UntidlCall from './modules/untidl-call/src/UntidlCallModule';
 
 const SERVER = (Constants.expoConfig?.extra?.serverUrl || 'https://untidl.com').replace(/\/$/, '');
-const BG = '#1e1f22';
+const BG = '#0c0a14';
 const PUSH_TASK = 'untidl-push';
 const IOS = Platform.OS === 'ios';
 
@@ -78,7 +78,7 @@ async function setupNotifications() {
       name: 'Messages',
       importance: Notifications.AndroidImportance.HIGH,
       vibrationPattern: [0, 200, 120, 200],
-      lightColor: '#87a330',
+      lightColor: '#8b5cf6',
     });
   }
   let { status } = await Notifications.getPermissionsAsync();
@@ -248,6 +248,6 @@ const styles = StyleSheet.create({
   web: { flex: 1, backgroundColor: BG },
   offline: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
   offlineText: { color: '#dbdee1', fontSize: 17, fontWeight: '600' },
-  retry: { backgroundColor: '#87a330', paddingHorizontal: 22, paddingVertical: 11, borderRadius: 8 },
+  retry: { backgroundColor: '#8b5cf6', paddingHorizontal: 22, paddingVertical: 11, borderRadius: 8 },
   retryText: { color: '#111', fontSize: 15, fontWeight: '700' },
 });

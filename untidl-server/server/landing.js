@@ -413,7 +413,7 @@ const BODIES = {
     const win = `<div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i></div><div class="hm-body">
         <div class="hm-rail"><b class="on">${icon('logo', 22)}</b><b style="background:#4f9cf0">9A</b><b style="background:#eb5ea4">🎮</b><b style="background:#f0b232">📚</b></div>
         <div class="hm-side"><h5>${esc(m.server)}</h5><small>${esc(m.text)}</small><span class="on">${icon('hash', 16)}${esc(m.general)}</span><span>${icon('forum', 16)}${esc(m.qa)}</span><small>${esc(m.voice)}</small><span>${icon('speaker', 16)}${esc(m.study)}</span>
-          <div class="hm-vc">${av('A', '#87a330')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}</div><em>${esc(m.timer)}</em></div>
+          <div class="hm-vc">${av('A', '#8b5cf6')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}</div><em>${esc(m.timer)}</em></div>
         <div class="hm-chat">
           <div class="hm-msg">${av('D', '#9b6cf0')}<div><b>deniz <small>14:02</small></b><p>${esc(m.m1)}</p></div></div>
           <div class="hm-msg">${av(m.b[0], '#4f9cf0')}<div><b>${esc(m.b)} <small>14:03</small></b><p>${esc(m.m2)}</p></div></div>
@@ -430,10 +430,10 @@ const BODIES = {
           <div class="hm-tile" style="--t:#a8761a">${av('M', '#f0b232')}<small>Mert</small></div></div></div>`,
       clip: `<div class="hm-card hm-g3">${phone(clip)}</div>`,
       social: `<div class="hm-card hm-g4"><div class="hm-social">
-          <div class="hm-stories"><b>${esc(P.storyTitle)}</b><div>${c.story.map((n, k) => `<span class="${k ? 'ring' : 'me'}">${av(n[0], ['#87a330', '#4f9cf0', '#eb5ea4', '#f0b232'][k])}<small>${esc(n)}</small></span>`).join('')}</div></div>
+          <div class="hm-stories"><b>${esc(P.storyTitle)}</b><div>${c.story.map((n, k) => `<span class="${k ? 'ring' : 'me'}">${av(n[0], ['#8b5cf6', '#4f9cf0', '#eb5ea4', '#f0b232'][k])}<small>${esc(n)}</small></span>`).join('')}</div></div>
           <div class="hm-read">${av(c.user[0].toUpperCase(), '#9b6cf0')}<div><b>${esc(c.user)} <small>2s</small></b><p>${esc(c.read).replace(/#(\S+)/g, '<em>#$1</em>')}</p><span>${icon('heart', 15)} ${esc(c.like)} &nbsp; ${icon('chat', 15)} 7</span></div></div></div></div>`,
-      study: `<div class="hm-card hm-g5">${MASCOT.stand('sadcan', 150, 'hm-card-m')}<div class="hm-study"><div class="hm-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#a1c349" stroke-width="10" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="90" transform="rotate(-90 60 60)"/></svg><div><b>24:12</b><small>${esc(P.study[0])}</small></div></div>
-          <div class="hm-study-r"><b>${icon('book', 18)} ${esc(P.study[2])}</b><small>${esc(P.study[1])}</small><div class="hm-row">${av('A', '#87a330')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}${av('D', '#9b6cf0')}</div></div></div></div>`,
+      study: `<div class="hm-card hm-g5">${MASCOT.stand('sadcan', 150, 'hm-card-m')}<div class="hm-study"><div class="hm-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#a78bfa" stroke-width="10" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="90" transform="rotate(-90 60 60)"/></svg><div><b>24:12</b><small>${esc(P.study[0])}</small></div></div>
+          <div class="hm-study-r"><b>${icon('book', 18)} ${esc(P.study[2])}</b><small>${esc(P.study[1])}</small><div class="hm-row">${av('A', '#8b5cf6')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}${av('D', '#9b6cf0')}</div></div></div></div>`,
     };
     const PEEK = { server: ['wave', 'green'], call: ['headphones', 'pink'], clip: ['phone', 'blue'], social: ['party', 'yellow'], study: ['book', 'purple'] };
     return `<div class="hm">
@@ -466,13 +466,13 @@ const BODIES = {
     const win = `<div class="hm-win nw-win"><div class="hm-bar"><i></i><i></i><i></i></div><div class="hm-body">
         <div class="hm-rail"><b class="on">${icon('logo', 22)}</b><b style="background:#4f9cf0">9A</b><b style="background:#eb5ea4">🎮</b><b style="background:#f0b232">📚</b></div>
         <div class="hm-side"><h5>${esc(m.server)}</h5><small>${esc(m.text)}</small><span class="on">${icon('hash', 16)}${esc(m.general)}</span><span>${icon('forum', 16)}${esc(m.qa)}</span><small>${esc(m.voice)}</small><span>${icon('speaker', 16)}${esc(m.study)}</span>
-          <div class="hm-vc">${av('A', '#87a330')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}</div><em>${esc(m.timer)}</em></div>
+          <div class="hm-vc">${av('A', '#8b5cf6')}${av('Z', '#eb5ea4')}${av('M', '#4f9cf0')}</div><em>${esc(m.timer)}</em></div>
         <div class="hm-chat">
           <div class="hm-msg">${av('D', '#9b6cf0')}<div><b>deniz <small>14:02</small></b><p>${esc(m.m1)}</p></div></div>
           <div class="hm-msg">${av(m.b[0], '#4f9cf0')}<div><b>${esc(m.b)} <small>14:03</small></b><p>${esc(m.m2)}</p></div></div>
           <div class="hm-msg">${av('D', '#9b6cf0')}<div><b>deniz <small>14:05</small></b><p>${esc(m.m3)}</p></div></div>
           <div class="hm-input">${icon('plus', 16)}<span>#${esc(m.general)}</span></div></div>
-        <div class="nw-members"><small>${lang === 'tr' ? 'ÇEVRİMİÇİ — 4' : 'ONLINE — 4'}</small>${[['A', '#87a330', 'Ayşe'], ['Z', '#eb5ea4', 'Zeynep'], ['M', '#4f9cf0', 'Mert'], ['D', '#9b6cf0', 'deniz']].map(([x, c2, nm]) => `<span>${av(x, c2)}<b>${esc(nm)}</b></span>`).join('')}</div></div></div>`;
+        <div class="nw-members"><small>${lang === 'tr' ? 'ÇEVRİMİÇİ — 4' : 'ONLINE — 4'}</small>${[['A', '#8b5cf6', 'Ayşe'], ['Z', '#eb5ea4', 'Zeynep'], ['M', '#4f9cf0', 'Mert'], ['D', '#9b6cf0', 'deniz']].map(([x, c2, nm]) => `<span>${av(x, c2)}<b>${esc(nm)}</b></span>`).join('')}</div></div></div>`;
     return HOME2.body(lang, ctx, href, { esc, icon, win, stand: (n2, s2, c2) => MASCOT.stand(n2, s2, c2), vs: ALL_VS });
   },
   features(L, P, ctx, href) {
@@ -750,7 +750,7 @@ function render(lang, { page = '', installer = null, apk = null, turnstile = '',
 <link rel="alternate" hreflang="tr" href="${url('tr')}">
 <link rel="alternate" hreflang="x-default" href="${SITE_URL}/${page}">
 <meta name="robots" content="${page === 'klasik' ? 'noindex, follow' : 'index, follow'}">
-<meta name="theme-color" content="#1e1f21">
+<meta name="theme-color" content="#12101c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UnTidl">
 <meta property="og:url" content="${url(lang)}">

@@ -41,7 +41,7 @@ function Btn({ label, icon, onPress, primary, disabled }) {
 const MINE = [
   ['people', 'Friends', 'friends', '#34c759'], ['card-giftcard', 'Awards', 'awards', '#ff9500'], ['emoji-events', 'Competitions', 'contests', '#e0a800'],
   ['favorite', 'Tide', 'sub', '#ff2d55'], ['dashboard', 'UnTidl Studio', 'clips-studio', '#ff375f'],
-  ['person-add', 'Invite Friends', 'invites', '#87a330'], ['campaign', 'Announcements', 'news', '#007aff'],
+  ['person-add', 'Invite Friends', 'invites', '#8b5cf6'], ['campaign', 'Announcements', 'news', '#007aff'],
 ];
 
 /** `menu`/`setMenu`: the ⋯ sheet's state, kept by the screen (its button is in the navigation bar) */

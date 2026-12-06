@@ -76,7 +76,7 @@ function body(lang, ctx, href, h) {
   const clipInner = `<div class="nw-clip"><span class="nw-play">${icon('play', 34)}</span><div class="nw-cap"><b>@deniz</b><p>${tr ? '#ders molası' : '#study break'} 📚</p></div><div class="nw-acts"><span>${icon('heart', 22)}<small>12K</small></span><span>${icon('chat', 20)}<small>312</small></span></div></div>`;
   const phoneClip = `<div class="nw-phone nw-shot-phone" aria-hidden="true"><i class="nw-notch"></i>${clipInner}</div>`;
   const ring = (l, c, label, on = true) => `<span class="nw-st ${on ? 'ring' : ''}">${av(l, c, 46)}<small>${esc(label)}</small></span>`;
-  const storyRow = `<div class="nw-shot-stories" aria-hidden="true">${ring('S', '#87a330', tr ? 'Sen' : 'You', false)}${ring('A', '#4f9cf0', 'Ali')}${ring('Z', '#eb5ea4', 'Zeynep')}${ring('M', '#f0b232', 'Mert')}</div>`;
+  const storyRow = `<div class="nw-shot-stories" aria-hidden="true">${ring('S', '#8b5cf6', tr ? 'Sen' : 'You', false)}${ring('A', '#4f9cf0', 'Ali')}${ring('Z', '#eb5ea4', 'Zeynep')}${ring('M', '#f0b232', 'Mert')}</div>`;
   const readCard = `<div class="nw-read nw-shot-read" aria-hidden="true">${av('D', '#9b6cf0')}<div><b>deniz <small>2${tr ? 'dk' : 'm'}</small></b><p>${tr ? 'yeni ders odasının ilk günü ve gerçekten işe yarıyor' : 'first day of the new study room and it actually works'} <em>#${tr ? 'günaydın' : 'goodmorning'}</em></p><span>${icon('heart', 14)} 48 &nbsp; ${icon('chat', 14)} 7</span></div></div>`;
   const pics = {
     chat: `<div class="nw-mini-chat"><div class="nw-mc-side"><span class="on">${icon('hash', 14)} ${tr ? 'genel' : 'general'}</span><span>${icon('hash', 14)} ${tr ? 'ödev' : 'homework'}</span><span>${icon('speaker', 14)} ${tr ? 'ders odası' : 'study room'}</span></div><div class="nw-mc-msgs"><p>${av('A', '#4f9cf0', 24)}<span>${tr ? '4. soruyu çözen var mı?' : 'anyone solved question 4?'}</span></p><p>${av('D', '#9b6cf0', 24)}<span>${tr ? 'evet, atıyorum 👍' : 'yes, posting it 👍'}</span></p></div></div>`,
@@ -84,7 +84,7 @@ function body(lang, ctx, href, h) {
     stories: `<div class="nw-story-card"><div class="nw-story-bars"><i class="on"></i><i></i><i></i></div><div class="nw-story-who">${av('Z', '#eb5ea4', 26)}<b>Zeynep</b><small>3${tr ? 'sa' : 'h'}</small></div><span class="nw-story-sticker">${tr ? 'Sınav bitti!' : 'Exams over!'} 🎉</span></div>`,
     reads: `<div class="nw-read">${av('D', '#9b6cf0')}<div><b>deniz <small>2${tr ? 'dk' : 'm'}</small></b><p>${tr ? 'reklamsız bir akış ne kadar rahatlatıcıymış' : 'a feed with no ads is so relaxing'} <em>#UnReads</em></p><span>${icon('heart', 14)} 128 &nbsp; ${icon('chat', 14)} 14</span></div></div>`,
     calls: `<div class="nw-call"><div class="nw-tile big"><span class="nw-live">${tr ? 'CANLI' : 'LIVE'}</span><div class="nw-scr"><i></i><i></i><i></i></div></div><div class="nw-tile" style="background:#2d74c4">${av('A', '#4f9cf0', 36)}</div><div class="nw-tile" style="background:#a83c79">${av('Z', '#eb5ea4', 36)}</div><div class="nw-tile" style="background:#a8761a">${av('M', '#f0b232', 36)}</div></div>`,
-    one: `<div class="nw-one">${av('E', '#87a330', 64)}<div class="nw-one-links">${['chat', 'play', 'camera', 'speaker', 'hash'].map((i) => `<span>${icon(i, 18)}</span>`).join('')}</div></div>`,
+    one: `<div class="nw-one">${av('E', '#8b5cf6', 64)}<div class="nw-one-links">${['chat', 'play', 'camera', 'speaker', 'hash'].map((i) => `<span>${icon(i, 18)}</span>`).join('')}</div></div>`,
   };
   const extra = {
     ads: '',

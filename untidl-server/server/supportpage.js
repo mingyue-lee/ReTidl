@@ -38,21 +38,21 @@ module.exports = function supportPage(name, lang) {
   if (!a) return null;
   const x = a[lang] || a.en;
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(x.title)} · UnTidl Support</title><meta name="description" content="${esc(x.lead)}"><meta property="og:title" content="${esc(x.title)}"><meta property="og:description" content="${esc(x.lead)}"><meta name="theme-color" content="#1e1f22">
+<title>${esc(x.title)} · UnTidl Support</title><meta name="description" content="${esc(x.lead)}"><meta property="og:title" content="${esc(x.title)}"><meta property="og:description" content="${esc(x.lead)}"><meta name="theme-color" content="#0c0a14">
 <link rel="icon" href="/favicon.ico">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#1e1f22;color:#dbdee1;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+*{box-sizing:border-box}body{margin:0;background:#0c0a14;color:#dbdee1;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
 header{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08);background:#16171a}
-header a{color:#fff;text-decoration:none;font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px}header a span{color:#87a330}
+header a{color:#fff;text-decoration:none;font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px}header a span{color:#8b5cf6}
 header small{color:#949ba4;font-weight:700;margin-left:6px}
 main{max-width:720px;margin:0 auto;padding:32px 20px 60px}
 .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,176,32,.15);color:#ffb020;font-weight:800;font-size:13px}
 h1{color:#fff;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:14px 0 8px}.upd{color:#949ba4;font-size:14px}
 .lead{font-size:18px;color:#fff;background:#2b2d31;border-left:4px solid #ffb020;padding:16px 18px;border-radius:10px;margin:22px 0 28px}
 h2{color:#fff;font-size:20px;margin:28px 0 6px}p{margin:0 0 10px}
-.date{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#3a2a7a,#1e1f22);border-radius:16px;padding:18px;margin:10px 0 24px}.date b{font-size:44px;color:#fff;line-height:1}.date span{color:#dbdee1;font-weight:700}
+.date{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#3a2a7a,#0c0a14);border-radius:16px;padding:18px;margin:10px 0 24px}.date b{font-size:44px;color:#fff;line-height:1}.date span{color:#dbdee1;font-weight:700}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}.btns a{padding:12px 20px;border-radius:999px;font-weight:800;text-decoration:none}
-.go{background:#87a330;color:#10140a}.more{background:#2b2d31;color:#fff}
+.go{background:#8b5cf6;color:#ffffff}.more{background:#2b2d31;color:#fff}
 </style></head><body>
 <header><a href="/"><span>Un</span>Tidl</a><small>${lang === 'tr' ? 'Destek' : 'Support'}</small></header>
 <main>

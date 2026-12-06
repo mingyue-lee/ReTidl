@@ -14,7 +14,7 @@ const HATS = [['', ''], ['crown', '👑'], ['tophat', '🎩'], ['cap', '🧢'], 
 // accessories only someone on the Tide Pro tier can put on (both people of the DM see them)
 const GOLD_HATS = [['gem', '💎'], ['headphones', '🎧'], ['grad', '🎓'], ['halo', '😇'], ['rainbow', '🌈'], ['fire', '🔥']];
 const ALL_HATS = [...HATS, ...GOLD_HATS];
-const COLORS = ['#87a330', '#5865f2', '#eb459e', '#f0b232', '#ed4245', '#1abc9c', '#9b59b6', '#3498db', '#e67e22', '#95a5a6'];
+const COLORS = ['#8b5cf6', '#5865f2', '#eb459e', '#f0b232', '#ed4245', '#1abc9c', '#9b59b6', '#3498db', '#e67e22', '#95a5a6'];
 // the pet grows with the streak: [from day, name, picture when it is not the animal yet, size]
 const STAGES = [[0, 'Egg', '🥚', 0.8], [3, 'Hatchling', '🐣', 0.9], [7, 'Young', null, 0.85], [14, 'Grown', null, 1], [30, 'Champion', null, 1.1], [100, 'Legend', null, 1.2]];
 
@@ -44,7 +44,7 @@ export function petHTML(c, size = 32) {
   const [, , early, scale] = stageOf(st.count);
   const animal = PET_KINDS.find(([k]) => k === pet.kind)?.[1] || '🐱';
   const hat = ALL_HATS.find(([k]) => k === pet.hat)?.[1] || '';
-  return `<span class="pet ${st.lost ? 'asleep' : ''}" style="--pet:${esc(pet.color || '#87a330')};width:${size}px;height:${size}px">
+  return `<span class="pet ${st.lost ? 'asleep' : ''}" style="--pet:${esc(pet.color || '#8b5cf6')};width:${size}px;height:${size}px">
     <span class="pet-body" style="transform:scale(${scale})">${emojiPic(early || animal)}</span>${hat && !early ? `<span class="pet-hat">${emojiPic(hat)}</span>` : ''}${st.lost ? '<span class="pet-zzz">💤</span>' : ''}</span>`;
 }
 
@@ -69,7 +69,7 @@ export function openStreak(channelId) {
   const c = S.channels[channelId];
   if (c?.type !== 'dm') return;
   const st = streakOf(c);
-  const pet = { kind: 'cat', name: '', color: '#87a330', hat: '', ...(c.pet || {}) };
+  const pet = { kind: 'cat', name: '', color: '#8b5cf6', hat: '', ...(c.pet || {}) };
   const [, stageName] = stageOf(st.count);
   const next = STAGES.find(([from]) => from > st.count);
   const other = uname(user(st.other) || {});

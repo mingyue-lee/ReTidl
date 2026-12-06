@@ -688,7 +688,7 @@ function profile(page) {
     pb.dataset.tip = 'Click to change banner';
     pb.insertAdjacentHTML('beforeend', `<span class="edit-overlay">${icon('image', 18)} ${t('Change Banner')}</span>`);
     $$('[data-sw]', page).forEach((sw) => $$('.swatch', sw).forEach((b) => b.classList.toggle('on', (draft[sw.dataset.sw] || '') === b.dataset.c)));
-    $$('[data-theme-color]', page).forEach((inp) => { if (document.activeElement !== inp) inp.value = draft.themeColors?.[+inp.dataset.themeColor] || '#32462b'; });
+    $$('[data-theme-color]', page).forEach((inp) => { if (document.activeElement !== inp) inp.value = draft.themeColors?.[+inp.dataset.themeColor] || '#3e284f'; });
     $('[data-act=rm-theme-colors]', page).hidden = !draft.themeColors;
     $('[data-act=tag-emoji]', page).innerHTML = draft.tagEmoji ? emo(esc(draft.tagEmoji)) : icon('emoji', 20);
     $('.textarea-count', page).textContent = bioMax() - draft.about.length;

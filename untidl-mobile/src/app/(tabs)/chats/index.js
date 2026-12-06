@@ -199,7 +199,7 @@ const st = StyleSheet.create({
   time: { color: C.muted, fontSize: 13.5 },
   bottom: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 3, minHeight: 22 },
   line: { flex: 1, color: C.muted, fontSize: 15, lineHeight: 20 },
-  beta: { flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 16, marginBottom: 10, padding: 10, paddingRight: 12, borderRadius: 12, backgroundColor: 'rgba(135,163,48,0.12)', borderWidth: 1, borderColor: 'rgba(135,163,48,0.3)' },
+  beta: { flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 16, marginBottom: 10, padding: 10, paddingRight: 12, borderRadius: 12, backgroundColor: 'rgba(139,92,246,0.12)', borderWidth: 1, borderColor: 'rgba(139,92,246,0.3)' },
   betaTag: { backgroundColor: C.brand, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
   betaTagText: { color: C.onBrand, fontSize: 10.5, fontWeight: '800' },
   betaText: { flex: 1, color: C.text, fontSize: 13, lineHeight: 18 },

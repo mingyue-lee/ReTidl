@@ -108,11 +108,11 @@ function png(size, pixel) {
   ihdr[8] = 8; ihdr[9] = 6;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
-// UnTidl logo (same shape as public/favicon.svg): olive speech bubble with a face on a graphite
+// UnTidl logo (same shape as public/favicon.svg): violet speech bubble with a face on a deep violet
 // rounded tile. 4x4 supersampled so the edges are smooth.
 function logoShape(x, y) {
-  const tile = [30, 31, 33]; // #1e1f21 graphite
-  const olive = [135, 163, 48]; // #87a330
+  const tile = [18, 16, 28]; // #12101c deep violet
+  const accent = [139, 92, 246]; // #8b5cf6 violet
   // rounded square, radius 14/48
   const r = 14 / 48;
   const qx = Math.max(Math.abs(x - 0.5) - (0.5 - r), 0), qy = Math.max(Math.abs(y - 0.5) - (0.5 - r), 0);
@@ -128,7 +128,7 @@ function logoShape(x, y) {
   const eye = Math.hypot(u - 9, v - 11) < 1.7 || Math.hypot(u - 15, v - 11) < 1.7;
   const sd = Math.hypot(u - 12, v - 10.6);
   const smile = v > 13 && sd > 3.9 && sd < 5.2 && Math.abs(u - 12) < 3.6;
-  return (body || tail) && !eye && !smile ? olive : tile;
+  return (body || tail) && !eye && !smile ? accent : tile;
 }
 function logoPixel(x, y, size = 256) {
   const n = 4, step = 1 / size / n;
@@ -155,8 +155,8 @@ function createWindow() {
     minHeight: 500,
     // Native Windows caption buttons (min / max / close, snap layouts) drawn over our own title bar.
     titleBarStyle: 'hidden',
-    titleBarOverlay: { color: config.themeBg || '#161718', symbolColor: config.themeSymbols || '#b4b9a9', height: 32 },
-    backgroundColor: config.themeBg || '#161718',
+    titleBarOverlay: { color: config.themeBg || '#0c0a14', symbolColor: config.themeSymbols || '#b4b9a9', height: 32 },
+    backgroundColor: config.themeBg || '#0c0a14',
     icon: appIcon,
     show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false, devTools: DEVTOOLS, additionalArguments: [`--untidl-version=${app.getVersion()}`] },

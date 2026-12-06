@@ -48,19 +48,19 @@ module.exports = function blockedPage(info, permanentAt) {
 <title>UnTidl</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root { color-scheme: dark; }
-body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; box-sizing: border-box; background: #161718; color: #dfe3d6; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; box-sizing: border-box; background: #0c0a14; color: #dbd6e3; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 section { max-width: 460px; width: 100%; text-align: center; }
 body:not([data-l="tr"]) section[lang="tr"], body[data-l="tr"] section[lang="en"] { display: none; }
 .ic { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: rgba(237, 66, 69, .15); color: #ed4245; font: 800 34px/64px system-ui, sans-serif; }
-h1 { margin: 0 0 8px; color: #f3f5ee; font-size: 22px; line-height: 1.25; }
+h1 { margin: 0 0 8px; color: #f1eef5; font-size: 22px; line-height: 1.25; }
 .lead { margin: 0 0 18px; color: #9ca191; }
-dl { margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; background: #1e1f21; text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
-dt { color: #80857a; font-weight: 600; } dd { margin: 0; color: #f3f5ee; overflow-wrap: anywhere; }
-.box { padding: 18px 16px; border-radius: 14px; background: #25272a; }
-.box b { color: #f3f5ee; font-size: 16px; } .box p { margin: 6px 0 14px; color: #9ca191; }
-.btn { display: inline-block; padding: 12px 22px; border-radius: 12px; background: #87a330; color: #17210a; font-weight: 800; text-decoration: none; }
-.box .mail { margin: 10px 0 0; color: #dfe3d6; font-weight: 600; } .box .ref { margin: 6px 0 0; font-size: 13px; }
-code { padding: 2px 6px; border-radius: 6px; background: #161718; color: #f3f5ee; }
+dl { margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; background: #12101c; text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+dt { color: #80857a; font-weight: 600; } dd { margin: 0; color: #f1eef5; overflow-wrap: anywhere; }
+.box { padding: 18px 16px; border-radius: 14px; background: #181525; }
+.box b { color: #f1eef5; font-size: 16px; } .box p { margin: 6px 0 14px; color: #9ca191; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 12px; background: #8b5cf6; color: #ffffff; font-weight: 800; text-decoration: none; }
+.box .mail { margin: 10px 0 0; color: #dbd6e3; font-weight: 600; } .box .ref { margin: 6px 0 0; font-size: 13px; }
+code { padding: 2px 6px; border-radius: 6px; background: #0c0a14; color: #f1eef5; }
 nav { margin-top: 18px; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; } nav a { color: #9ca191; font-size: 13.5px; }
 </style></head>
 <body>

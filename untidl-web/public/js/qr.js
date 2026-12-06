@@ -32,7 +32,7 @@ export async function qrDataUrl(text, size = 640, ecc = 'M') {
   const g = cv.getContext('2d');
   g.fillStyle = '#ffffff';
   g.fillRect(0, 0, px, px);
-  g.fillStyle = '#161718';
+  g.fillStyle = '#0c0a14';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
   return cv.toDataURL('image/png');
 }

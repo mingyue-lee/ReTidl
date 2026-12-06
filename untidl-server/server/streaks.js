@@ -106,7 +106,7 @@ module.exports = function streaks({ D, store, toUsers, fail, str, safety, addMes
       c.pet = {
         kind: KINDS.includes(d.kind) ? d.kind : c.pet?.kind || 'cat',
         name,
-        color: /^#[0-9a-f]{6}$/i.test(d.color || '') ? d.color.toLowerCase() : c.pet?.color || '#87a330',
+        color: /^#[0-9a-f]{6}$/i.test(d.color || '') ? d.color.toLowerCase() : c.pet?.color || '#8b5cf6',
         hat: HATS.includes(d.hat) ? d.hat : GOLD_HATS.includes(d.hat) && (d.hat === old.hat || perks?.(uid)?.font) ? d.hat : '', // (an Tide Pro accessory stays on when the other person saves the pet)
         by: uid, at: Date.now(),
       };
@@ -114,7 +114,7 @@ module.exports = function streaks({ D, store, toUsers, fail, str, safety, addMes
       tell(c);
       // tell the other person in the chat what changed
       if (name !== (old.name || '')) addMessage?.(c.id, { authorId: uid, type: 'pet_name', content: name });
-      if (c.pet.kind !== (old.kind || 'cat') || c.pet.hat !== (old.hat || '') || c.pet.color !== (old.color || '#87a330')) addMessage?.(c.id, { authorId: uid, type: 'pet_look' });
+      if (c.pet.kind !== (old.kind || 'cat') || c.pet.hat !== (old.hat || '') || c.pet.color !== (old.color || '#8b5cf6')) addMessage?.(c.id, { authorId: uid, type: 'pet_look' });
     });
   }
 

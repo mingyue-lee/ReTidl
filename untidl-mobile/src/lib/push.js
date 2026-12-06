@@ -53,7 +53,7 @@ export async function pushToken() {
       name: 'Messages',
       importance: Notifications.AndroidImportance.HIGH, // eslint-disable-line import/namespace -- (re-exported by the package; the lint rule can't follow it)
       vibrationPattern: [0, 200, 120, 200],
-      lightColor: '#87a330',
+      lightColor: '#8b5cf6',
     });
   }
   let { status } = await Notifications.getPermissionsAsync();

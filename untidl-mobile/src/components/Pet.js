@@ -61,7 +61,7 @@ export function Pet({ c, size = 30 }) {
   return (
     // (a big target around the small pet: in the navigation bar it was hard to hit)
     <Pressable onPress={() => { haptic.light(); openPage('streak', c.id); }} accessibilityRole="button" accessibilityLabel={tip || t('Streak')} hitSlop={12} style={({ pressed }) => [{ width: size + 16, height: size + 16, alignItems: 'center', justifyContent: 'center' }, pressed && { opacity: 0.6, transform: [{ scale: 0.9 }] }]}>
-      <Animated.View pointerEvents="none" style={[s.pet, { width: size, height: size, borderRadius: size / 2, backgroundColor: (pet.color || '#87a330') + '40', opacity: st.lost ? 0.6 : 1, transform: [{ translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, st.lost ? 0 : -1.5] }) }, { scale: bob.interpolate({ inputRange: [0, 1], outputRange: [1, st.lost ? 1 : 1.04] }) }] }]}>
+      <Animated.View pointerEvents="none" style={[s.pet, { width: size, height: size, borderRadius: size / 2, backgroundColor: (pet.color || '#8b5cf6') + '40', opacity: st.lost ? 0.6 : 1, transform: [{ translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, st.lost ? 0 : -1.5] }) }, { scale: bob.interpolate({ inputRange: [0, 1], outputRange: [1, st.lost ? 1 : 1.04] }) }] }]}>
         <View style={{ transform: [{ scale }] }}><Emoji e={early || KINDS[pet.kind] || '🐱'} size={size * 0.7} /></View>
         {hat ? <View style={[s.hat, { top: -size * 0.32 }]}><Emoji e={hat} size={size * 0.45} /></View> : null}
         {st.lost ? <View style={s.zzz}><Emoji e="💤" size={size * 0.38} /></View> : null}

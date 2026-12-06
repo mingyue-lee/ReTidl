@@ -164,7 +164,7 @@ module.exports = function sso({ app, D, store, route, fail, newToken, safety, ne
     const id = String(req.query.client || req.query.client_id || '');
     const c = clientOf(id);
     const redirect = req.query.redirect || req.query.redirect_uri;
-    if (!c || !okRedirect(c, redirect)) return res.status(400).type('html').send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UnTidl</title><body style="font-family:system-ui;background:#161718;color:#dfe3d6;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center"><div><h2>Bu uygulama UnTidl ile giriş isteyemez</h2><p style="color:#9ca191">This app can't ask to log in with UnTidl: it isn't registered, or its return address is not one it registered.</p></div></body>`);
+    if (!c || !okRedirect(c, redirect)) return res.status(400).type('html').send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UnTidl</title><body style="font-family:system-ui;background:#0c0a14;color:#dbd6e3;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center"><div><h2>Bu uygulama UnTidl ile giriş isteyemez</h2><p style="color:#9ca191">This app can't ask to log in with UnTidl: it isn't registered, or its return address is not one it registered.</p></div></body>`);
     const name = esc(c.name);
     const first = !!FIRST_PARTY[id];
     const appIcon = first ? `<div class="ap ap-ur">${UR_LOGO(38)}</div>` : `<div class="ap ap-x" style="--h:${parseInt(sha(id).slice(0, 2), 16) * 1.4}">${esc(c.name.slice(0, 1).toUpperCase())}</div>`;
