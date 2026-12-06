@@ -1,7 +1,7 @@
 // Bots in the app (server: bots.js, botkit.js):
 // - what bots write: embeds, cards (rank, welcome, profile), buttons, "X used /command", messages only you can see
 // - slash commands in the message box (the list comes from commands:list)
-// - Server Settings → Bots: the bots in the server, adding UnTidl's own bots (AutoMod, PBot, Turtle-bot, Dinasour) or
+// - Server Settings → Bots: the bots in the server, adding ReTidl's own bots (AutoMod, PBot, Turtle-bot, Dinasour) or
 //   people's bots, and each built-in bot's dashboard (its modules and their settings)
 // - Settings → Developer Portal: making your own bots (name, picture, token) and how to program them
 import { S, user, uname, nameHTML } from './state.js';
@@ -177,7 +177,7 @@ export async function serverBotsPage(page, serverId, open = null) {
   page.innerHTML = `<h2>${esc(t('Bots'))}</h2>
     <p class="field-hint">${esc(t('Bots can welcome people, give roles, level members up, moderate, run giveaways and much more. They act with their own role, right under yours.'))}</p>
     ${inServer.length ? `<h3>${esc(t('In this server'))}</h3><div class="bs-list">${inServer.map(row).join('')}</div>` : ''}
-    <h3>${esc(t("UnTidl's bots"))}</h3><div class="bs-grid">${r.builtin.map(cardOf).join('')}</div>
+    <h3>${esc(t("ReTidl's bots"))}</h3><div class="bs-grid">${r.builtin.map(cardOf).join('')}</div>
     ${r.others.filter((b) => !b.inServer).length ? `<h3>${esc(t('Bots made by people'))}</h3><div class="bs-grid">${r.others.filter((b) => !b.inServer).map(cardOf).join('')}</div>` : ''}
     <h3>${esc(t('Add a bot by its ID'))}</h3><div class="row-gap"><input class="input" id="bs-id" placeholder="${esc(t('Bot ID'))}" style="max-width:260px"><button class="btn btn-grey btn-sm" data-add-id>${esc(t('Add'))}</button></div>
     <p class="field-hint">${esc(t('Want to make your own? Settings → Developer Portal.'))}</p>`;
@@ -198,7 +198,7 @@ export async function serverBotsPage(page, serverId, open = null) {
   };
 }
 
-/** a group DM's "Add a bot": UnTidl's bots, your own and public ones (they don't get a role here, there are none) */
+/** a group DM's "Add a bot": ReTidl's bots, your own and public ones (they don't get a role here, there are none) */
 export async function openGroupBots(channelId) {
   const r = await req('bots:group', { channelId });
   if (r.error) return toast(t(r.error), 'error');
@@ -472,7 +472,7 @@ export async function devPortal(page) {
     <div class="dv-move">
       <div class="dv-move-ic">${icon('bot', 34)}</div>
       <h3>${esc(t('Migrating to the Website'))}</h3>
-      <p>${esc(t('The Developer Portal now has its own website: your bots, the Bot Builder, "Log in with UnTidl" apps and the docs, all on one bigger page. You are logged in there too.'))}</p>
+      <p>${esc(t('The Developer Portal now has its own website: your bots, the Bot Builder, "Log in with ReTidl" apps and the docs, all on one bigger page. You are logged in there too.'))}</p>
       <a class="btn btn-brand dv-move-go" href="${url}" target="_blank" rel="noopener">${esc(t('Continue on the website'))} ${icon('chevronRight', 16)}</a>
       <small>${location.host}/developers</small>
     </div>`;

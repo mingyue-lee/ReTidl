@@ -44,7 +44,7 @@ export default function VoiceRecorder({ c, replyTo, onClose, onSent }) {
       else if (m.state === 'level') { setSec(m.sec); setLive((l) => [...l.slice(-44), m.v]); }
       else if (m.state === 'uploading') setState('uploading');
       else if (m.state === 'ready') { setReady(m); setState('ready'); haptic.light(); }
-      else if (m.state === 'error') { Alert.alert('UnTidl', t(m.error)); onClose(); }
+      else if (m.state === 'error') { Alert.alert('ReTidl', t(m.error)); onClose(); }
     });
     (async () => {
       // the microphone for this app first (the web layer can only use it then)
@@ -68,9 +68,9 @@ export default function VoiceRecorder({ c, replyTo, onClose, onSent }) {
     setState('sending');
     setPlaying(false);
     const r = await req('message:send', { channelId: c.id, content: '', voice: { id: ready.voiceId, once, wave: ready.wave }, nonce: String(Date.now()) + 'vn', ...(replyTo ? { replyTo } : {}) });
-    if (r.error) { Alert.alert('UnTidl', t(r.error)); setState('ready'); return; }
+    if (r.error) { Alert.alert('ReTidl', t(r.error)); setState('ready'); return; }
     haptic.success();
-    if (ready.left !== undefined && ready.left <= 3) Alert.alert('UnTidl', t('{n} voice messages left this week.').replace('{n}', ready.left));
+    if (ready.left !== undefined && ready.left <= 3) Alert.alert('ReTidl', t('{n} voice messages left this week.').replace('{n}', ready.left));
     onSent?.();
     onClose();
   };

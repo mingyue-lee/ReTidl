@@ -1,5 +1,5 @@
 // What needs a tier or a boost level opens the page to get it, instead of a small alert. Every screen shows the server's
-// errors with Alert.alert('UnTidl', …), so it is caught there (the same words as public/js/util.js).
+// errors with Alert.alert('ReTidl', …), so it is caught there (the same words as public/js/util.js).
 import { Alert } from './alert';
 import { router } from 'expo-router';
 import { S } from './data';
@@ -31,6 +31,6 @@ function openWhatItNeeds(msg) {
 
 const alert = Alert.alert;
 Alert.alert = (title, msg, ...rest) => {
-  if (title === 'UnTidl' && typeof msg === 'string' && !rest.length && openWhatItNeeds(msg)) return;
+  if (title === 'ReTidl' && typeof msg === 'string' && !rest.length && openWhatItNeeds(msg)) return;
   alert(title, msg, ...rest);
 };

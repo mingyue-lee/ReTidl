@@ -1,4 +1,4 @@
-// Developer Portal → "Log in with UnTidl": your apps that let people log in with their UnTidl account (server/sso.js).
+// Developer Portal → "Log in with ReTidl": your apps that let people log in with their ReTidl account (server/sso.js).
 // Each app: a name, the addresses people may come back to, its id and a secret (shown once). With the guide to use it.
 import { req } from './net.js';
 import { esc, copy, toast } from './util.js';
@@ -7,7 +7,7 @@ import { modal, confirmModal } from './ui.js';
 import { t } from './i18n.js';
 
 const ORIGIN = location.origin.includes('localhost') ? location.origin : location.origin;
-export const exampleCode = (id) => `// 1) A "Log in with UnTidl" button on your site sends people here:
+export const exampleCode = (id) => `// 1) A "Log in with ReTidl" button on your site sends people here:
 const url = '${ORIGIN}/connect?client_id=${id || 'YOUR_APP_ID'}'
   + '&redirect_uri=' + encodeURIComponent('https://your-site.com/untidl/callback')
   + '&state=' + someRandomValue; // (check it comes back the same)
@@ -33,18 +33,18 @@ export async function mountOAuth(el) {
     el.innerHTML = `<div class="oa">
       <div class="oa-head">
         <div class="oa-badge">${icon('logo', 26)}</div>
-        <div><h3>${esc(t('Log in with UnTidl'))}</h3><p class="field-hint">${esc(t('Let people log in to your website or app with their UnTidl account, in two taps. You get their name, username and picture; never their password, email or messages.'))}</p></div>
+        <div><h3>${esc(t('Log in with ReTidl'))}</h3><p class="field-hint">${esc(t('Let people log in to your website or app with their ReTidl account, in two taps. You get their name, username and picture; never their password, email or messages.'))}</p></div>
       </div>
       <div class="row-gap"><button class="btn btn-brand btn-sm" data-oa-new>${icon('plus', 14)} ${esc(t('New app'))}</button></div>
       <div class="oa-list">${apps.length ? apps.map(appHTML).join('') : `<div class="dp-empty">${icon('key', 36)}<p>${esc(t("You haven't made an app yet."))}</p></div>`}</div>
       <details class="oa-guide" ${apps.length ? '' : 'open'}><summary>${icon('book', 16)} ${esc(t('How to add it to your site'))}</summary>
         <ol class="dp-steps">
           <li>${esc(t('Make an app here and add your return address (where people come back after logging in).'))}</li>
-          <li>${esc(t('Put a "Log in with UnTidl" button on your site that opens /connect with your app id.'))}</li>
-          <li>${esc(t('On your server, trade the code you get back (with your secret) for the person\'s UnTidl profile.'))}</li>
+          <li>${esc(t('Put a "Log in with ReTidl" button on your site that opens /connect with your app id.'))}</li>
+          <li>${esc(t('On your server, trade the code you get back (with your secret) for the person\'s ReTidl profile.'))}</li>
         </ol>
         <div class="dp-code"><button class="btn btn-grey btn-sm" data-oa-copy-code>${icon('copy', 14)} ${esc(t('Copy'))}</button><pre><code>${esc(exampleCode(apps[0]?.id))}</code></pre></div>
-        <div class="oa-btn-demo"><span class="field-hint">${esc(t('A button for your site:'))}</span><a class="oa-demo" href="#" onclick="return false">${icon('logo', 18)}<span>${esc(t('Log in with UnTidl'))}</span></a></div>
+        <div class="oa-btn-demo"><span class="field-hint">${esc(t('A button for your site:'))}</span><a class="oa-demo" href="#" onclick="return false">${icon('logo', 18)}<span>${esc(t('Log in with ReTidl'))}</span></a></div>
       </details>
     </div>`;
   };

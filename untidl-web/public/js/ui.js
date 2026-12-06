@@ -418,7 +418,7 @@ export function profileCard(uid, { full = false } = {}) {
       </div>
       <div class="pc-section">
         ${u.about ? `<h4>About Me</h4><div class="pc-about">${esc(u.about)}</div>` : ''}
-        <h4>UnTidl Member Since</h4>
+        <h4>ReTidl Member Since</h4>
         <div class="pc-since">${monthDay(u.createdAt || Date.now())}</div>
         <h4>Status</h4>
         <div class="pc-since">${STATUS_LABEL[u.status] || 'Offline'}</div>

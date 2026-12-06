@@ -24,7 +24,7 @@ export function handleCallPush(d) {
   if (d.type === 'call') {
     const text = (() => { try { return JSON.parse(d.text); } catch { return {}; } })();
     const avatar = d.avatar ? new URL(d.avatar, SERVER).href : null;
-    UntidlCall.showIncomingCall(d.channelId, d.name || 'UnTidl', avatar, text.incoming || 'Incoming voice call', text.accept || 'Accept', text.decline || 'Decline');
+    UntidlCall.showIncomingCall(d.channelId, d.name || 'ReTidl', avatar, text.incoming || 'Incoming voice call', text.accept || 'Accept', text.decline || 'Decline');
     return true;
   }
   if (d.type === 'call-end') {

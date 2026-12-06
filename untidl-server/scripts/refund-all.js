@@ -102,7 +102,7 @@ const csv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   // 1. every payment back (not with --record: they were refunded by hand)
   for (const r of GO ? toRefund : []) {
     try {
-      const ref = await api('POST', '/refunds', { charge: r.id, reason: 'requested_by_customer', metadata: { note: 'UnTidl stopped all sales; every payment refunded' } });
+      const ref = await api('POST', '/refunds', { charge: r.id, reason: 'requested_by_customer', metadata: { note: 'ReTidl stopped all sales; every payment refunded' } });
       r.refundId = ref.id; r.refundStatus = ref.status; r.refundedNow = ref.amount;
       results.refunds.push({ charge: r.id, refund: ref.id, amount: ref.amount, currency: ref.currency, status: ref.status });
       console.log(`  refunded ${r.id}: ${money(ref.amount, ref.currency)} (${ref.status})`);
@@ -122,7 +122,7 @@ const csv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const back = ok.reduce((m, x) => ((m[x.currency] = (m[x.currency] || 0) + x.amount), m), {});
   const first = Math.min(...rows.map((r) => r.created)), last = Math.max(...rows.map((r) => r.created));
   const summary = [
-    `UnTidl — sales stopped and all payments refunded`,
+    `ReTidl — sales stopped and all payments refunded`,
     `Written ${new Date().toISOString()} (UTC), Stripe ${LIVE ? 'live' : 'test'} mode.`,
     ``,
     `Sales ran from ${iso(first)} to ${iso(last)} (UTC): ${rows.filter((r) => r.paid).length} payments, ${fmt(total)} in total.`,

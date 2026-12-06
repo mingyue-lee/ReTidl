@@ -1,4 +1,4 @@
-// UnTidl for phones: the web app (untidl.com/app, which has a phone layout) in a WebView, plus what a
+// ReTidl for phones: the web app (untidl.com/app, which has a phone layout) in a WebView, plus what a
 // website can't do on its own: push notifications, a real incoming-call screen, and keeping calls going
 // in the background. The page and the app talk through public/js/mobileapp.js on the web side.
 import { useEffect, useRef, useState } from 'react';
@@ -18,7 +18,7 @@ const BG = '#0c0a14';
 const PUSH_TASK = 'untidl-push';
 const IOS = Platform.OS === 'ios';
 
-// The logo stays on screen until UnTidl has drawn itself (no blank page while it loads), then fades away.
+// The logo stays on screen until ReTidl has drawn itself (no blank page while it loads), then fades away.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 SplashScreen.setOptions?.({ fade: true, duration: 250 });
 let splashUp = true;
@@ -52,7 +52,7 @@ function handleCallPush(d) {
   if (d.type === 'call') {
     const text = (() => { try { return JSON.parse(d.text); } catch { return {}; } })();
     const avatar = d.avatar ? new URL(d.avatar, SERVER).href : null;
-    UntidlCall.showIncomingCall(d.channelId, d.name || 'UnTidl', avatar, text.incoming || 'Incoming voice call', text.accept || 'Accept', text.decline || 'Decline');
+    UntidlCall.showIncomingCall(d.channelId, d.name || 'ReTidl', avatar, text.incoming || 'Incoming voice call', text.accept || 'Accept', text.decline || 'Decline');
     return true;
   }
   if (d.type === 'call-end') {
@@ -99,8 +99,8 @@ async function setupNotifications() {
 
 // ---------------------------------------------------------------- the app
 const LABELS = {
-  en: { inCall: 'In a call', hangupLabel: 'Hang up', muteLabel: 'Mute', unmuteLabel: 'Unmute', offline: "Can't reach UnTidl", retry: 'Try again' },
-  tr: { inCall: 'Aramada', hangupLabel: 'Kapat', muteLabel: 'Sesi kapat', unmuteLabel: 'Sesi aç', offline: "UnTidl'a ulaşılamıyor", retry: 'Tekrar dene' },
+  en: { inCall: 'In a call', hangupLabel: 'Hang up', muteLabel: 'Mute', unmuteLabel: 'Unmute', offline: "Can't reach ReTidl", retry: 'Try again' },
+  tr: { inCall: 'Aramada', hangupLabel: 'Kapat', muteLabel: 'Sesi kapat', unmuteLabel: 'Sesi aç', offline: "ReTidl'a ulaşılamıyor", retry: 'Tekrar dene' },
 };
 
 export default function App() {
@@ -167,7 +167,7 @@ export default function App() {
       const L = LABELS[lang.current];
       if (m.active) {
         if (!callSince.current) callSince.current = Date.now();
-        UntidlCall.startOngoingCall({ title: m.title || 'UnTidl', text: L.inCall, muted: !!m.muted, since: callSince.current, hangupLabel: L.hangupLabel, muteLabel: L.muteLabel, unmuteLabel: L.unmuteLabel });
+        UntidlCall.startOngoingCall({ title: m.title || 'ReTidl', text: L.inCall, muted: !!m.muted, since: callSince.current, hangupLabel: L.hangupLabel, muteLabel: L.muteLabel, unmuteLabel: L.unmuteLabel });
       } else {
         callSince.current = 0;
         UntidlCall.stopOngoingCall();
@@ -179,7 +179,7 @@ export default function App() {
     }
   }
 
-  // links to other sites open in the browser; UnTidl itself stays in the app
+  // links to other sites open in the browser; ReTidl itself stays in the app
   const isOurs = (url) => url.startsWith(SERVER) || url.startsWith('about:') || url.startsWith('data:') || url.startsWith('blob:');
   const openOutside = (url) => Linking.openURL(url).catch(() => {});
 
@@ -234,7 +234,7 @@ export default function App() {
           keyboardDisplayRequiresUserAction={false}
           mediaCapturePermissionGrantType="grant"
           webviewDebuggingEnabled={__DEV__}
-          applicationNameForUserAgent="UnTidlApp"
+          applicationNameForUserAgent="ReTidlApp"
           startInLoadingState
           renderLoading={() => <View style={[StyleSheet.absoluteFill, { backgroundColor: BG }]} />}
         />

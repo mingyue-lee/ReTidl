@@ -31,7 +31,7 @@ export default function VoiceNote({ m, c, onHold, width = 240 }) {
     if (url) return setState((s) => ({ ...s, paused: !s.paused }));
     const go = async () => {
       const r = await req('voice:url', { channelId: c.id, id: m.id });
-      if (r.error) return Alert.alert('UnTidl', t(r.error));
+      if (r.error) return Alert.alert('ReTidl', t(r.error));
       setState({ p: 0, at: 0, paused: false });
       setUrl(r.url.startsWith('http') ? r.url : SERVER + r.url);
     };

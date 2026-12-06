@@ -6,7 +6,7 @@ import { S, changed, phoneWebOpen, req, setUiMode } from './data';
 import { sendWeb } from './web';
 import { t } from './i18n';
 
-/** out of UnTidl Clips (app/capp), back to the chats */
+/** out of ReTidl Clips (app/capp), back to the chats */
 export function exitClips() {
   try { router.dismissTo('/chats'); } catch { if (router.canGoBack()) router.back(); }
 }
@@ -21,8 +21,8 @@ export const takeClips = () => clipList;
 
 /** App look: these native screens, the web app made for phones, or the web app as a phone's browser shows it */
 export function chooseLook() {
-  if (!phoneWebOpen()) return Alert.alert(t('App look'), t('Phone web has ended. UnTidl uses the new look.'));
-  Alert.alert(t('App look'), t('How the UnTidl app looks on this phone.'), [
+  if (!phoneWebOpen()) return Alert.alert(t('App look'), t('Phone web has ended. ReTidl uses the new look.'));
+  Alert.alert(t('App look'), t('How the ReTidl app looks on this phone.'), [
     { text: `${t('Native (new)')}${S.uiMode === 'native' ? '  ✓' : ''}`, onPress: () => S.uiMode !== 'native' && setUiMode('native') },
     { text: `${t('Phone web (old)')}${S.uiMode === 'web' ? '  ✓' : ''}`, onPress: () => S.uiMode !== 'web' && warnPhoneWeb(() => setUiMode('web')) },
     { text: t('Cancel'), style: 'cancel' },
@@ -30,7 +30,7 @@ export function chooseLook() {
 }
 /** before switching to Phone web: it gets no new updates and ends on 1 January 2027 */
 export function warnPhoneWeb(go) {
-  Alert.alert(t('Phone web is ending'), t('Phone web gets no new updates: new features only come to the new look. It will stop working on 1 January 2027, and UnTidl will then open in the new look.'), [
+  Alert.alert(t('Phone web is ending'), t('Phone web gets no new updates: new features only come to the new look. It will stop working on 1 January 2027, and ReTidl will then open in the new look.'), [
     { text: t('Cancel'), style: 'cancel' },
     { text: t('Use Phone web anyway'), onPress: go },
   ]);
@@ -39,7 +39,7 @@ export function warnPhoneWeb(go) {
 /** the DM with someone (made if there is none yet); `replace`: instead of the screen it was opened from */
 export async function openDM(uid, replace = false) {
   const r = await req('dm:open', { userId: uid });
-  if (r.error) return Alert.alert('UnTidl', t(r.error));
+  if (r.error) return Alert.alert('ReTidl', t(r.error));
   for (let i = 0; i < 10 && !S.channels[r.channelId]; i++) await new Promise((ok) => setTimeout(ok, 100)); // (the new DM's details arrive just after)
   (replace ? router.replace : router.push)(`/chat/${r.channelId}`);
 }

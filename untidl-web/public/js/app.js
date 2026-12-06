@@ -96,7 +96,7 @@ export function boot() {
   // (untidl.com/connect sent you to log in first: after it, back there; server/sso.js)
   const next = new URLSearchParams(location.search).get('next');
   if (next && /^\/(connect\?|developers(\/|$))/.test(next)) lsSet('accord.next', next);
-  // "Continue with UnTidl" came back with a one-time code: it becomes a login of this site's own
+  // "Continue with ReTidl" came back with a one-time code: it becomes a login of this site's own
   const ssoCode = new URLSearchParams(location.search).get('sso');
   if (ssoCode) {
     history.replaceState(null, '', location.pathname);
@@ -119,7 +119,7 @@ export function boot() {
 function renderTitlebar() {
   if (!native) return;
   // Newer desktop builds let Windows draw the min/max/close buttons; older ones get ours.
-  const tb = h(`<div id="titlebar"><div class="tb-title">${icon('logo', 14)} UnTidl</div>${native.nativeControls ? '' : `<div class="tb-controls">
+  const tb = h(`<div id="titlebar"><div class="tb-title">${icon('logo', 14)} ReTidl</div>${native.nativeControls ? '' : `<div class="tb-controls">
     <button data-w="min" aria-label="Minimize">${icon('winMin', 16)}</button>
     <button data-w="max" aria-label="Maximize">${icon('winMax', 16)}</button>
     <button data-w="close" class="tb-close" aria-label="Close">${icon('close', 16)}</button></div>`}</div>`);
@@ -139,7 +139,7 @@ function showVpnBlock(on) {
   el = document.createElement('div');
   el.id = 'vpn-block';
   el.className = 'vpn-block';
-  el.innerHTML = `<div class="vb-card"><div class="vb-ic">${icon('shield', 40)}</div><h2>${tt('Turn off your VPN')}</h2><p>${tt("UnTidl can't be used through a VPN, proxy or Tor. Turn it off and UnTidl connects by itself.")}</p><small>${tt('Trying again…')}</small></div>`;
+  el.innerHTML = `<div class="vb-card"><div class="vb-ic">${icon('shield', 40)}</div><h2>${tt('Turn off your VPN')}</h2><p>${tt("ReTidl can't be used through a VPN, proxy or Tor. Turn it off and ReTidl connects by itself.")}</p><small>${tt('Trying again…')}</small></div>`;
   document.body.append(el);
 }
 
@@ -166,7 +166,7 @@ export function startSession(token) {
       logout(false);
     } else if (!plannedRestart()) showConnecting(true);
   });
-  // banned by the UnTidl team: remember why, so the login screen can explain it
+  // banned by the ReTidl team: remember why, so the login screen can explain it
   sock.on('banned', (info) => lsSet('accord.banNotice', info || {}));
   // logged out from another device (Settings → Devices)
   sock.on('session:revoked', () => {
@@ -235,10 +235,10 @@ export function logout(tell = true) {
   setTimeout(() => location.reload(), tell ? 150 : 0);
 }
 
-/** "UnTidl was updated · Refresh": the code this app runs is older than the server's (see app:updated) */
+/** "ReTidl was updated · Refresh": the code this app runs is older than the server's (see app:updated) */
 function showRefreshBar() {
   if ($('#refresh-bar')) return;
-  const bar = h(`<div id="refresh-bar" data-nt><span>${esc(tt('UnTidl was updated.'))}</span><button type="button">${esc(tt('Refresh'))}</button></div>`);
+  const bar = h(`<div id="refresh-bar" data-nt><span>${esc(tt('ReTidl was updated.'))}</span><button type="button">${esc(tt('Refresh'))}</button></div>`);
   $('button', bar).onclick = () => location.reload();
   document.body.append(bar);
 }
@@ -249,7 +249,7 @@ let restartGuard = null;
 const plannedRestart = () => Date.now() - restarting < 20000;
 function showUpdating(on) {
   let el = $('#updating');
-  if (on && !el) document.body.append(h(`<div id="updating" data-nt><i></i><span>${esc(tt('UnTidl is updating. Back in a few seconds…'))}</span></div>`));
+  if (on && !el) document.body.append(h(`<div id="updating" data-nt><i></i><span>${esc(tt('ReTidl is updating. Back in a few seconds…'))}</span></div>`));
   if (!on) el?.remove();
 }
 
@@ -261,7 +261,7 @@ function showConnecting(on) {
       let bar = $('#updating');
       if (!bar) { document.body.append(h(`<div id="updating" data-nt><i></i><span></span></div>`)); bar = $('#updating'); }
       const span = $('span', bar);
-      if (span) span.textContent = tt(plannedRestart() ? 'UnTidl is updating. Back in a few seconds…' : 'Reconnecting…');
+      if (span) span.textContent = tt(plannedRestart() ? 'ReTidl is updating. Back in a few seconds…' : 'Reconnecting…');
       else bar.lastChild.textContent = tt('Reconnecting…');
     } else showUpdating(false);
     $('#connecting')?.remove();
@@ -275,7 +275,7 @@ function showConnecting(on) {
     }
     el.classList.remove('out');
     clearTimeout(el._rm);
-    $('.connecting-text', el).textContent = tt('Connecting to UnTidl…');
+    $('.connecting-text', el).textContent = tt('Connecting to ReTidl…');
   } else if (el && !el.classList.contains('out')) {
     el.classList.add('out');
     el._rm = setTimeout(() => el.remove(), 320);
@@ -308,7 +308,7 @@ function phoneWebNotice() {
   lsSet('accord.pwNotice', day);
   modal({
     title: tt('Phone web is ending'), cls: 'modal-center', submit: tt('Switch to the new look'), cancel: tt('Later'),
-    body: `<p>${esc(tt('Phone web gets no new updates: new features only come to the new look. It will stop working on 1 January 2027, and UnTidl will then open in the new look.'))}</p>`,
+    body: `<p>${esc(tt('Phone web gets no new updates: new features only come to the new look. It will stop working on 1 January 2027, and ReTidl will then open in the new look.'))}</p>`,
     onSubmit: () => { window.ReactNativeWebView?.postMessage(JSON.stringify({ type: 'uiMode', mode: 'native' })); },
   });
 }
@@ -318,8 +318,8 @@ async function checkOldApk() {
   if (!m || m.platform !== 'android' || !m.version || !olderThan(m.version, '1.5.0') || updateAsked) return;
   updateAsked = true;
   modal({
-    title: 'Update UnTidl', cls: 'modal-center', submit: 'Download Update', cancel: '',
-    body: `<p>${esc(tt(`A new version of the UnTidl app is out. Download it from ${location.host} and install it over this one: your account and chats stay as they are.`))}</p>`,
+    title: 'Update ReTidl', cls: 'modal-center', submit: 'Download Update', cancel: '',
+    body: `<p>${esc(tt(`A new version of the ReTidl app is out. Download it from ${location.host} and install it over this one: your account and chats stay as they are.`))}</p>`,
     onSubmit: () => { window.open(`${location.origin}/download/android`, '_blank'); return false; },
   });
 }
@@ -332,13 +332,13 @@ async function checkDesktopUpdate() {
   if (!info?.available || !olderThan(mine, info.version)) return;
   updateAsked = true;
   modal({
-    title: 'Update UnTidl',
+    title: 'Update ReTidl',
     cls: 'modal-center',
     submit: 'Download Update',
     cancel: '',
     locked: true, // (an old desktop app has to update: the pop-up can't be closed)
-    body: `<p class="modal-text">${tt('A newer version of the UnTidl desktop app is ready: {new} (you have {old}).', { new: `<b>${esc(info.version)}</b>`, old: esc(mine) })}</p>
-      <p class="modal-text">${tt('Update to get the newest features, like showing the game you are playing. Download it, close UnTidl, then open the downloaded file: it installs over the old one and you stay logged in.')}</p>`,
+    body: `<p class="modal-text">${tt('A newer version of the ReTidl desktop app is ready: {new} (you have {old}).', { new: `<b>${esc(info.version)}</b>`, old: esc(mine) })}</p>
+      <p class="modal-text">${tt('Update to get the newest features, like showing the game you are playing. Download it, close ReTidl, then open the downloaded file: it installs over the old one and you stay logged in.')}</p>`,
     onSubmit: () => { window.open(location.origin + '/download/windows', '_blank'); return false; },
   });
 }
@@ -356,7 +356,7 @@ async function onReady(d) {
   document.documentElement.classList.toggle('hide-frames', !!S.me.hideFrames); // (Hide Frames, Tide Pro)
   if ('christmas' in d) setXmas(d.christmas); // (Christmas mode, for everyone: the founder's switch)
   S.notifUnread = d.me.notifUnread || 0;
-  S.officialStickers = d.officialStickers || []; // (UnTidl's own sticker pack, for everyone)
+  S.officialStickers = d.officialStickers || []; // (ReTidl's own sticker pack, for everyone)
   rememberAccount(d.me, sessionToken || lsGet('accord.token', null));
   S.users = d.users;
   S.rels = d.relationships;
@@ -390,7 +390,7 @@ async function onReady(d) {
   showConnecting(false);
   if (!shellBuilt) buildShell();
 
-  // Opening UnTidl (not coming back after a dropped connection): always Home → Friends (Arkadaşlar), not the chat or
+  // Opening ReTidl (not coming back after a dropped connection): always Home → Friends (Arkadaşlar), not the chat or
   // server that was open last time
   const stayOnMain = document.body.classList.contains('show-main');
   if (!reconnect) { S.view.friendsTab = 'online'; navigate('@me', null, { quiet: true, open: false }); }
@@ -474,7 +474,7 @@ async function onReady(d) {
   if (!reconnect && STANDALONE === 'unreads') import('./unreads.js').then((m) => (/^#unreads/.test(location.hash) ? m.maybeOpenFromStart() : m.openUnreads()));
   else if (!reconnect && (lsGet('accord.openUnreads', null) || /^#unreads/.test(location.hash))) import('./unreads.js').then((m) => m.maybeOpenFromStart());
   if (!reconnect && !STANDALONE) setTimeout(() => import('./onboarding.js').then((m) => m.maybeStartTour()), 900); // (new accounts: the welcome tour, before any other pop-up: tourgate.js)
-  // UnTidl needs donations: the red bar at the top, and the pop-up (subs.js)
+  // ReTidl needs donations: the red bar at the top, and the pop-up (subs.js)
   if (!reconnect && !STANDALONE) setTimeout(() => import('./subs.js').then((m) => { m.mountDonateBanner(); m.donateNag('open'); }), 12000);
   setTimeout(showNotices, 600);
   setTimeout(checkDesktopUpdate, reconnect ? 8000 : 2500); // (after a reconnect too: apps left open see a new installer; once per launch)
@@ -487,14 +487,14 @@ async function onReady(d) {
   if (!reconnect && !STANDALONE) setTimeout(() => import('./friendtidl.js').then((m) => m.friendtidlIntro()), 12000);
   if (!reconnect) setTimeout(checkOldApk, 3000); // (an old Android app: update from ${location.host})
   if (!reconnect) setTimeout(phoneWebNotice, 5000); // (Phone web: ending on 1 January 2027)
-  // UnTidl Wrapped: "your Wrapped is ready" once; /app#wrapped (the share page's button) opens it
+  // ReTidl Wrapped: "your Wrapped is ready" once; /app#wrapped (the share page's button) opens it
   if (!reconnect && /^#wrapped/.test(location.hash)) { history.replaceState(null, '', location.pathname + location.search); setTimeout(() => import('./wrapped.js').then((m) => m.openWrapped()), 800); }
   else if (!reconnect && !STANDALONE) setTimeout(() => import('./wrapped.js').then((m) => m.wrappedIntro()), 16000); // ("FriendTidl is here", once)
   loadAwards().then(() => {
     refresh();
     setTimeout(() => awardsPopup(openAwardsTab), 1800);
   });
-  if (!STANDALONE) setTimeout(() => twoFactorReminder(), 4000); // (unreads.${location.host}: UnReads only, no UnTidl pop-ups)
+  if (!STANDALONE) setTimeout(() => twoFactorReminder(), 4000); // (unreads.${location.host}: UnReads only, no ReTidl pop-ups)
   if (prefs.notifications && 'Notification' in window && Notification.permission === 'default') {
     const ask = () => { if (!waitForTour('notify', ask)) Notification.requestPermission().catch(() => {}); }; // (after the welcome tour)
     setTimeout(ask, 3000);
@@ -535,7 +535,7 @@ function bindSocket(sock) {
     refresh();
   });
   sock.on('ticket:update', ({ id, number, reply }) => {
-    if (reply) { sfx('message'); toast(tt('UnTidl Staff replied to your ticket #{n}', { n: number })); }
+    if (reply) { sfx('message'); toast(tt('ReTidl Staff replied to your ticket #{n}', { n: number })); }
     else toast(tt('Your ticket #{n} was updated', { n: number }));
     document.querySelector('.settings-page')?._ticketUpdate?.(id);
   });
@@ -618,11 +618,11 @@ function bindSocket(sock) {
     if (S.servers[d.serverId]) navigate(d.serverId, d.channelId);
     const left = (d.skipped?.nsfw || 0) + (d.skipped?.other || 0);
     modal({
-      title: 'Your server is on UnTidl',
+      title: 'Your server is on ReTidl',
       cls: 'modal-center',
       submit: 'Okay',
       cancel: null,
-      body: `<p class="modal-text">${tt('Copied {c} channels in {k} categories and {r} roles.', { c: d.channels, k: d.categories, r: d.roles })}${left ? ' ' + tt('{n} channels were left out (age-restricted or a type UnTidl does not have).', { n: left }) : ''}</p>
+      body: `<p class="modal-text">${tt('Copied {c} channels in {k} categories and {r} roles.', { c: d.channels, k: d.categories, r: d.roles })}${left ? ' ' + tt('{n} channels were left out (age-restricted or a type ReTidl does not have).', { n: left }) : ''}</p>
         <p class="modal-text">${d.locked ? tt('The announcement is being posted on Discord and writing there is being turned off.') : tt('Nothing was changed on Discord.')}</p>
         <label class="field-label">${tt('Invite link')}</label><input class="input" readonly value="${esc(d.invite)}" onclick="this.select()">`,
     });
@@ -691,7 +691,7 @@ function buildShell() {
   $('#root').innerHTML = `
     ${showBanner ? `<div class="dl-banner" role="note">
       <span class="dl-ic">${icon('computer', 18)}</span>
-      <span class="dl-text">${tt('Download the official UnTidl PC app for the game overlay and a better call experience.')}</span>
+      <span class="dl-text">${tt('Download the official ReTidl PC app for the game overlay and a better call experience.')}</span>
       <button class="dl-btn" data-dl-open>${tt('Download')}</button>
       <button class="dl-x" data-dl-close aria-label="${tt('Close')}">${icon('close', 16)}</button>
     </div>` : ''}
@@ -824,9 +824,9 @@ function renderMain() {
 function updateTitle() {
   const c = S.channels[S.view.channel];
   const unread = Object.values(S.unreadCount).reduce((a, b) => a + b, 0);
-  let t = 'UnTidl';
-  if (c) t = `UnTidl | ${c.type === 'text' ? '#' : c.type === 'dm' ? '@' : ''}${channelTitle(c)}${c.serverId ? ' | ' + S.servers[c.serverId]?.name : ''}`;
-  else if (S.view.guild === '@me') t = `UnTidl | ${tt({ awards: 'Awards', contests: 'Competitions', download: 'Download', news: 'Announcements', invites: 'Invite Friends', clips: 'Clips', omtidl: 'OmTidl', tutorials: 'Tutorials', sub: 'Supporter' }[S.view.friendsTab] || 'Friends')}`;
+  let t = 'ReTidl';
+  if (c) t = `ReTidl | ${c.type === 'text' ? '#' : c.type === 'dm' ? '@' : ''}${channelTitle(c)}${c.serverId ? ' | ' + S.servers[c.serverId]?.name : ''}`;
+  else if (S.view.guild === '@me') t = `ReTidl | ${tt({ awards: 'Awards', contests: 'Competitions', download: 'Download', news: 'Announcements', invites: 'Invite Friends', clips: 'Clips', omtidl: 'OmTidl', tutorials: 'Tutorials', sub: 'Supporter' }[S.view.friendsTab] || 'Friends')}`;
   document.title = (unread ? `(${unread}) ` : '') + t;
   native?.setBadge?.(unread);
 }
@@ -918,7 +918,7 @@ function bindRail() {
     if (it.dataset.act === 'add-server') return openAddServer();
     if (it.dataset.act === 'discover') return import('./discover.js').then((m) => m.openDiscover());
     if (it.dataset.dm) return navigate('@me', it.dataset.dm);
-    if (it.dataset.guild === '@me' && ['clips', 'omtidl', 'tutorials'].includes(S.view.friendsTab)) S.view.friendsTab = 'online'; // (the UnTidl icon leaves Clips, OmTidl and Tutorials)
+    if (it.dataset.guild === '@me' && ['clips', 'omtidl', 'tutorials'].includes(S.view.friendsTab)) S.view.friendsTab = 'online'; // (the ReTidl icon leaves Clips, OmTidl and Tutorials)
     if (it.dataset.guild === '@me') return navigate('@me', S.view.guild === '@me' ? S.view.channel : lsGet('accord.lastDM', null), { open: false });
     navigate(it.dataset.guild, null, { open: false });
   };
@@ -964,7 +964,7 @@ export function renderSidebar() {
 }
 
 // ---------------------------------------------------------------- the phone app: tabs
-// Inside the UnTidl phone app on a phone, the list screen is tabs with a bar at the bottom, as in other chat apps:
+// Inside the ReTidl phone app on a phone, the list screen is tabs with a bar at the bottom, as in other chat apps:
 // Chats (every DM and group, newest first, with the last message), Servers (the server rail and channels), Clips
 // (opens the clips app over everything, with its own bar), Notifications, and You (your profile, settings and the
 // rest of the home menu). What a tab opens slides over it as before. In a browser, or on a wider screen, nothing
@@ -1081,7 +1081,7 @@ function appYouHTML() {
     <div class="ap-group">${S.me.sub?.visible ? row('heart', 'Tide', 'sub') : ''}${row('wave', 'Dalga', 'dalga')}${row('gift', 'Awards', 'awards', num(openAwardCount()))}${row('star', 'Competitions', 'contests')}${row('megaphone', 'Announcements', 'news', unreadAnnouncements() ? '<span class="at-dot"></span>' : '')}</div>
     <div class="ap-group">${row('clips', 'Clips', 'me-clips')}${NO_OM || OM_GONE ? '' : row('shuffle', 'OmTidl', 'me-omtidl')}${row('book', 'Tutorials', 'me-tutorials')}</div>
     <div class="ap-group">${row('personAdd', 'Invite Friends', 'invites')}${row('help', 'Help', 'help')}</div>
-    <div class="ap-ver">UnTidl ${esc(S.version || '')}</div>
+    <div class="ap-ver">ReTidl ${esc(S.version || '')}</div>
   </div>`;
 }
 
@@ -1338,7 +1338,7 @@ export function renderVoicePanel() {
     <div class="vp-row">
       <div class="vp-info">
         <div class="vp-title ${rtc.status}" ${rtc.status === 'failed' ? `data-tip="A peer could not be reached"` : ''}>${icon('signal', 16)}<span>${rtc.status === 'connecting' ? 'RTC Connecting' : rtc.status === 'failed' ? 'Connection Failed' : 'Voice Connected'}</span>${rtc.hidingIp ? `<span class="vp-shield" tabindex="0">${icon('shield', 14)}<span class="vp-shield-pop"><b>Secured by Cloudflare TURN</b><a href="https://developers.cloudflare.com/realtime/turn/what-is-turn/" target="_blank" rel="noopener noreferrer">Learn More</a></span></span>` : ''}</div>
-        ${rtc.mic ? '' : `<div class="vp-warn" data-tip="Your browser didn't give UnTidl microphone access. Check site permissions.">${icon('micOff', 12)} No microphone</div>`}
+        ${rtc.mic ? '' : `<div class="vp-warn" data-tip="Your browser didn't give ReTidl microphone access. Check site permissions.">${icon('micOff', 12)} No microphone</div>`}
         <a class="vp-where" data-act="goto-voice">${where}</a>
       </div>
       <button class="up-btn" data-act="disconnect" data-tip="Disconnect">${icon('hangup', 20)}</button>
@@ -1386,7 +1386,7 @@ function statusMenu(anchor) {
     row('online', 'Online'),
     row('idle', 'Idle'),
     row('dnd', 'Do Not Disturb', 'You will not receive any desktop notifications.'),
-    row('invisible', 'Invisible', 'You will not appear online, but will have full access to all of UnTidl.'),
+    row('invisible', 'Invisible', 'You will not appear online, but will have full access to all of ReTidl.'),
     'sep',
     { label: S.me.customStatus ? 'Edit Custom Status' : 'Set Custom Status', action: customStatusModal },
     S.me.customStatus && { label: 'Clear Custom Status', danger: true, action: () => req('user:update', { customStatus: '' }) },
@@ -1449,7 +1449,7 @@ function cycleChannel(dir) {
 }
 
 /** Home → Clips (optionally starting at one clip, from a shared link) */
-/** UnTidl Studio, on one of its parts: Clips → Studio */
+/** ReTidl Studio, on one of its parts: Clips → Studio */
 export async function openStudio(part = 'overview') {
   (await import('./studio.js')).setStudioSection(part);
   openClipsTab();

@@ -1,4 +1,4 @@
-// Supporter tiers (the subscription). CLOSED BETA: there is no payment. A tier is given by UnTidl staff
+// Supporter tiers (the subscription). CLOSED BETA: there is no payment. A tier is given by ReTidl staff
 // (Admin Panel → a user → "Supporter tier", needs the "subs" staff permission), or as the monthly gift of an
 // Tide Pro member. Everything a tier changes is a higher limit or an extra: nothing that is free was taken away.
 //

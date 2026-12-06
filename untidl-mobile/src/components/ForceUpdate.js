@@ -1,10 +1,10 @@
 // An Android app that is too old has to update, like an expired build in other messaging apps: a full screen over
 // everything that can't be closed. "Too old" (server /download/info, android):
-// - its version is older than the newest APK on the server (dist/UnTidl-<version>.apk) or than `min`, or
+// - its version is older than the newest APK on the server (dist/ReTidl-<version>.apk) or than `min`, or
 // - its build number (versionCode, every EAS build gets a new one) is lower than `minBuild`, which the founder sets in
 //   Admin Panel → Dashboard → "Force app update" (usually: "Require this phone's build" after installing a new APK).
 // The button downloads the newest APK from untidl.com (Android installs it over the old one: same signing key), or,
-// for a Google Play build once UnTidl is on Play (`play`), opens Google Play (Play's rules: Play apps update there).
+// for a Google Play build once ReTidl is on Play (`play`), opens Google Play (Play's rules: Play apps update there).
 // Checked when the app opens and each time it comes back to the front. Android only (iPhone: the App Store's).
 import { useEffect, useState } from 'react';
 import { AppState, Linking, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
@@ -53,23 +53,23 @@ export default function ForceUpdate() {
     if (need.play) Linking.openURL(`market://details?id=${PKG}`).catch(() => Linking.openURL(`https://play.google.com/store/apps/details?id=${PKG}`).catch(() => {}));
     else Linking.openURL(`${SERVER}/download/android`).catch(() => {});
   };
-  const more = () => Alert.alert(t('Update UnTidl'), need.play
-    ? t('This version of UnTidl is too old to keep working. Update it on Google Play: your account, chats and everything else stay as they are.')
-    : t('This version of UnTidl is too old to keep working. Tap Update UnTidl: the new version downloads from untidl.com. Open the downloaded file and tap Install (or Update). Your account, chats and everything else stay as they are.'));
+  const more = () => Alert.alert(t('Update ReTidl'), need.play
+    ? t('This version of ReTidl is too old to keep working. Update it on Google Play: your account, chats and everything else stay as they are.')
+    : t('This version of ReTidl is too old to keep working. Tap Update ReTidl: the new version downloads from untidl.com. Open the downloaded file and tap Install (or Update). Your account, chats and everything else stay as they are.'));
   return (
     <Modal visible transparent={false} animationType="fade" onRequestClose={() => {}} statusBarTranslucent>
       <View style={[st.wrap, { paddingTop: insets.top + 64, paddingBottom: insets.bottom + 18 }]}>
         <View style={st.icon}><Icon name="system-update" size={44} color={C.brand} /></View>
-        <Text style={st.title}>{t('Update UnTidl')}</Text>
+        <Text style={st.title}>{t('Update ReTidl')}</Text>
         <Text style={st.text}>
-          {need.play ? t('This version of UnTidl has expired. Please go to Google Play to update it.') : t('This version of UnTidl has expired. Please download the new version to keep using it.')}
+          {need.play ? t('This version of ReTidl has expired. Please go to Google Play to update it.') : t('This version of ReTidl has expired. Please download the new version to keep using it.')}
           {' '}<Text style={st.link} onPress={more}>{t('Learn more')}</Text>
         </Text>
         <Text style={st.free}>{t('Your update will be free of charge.')}</Text>
         <Text style={st.ver}>{t('Version {v} (build {b})', { v: NATIVE_VERSION, b: BUILD || '?' })}</Text>
         <View style={{ flex: 1 }} />
         <Pressable onPress={update} style={({ pressed }) => [st.btn, pressed && { opacity: 0.85 }]}>
-          <Text style={st.btnText}>{t('Update UnTidl')}</Text>
+          <Text style={st.btnText}>{t('Update ReTidl')}</Text>
         </Pressable>
       </View>
     </Modal>

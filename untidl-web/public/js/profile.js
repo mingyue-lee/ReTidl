@@ -22,23 +22,23 @@ export const BADGES = {
   sup1: { label: (u) => supLabel('Tide Basic', u), icon: 'heart', color: '#cd7f32' },
   sup2: { label: (u) => supLabel('Tide Plus', u), icon: 'heart', color: '#c0c7d1' },
   sup3: { label: (u) => supLabel('Tide Pro', u), icon: 'crown', color: '#ffd24a' },
-  founder: { label: 'UnTidl Founder', icon: 'crown', color: '#f0b232' },
-  mod: { label: 'UnTidl Moderator', icon: 'shield', color: '#8b5cf6' },
+  founder: { label: 'ReTidl Founder', icon: 'crown', color: '#f0b232' },
+  mod: { label: 'ReTidl Moderator', icon: 'shield', color: '#8b5cf6' },
   modmonth: { label: () => `${t('Best Mod of the Month')} · ${new Date().toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}`, icon: 'star', color: '#ffb300' }, // (one moderator a month, picked by the founder)
-  ambassador: { label: 'UnTidl Ambassador', icon: 'megaphone', color: '#f0883e' },
+  ambassador: { label: 'ReTidl Ambassador', icon: 'megaphone', color: '#f0883e' },
   invited: { label: (u) => (u.invitedBy ? t("Joined via {name}'s Ambassador Code", { name: u.invitedBy }) : t('Joined via an Ambassador Code')), icon: 'id', color: '#4ea4ff' },
   early: { label: (u) => (u.earlyNo ? `${t('Early Supporter')} — ${u.earlyNo}/50` : t('Early Supporter')), icon: 'sparkle', color: '#a78bfa' }, // which of the 50 spots this person holds
   owner: { label: 'Server Owner', icon: 'gem', color: '#f47fff' },
   guide: { label: 'Guide', icon: 'compass', color: '#2bc4b6' },
   pride: { label: 'Prideful', emoji: '1f308', color: '#ff6bd6' }, // (a rainbow, the emoji itself)
-  nominated: { label: "UnTidl's Pick", icon: 'star', color: '#ff9f1a' }, // (someone UnTidl loves: given by staff)
-  // donated to UnTidl: the colour climbs with the amount (blue → teal → green → violet → pink → orange → gold)
-  donor: { label: (u) => t('Donated {n} ₺ to UnTidl', { n: new Intl.NumberFormat(LOCALE).format(u.donated || 0) }), icon: 'heart', color: (u) => donorColor(u.donated || 0) },
+  nominated: { label: "ReTidl's Pick", icon: 'star', color: '#ff9f1a' }, // (someone ReTidl loves: given by staff)
+  // donated to ReTidl: the colour climbs with the amount (blue → teal → green → violet → pink → orange → gold)
+  donor: { label: (u) => t('Donated {n} ₺ to ReTidl', { n: new Intl.NumberFormat(LOCALE).format(u.donated || 0) }), icon: 'heart', color: (u) => donorColor(u.donated || 0) },
   social: { label: 'Social Butterfly', icon: 'friends', color: '#3ba55c' },
   gamer: { label: 'Collector', icon: 'gamepad', color: '#00a8fc' },
 };
 /** Blue check next to the name of verified accounts. */
-const verifiedOnly = (u, size = 16) => (u?.badges?.includes('verified') ? `<span class="verified-mark" data-tip="Verified">${icon('verified', size)}</span>` : '') + (u?.badges?.includes('mod') ? `<span class="verified-mark mod-mark" data-tip="UnTidl Moderator">${icon('shield', size)}</span>` : '');
+const verifiedOnly = (u, size = 16) => (u?.badges?.includes('verified') ? `<span class="verified-mark" data-tip="Verified">${icon('verified', size)}</span>` : '') + (u?.badges?.includes('mod') ? `<span class="verified-mark mod-mark" data-tip="ReTidl Moderator">${icon('shield', size)}</span>` : '');
 /** The supporter badge (bronze, silver or gold) as a small mark beside a name. */
 export const supMark = (u, size = 16) => {
   const k = (u?.badges || []).find((b) => /^sup[123]$/.test(b));

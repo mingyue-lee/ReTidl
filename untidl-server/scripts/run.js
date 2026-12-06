@@ -1,7 +1,7 @@
-// `npm start`: the front door of UnTidl, and restarts without a gap.
+// `npm start`: the front door of ReTidl, and restarts without a gap.
 //
 // This process listens on PORT (3000: what the tunnel sends to) and passes every request and connection on to the
-// UnTidl server, which runs as a child of this one on a back port (PORT+101 or PORT+102). A restart (`npm run
+// ReTidl server, which runs as a child of this one on a back port (PORT+101 or PORT+102). A restart (`npm run
 // restart`, or the server asking with exit code 75) does not stop anything:
 //   1. the running server writes everything down and pauses (it stops writing and answering; pages and files
 //      still load from it; the apps hold what they send),
@@ -40,7 +40,7 @@ let crashes = [];
 // page and file waited in line: the site hung and the apps said "reconnecting".)
 const front = http.createServer((req, res) => {
   const port = target;
-  if (!port) { res.writeHead(503, { 'retry-after': '2', 'content-type': 'text/plain' }); return res.end('UnTidl is starting. Try again in a moment.'); }
+  if (!port) { res.writeHead(503, { 'retry-after': '2', 'content-type': 'text/plain' }); return res.end('ReTidl is starting. Try again in a moment.'); }
   const up = http.request({ host: '127.0.0.1', port, method: req.method, path: req.url, headers: req.headers, agent: false }, (r) => {
     res.writeHead(r.statusCode || 502, r.statusMessage, r.headers);
     r.pipe(res);
@@ -123,7 +123,7 @@ async function boot() {
   const port = BACK[0];
   const child = spawnServer(port);
   cur = { child, port };
-  if (await waitUp(child, 300e3)) { target = port; log(`UnTidl is open on port ${PUBLIC} (server on ${port})`); }
+  if (await waitUp(child, 300e3)) { target = port; log(`ReTidl is open on port ${PUBLIC} (server on ${port})`); }
 }
 
 async function restart() {

@@ -1,4 +1,4 @@
-// Sosyal: opens UnTidl Sosyal, its own app inside the app (app/capp), over everything; its "Chats" tab comes back.
+// Sosyal: opens ReTidl Sosyal, its own app inside the app (app/capp), over everything; its "Chats" tab comes back.
 import { useCallback } from 'react';
 import { View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';

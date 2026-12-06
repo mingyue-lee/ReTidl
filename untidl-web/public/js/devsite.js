@@ -1,5 +1,5 @@
 // The Developer Portal as its own website (untidl.com/developers): your applications (bots, and apps that let people
-// "Log in with UnTidl"), each with its own pages (General Information, Bot, Install, Bot Builder / OAuth2), and the
+// "Log in with ReTidl"), each with its own pages (General Information, Bot, Install, Bot Builder / OAuth2), and the
 // docs. Same site as the app, so you're already logged in (the same token); it talks to the server as the app does
 // (dev:* for bots: server/bots.js, oauth:* for login apps: server/sso.js). The app's Settings → Developer Portal
 // now only sends people here.
@@ -23,11 +23,11 @@ let loaded = false;
 // ---------------------------------------------------------------- the way in
 const token = lsGet('accord.token', null);
 if (!token) {
-  // not logged in on this browser: UnTidl's login, then back here (app.js 'accord.next')
+  // not logged in on this browser: ReTidl's login, then back here (app.js 'accord.next')
   root.innerHTML = `<div class="dv-gate"><div class="dv-gate-card">
-    <img src="/logo-512.png" alt="" width="72" height="72"><h1>UnTidl Developer Portal</h1>
-    <p>${esc(t('Make bots, build them without code, and let people log in to your site with their UnTidl account.'))}</p>
-    <a class="btn btn-brand btn-block" href="/app?next=${encodeURIComponent(location.pathname)}">${esc(t('Log in with UnTidl'))}</a></div></div>`;
+    <img src="/logo-512.png" alt="" width="72" height="72"><h1>ReTidl Developer Portal</h1>
+    <p>${esc(t('Make bots, build them without code, and let people log in to your site with their ReTidl account.'))}</p>
+    <a class="btn btn-brand btn-block" href="/app?next=${encodeURIComponent(location.pathname)}">${esc(t('Log in with ReTidl'))}</a></div></div>`;
 } else {
   const sock = connect(token);
   sock.on('connect_error', (e) => { if (e.message === 'unauthorized') { lsSet('accord.token', null); location.reload(); } });
@@ -61,22 +61,22 @@ function route() {
 }
 const appOf = (kind, id) => (kind === 'bot' ? bots.find((b) => b.id === id) : apps.find((a) => a.id === id));
 const allApps = () => [...bots.map((b) => ({ kind: 'bot', id: b.id, name: b.displayName, sub: t('Bot'), pic: avatar(b, 56, { frame: false }), at: b.createdAt || 0 })),
-  ...apps.map((a) => ({ kind: 'login', id: a.id, name: a.name, sub: t('Log in with UnTidl'), pic: `<span class="dv-letter" style="--h:${(parseInt(a.id.slice(0, 2), 16) * 1.4) | 0}">${esc(a.name.slice(0, 1).toUpperCase())}</span>`, at: a.createdAt || 0 }))].sort((a, b) => b.at - a.at);
+  ...apps.map((a) => ({ kind: 'login', id: a.id, name: a.name, sub: t('Log in with ReTidl'), pic: `<span class="dv-letter" style="--h:${(parseInt(a.id.slice(0, 2), 16) * 1.4) | 0}">${esc(a.name.slice(0, 1).toUpperCase())}</span>`, at: a.createdAt || 0 }))].sort((a, b) => b.at - a.at);
 
 // ---------------------------------------------------------------- drawing
 function render() {
   const r = route();
   const a = r.page === 'app' ? appOf(r.kind, r.id) : null;
   if (r.page === 'app' && !a) { history.replaceState(null, '', BASE + '/applications'); return render(); }
-  document.title = (a ? `${a.displayName || a.name} · ` : '') + 'UnTidl Developer Portal';
+  document.title = (a ? `${a.displayName || a.name} · ` : '') + 'ReTidl Developer Portal';
   root.innerHTML = `<div class="dv">
     <header class="dv-top">
-      <a class="dv-brand" href="${BASE}" data-go="">${icon('logo', 28)}<span>UnTidl</span><b>DEVELOPER PORTAL</b></a>
+      <a class="dv-brand" href="${BASE}" data-go="">${icon('logo', 28)}<span>ReTidl</span><b>DEVELOPER PORTAL</b></a>
       <div class="dv-top-r">
         <button class="dv-tbtn" data-create>${icon('plus', 16)} ${esc(t('Create'))}</button>
         <a class="dv-tbtn" href="${BASE}/docs" data-go="/docs">${icon('book', 16)} ${esc(t('Docs'))}</a>
         <button class="dv-tbtn dv-lang" data-lang="${LANG === 'tr' ? 'en' : 'tr'}" title="${LANG === 'tr' ? 'English' : 'Türkçe'}">${LANG === 'tr' ? 'EN' : 'TR'}</button>
-        <a class="dv-me" href="/app" title="${esc(t('Back to UnTidl'))}">${avatar(S.me, 34, { frame: false })}</a>
+        <a class="dv-me" href="/app" title="${esc(t('Back to ReTidl'))}">${avatar(S.me, 34, { frame: false })}</a>
       </div>
     </header>
     <aside class="dv-side">${r.page === 'app' ? appSide(r, a) : `
@@ -84,7 +84,7 @@ function render() {
       ${navItem('/builder', 'sparkle', t('Bot Builder'), r.page === 'builder')}
       ${navItem('/applications', 'layers', t('Applications'), r.page === 'apps')}
       ${navItem('/docs', 'book', t('Documentation'), r.page === 'docs')}`}
-      <a class="dv-side-back" href="/app">${icon('chevronRight', 16, 'dv-flip')} ${esc(t('Back to UnTidl'))}</a>
+      <a class="dv-side-back" href="/app">${icon('chevronRight', 16, 'dv-flip')} ${esc(t('Back to ReTidl'))}</a>
     </aside>
     <main class="dv-main" id="dv-main">${r.page === 'home' ? homeHTML() : r.page === 'apps' ? appsHTML() : r.page === 'docs' ? docsHTML() : r.page === 'builder' ? builderHTML() : appHTML(r, a)}</main>
   </div>`;
@@ -98,31 +98,31 @@ function homeHTML() {
     <div class="dv-hero">
       <div class="dv-hero-art"><i>/</i><i>${icon('chat', 22)}</i><i>${icon('sparkle', 22)}</i></div>
       <div><span class="dv-kicker">${esc(t('No code needed'))}</span><h2>${esc(t('Build a bot with the Bot Builder'))}</h2>
-        <p>${esc(t('Put blocks together: a command, what it says, buttons, forms, roles. UnTidl runs your bot for you, all day, nothing to install.'))}</p>
+        <p>${esc(t('Put blocks together: a command, what it says, buttons, forms, roles. ReTidl runs your bot for you, all day, nothing to install.'))}</p>
         <a class="btn btn-brand" href="${BASE}/builder" data-go="/builder">${icon('sparkle', 16)} ${esc(t('Open the Bot Builder'))}</a></div>
     </div>
     <div class="dv-sec-head"><h2>${esc(t('Recent activity'))}</h2><a class="dv-chip" href="${BASE}/applications" data-go="/applications">${esc(t('Applications'))} ${icon('chevronRight', 14)}</a></div>
     ${list.length ? `<div class="dv-recent">${list.map((x) => `<div class="dv-card dv-rec">${x.pic}<div class="dv-txt"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></div><a class="btn btn-brand btn-sm" href="${BASE}/applications/${x.kind}/${x.id}" data-go="/applications/${x.kind}/${x.id}">${esc(t('Open'))}</a></div>`).join('')}</div>`
       : `<div class="dv-card dv-empty">${icon('layers', 36)}<p>${esc(t("You haven't made an application yet."))}</p><button class="btn btn-brand btn-sm" data-create>${icon('plus', 14)} ${esc(t('Create'))}</button></div>`}
-    <h2 class="dv-h2">${esc(t('New ways to build on UnTidl'))}</h2>
+    <h2 class="dv-h2">${esc(t('New ways to build on ReTidl'))}</h2>
     <div class="dv-ideas">
       ${idea('bot', 'Make a bot', 'A bot is an account your program runs: it answers slash commands and buttons, writes messages and moderates.', 'Get started', 'bot')}
-      ${idea('builder', 'Bot Builder, no code', 'Build a bot from blocks and UnTidl runs it for you: commands, events, buttons, forms, variables and ready-made modules.', 'Get started', 'bot')}
-      ${idea('login', 'Log in with UnTidl', 'Let people log in to your site or game with their UnTidl account in two taps. You get their name, username and picture.', 'Get started', 'login')}
-      ${idea('docs', 'Documentation', 'Events your bot receives, everything it can do, and how "Log in with UnTidl" works, with examples to copy.', 'Read the docs', 'docs')}
+      ${idea('builder', 'Bot Builder, no code', 'Build a bot from blocks and ReTidl runs it for you: commands, events, buttons, forms, variables and ready-made modules.', 'Get started', 'bot')}
+      ${idea('login', 'Log in with ReTidl', 'Let people log in to your site or game with their ReTidl account in two taps. You get their name, username and picture.', 'Get started', 'login')}
+      ${idea('docs', 'Documentation', 'Events your bot receives, everything it can do, and how "Log in with ReTidl" works, with examples to copy.', 'Read the docs', 'docs')}
     </div>`;
 }
 const ART = {
   bot: `<div class="dv-art a-bot"><span class="dv-art-cmd">/hello</span><span class="dv-art-msg">${icon('logo', 16)} Hello! 👋</span></div>`,
   builder: `<div class="dv-art a-blocks"><i></i><i></i><i></i></div>`,
-  login: `<div class="dv-art a-login"><span>${icon('logo', 16)} ${esc(t('Log in with UnTidl'))}</span></div>`,
+  login: `<div class="dv-art a-login"><span>${icon('logo', 16)} ${esc(t('Log in with ReTidl'))}</span></div>`,
   docs: `<div class="dv-art a-docs"><code>{ "event": "message" }</code></div>`,
 };
 const idea = (art, title, text, cta, what) => `<div class="dv-card dv-idea">${ART[art]}<div><h3>${esc(t(title))}</h3><p>${esc(t(text))}</p><button class="dv-chip" ${what === 'docs' ? 'data-go="/docs"' : `data-create-kind="${what}"`}>${esc(t(cta))}</button></div></div>`;
 
 function builderHTML() {
   return `<h1 class="dv-h1">${esc(t('Bot Builder'))}</h1>
-    <p class="dv-lead">${esc(t('Build a bot from blocks: commands, events, buttons, forms, variables and ready-made modules. UnTidl runs it for you. Pick a bot, or make a new one.'))}</p>
+    <p class="dv-lead">${esc(t('Build a bot from blocks: commands, events, buttons, forms, variables and ready-made modules. ReTidl runs it for you. Pick a bot, or make a new one.'))}</p>
     <div class="dv-builder-list">
       <button class="dv-card dv-bnew" data-builder-new>${icon('plus', 26)}<b>${esc(t('New bot'))}</b><small>${esc(t('Start from an empty bot'))}</small></button>
       ${bots.map((b) => `<a class="dv-card dv-bitem" href="${BASE}/applications/bot/${b.id}/builder" data-go="/applications/bot/${b.id}/builder">${avatar(b, 48, { frame: false })}<div class="dv-txt"><b>${esc(b.displayName)}</b><small>${esc(b.builder ? t('{c} commands, {e} events', { c: b.builder.commands, e: b.builder.events }) : t('Not built yet'))}</small></div>${b.builder?.live ? `<span class="dv-status on">${esc(t('Running'))}</span>` : ''}</a>`).join('')}
@@ -131,7 +131,7 @@ function builderHTML() {
 function appsHTML() {
   const list = allApps();
   return `<div class="dv-sec-head"><h1 class="dv-h1">${esc(t('Applications'))}</h1><button class="btn btn-brand" data-create>${icon('plus', 16)} ${esc(t('New Application'))}</button></div>
-    <p class="dv-lead">${esc(t('Your bots, and your apps that let people log in with UnTidl.'))}</p>
+    <p class="dv-lead">${esc(t('Your bots, and your apps that let people log in with ReTidl.'))}</p>
     ${list.length ? `<div class="dv-grid">${list.map((x) => `<a class="dv-card dv-app" href="${BASE}/applications/${x.kind}/${x.id}" data-go="/applications/${x.kind}/${x.id}">${x.pic}<b>${esc(x.name)}</b><small>${esc(x.sub)}</small></a>`).join('')}</div>`
       : `<div class="dv-card dv-empty">${icon('layers', 36)}<p>${esc(t("You haven't made an application yet."))}</p></div>`}`;
 }
@@ -150,7 +150,7 @@ function appHTML(r, a) {
     if (r.tab === 'install') return installTab(a);
     if (r.tab === 'builder') return `<div class="field-hint">${esc(t('Loading…'))}</div>`;
     return `<h1 class="dv-h1">${esc(t('General Information'))}</h1>
-      <p class="dv-lead">${esc(t('What should your bot be called? What does it do? Which picture should stand for it on UnTidl? Tell us here.'))}</p>
+      <p class="dv-lead">${esc(t('What should your bot be called? What does it do? Which picture should stand for it on ReTidl? Tell us here.'))}</p>
       <div class="dv-form">
         <div class="dv-pic"><label class="field-label">${esc(t('App icon'))}</label><button class="dv-icon" data-avatar>${avatar(a, 128, { frame: false })}<span>${icon('image', 18)} ${esc(t('Change'))}</span></button><small>${esc(t('PNG, JPG, GIF or WEBP, square'))}</small></div>
         <div class="dv-fields">
@@ -167,7 +167,7 @@ function appHTML(r, a) {
   }
   if (r.tab === 'oauth2') return oauthTab(a);
   return `<h1 class="dv-h1">${esc(t('General Information'))}</h1>
-    <p class="dv-lead">${esc(t('This app lets people log in to your site with their UnTidl account.'))}</p>
+    <p class="dv-lead">${esc(t('This app lets people log in to your site with their ReTidl account.'))}</p>
     <div class="dv-fields wide">
       <label class="field-label">${esc(t('Name'))}</label><input class="input" data-f="name" value="${esc(a.name)}" maxlength="40">
       ${idBox(t('Application ID (client_id)'), a.id)}
@@ -188,7 +188,7 @@ function botTab(a) {
       <button class="btn btn-grey" data-reset>${esc(t('Reset Token'))}</button>
       <label class="field-label">${esc(t('Commands'))}</label>
       ${a.commandList.length ? `<div class="dp-cmds">${a.commandList.map((c) => `<span>/${esc(c.name)}</span>`).join('')}</div>` : `<p class="field-hint">${esc(t('Your bot sets its commands when it runs (commands:set), or make them in the Bot Builder.'))}</p>`}
-      <button class="dp-builder" data-go="/applications/bot/${a.id}/builder">${icon('layers', 22)}<span><b>${esc(t('Bot Builder'))} <span class="dp-efsane">${icon('gem', 12)} Tide Pro</span></b><small>${esc(a.builder ? (a.builder.live ? t('Running: {c} commands, {e} events', { c: a.builder.commands, e: a.builder.events }) : a.builder.on ? t('Paused: needs Tide Pro') : t('Off: {c} commands, {e} events', { c: a.builder.commands, e: a.builder.events })) : t('Make it with blocks, no code: UnTidl runs it for you'))}</small></span>${icon('chevronRight', 18)}</button>
+      <button class="dp-builder" data-go="/applications/bot/${a.id}/builder">${icon('layers', 22)}<span><b>${esc(t('Bot Builder'))} <span class="dp-efsane">${icon('gem', 12)} Tide Pro</span></b><small>${esc(a.builder ? (a.builder.live ? t('Running: {c} commands, {e} events', { c: a.builder.commands, e: a.builder.events }) : a.builder.on ? t('Paused: needs Tide Pro') : t('Off: {c} commands, {e} events', { c: a.builder.commands, e: a.builder.events })) : t('Make it with blocks, no code: ReTidl runs it for you'))}</small></span>${icon('chevronRight', 18)}</button>
     </div>`;
 }
 function installTab(a) {
@@ -200,7 +200,7 @@ function installTab(a) {
 }
 function oauthTab(a) {
   return `<h1 class="dv-h1">OAuth2</h1>
-    <p class="dv-lead">${esc(t('Send people to UnTidl to log in, and they come back to one of these addresses with a code your server trades for their profile.'))}</p>
+    <p class="dv-lead">${esc(t('Send people to ReTidl to log in, and they come back to one of these addresses with a code your server trades for their profile.'))}</p>
     <div class="dv-fields wide">
       ${idBox('client_id', a.id)}
       <label class="field-label">${esc(t('Client secret'))}</label>
@@ -224,11 +224,11 @@ function docsHTML() {
   const sec = (id, title, body) => `<section class="dv-doc" id="${id}"><h2>${esc(title)}</h2>${body}</section>`;
   const code = (c) => `<div class="dp-code"><button class="btn btn-grey btn-sm" data-copy="${esc(c)}">${icon('copy', 14)} ${esc(t('Copy'))}</button><pre><code>${esc(c)}</code></pre></div>`;
   return `<h1 class="dv-h1">${esc(t('Documentation'))}</h1>
-    <div class="dv-toc"><a href="#start">${esc(t('Getting started'))}</a><a href="#events">${esc(t('Events'))}</a><a href="#calls">${esc(t('What your bot can do'))}</a><a href="#oauth">${esc(t('Log in with UnTidl'))}</a></div>
+    <div class="dv-toc"><a href="#start">${esc(t('Getting started'))}</a><a href="#events">${esc(t('Events'))}</a><a href="#calls">${esc(t('What your bot can do'))}</a><a href="#oauth">${esc(t('Log in with ReTidl'))}</a></div>
     ${sec('start', t('Getting started'), `<ol class="dp-steps"><li>${esc(t('Make a bot and copy its token. Keep the token secret: anyone with it can control your bot.'))}</li><li>${esc(t('Add the bot to a server you manage ("Add to Server").'))}</li><li>${esc(t('Run the example below with Node.js. Your bot comes online and answers /hello.'))}</li></ol>${code(DOCS.ex())}`)}
     ${sec('events', t('Events your bot receives'), `<div class="dp-ref">${DOCS.events.map(([k, v]) => `<div><code>${esc(k)}</code><span>${esc(t(v))}</span></div>`).join('')}</div>`)}
     ${sec('calls', t('What your bot can do'), `<div class="dp-ref">${DOCS.calls.map(([k, v]) => `<div><code>${esc(k)}</code><span>${esc(t(v))}</span></div>`).join('')}</div>`)}
-    ${sec('oauth', t('Log in with UnTidl'), `<p>${esc(t('Let people log in to your website or app with their UnTidl account, in two taps. You get their name, username and picture; never their password, email or messages.'))}</p>
+    ${sec('oauth', t('Log in with ReTidl'), `<p>${esc(t('Let people log in to your website or app with their ReTidl account, in two taps. You get their name, username and picture; never their password, email or messages.'))}</p>
       <div class="dp-ref"><div><code>GET /connect</code><span>client_id, redirect_uri, state → ${esc(t('back with ?code=…&state=…'))}</span></div><div><code>POST /api/oauth/token</code><span>client_id, client_secret, code, redirect_uri → access_token, user</span></div><div><code>GET /api/oauth/me</code><span>Authorization: Bearer access_token → { id, username, display_name, avatar_url, verified }</span></div></div>
       ${code(DOCS.oauth(apps[0]?.id))}`)}`;
 }
@@ -251,7 +251,7 @@ root.addEventListener('click', async (e) => {
   const ck = x('[data-create-kind]');
   if (ck) return create(ck.dataset.createKind);
   const cr = x('[data-create]');
-  if (cr) return menuAt(cr, [{ label: t('Bot'), icon: 'bot', action: () => create('bot') }, { label: t('Log in with UnTidl app'), icon: 'key', action: () => create('login') }]);
+  if (cr) return menuAt(cr, [{ label: t('Bot'), icon: 'bot', action: () => create('bot') }, { label: t('Log in with ReTidl app'), icon: 'key', action: () => create('login') }]);
   if (x('[data-avatar]') && a) {
     const [file] = await pickFile('image/*', false, { aspect: 1, title: 'Crop Bot Picture' });
     if (!file) return;
@@ -320,7 +320,7 @@ function create(kind, builder = false) {
     title: kind === 'bot' ? t('New Bot') : t('New app'), submit: t('Create'),
     body: `<label class="field-label">${esc(t('Name'))}</label><input class="input" name="n" maxlength="${kind === 'bot' ? 32 : 40}" required>
       ${kind === 'login' ? `<label class="field-label">${esc(t('Return address'))}</label><input class="input" name="r" placeholder="https://your-site.com/untidl/callback" spellcheck="false">` : ''}
-      <p class="field-hint">${esc(t('By making an application you agree to the UnTidl Terms of Service.'))}</p>`,
+      <p class="field-hint">${esc(t('By making an application you agree to the ReTidl Terms of Service.'))}</p>`,
     onSubmit: async (f) => {
       if (kind === 'bot') {
         const y = await req('dev:create', { name: f.n.value });

@@ -1,5 +1,5 @@
 // Bot Builder (Settings → Developer Portal → a bot → Bot Builder): a bot made of blocks instead of code, run by
-// UnTidl itself, like BotGhost. For Tide Pro supporters: while the owner has Tide Pro (or is staff) the bot is online and
+// ReTidl itself, like BotGhost. For Tide Pro supporters: while the owner has Tide Pro (or is staff) the bot is online and
 // works; without it, it is paused and kept as it was.
 //   users[id].bot.hosted = { on, lang: 'tr' | 'en', status, modules: [module keys of botkit.js],
 //     commands: [{ id, name, desc, perm, cooldown, options: [{ name, type, required }], actions: [action] }],
@@ -410,7 +410,7 @@ module.exports = function botbuilder({ D, store, str, R, api, deliver, kit }) {
       try { u = new URL(url); } catch { return ok({ status: 0, body: 'bad url' }); }
       if (!['http:', 'https:'].includes(u.protocol) || (u.port && !['80', '443'].includes(u.port)) || (net.isIP(u.hostname.replace(/^\[|\]$/g, '')) && privateIp(u.hostname.replace(/^\[|\]$/g, '')))) return ok({ status: 0, body: 'blocked' });
       const lib = u.protocol === 'https:' ? https : http;
-      const rq = lib.request(u, { method, timeout: 5000, lookup: safeLookup, headers: { 'user-agent': 'UnTidl-BotBuilder/1.0', accept: 'application/json, text/plain, */*', ...(body ? { 'content-type': 'application/json' } : {}) } }, (res) => {
+      const rq = lib.request(u, { method, timeout: 5000, lookup: safeLookup, headers: { 'user-agent': 'ReTidl-BotBuilder/1.0', accept: 'application/json, text/plain, */*', ...(body ? { 'content-type': 'application/json' } : {}) } }, (res) => {
         let data = '';
         res.setEncoding('utf8');
         res.on('data', (d) => { data += d; if (data.length > 100e3) { data = data.slice(0, 100e3); res.destroy(); } });

@@ -70,7 +70,7 @@ export default function ClipSticker() {
     setBusy(true);
     const r = await req('clips:sticker', { id, start, len, x: pos.x, y: pos.y, size: scale, name: name.trim() });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     S.me.stickers = r.stickers; // eslint-disable-line react-hooks/immutability -- (when tapped)
     changed();

@@ -1,5 +1,5 @@
-// How many people use UnTidl: accounts, and how many were active in the last day, week and month (DAU / WAU / MAU).
-// "Active" = had UnTidl open (one of their logged-in sessions was seen) in that time, or wrote a message.
+// How many people use ReTidl: accounts, and how many were active in the last day, week and month (DAU / WAU / MAU).
+// "Active" = had ReTidl open (one of their logged-in sessions was seen) in that time, or wrote a message.
 // Reads the saved data (data/core.json and the channels' message files); changes nothing.
 //   npm run stats            (on the server: cd /home/untidl/app && sudo -u untidl npm run stats)
 const fs = require('fs');
@@ -41,7 +41,7 @@ const within = (days) => [...last.values()].filter((t) => now - t <= days * DAY)
 const joined = (days) => users.filter((u) => now - (u.createdAt || 0) <= days * DAY).length;
 const mau = within(30);
 console.log(`
-UnTidl — ${new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}
+ReTidl — ${new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}
   Accounts (not deleted, not bots): ${users.length}
   Active today (DAU, 24 h):         ${within(1)}
   Active this week (WAU, 7 days):   ${within(7)}

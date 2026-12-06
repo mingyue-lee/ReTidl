@@ -21,7 +21,7 @@ const SWIPES_PER_DAY = 1000; // (enough for a new account to go through everyone
 const REPORTS_TO_HIDE = 3;
 const DECK = 15;
 
-// what can't be written: ways to take it off UnTidl, and dating
+// what can't be written: ways to take it off ReTidl, and dating
 const PHONE = /(?:\+?\d[\s().-]*){9,}/;
 const HANDLE = /(?:snap(?:chat)?|insta(?:gram)?|\big\b|tiktok|whats\s*app|telegram|discord\s*:|kik|onlyfans|wa\.me|t\.me)\b|@[a-z0-9_.]{3,}/i;
 // (careful: not words games and films use, like "single player", "Taken", "Candy Crush", "Hot Wheels")
@@ -65,7 +65,7 @@ module.exports = function friendtidl({ D, store, io, fail, str, pub, rels, setRe
   };
   const GROUP_NAME = { a: '13-15', b: '16-17', c: '18+' };
 
-  /** a text that may be shown: nothing that takes people off UnTidl or turns it into dating */
+  /** a text that may be shown: nothing that takes people off ReTidl or turns it into dating */
   function checkText(t) {
     if (!t) return;
     if (PHONE.test(t)) fail("FriendTidl profiles can't have phone numbers.");

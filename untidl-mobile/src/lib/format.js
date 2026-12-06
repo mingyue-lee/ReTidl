@@ -10,7 +10,7 @@ export function avatarUrl(u) {
   return url(`/avatars/default-${i < 0 ? 0 : i}.png`);
 }
 /** someone's name: the nickname you gave them (only you see it) first, then their display name, then username */
-export const uname = (u) => (u?.id && S.me?.friendNames?.[u.id]) || u?.displayName || u?.username || 'UnTidl';
+export const uname = (u) => (u?.id && S.me?.friendNames?.[u.id]) || u?.displayName || u?.username || 'ReTidl';
 /**
  * The colour someone's name is drawn in, as on the web: in a server, their highest role that has a colour
  * (public/js/perms.js roleColor); otherwise a supporter's own name colour (the first of their two). null: the default.

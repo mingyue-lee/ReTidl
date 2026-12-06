@@ -90,10 +90,10 @@ export function ProfileFx({ effect, w, h }) {
 
 const BADGES = {
   verified: ['Verified', 'verified', '#4ea4ff'], sup1: ['Tide Basic', 'favorite', '#cd7f32'], sup2: ['Tide Plus', 'favorite', '#c0c7d1'], sup3: ['Tide Pro', 'workspace-premium', '#ffd24a'],
-  founder: ['UnTidl Founder', 'workspace-premium', '#f0b232'], mod: ['UnTidl Moderator', 'shield', '#8b5cf6'], modmonth: ['Best Mod of the Month', 'star', '#ffb300'],
-  ambassador: ['UnTidl Ambassador', 'campaign', '#f0883e'], invited: ['Joined via an Ambassador Code', 'badge', '#4ea4ff'], early: ['Early Supporter', 'auto-awesome', '#a78bfa'],
-  owner: ['Server Owner', 'diamond', '#f47fff'], guide: ['Guide', 'explore', '#2bc4b6'], pride: ['Prideful', 'looks', '#ff6bd6'], nominated: ["UnTidl's Pick", 'star', '#ff9f1a'],
-  donor: ['Donated to UnTidl', 'favorite', '#4cc9ff'], social: ['Social Butterfly', 'people', '#3ba55c'], gamer: ['Collector', 'sports-esports', '#00a8fc'],
+  founder: ['ReTidl Founder', 'workspace-premium', '#f0b232'], mod: ['ReTidl Moderator', 'shield', '#8b5cf6'], modmonth: ['Best Mod of the Month', 'star', '#ffb300'],
+  ambassador: ['ReTidl Ambassador', 'campaign', '#f0883e'], invited: ['Joined via an Ambassador Code', 'badge', '#4ea4ff'], early: ['Early Supporter', 'auto-awesome', '#a78bfa'],
+  owner: ['Server Owner', 'diamond', '#f47fff'], guide: ['Guide', 'explore', '#2bc4b6'], pride: ['Prideful', 'looks', '#ff6bd6'], nominated: ["ReTidl's Pick", 'star', '#ff9f1a'],
+  donor: ['Donated to ReTidl', 'favorite', '#4cc9ff'], social: ['Social Butterfly', 'people', '#3ba55c'], gamer: ['Collector', 'sports-esports', '#00a8fc'],
 };
 
 /** the badges; tapping one says what it is */
@@ -125,7 +125,7 @@ export function Votes({ id }) {
   const vote = async (v) => {
     haptic.light();
     const r = await req('profile:vote', { userId: id, vote: x.myVote === v ? 0 : v });
-    if (r.error) Alert.alert('UnTidl', t(r.error)); else setX(r);
+    if (r.error) Alert.alert('ReTidl', t(r.error)); else setX(r);
   };
   return (
     <View style={st.votes}>

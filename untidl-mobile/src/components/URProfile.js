@@ -81,7 +81,7 @@ export default function URProfile({ id, username, back = false }) {
         ) : (
           <>
             <Pressable style={[st.btn, p.iFollow ? { borderColor: c.line } : { backgroundColor: c.dark, borderColor: c.dark }]} onPress={follow}><Text style={[st.btnT, { color: p.iFollow ? c.text : c.darkText }]}>{t(p.iFollow ? 'Following' : p.followsMe ? 'Follow back' : 'Follow')}</Text></Pressable>
-            <Pressable style={[st.btn, { borderColor: c.line }]} onPress={() => router.push(`/user/${u.id}`)}><Text style={[st.btnT, { color: c.text }]}>{t('UnTidl profile')}</Text></Pressable>
+            <Pressable style={[st.btn, { borderColor: c.line }]} onPress={() => router.push(`/user/${u.id}`)}><Text style={[st.btnT, { color: c.text }]}>{t('ReTidl profile')}</Text></Pressable>
           </>
         )}
       </View>

@@ -1,6 +1,8 @@
 # Credits
 
-UnTidl uses the following third-party work. The same list is shown in the app under **Settings → Credits**.
+ReTidl is a fork of [UnTidl](https://github.com/Mwixy/untidl), an open-source project by [Mwixy](https://github.com/Mwixy) (AGPL-3.0).
+
+ReTidl and UnTidl use the following third-party work. The same list is shown in the app under **Settings → Credits**.
 
 | Project | Used for | Author | License |
 |---|---|---|---|
@@ -17,6 +19,6 @@ UnTidl uses the following third-party work. The same list is shown in the app un
 | [Express](https://expressjs.com) | Web server | OpenJS Foundation and contributors | MIT |
 | [Electron](https://www.electronjs.org) | Desktop app | OpenJS Foundation and contributors | MIT |
 
-The UnTidl logo, sounds (synthesized in `public/js/sfx.js`) and default avatars are original to UnTidl.
+The logo, sounds (synthesized in `public/js/sfx.js`) and default avatars are original to UnTidl, by Mwixy. ReTidl recolored the logo.
 
 - **heic2any** (MIT, https://github.com/alexcorvi/heic2any): turns HEIC photos from phones into JPEGs in the app (`public/vendor/heic2any.min.js`).

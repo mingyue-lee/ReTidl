@@ -67,7 +67,7 @@ export default function Servers() {
   const peopleIn = (c) => Object.entries(s.voice || {}).filter(([, v]) => v?.channelId === c.id).map(([id, v]) => ({ id, muted: !!(v.muted || v.deafened), video: !!(v.video || v.screen) }));
   const unreadOf = (c) => !!(c.type === 'text' && c.lastMessageId && (!s.lastRead[c.id] || c.lastMessageId > s.lastRead[c.id]));
   // moving: the server puts the channel before `beforeId` in that category (none: at its end)
-  const send = async (ev, d) => { const r = await req(ev, { serverId: cur.id, ...d }); if (r.error) Alert.alert('UnTidl', t(r.error)); else haptic.select(); };
+  const send = async (ev, d) => { const r = await req(ev, { serverId: cur.id, ...d }); if (r.error) Alert.alert('ReTidl', t(r.error)); else haptic.select(); };
   const catOf = (c) => (c.categoryId && cur.categories.some((k) => k.id === c.categoryId) ? c.categoryId : null);
   const channelActions = (c) => {
     if (!cur) return [];
@@ -82,7 +82,7 @@ export default function Servers() {
       mine && i >= 0 && i < g.length - 1 && { label: t('Move Down'), icon: 'arrow-downward', sf: 'arrow.down', onPress: () => send('channel:move', { channelId: c.id, categoryId: catOf(c), beforeId: g[i + 2]?.id || null }) },
       mine && cur.categories.length > 0 && { label: t('Move to Category'), icon: 'layers', sf: 'folder', onPress: () => setTimeout(() => setMoving(c), 350) },
       mine && { label: t('Permissions'), icon: 'lock', sf: 'lock', onPress: () => openPage('channel-perms', c.id) },
-      mine && { label: t('Delete Channel'), icon: 'delete', sf: 'trash', danger: true, onPress: () => Alert.alert(t('Delete Channel'), t('Are you sure you want to delete {name}? This cannot be undone.', { name: c.name }), [{ text: t('Cancel'), style: 'cancel' }, { text: t('Delete'), style: 'destructive', onPress: () => req('channel:delete', { channelId: c.id }).then((r) => r.error && Alert.alert('UnTidl', t(r.error))) }]) },
+      mine && { label: t('Delete Channel'), icon: 'delete', sf: 'trash', danger: true, onPress: () => Alert.alert(t('Delete Channel'), t('Are you sure you want to delete {name}? This cannot be undone.', { name: c.name }), [{ text: t('Cancel'), style: 'cancel' }, { text: t('Delete'), style: 'destructive', onPress: () => req('channel:delete', { channelId: c.id }).then((r) => r.error && Alert.alert('ReTidl', t(r.error))) }]) },
       { label: t('Copy Channel ID'), icon: 'content-copy', sf: 'doc.on.doc', onPress: () => Clipboard.setStringAsync(c.id) },
     ].filter(Boolean);
   };

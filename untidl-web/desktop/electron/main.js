@@ -1,4 +1,4 @@
-// UnTidl desktop app: wraps the web client, adds a frameless window, tray,
+// ReTidl desktop app: wraps the web client, adds a frameless window, tray,
 // global hotkeys, a screen-share picker and a transparent always-on-top overlay.
 const { app, BrowserWindow, ipcMain, globalShortcut, screen, Tray, Menu, nativeImage, session, desktopCapturer, shell } = require('electron');
 const path = require('path');
@@ -14,7 +14,7 @@ const saveConfig = () => fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, nu
 
 // The app always talks to untidl.com (ACCORD_SERVER overrides it for local development only).
 const serverUrl = process.env.ACCORD_SERVER || 'https://untidl.com';
-// getUserMedia needs a secure context; allow a plain-http UnTidl server (e.g. on your LAN).
+// getUserMedia needs a secure context; allow a plain-http ReTidl server (e.g. on your LAN).
 if (serverUrl) {
   try { app.commandLine.appendSwitch('unsafely-treat-insecure-origin-as-secure', new URL(serverUrl).origin); } catch {}
 }
@@ -108,7 +108,7 @@ function png(size, pixel) {
   ihdr[8] = 8; ihdr[9] = 6;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
-// UnTidl logo (same shape as public/favicon.svg): violet speech bubble with a face on a deep violet
+// ReTidl logo (same shape as public/favicon.svg): violet speech bubble with a face on a deep violet
 // rounded tile. 4x4 supersampled so the edges are smooth.
 function logoShape(x, y) {
   const tile = [18, 16, 28]; // #12101c deep violet
@@ -278,9 +278,9 @@ ipcMain.on('app:flash', () => { if (win && !win.isFocused()) win.flashFrame(true
 ipcMain.on('app:badge', (_e, n) => {
   win?.setOverlayIcon(n > 0 ? badgeIcon : null, n > 0 ? `${n} unread` : '');
   if (process.platform !== 'win32') app.setBadgeCount(n);
-  tray?.setToolTip(n > 0 ? `UnTidl — ${n} unread` : 'UnTidl');
+  tray?.setToolTip(n > 0 ? `ReTidl — ${n} unread` : 'ReTidl');
 });
-// (UnReads open: its icon in the taskbar / dock and the tray; null: UnTidl's own again)
+// (UnReads open: its icon in the taskbar / dock and the tray; null: ReTidl's own again)
 ipcMain.on('app:icon', (_e, url) => {
   let img = null;
   if (typeof url === 'string' && url.startsWith('data:image/png;base64,') && url.length < 600e3) {
@@ -290,7 +290,7 @@ ipcMain.on('app:icon', (_e, url) => {
   win?.setIcon(img || appIcon);
   if (process.platform === 'darwin') app.dock?.setIcon(img || appIcon);
   tray?.setImage(img ? img.resize({ width: 32, height: 32 }) : trayIcon);
-  tray?.setToolTip(img ? 'UnReads' : 'UnTidl');
+  tray?.setToolTip(img ? 'UnReads' : 'ReTidl');
 });
 ipcMain.on('app:keybinds', (_e, binds) => {
   keybinds = { accept: binds.accept || '', decline: binds.decline || '', mute: binds.mute || '', deafen: binds.deafen || '', bubble: binds.bubble || '' };
@@ -326,7 +326,7 @@ ipcMain.on('app:lang', (_e, lang) => {
   saveConfig();
   buildTrayMenu();
 });
-// The "say something in voice" keybind: in UnTidl itself it opens the app's own little box; anywhere else (a game,
+// The "say something in voice" keybind: in ReTidl itself it opens the app's own little box; anywhere else (a game,
 // another program) a box to type in appears in the overlay, on top of everything. Enter sends, Esc or a click
 // elsewhere closes it, and the keyboard goes back to what you were doing.
 let composing = false;
@@ -360,7 +360,7 @@ ipcMain.on('overlay:compose-done', (_e, text) => {
   closeCompose();
 });
 
-// Voice chat bubbles: when UnTidl is not the window in front (you are in a game, another program, or it is minimized),
+// Voice chat bubbles: when ReTidl is not the window in front (you are in a game, another program, or it is minimized),
 // they show in a corner of the screen on top of everything, then fade away on their own.
 let bubbleUntil = 0, bubbleTimer = null;
 ipcMain.on('overlay:bubble', (_e, b) => {
@@ -430,18 +430,18 @@ function buildTrayMenu() {
   if (!tray) return;
   const tr = config.lang === 'tr';
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: tr ? "UnTidl'ı Aç" : 'Open UnTidl', click: () => { win.show(); win.focus(); } },
+    { label: tr ? "ReTidl'ı Aç" : 'Open ReTidl', click: () => { win.show(); win.focus(); } },
     { type: 'separator' },
     { label: tr ? 'Sustur' : 'Mute', click: () => sendAction('toggle-mute') },
     { label: tr ? 'Sağırlaştır' : 'Deafen', click: () => sendAction('toggle-deafen') },
     { type: 'separator' },
-    { label: tr ? "UnTidl'dan Çık" : 'Quit UnTidl', click: () => { quitting = true; app.quit(); } },
+    { label: tr ? "ReTidl'dan Çık" : 'Quit ReTidl', click: () => { quitting = true; app.quit(); } },
   ]));
 }
 
 // ---------------------------------------------------------------- lifecycle
 
-// A Start Menu shortcut with our app id makes Windows show "UnTidl" and the logo on notifications.
+// A Start Menu shortcut with our app id makes Windows show "ReTidl" and the logo on notifications.
 function icoFile() {
   // .ico with PNG images inside (supported since Windows Vista)
   const imgs = [16, 32, 48, 256].map((n) => [n, png(n, (x, y) => logoPixel(x, y, n))]);
@@ -466,12 +466,12 @@ function registerWindowsShortcut() {
   // the installed app gets its shortcut (with this id) from the installer
   if (process.platform !== 'win32' || app.isPackaged) return;
   try {
-    const lnk = path.join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'UnTidl.lnk');
+    const lnk = path.join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'ReTidl.lnk');
     shell.writeShortcutLink(lnk, fs.existsSync(lnk) ? 'replace' : 'create', {
       target: process.execPath,
       args: app.isPackaged ? '' : `"${app.getAppPath()}"`,
       cwd: app.isPackaged ? path.dirname(process.execPath) : app.getAppPath(),
-      description: 'UnTidl',
+      description: 'ReTidl',
       icon: icoFile(),
       iconIndex: 0,
       appUserModelId: APP_ID,
@@ -510,7 +510,7 @@ app.whenReady().then(() => {
   createWindow();
 
   tray = new Tray(trayIcon);
-  tray.setToolTip('UnTidl');
+  tray.setToolTip('ReTidl');
   buildTrayMenu();
   tray.on('click', () => { win.show(); win.focus(); });
 

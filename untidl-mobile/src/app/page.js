@@ -65,7 +65,7 @@ export default function Page() {
         keyboardDisplayRequiresUserAction={false}
         textZoom={100}
         overScrollMode="never"
-        applicationNameForUserAgent="UnTidlApp"
+        applicationNameForUserAgent="ReTidlApp"
       />
       {loading ? <View style={[StyleSheet.absoluteFill, { backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' }]}><ActivityIndicator color={C.muted} /></View> : null}
     </View>

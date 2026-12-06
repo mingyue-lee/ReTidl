@@ -11,9 +11,9 @@ export function askPolicy() {
   if ($('.policy-layer')) return;
   const el = h(`<div class="layer policy-layer"><div class="policy-box" role="dialog" aria-modal="true">
     <div class="policy-head">${icon('shield', 26)}<div><h2>${t('Our Privacy Policy was updated')}</h2>
-      <p>${t('Please read it. To keep using UnTidl you need to accept it.')}</p></div></div>
+      <p>${t('Please read it. To keep using ReTidl you need to accept it.')}</p></div></div>
     <div class="policy-new"><b>${t('What changed')}</b>
-      <span>${t('Voice channels in the UnTidl official server may be listened to live by UnTidl staff, to check that the rules are kept. Nothing is recorded. Calls in direct messages, groups and every other server are not listened to.')}</span></div>
+      <span>${t('Voice channels in the ReTidl official server may be listened to live by ReTidl staff, to check that the rules are kept. Nothing is recorded. Calls in direct messages, groups and every other server are not listened to.')}</span></div>
     <iframe src="/privacy?lang=${LANG === 'tr' ? 'tr' : 'en'}" title="${t('Privacy Policy')}"></iframe>
     <div class="policy-foot"><button type="button" class="btn-link" data-out>${t('Log Out')}</button><span class="grow"></span><button type="button" class="btn btn-brand" data-ok>${t('I accept')}</button></div>
   </div></div>`);

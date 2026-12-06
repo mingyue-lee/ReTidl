@@ -1,4 +1,4 @@
-// `npm run sync`: sends the code from this PC to the UnTidl server as you save, one way only (PC -> server).
+// `npm run sync`: sends the code from this PC to the ReTidl server as you save, one way only (PC -> server).
 //   - only the code: public/, server/, scripts/ and package files. Never data/, node_modules/, the keys
 //     (accord.config.json), backups, or the phone/desktop app sources, so it can never touch the live data.
 //   - a saved file reaches the server within a second or two; a deleted one is deleted there too

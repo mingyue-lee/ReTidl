@@ -5,8 +5,8 @@
 /** @type {import('@bacons/apple-targets/app.plugin').ConfigFunction} */
 module.exports = () => ({
   type: 'broadcast-upload',
-  name: 'UnTidlScreen',
-  displayName: 'UnTidl',
+  name: 'ReTidlScreen',
+  displayName: 'ReTidl',
   bundleIdentifier: '.broadcast',
   deploymentTarget: '15.1',
   frameworks: ['ReplayKit'],

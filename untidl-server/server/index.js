@@ -38,7 +38,7 @@ const FORBIDDEN = '403 Forbidden';
 const shutOut = (req) => { try { return guard.hardBlocked(String(req.headers['cf-connecting-ip'] || req.socket?.remoteAddress || ''), ipKey(req.headers, req.socket?.remoteAddress), req.headers); } catch { return false; } };
 // Refused (the founder's own ban, guard.js refusedReq): before anything else the connection is dropped, as if nothing
 // were listening, and the address is handed to Cloudflare to block from then on (server/cfblock.js): they get
-// Cloudflare's own error page, never UnTidl.
+// Cloudflare's own error page, never ReTidl.
 let cfBlock = null;
 const refused = (req) => {
   try {
@@ -55,14 +55,14 @@ app.use((req, res, next) => { if (!refused(req)) return next(); req.socket.destr
 const MAINT_OPEN = ['/api/stripe/webhook', '/api/mail/resend', '/didit/webhook', '/api/play/'];
 const bypassKey = () => (D.settings ||= {}, D.settings.bypassKey ||= crypto.randomBytes(18).toString('hex'));
 const hasBypass = (cookie) => String(cookie || '').split(/;\s*/).includes('untidl_bypass=' + bypassKey());
-const MAINT_HTML = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UnTidl · Bakım Modu</title>
+const MAINT_HTML = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReTidl · Bakım Modu</title>
 <style>html,body{margin:0;height:100%;background:#12101c;color:#dbd6e3;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 .m{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
 .m svg{width:88px;height:88px}.m h1{margin:6px 0 0;font-size:32px;color:#f1eef5}.m p{margin:0;max-width:440px;line-height:1.5;color:#9ca191}
 .m b{color:#a78bfa}</style></head><body><div class="m">
 <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#181525"/><g transform="translate(9 9) scale(1.25)" fill="#8b5cf6"><path fill-rule="evenodd" d="M5 3.5h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6.2L8 22v-3.5H5a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM7.3 11a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0zm6 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0zM8.5 14.2c1 .9 2.2 1.3 3.5 1.3s2.5-.4 3.5-1.3l-.9-1c-.7.6-1.6.9-2.6.9s-1.9-.3-2.6-.9z"/></g></svg>
-<h1>Bakım Modu</h1><p><b>UnTidl şu an bakımda.</b> Kısa süre içinde geri döneceğiz. Anlayışın için teşekkürler.</p>
-<p style="font-size:14px">UnTidl is under maintenance. We'll be back soon.</p></div></body></html>`;
+<h1>Bakım Modu</h1><p><b>ReTidl şu an bakımda.</b> Kısa süre içinde geri döneceğiz. Anlayışın için teşekkürler.</p>
+<p style="font-size:14px">ReTidl is under maintenance. We'll be back soon.</p></div></body></html>`;
 app.use((req, res, next) => {
   if (!LOCK.maintenance || MAINT_OPEN.some((p) => req.path.startsWith(p))) return next();
   // (the restart scripts' own check, from this machine itself and not through Cloudflare or a proxy: scripts/run.js and
@@ -109,22 +109,22 @@ let diditWebhook = null;
 app.post('/didit/webhook', express.raw({ type: '*/*', limit: '2mb' }), (req, res) => (diditWebhook ? diditWebhook(req, res) : res.status(503).end()));
 // (where Didit's page sends people back when the scan is done)
 app.get('/didit/done', (req, res) => {
-  res.set('Cache-Control', 'no-store').type('html').send('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UnTidl</title>'
+  res.set('Cache-Control', 'no-store').type('html').send('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReTidl</title>'
     + '<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0c0a14;color:#f2f3f5;font:17px system-ui,sans-serif;text-align:center;padding:24px">'
-    + '<div><div style="font-size:44px">✓</div><h1 style="font-size:22px">Done / Tamamlandı</h1><p>Go back to UnTidl. Your result shows there in a moment.<br>UnTidl\'a geri dön. Sonucun birazdan orada görünür.</p>'
+    + '<div><div style="font-size:44px">✓</div><h1 style="font-size:22px">Done / Tamamlandı</h1><p>Go back to ReTidl. Your result shows there in a moment.<br>ReTidl\'a geri dön. Sonucun birazdan orada görünür.</p>'
     + `<p><a href="untidl://" style="color:#8b5cf6">Open the app / Uygulamayı aç</a> · <a href="/app" style="color:#8b5cf6">${SITE_HOST}</a></p></div></body>`);
 });
 // (handing over to the new server: what would change something waits for it; pages and files still load)
 let handingOver = false;
 app.use((req, res, next) => {
   if (!handingOver || req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') return next();
-  res.set('Retry-After', '3').status(503).json({ error: 'UnTidl is updating. Try again in a moment.' });
+  res.set('Retry-After', '3').status(503).json({ error: 'ReTidl is updating. Try again in a moment.' });
 });
 app.use(express.json({ limit: '1mb' }));
 // Cache busting: proxies like Cloudflare override Cache-Control (e.g. 4h browser TTL), so the page
 // loads its code from /v/<version>/..., where the version changes whenever a js/css file changes.
 // Relative module imports inherit the prefix. The HTML itself is never cached.
-// The UnTidl version (package.json): shown in Settings, bumped with every update (see CHANGELOG.md).
+// The ReTidl version (package.json): shown in Settings, bumped with every update (see CHANGELOG.md).
 const APP_VERSION = require('../package.json').version;
 function assetVersion() {
   let max = 0;
@@ -167,7 +167,7 @@ async function sendIndex(req, res) {
     html = html.replace(/<title>[^<]*<\/title>/, '<title>UnReads</title>')
       .replace('<link rel="icon" href="/favicon.svg" type="image/svg+xml">', `<link rel="icon" href="${UR_ICON}" type="image/svg+xml">`)
       .replace('<head>', '<head>\n  <meta name="accord-standalone" content="unreads">')
-      .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"/g, '$1UnReads: say it in a few words. Log in with your UnTidl ID."')
+      .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"/g, '$1UnReads: say it in a few words. Log in with your ReTidl ID."')
       .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"/g, '$1UnReads"');
   }
   html = html
@@ -227,7 +227,7 @@ for (const page of landing.PAGES) {
   app.get('/tr' + p, (req, res) => (LOCK.englishOnly ? res.redirect(302, '/en' + p + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '')) : sendLanding(req, res, page, 'tr')));
 }
 app.get(['/app', '/index.html'], sendIndex);
-// Careers at UnTidl: one page (public/careers.html + js/careers.js) for the list, a role (/careers/<id>) and applying;
+// Careers at ReTidl: one page (public/careers.html + js/careers.js) for the list, a role (/careers/<id>) and applying;
 // its language from the address (/tr/..., /en/...) or, without one, as the rest of the website guesses it
 app.get(['/careers', '/careers/:id', '/en/careers', '/en/careers/:id', '/tr/careers', '/tr/careers/:id'], async (req, res) => {
   if (LOCK.englishOnly && req.path.startsWith('/tr/')) return res.redirect(302, req.path.replace(/^\/tr\//, '/en/'));
@@ -285,7 +285,7 @@ app.get(['/support/:name', '/tr/support/:name', '/en/support/:name'], (req, res,
   if (!html) return next();
   res.set('Cache-Control', 'public, max-age=300').type('html').send(html);
 });
-// a shared UnTidl Wrapped (server/wrappedpage.js): only numbers and the year's title
+// a shared ReTidl Wrapped (server/wrappedpage.js): only numbers and the year's title
 // a commission's link (sent in chats): the app
 app.get('/commission/:id', (req, res) => res.redirect('/app'));
 app.get('/art/:id', (req, res) => res.redirect('/app'));
@@ -318,7 +318,7 @@ app.get('/story/:id', sendIndex);
 // ---------------------------------------------------------------- search engines
 // Google indexes the landing page (/, /en, /tr). The app at /app is noindex; /api, uploads and invite
 // links are private.
-const DESC_TR = "UnTidl, arkadaşlarınla sohbet etmek, sesli ve görüntülü görüşmek için ücretsiz bir uygulama. Sunucular kur, GIF paylaş ve web'de ya da Windows uygulamasıyla birlikte oyna.";
+const DESC_TR = "ReTidl, arkadaşlarınla sohbet etmek, sesli ve görüntülü görüşmek için ücretsiz bir uygulama. Sunucular kur, GIF paylaş ve web'de ya da Windows uygulamasıyla birlikte oyna.";
 app.get('/robots.txt', (_req, res) => {
   res.type('text/plain').send(['User-agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /media/', 'Disallow: /gif', 'Disallow: /invite/', 'Disallow: /download/windows', 'Disallow: /download/android', 'Disallow: /download/info', '', `Sitemap: ${SITE_URL}/sitemap.xml`, ''].join('\n'));
 });
@@ -339,23 +339,23 @@ ${url('/ios', 'ios.html', '0.6')}
 `);
 });
 
-// Desktop app download: the newest dist/UnTidl-Setup-<version>.exe (built with `npm run dist`).
+// Desktop app download: the newest dist/ReTidl-Setup-<version>.exe (built with `npm run dist`).
 const DIST = path.join(__dirname, '..', 'dist');
 function latestInstaller() {
   let files = [];
-  try { files = fs.readdirSync(DIST).filter((f) => /^UnTidl-Setup-.*\.exe$/.test(f)); } catch {}
+  try { files = fs.readdirSync(DIST).filter((f) => /^ReTidl-Setup-.*\.exe$/.test(f)); } catch {}
   if (!files.length) return null;
   const withStat = files.map((f) => ({ file: f, st: fs.statSync(path.join(DIST, f)) })).sort((a, b) => b.st.mtimeMs - a.st.mtimeMs);
   const { file, st } = withStat[0];
-  return { file, size: st.size, updatedAt: st.mtimeMs, version: file.match(/^UnTidl-Setup-(.*)\.exe$/)[1] };
+  return { file, size: st.size, updatedAt: st.mtimeMs, version: file.match(/^ReTidl-Setup-(.*)\.exe$/)[1] };
 }
-// Android app: the newest dist/UnTidl-<version>.apk (built on Expo's servers from mobile/, then copied here).
+// Android app: the newest dist/ReTidl-<version>.apk (built on Expo's servers from mobile/, then copied here).
 function latestApk() {
   let files = [];
-  try { files = fs.readdirSync(DIST).filter((f) => /^UnTidl-.*\.apk$/.test(f)); } catch {}
+  try { files = fs.readdirSync(DIST).filter((f) => /^ReTidl-.*\.apk$/.test(f)); } catch {}
   if (!files.length) return null;
   const { file, st } = files.map((f) => ({ file: f, st: fs.statSync(path.join(DIST, f)) })).sort((a, b) => b.st.mtimeMs - a.st.mtimeMs)[0];
-  return { file, size: st.size, updatedAt: st.mtimeMs, version: file.match(/^UnTidl-(.*)\.apk$/)[1] };
+  return { file, size: st.size, updatedAt: st.mtimeMs, version: file.match(/^ReTidl-(.*)\.apk$/)[1] };
 }
 app.get('/download/info', (req, res) => {
   const x = latestInstaller();
@@ -366,7 +366,7 @@ app.get('/download/info', (req, res) => {
     ...(x ? { available: true, version: x.version, size: x.size, updatedAt: x.updatedAt } : { available: false }),
     // (min: phone apps older than this must update even when there's no newer APK here, e.g. a version only on Google
     // Play; set in data: D.settings.minAndroid = '1.5.0')
-    // (minBuild: Android builds with a lower build number must update, set in Admin Panel → Force app update; play: UnTidl
+    // (minBuild: Android builds with a lower build number must update, set in Admin Panel → Force app update; play: ReTidl
     // is on Google Play, so Play builds update there)
     android: newApp && (a || D.settings.minAndroid || D.settings.minAndroidBuild || D.settings.minDirectBuild) ? { available: true, version: a ? a.version : D.settings.minAndroid || '0', ...(D.settings.minAndroid ? { min: D.settings.minAndroid } : {}), minBuild: D.settings.minAndroidBuild || 0, minDirectBuild: D.settings.minDirectBuild || 0, play: !!D.settings.playLive, ...(a ? { size: a.size, updatedAt: a.updatedAt } : {}) } : { available: false },
   });
@@ -478,8 +478,8 @@ const clientIp = (req) => String(req.headers['cf-connecting-ip'] || req.socket.r
 // give the same fingerprint but the address cannot be read back from it. It is saved on each login ("session") and
 // as the account's last network (user.ipk), and exists only so a ban can also block the network.
 //   D.ipBans[fingerprint] = { userId, by, at, until, reason }
-// A blocked network cannot create accounts, log in or connect. UnTidl staff are never blocked this way.
-// Every UnTidl ban blocks the networks, devices and email of the account too (guard.js). Network blocks end after
+// A blocked network cannot create accounts, log in or connect. ReTidl staff are never blocked this way.
+// Every ReTidl ban blocks the networks, devices and email of the account too (guard.js). Network blocks end after
 // "network.ipBanMaxDays" (default 365): addresses get handed to other people in the end; device and email blocks
 // last as long as the ban.
 D.ipBans ||= {};
@@ -648,11 +648,11 @@ const TERMS_VERSION = '2026-11-06'; // bump when /terms or /privacy change mater
 app.get('/human', (req, res) => {
   const action = HUMAN_ACTIONS.includes(req.query.a) ? req.query.a : null, state = humanState(req.query.s), tr = req.query.l !== 'en';
   if (!action || !state) return res.status(400).type('text').send('This link is not valid.');
-  res.set('Cache-Control', 'no-store').type('html').send(`<!doctype html><html lang="${tr ? 'tr' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UnTidl</title>
+  res.set('Cache-Control', 'no-store').type('html').send(`<!doctype html><html lang="${tr ? 'tr' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ReTidl</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;text-align:center;font:16px system-ui,sans-serif;background:#0c0a14;color:#f2f3f5}</style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=go&render=explicit" async defer></script></head>
 <body><h2 id="t">${tr ? 'Güvenlik kontrolü' : 'Security check'}</h2><div id="w"></div>
-<script>function go(){turnstile.render('#w',{sitekey:${JSON.stringify(turnstile.siteKey)},action:${JSON.stringify(action)},callback:function(tok){fetch('/api/human',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:${JSON.stringify(state)},action:${JSON.stringify(action)},captcha:tok})}).then(function(r){return r.json()}).then(function(x){document.getElementById('w').remove();document.getElementById('t').textContent=x.error?x.error:${JSON.stringify(tr ? 'Tamam! UnTidl uygulamasına dönebilirsin.' : 'Done! You can go back to the UnTidl app.')};})}})}</script></body></html>`);
+<script>function go(){turnstile.render('#w',{sitekey:${JSON.stringify(turnstile.siteKey)},action:${JSON.stringify(action)},callback:function(tok){fetch('/api/human',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:${JSON.stringify(state)},action:${JSON.stringify(action)},captcha:tok})}).then(function(r){return r.json()}).then(function(x){document.getElementById('w').remove();document.getElementById('t').textContent=x.error?x.error:${JSON.stringify(tr ? 'Tamam! ReTidl uygulamasına dönebilirsin.' : 'Done! You can go back to the ReTidl app.')};})}})}</script></body></html>`);
 });
 app.post('/api/human', route(async (req) => {
   const state = humanState(req.body?.state), action = HUMAN_ACTIONS.includes(req.body?.action) ? req.body.action : null;
@@ -745,7 +745,7 @@ app.post('/api/support', route(async (req) => {
   const school = str(b.school, 100);
   const className = str(b.className, 40);
   if (category === 'ambassador') {
-    if (!username || !findByName(username)) failField(M('Enter the username of your UnTidl account. Create an account first if you do not have one.', 'UnTidl hesabının kullanıcı adını gir. Hesabın yoksa önce bir tane oluştur.'), 'username');
+    if (!username || !findByName(username)) failField(M('Enter the username of your ReTidl account. Create an account first if you do not have one.', 'ReTidl hesabının kullanıcı adını gir. Hesabın yoksa önce bir tane oluştur.'), 'username');
     if (!school) failField(M('Please write the name of your school.', 'Okulunun adını yaz.'), 'school');
     if (!className) failField(M('Please write your class.', 'Sınıfını yaz.'), 'className');
   }
@@ -865,7 +865,7 @@ function createUser({ username, displayName, salt, hash, email, ambassadorCode, 
     ageGroup: parentConsent ? '10-12' : undefined, // 10-12 year olds: account email is the parent's
     parentConsent, // { email, at, ip }
     dev: dev || undefined, // test account made in dev mode: no Early Supporter badge
-    newsEmails: news ? Date.now() : undefined, // ticked "It's okay to send me emails with UnTidl updates…" at sign-up
+    newsEmails: news ? Date.now() : undefined, // ticked "It's okay to send me emails with ReTidl updates…" at sign-up
     birthDate: birthDate || undefined, // 'YYYY-MM-DD', from sign-up (only the account itself and the staff see it)
     salt, hash,
     avatar: null,
@@ -1301,7 +1301,7 @@ setInterval(() => {
 
 // An update that only changes the app (public/js, public/css) is live without a restart, but apps that are already
 // open keep running the old code: every 20 seconds the files are checked, and when they changed, everyone online is
-// told (the app shows "UnTidl was updated · Refresh").
+// told (the app shows "ReTidl was updated · Refresh").
 let liveVersion = APP_VERSION, liveAssets = assetVersion();
 setInterval(() => {
   let v;
@@ -1395,7 +1395,7 @@ const rels = (uid) => (D.relationships[uid] ||= {});
 const isDMish = (c) => c && (c.type === 'dm' || c.type === 'group');
 
 function presence(uid) {
-  if (D.users[uid]?.bot?.builtin || (D.users[uid]?.bot?.hosted?.on && bots?.hostedLive(uid))) return 'online'; // (UnTidl runs these)
+  if (D.users[uid]?.bot?.builtin || (D.users[uid]?.bot?.hosted?.on && bots?.hostedLive(uid))) return 'online'; // (ReTidl runs these)
   const s = online.get(uid);
   if (!s || !s.size) return 'offline';
   const st = D.users[uid]?.status || 'online';
@@ -1432,8 +1432,8 @@ function badges(u) {
   if (u.ambassador) out.push('ambassador');
   if (u.guide) out.push('guide'); // "Rehber": someone who helps new people (given by staff)
   if (u.pride) out.push('pride'); // "Onurlu" (Prideful), a rainbow: given by staff from the person's profile
-  if (u.nominated) out.push('nominated'); // "UnTidl's Pick": someone UnTidl loves, given by staff (the verified badge's permission)
-  if (u.donated > 0) out.push('donor'); // donated to UnTidl: its colour follows how much, the amount shows on hover (pub: donated)
+  if (u.nominated) out.push('nominated'); // "ReTidl's Pick": someone ReTidl loves, given by staff (the verified badge's permission)
+  if (u.donated > 0) out.push('donor'); // donated to ReTidl: its colour follows how much, the amount shows on hover (pub: donated)
   if (u.ambassadorCode) out.push('invited');
   if (n === 0) out.push('founder');
   if (safety.can(u.id, 'badge')) out.push('mod'); // (staff with "Moderator badge" ticked; the founder always)
@@ -1544,12 +1544,12 @@ const detailsOf = (u) => ({
   ...(u.aboutMentions?.length ? { aboutUsers: u.aboutMentions.map((id) => D.users[id]).filter((x) => x && !x.deleted).map((x) => ({ id: x.id, username: x.username, displayName: x.displayName || null })) } : {}),
 });
 
-// An account banned by UnTidl looks deleted to everyone else (its name, picture and profile are not shown), and can't
+// An account banned by ReTidl looks deleted to everyone else (its name, picture and profile are not shown), and can't
 // be tagged, added or written to. Staff still see it as it is (Admin Panel). When the ban ends it comes back.
 const isBanned = (u) => !!(u && u.bannedUntil && u.bannedUntil > Date.now());
-// names that claim to be the UnTidl team are only for staff (impersonation.js)
+// names that claim to be the ReTidl team are only for staff (impersonation.js)
 const { reserved: reservedName } = require('./impersonation');
-const STAFF_NAME = 'Names that look like the UnTidl team (MOD, Admin, Kurucu, Yetkili…) are only for UnTidl staff.';
+const STAFF_NAME = 'Names that look like the ReTidl team (MOD, Admin, Kurucu, Yetkili…) are only for ReTidl staff.';
 const checkName = (uid, ...names) => { if ((!uid || !safety.isStaff(uid)) && names.some((n) => n && reservedName(n))) fail(STAFF_NAME); };
 
 // ---- cameras and screen sharing in calls
@@ -1595,16 +1595,16 @@ function tellLiveStaff(r = null) {
   const u = r && D.users[r.userId];
   toUsers(ids, 'staff:live', { open: liveOpen(), ...(r && r.reporters.length === 1 ? { report: { id: r.id, username: u?.username, kind: r.kind } } : {}) });
 }
-/** a sticker this person may send: their own, UnTidl's pack, or one of a server they are in */
+/** a sticker this person may send: their own, ReTidl's pack, or one of a server they are in */
 const stickerOf = (uid, url) => (D.users[uid].stickers || []).find((x) => x.url === url)
   || (D.officialStickers || []).find((x) => x.url === url)
   || Object.values(D.servers).filter((x) => x.members.includes(uid)).flatMap((x) => x.stickers || []).find((x) => x.url === url);
 /** a profile as staff see it (banned accounts too) */
 const rawProfile = (id) => { const x = D.users[id]; return x ? { ...pub(id), id: x.id, username: x.username, displayName: x.displayName || null, avatar: x.avatar || null, avatarColor: x.avatarColor } : null; };
-const VIDEO_LOCKED = { om: 'OmTidl is voice only.', staff: 'The UnTidl team turned off your camera and screen sharing.', reported: 'Your camera and screen sharing are turned off for a while because people in a call reported your video.', new: 'New accounts can turn on their camera or share their screen after {days} days.', email: 'Add an email address to your account to turn on your camera or share your screen.' };
+const VIDEO_LOCKED = { om: 'OmTidl is voice only.', staff: 'The ReTidl team turned off your camera and screen sharing.', reported: 'Your camera and screen sharing are turned off for a while because people in a call reported your video.', new: 'New accounts can turn on their camera or share their screen after {days} days.', email: 'Add an email address to your account to turn on your camera or share your screen.' };
 /**
- * A profile as `viewer` may see it: someone who blocked you is a plain "UnTidl User" to you, with the default look.
- * (not for UnTidl staff, who need to see who is who)
+ * A profile as `viewer` may see it: someone who blocked you is a plain "ReTidl User" to you, with the default look.
+ * (not for ReTidl staff, who need to see who is who)
  */
 const blockedMe = (viewer, id) => D.relationships[id]?.[viewer] === 'blocked' && !safety.isStaff(viewer);
 // A server's system messages (Server Settings → Overview): "… joined the server" and "… boosted the server", each on
@@ -1626,7 +1626,7 @@ function pubFor(viewer, id) {
   }
   if (!blockedMe(viewer, id)) return pub(id);
   return {
-    id, username: 'untidl_user', displayName: 'UnTidl User', avatar: null, avatarColor: '#747f8d', bannerColor: null, banner: null, about: '', customStatus: '', statusEmoji: '', pronouns: '',
+    id, username: 'untidl_user', displayName: 'ReTidl User', avatar: null, avatarColor: '#747f8d', bannerColor: null, banner: null, about: '', customStatus: '', statusEmoji: '', pronouns: '',
     tag: null, games: [], movies: [], music: [], badges: [], status: 'offline', createdAt: D.users[id].createdAt,
   };
 }
@@ -1939,11 +1939,11 @@ function findMessage(channelId, id) {
 // sa: the client can receive screen-share audio (a third transceiver); screenAudio: sharing sound with their screen
 const stateOf = (v) => ({ channelId: v.channelId, muted: v.muted, deafened: v.deafened, video: v.video, screen: v.screen, screenAudio: v.screenAudio, sa: v.sa, since: v.since, ...(v.silenced ? { silenced: true } : {}), ...(v.serverMuted ? { serverMuted: true } : {}), ...(v.audience ? { audience: true } : {}) });
 /**
- * Someone muted by UnTidl staff may join voice and listen, but not be heard or seen: their mic stays off and
+ * Someone muted by ReTidl staff may join voice and listen, but not be heard or seen: their mic stays off and
  * camera and screen share are off. "silenced" also tells everyone else's app to play nothing from them.
  */
 function silenceIfMuted(uid, v) {
-  // muted by UnTidl staff (everywhere), or muted in voice by the admins of the server this voice channel is in
+  // muted by ReTidl staff (everywhere), or muted in voice by the admins of the server this voice channel is in
   const srv = D.servers[D.channels[v.channelId]?.serverId];
   // (a stage channel: only its moderators and the people invited to speak can talk; everyone else listens)
   const ch = D.channels[v.channelId];
@@ -2286,7 +2286,7 @@ const safety = require('./safety')({
 });
 R.setMonitor((uid) => safety.can(uid, 'badge')); // (badge staff see every channel, roles.js)
 R.setFounder((uid) => safety.isFounder(uid)); // (the founder is an administrator in every server they're in)
-// Careers at UnTidl (server/careers.js, public/careers.html): open roles, applying, and the founder's tools
+// Careers at ReTidl (server/careers.js, public/careers.html): open roles, applying, and the founder's tools
 const careers = require('./careers')({
   D, store, str, pub, isFounder: (uid) => safety.isFounder(uid), userOfToken: (t) => (typeof t === 'string' && D.tokens[t]) || null,
   ageOf: (b) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(b || ''); if (!m) return null; const n = new Date(); let a = n.getUTCFullYear() - +m[1]; if (n.getUTCMonth() + 1 < +m[2] || (n.getUTCMonth() + 1 === +m[2] && n.getUTCDate() < +m[3])) a--; return a; },
@@ -2420,16 +2420,16 @@ clips.routes(app, express);
 delete D.creators;
 // IRL (server/irl.js): photo dumps of yourself, seen by your own age group
 const irl = require('./irl')({ D, store, fail, str, pub, rels, groupOf: (id) => friendtidl.groupOf(id), ageOf: (b) => friendtidl.ageOf(b), clips, notify: notifs, safety, imageData });
-// Art (server/art.js): art on profiles and commissions paid in Dalga (held until delivered; UnTidl keeps 30%)
+// Art (server/art.js): art on profiles and commissions paid in Dalga (held until delivered; ReTidl keeps 30%)
 const art = require('./art')({ D, store, fail, str, pub, rels, clips, dalga, notify: notifs, safety, toUser: (id, ev, p) => toUsers([id], ev, p), dmNote: (a, b, m) => dmNote(a, b, m), origin: process.env.ACCORD_PUBLIC_URL || '${SITE_URL}' });
-// UnTidl Wrapped (server/wrapped.js): your year on UnTidl
+// ReTidl Wrapped (server/wrapped.js): your year on ReTidl
 const wrapped = require('./wrapped')({ D, store, fail, pub, rels, follows, isDMish, safety });
 // FriendTidl (server/friendtidl.js): swipe to find friends, only in your own age group
 const friendtidl = require('./friendtidl')({ D, store, io, fail, str, pub, rels, setRel, notify: notifs, safety, broadcastUser: (id) => broadcastUser(id), blockedEither, tierOf: (id) => subs.tierOf(id), dalga: () => dalga, dmNote: (from, to, msg) => dmNote(from, to, msg) });
 const unreads = require('./unreads')({ D, store, io, fail, str, pub, rels, imageData, releaseMedia, safety, follows, checkSendRate, changed: (id) => broadcastUser(id), checkPassword, findByLogin, notify: notifs });
 const linkPreview = require('./linkpreview')({ fail, str, baseUrl: process.env.ACCORD_PUBLIC_URL || '${SITE_URL}' });
 linkPreview.routes(app);
-// "Continue with UnTidl" for UnReads (unreads.${SITE_HOST}): server/sso.js
+// "Continue with ReTidl" for UnReads (unreads.${SITE_HOST}): server/sso.js
 const sso = require('./sso')({ app, D, store, route, fail, newToken, safety, networkBlock, pub });
 const qrlogin = require('./qrlogin')({ app, D, route, fail, newToken, safety, networkBlock, pub, clientInfo, clientIp }); // (logging in with a QR from the phone app)
 const googlePlay = require('./googleplay')({ D, store, fail, str, safety, dalga, subs, changed: (id) => broadcastUser(id) });
@@ -2445,7 +2445,7 @@ chatVideo.routes(app);
 const voiceNotes = require('./voicenotes')({ D, store, safety, perks: (uid) => subs.perks(uid), canAccess: (uid, c) => canAccess(uid, c), findMessage: (cid, id) => findMessage(cid, id), updateMessage: (c, m) => { store.save(c.id); toUsers(audience(c), 'message:update', m); }, dataDir: process.env.ACCORD_DATA || path.join(__dirname, '..', 'data'), ffmpeg: process.env.FFMPEG || fileConfig.clips?.ffmpeg || (() => { try { return require('ffmpeg-static'); } catch { return 'ffmpeg'; } })() });
 voiceNotes.routes(app);
 hooks.serverChanged = (s) => emitServer(s);
-// Bots (bots.js, botkit.js): UnTidl's own (AutoMod, PBot, Turtle-bot, Dinasour) and the ones people make
+// Bots (bots.js, botkit.js): ReTidl's own (AutoMod, PBot, Turtle-bot, Dinasour) and the ones people make
 let bots = null;
 setImmediate(() => {
   bots = require('./bots')({
@@ -2484,7 +2484,7 @@ setImmediate(() => {
     isStaff: (id) => safety.isStaff(id),
   });
 });
-// names that claim to be the UnTidl team, from before the rule (or back from a saved profile slot): cleared
+// names that claim to be the ReTidl team, from before the rule (or back from a saved profile slot): cleared
 function clearStaffNames() {
   for (const u of Object.values(D.users)) {
     if (u.deleted || safety.isStaff(u.id) || u.bot?.builtin) continue;
@@ -2495,7 +2495,7 @@ function clearStaffNames() {
     if (reservedName(u.username)) {
       let name;
       do name = `kullanici${crypto.randomInt(100000, 999999)}`; while (findByName(name));
-      console.log(`[names] @${u.username} renamed to @${name} (looked like UnTidl staff)`);
+      console.log(`[names] @${u.username} renamed to @${name} (looked like ReTidl staff)`);
       u.username = name;
       changed = true;
     }
@@ -2592,7 +2592,7 @@ function exportChats(uid, lang) {
   const name = (id) => { const x = D.users[id]; return !x ? '?' : x.deleted ? (tr ? 'Silinmiş Kullanıcı' : 'Deleted User') : '@' + x.username; };
   const time = (ts) => new Date(ts).toISOString().replace('T', ' ').slice(0, 16);
   const line = (m) => `[${time(m.ts)}] ${name(m.authorId)}: ${m.content || ''}${m.poll ? `[${tr ? 'Anket' : 'Poll'}] ${m.poll.question} (${m.poll.options.map((o) => `${o.text}: ${(m.poll.votes[o.id] || []).length}`).join(', ')})` : ''}${(m.attachments || []).map((a) => ' ' + a.url).join('')}${m.gif ? ' ' + m.gif.url : ''}`.trimEnd();
-  const out = [`UnTidl — ${tr ? 'sohbet dışa aktarımı' : 'chat export'}`, `${tr ? 'Hesap' : 'Account'}: @${u.username}`, `${tr ? 'Tarih' : 'Date'}: ${time(Date.now())} UTC`, ''];
+  const out = [`ReTidl — ${tr ? 'sohbet dışa aktarımı' : 'chat export'}`, `${tr ? 'Hesap' : 'Account'}: @${u.username}`, `${tr ? 'Tarih' : 'Date'}: ${time(Date.now())} UTC`, ''];
   for (const c of userDMs(uid)) {
     const list = (D.messages[c.id] || []).filter((m) => m.type === 'default' || m.content);
     if (!list.length) continue;
@@ -2616,8 +2616,8 @@ io.on('connection', (socket) => {
       if (handingOver) return; // (handing over to the new server: not answered here, the app sends it again there)
       if (typeof cb !== 'function') cb = () => {};
       try {
-        if (D.users[uid]?.needsEmail && !NEEDS_EMAIL_OK.has(ev)) fail('Add an email address to keep using UnTidl.');
-        if (D.users[uid]?.underage && !ageLock.OK.has(ev)) fail('Your account is locked: UnTidl is for people aged 13 and over.');
+        if (D.users[uid]?.needsEmail && !NEEDS_EMAIL_OK.has(ev)) fail('Add an email address to keep using ReTidl.');
+        if (D.users[uid]?.underage && !ageLock.OK.has(ev)) fail('Your account is locked: ReTidl is for people aged 13 and over.');
         // (the age check: only on apps that show its screen, i.e. asked agecheck:mine; an older app keeps working until it updates)
         if (ev === 'agecheck:mine') socket.data.ageAware = true;
         else if (socket.data.ageAware && !ageLock.OK.has(ev) && ageLock.gated(uid)) fail('Confirm your age first.');
@@ -2951,7 +2951,7 @@ io.on('connection', (socket) => {
   });
   // the founder: which tier a frame comes with (rented with the sub) and what it costs to keep (Dalga). 0 is none.
   // how many frames each tier gives (Tide → plans: "Unlock 24 frames with this tier"): the ones that come with it
-  // or a lower tier (a frame's rule: frames:rule), UnTidl's own and the shared ones
+  // or a lower tier (a frame's rule: frames:rule), ReTidl's own and the shared ones
   on('frames:tierCounts', () => {
     const keys = [...FRAMES, ...Object.keys(D.sharedFrames || {}).map((id) => 'x:' + id)];
     const counts = [0, 0, 0, 0];
@@ -3641,12 +3641,12 @@ io.on('connection', (socket) => {
     store.save();
     return { stickers: me.stickers };
   });
-  // UnTidl staff: a sticker gone from everyone who has it, every server, and the chats it was sent in
+  // ReTidl staff: a sticker gone from everyone who has it, every server, and the chats it was sent in
   on('sticker:purge', (d) => {
     if (!safety.can(uid, 'deleteMessages')) fail("You don't have permission to do that.");
     const url = str(d.url, 200);
     const made = D.stickerMakers[url];
-    if ((D.officialStickers || []).some((x) => x.url === url)) fail("UnTidl's own stickers can't be deleted here.");
+    if ((D.officialStickers || []).some((x) => x.url === url)) fail("ReTidl's own stickers can't be deleted here.");
     for (const u of Object.values(D.users)) if (u.stickers?.some((x) => x.url === url)) u.stickers = u.stickers.filter((x) => x.url !== url);
     for (const s of Object.values(D.servers)) if (s.stickers?.some((x) => x.url === url)) { s.stickers = s.stickers.filter((x) => x.url !== url); emitServer(s); }
     for (const [cid, list] of Object.entries(D.messages)) {
@@ -3687,7 +3687,7 @@ io.on('connection', (socket) => {
 
   // Copy a server: a new server (owned by whoever copies it) with the same categories, channels, roles and
   // channel rules, the same picture, banner and description. People, messages, bans, the whitelist, invites and
-  // the marks UnTidl gave the original do not come along, and the copy starts private.
+  // the marks ReTidl gave the original do not come along, and the copy starts private.
   const lastCopy = new Map(); // uid -> time (one copy a minute)
   on('server:copy', (d) => {
     const src = serverPerm(uid, d.serverId, 'manageServer');
@@ -3768,9 +3768,9 @@ io.on('connection', (socket) => {
     const s = serverPerm(uid, d.serverId, 'manageServer');
     if ('name' in d) s.name = str(d.name, 100) || s.name;
     // a public server is listed in Discover (the compass) and anyone can join it from there without an invite
-    // (UnTidl staff can take a server out of Discover for good: s.noPublic; then it cannot be made public again)
+    // (ReTidl staff can take a server out of Discover for good: s.noPublic; then it cannot be made public again)
     if ('public' in d) {
-      if (d.public && s.noPublic) fail('UnTidl has turned off public listing for this server.');
+      if (d.public && s.noPublic) fail('ReTidl has turned off public listing for this server.');
       if (d.public) s.public = true; else delete s.public;
     }
     if ('description' in d) { s.description = strTok(d.description, 200).replace(/\s+/g, ' '); if (!s.description) delete s.description; }
@@ -4005,7 +4005,7 @@ io.on('connection', (socket) => {
     bots.onRoles(s, d.userId, current, s.memberRoles[d.userId] || [], uid);
   });
 
-  // special invite links (${SITE_HOST}/invite/turnuva) - UnTidl moderators only
+  // special invite links (${SITE_HOST}/invite/turnuva) - ReTidl moderators only
   on('server:vanity', (d) => {
     const s = D.servers[d.serverId];
     if (!s) fail('Server not found.');
@@ -4160,7 +4160,7 @@ io.on('connection', (socket) => {
     const q = str(d.q, 60).toLocaleLowerCase('tr-TR');
     const servers = Object.values(D.servers).filter((s) => listed(s) && (!q || `${s.name} ${s.description || ''}`.toLocaleLowerCase('tr-TR').includes(q)))
       .map((s) => ({ id: s.id, name: s.name, icon: s.icon || null, banner: s.banner || null, official: !!s.official, byUntidl: !!s.byUntidl, featured: boosts.perks(s).featured && !s.official && !s.byUntidl, boostLevel: boosts.levelOf(s), boosts: boosts.countOf(s).count, description: s.description || '', members: s.members.length, online: s.members.filter((id) => presence(id) !== 'offline').length, joined: s.members.includes(uid) }))
-      // UnTidl's own and official ones first, then boosted ones ("Highlighted"): the higher the boost level and the more
+      // ReTidl's own and official ones first, then boosted ones ("Highlighted"): the higher the boost level and the more
       // boosts, the higher up; then the rest by size
       .sort((a, b) => (b.byUntidl - a.byUntidl) || (b.official - a.official) || (b.boostLevel - a.boostLevel) || (b.boosts - a.boosts) || b.members - a.members).slice(0, 60)
       .map((s) => ({ ...s, highlighted: s.boosts > 0 && !s.official && !s.byUntidl }));
@@ -4789,7 +4789,7 @@ io.on('connection', (socket) => {
   });
   // "Report video" on someone's camera or screen in a call. Every report is kept for the moderators (Admin Panel →
   // Live Reports, and a heads-up to staff who are online). What happens by itself depends on D.settings.liveMode:
-  //   auto  (default): two people (or one UnTidl moderator) turn it off at once and lock their video (1 day, 7, 30)
+  //   auto  (default): two people (or one ReTidl moderator) turn it off at once and lock their video (1 day, 7, 30)
   //   mods: nothing by itself, the moderators decide        both: like auto, and the moderators are still asked
   //   D.liveReports = [{ id, at, userId, channelId, serverId, kind, reporters: [id], status, by, handledAt, days }]
   on('video:report', (d) => {
@@ -4815,7 +4815,7 @@ io.on('connection', (socket) => {
     tellLiveStaff(r);
     return { ok: true, review: mode === 'mods' };
   });
-  // Admin Panel → Force app update: Android builds older than this build number get the "Update UnTidl" screen (founder)
+  // Admin Panel → Force app update: Android builds older than this build number get the "Update ReTidl" screen (founder)
   on('admin:forceUpdate', (d) => {
     if (!safety.isFounder(uid)) fail("You don't have permission to do that.");
     if ('build' in d) {
@@ -5205,5 +5205,5 @@ setInterval(() => { if (voice.size) saveVoice(); }, 10e3).unref();
 
 server.listen(PORT, () => {
   const proto = process.env.SSL_KEY ? 'https' : 'http';
-  console.log(`UnTidl server running at ${proto}://localhost:${PORT}`);
+  console.log(`ReTidl server running at ${proto}://localhost:${PORT}`);
 });

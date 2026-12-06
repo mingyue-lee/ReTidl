@@ -89,7 +89,7 @@ module.exports = function stories({ D, store, fail, str, pub, rels, toUsers, ima
 
     on('story:post', (d) => {
       safety.checkNotMuted(uid);
-      if (D.users[uid].needsEmail) fail('Add an email address to keep using UnTidl.');
+      if (D.users[uid].needsEmail) fail('Add an email address to keep using ReTidl.');
       if (Object.values(D.stories).filter((s) => s.userId === uid && alive(s)).length >= MAX_ACTIVE) fail('You already have 10 stories up. Delete one or wait until one ends.');
       const clip = d.clipId ? clipBrief(String(d.clipId)) : null;
       if (d.clipId && (!clip || !clips.canShare(clip.id, uid))) fail('That clip is not available.');

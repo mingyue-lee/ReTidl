@@ -1,4 +1,4 @@
-// Home → Clips: a feed of short vertical videos, your own clips, and (for UnTidl moderators) the review queue.
+// Home → Clips: a feed of short vertical videos, your own clips, and (for ReTidl moderators) the review queue.
 // The server side and the life of a clip are described in server/clips.js.
 import { S, user, uname, sortedDMs, friendsList, channelTitle, staffCan, nameHTML, tickHTML } from './state.js';
 import { req } from './net.js';
@@ -51,8 +51,8 @@ export function onClipStatus(d) {
   if (d.tutorial && tb) drawTutorials(tb);
 }
 
-// Clips is its own app inside UnTidl (like TikTok next to the chats): its own menu on the left (on a phone, a bar at
-// the bottom, and For You / Following over the video), no chat list beside it. The UnTidl rail stays, so the chats
+// Clips is its own app inside ReTidl (like TikTok next to the chats): its own menu on the left (on a phone, a bar at
+// the bottom, and For You / Following over the video), no chat list beside it. The ReTidl rail stays, so the chats
 // and servers are one click away. People's profiles open here too, as clips profiles.
 let profileOf = null;   // whose clips profile is open (tab 'profile')
 let profileFrom = null; // the tab to go back to from it
@@ -68,7 +68,7 @@ export function openClipsProfile(uid) {
   drawBody(root);
 }
 
-const NAV = [['feed', 'For You', 'clips'], ['following', 'Following', 'friends'], ['lives', 'LIVE', 'video'], ['search', 'Explore', 'compass'], ['friendtidl', 'FriendTidl', 'personAdd'], ['notifs', 'Notifications', 'bell'], ['art', 'Art', 'palette'], ['irl', 'IRL', 'image'], ['upload', 'Post', 'plus'], ['mine', 'UnTidl Studio', 'dashboard'], ['saved', 'Saved', 'bookmark'], ['me', 'Profile', null]];
+const NAV = [['feed', 'For You', 'clips'], ['following', 'Following', 'friends'], ['lives', 'LIVE', 'video'], ['search', 'Explore', 'compass'], ['friendtidl', 'FriendTidl', 'personAdd'], ['notifs', 'Notifications', 'bell'], ['art', 'Art', 'palette'], ['irl', 'IRL', 'image'], ['upload', 'Post', 'plus'], ['mine', 'ReTidl Studio', 'dashboard'], ['saved', 'Saved', 'bookmark'], ['me', 'Profile', null]];
 
 /** back to Sosyal's Home (For You), from FriendTidl's "Skip for now" */
 /** Phone web is ending: the support article, in the phone's browser (from "Learn more" where something no longer works) */
@@ -112,7 +112,7 @@ export function renderClipsTab(section) {
     : `<button type="button" class="capp-item ${k === 'lives' ? 'capp-live' : ''}" data-ctab="${k === 'me' ? 'profile' : k}" ${k === 'me' ? `data-me="1"` : ''}>${ic ? icon(ic, 24) : avatar(S.me, 26, { frame: false })}<span>${t(label)}</span>${k === 'lives' ? '<span class="capp-soon" aria-hidden="true"></span>' : ''}${k === 'friendtidl' ? `<span class="badge ft-new-badge">${t('New')}</span>` : ''}</button>`;
   section.innerHTML = `<div class="clips capp">
     <nav class="capp-nav">
-      <button type="button" class="capp-logo" data-ctab="feed">${icon('clips', 26)}<b>UnTidl <span>Clips</span></b></button>
+      <button type="button" class="capp-logo" data-ctab="feed">${icon('clips', 26)}<b>ReTidl <span>Clips</span></b></button>
       ${NAV.filter(([k]) => !['art', 'irl'].includes(k) || !phoneWebUI()).map(navBtn).join('')}
       ${staffCan('clips') ? `<button type="button" class="capp-item" data-ctab="review">${icon('shield', 24)}<span>${t('Review')}</span><span class="badge" data-queue ${S.clipQueue ? '' : 'hidden'}>${S.clipQueue || ''}</span></button>` : ''}
       <div class="capp-follows"><h4>${t('Following accounts')}</h4><div class="capp-follow-list"><small>${t('Loading…')}</small></div></div>
@@ -164,11 +164,11 @@ function drawBody(root) {
   if (tab === 'following') drawFeed(body, { following: true });
   if (tab === 'search') drawSearch(body);
   if (tab === 'profile') drawProfile(body, profileOf);
-  // (My Clips is the Content part of UnTidl Studio now: studio.js)
+  // (My Clips is the Content part of ReTidl Studio now: studio.js)
   if (tab === 'mine') import('./studio.js').then((m) => tab === 'mine' && body.isConnected && m.drawStudio(body, {
     drawMine,
     upload: () => { pauseFeed(); openUpload(() => { tab = 'mine'; drawBody(root); }); },
-    openClip: (id, clips) => { startClipsAt(id, { title: t('UnTidl Studio'), clips, back: () => { tab = 'mine'; drawBody(root); } }); drawBody(root); },
+    openClip: (id, clips) => { startClipsAt(id, { title: t('ReTidl Studio'), clips, back: () => { tab = 'mine'; drawBody(root); } }); drawBody(root); },
   }));
   if (tab === 'review') drawReview(body, root);
   if (tab === 'saved') drawSaved(body, root);
@@ -327,7 +327,7 @@ async function drawProfile(body, uid) {
         <div class="cp-who">
           <h2 data-nt>${nameHTML(u)}</h2><div class="cp-user" data-nt>@${esc(u.username)}</div>
           <div class="cp-acts">${me
-            ? `<button type="button" class="btn btn-brand btn-sm" data-cp="edit">${icon('edit', 16)} ${t('Edit Profile')}</button><button type="button" class="btn btn-grey btn-sm" data-cp="studio">${icon('dashboard', 16)} ${t('UnTidl Studio')}</button>`
+            ? `<button type="button" class="btn btn-brand btn-sm" data-cp="edit">${icon('edit', 16)} ${t('Edit Profile')}</button><button type="button" class="btn btn-grey btn-sm" data-cp="studio">${icon('dashboard', 16)} ${t('ReTidl Studio')}</button>`
             : `${followBtnHTML(u)}<button type="button" class="btn btn-grey btn-sm" data-cp="message">${icon('chat', 16)} ${t('Message')}</button>`}<button type="button" class="btn btn-grey btn-sm icon-only" data-cp="full" aria-label="${t('Full profile')}" data-tip="${t('Full profile')}">${icon('person', 16)}</button></div>
           <div class="cp-stats"><span><b>${n(u.following)}</b> ${t('following')}</span><span><b>${n(u.followers)}</b> ${t('followers')}</span><span><b>${n(likes)}</b> ${t('likes')}</span></div>
           ${u.about ? `<p class="cp-bio" data-nt>${emo(esc(u.about.slice(0, 300)))}</p>` : ''}
@@ -1291,7 +1291,7 @@ async function drawMine(body) {
     if (act === 'play') {
       if (c.status !== 'approved') return playClip(c);
       const root = body.closest('.clips');
-      startClipsAt(c.id, { title: t('UnTidl Studio'), clips: r.clips.filter((x) => x.status === 'approved' && (x.video || x.photos)), back: () => { tab = 'mine'; drawBody(root); } });
+      startClipsAt(c.id, { title: t('ReTidl Studio'), clips: r.clips.filter((x) => x.status === 'approved' && (x.video || x.photos)), back: () => { tab = 'mine'; drawBody(root); } });
       return drawBody(root);
     }
     if (act === 'link') shareClip(c);
@@ -1302,7 +1302,7 @@ async function drawMine(body) {
 }
 
 // ---------------------------------------------------------------- tutorials
-// Videos that show how to do things in UnTidl, for phones or for PCs. Staff with the "tutorials" permission
+// Videos that show how to do things in ReTidl, for phones or for PCs. Staff with the "tutorials" permission
 // post, rename and delete them; everyone watches. (They are clips underneath: see server/clips.js.)
 
 let tutPlatform = 'all';
@@ -1417,7 +1417,7 @@ function openTutorial(info, c, done) {
   });
 }
 
-// ---------------------------------------------------------------- review queue (UnTidl moderators)
+// ---------------------------------------------------------------- review queue (ReTidl moderators)
 
 // ---- censoring a clip (Review): instead of rejecting it, mute the sound for a while, or blur / black out a part of
 // the picture (or all of it) for a while, then approve it. The server makes the clip again with those parts changed

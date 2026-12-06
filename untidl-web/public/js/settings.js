@@ -43,7 +43,7 @@ function privacyPage(page) {
       <div class="pv-opts">${opts.map(([v, label, hint, ic]) => `<label class="pv-opt ${p[key] === v ? 'on' : ''}"><input type="radio" name="pv-${key}" value="${v}" ${p[key] === v ? 'checked' : ''}><span class="pv-ic">${icon(ic, 20)}</span><span class="pv-text"><b>${t(label)}</b><small>${t(hint)}</small></span></label>`).join('')}</div>`).join('<div class="settings-divider"></div>')}
     <div class="settings-divider"></div>
     <h3>${t('Clip downloads')}</h3>
-    <label class="toggle-row"><div><div class="tr-label">${t('Disallow downloading my clips')}</div><div class="tr-desc">${t('Turn on so nobody can download any of your clips. When off, people can download them with a moving UnTidl watermark that has your name, and you can still disallow it for a single clip while posting.')}</div></div><input type="checkbox" data-clip-dl ${S.me.noClipDownloads ? 'checked' : ''}><span class="switch"></span></label>
+    <label class="toggle-row"><div><div class="tr-label">${t('Disallow downloading my clips')}</div><div class="tr-desc">${t('Turn on so nobody can download any of your clips. When off, people can download them with a moving ReTidl watermark that has your name, and you can still disallow it for a single clip while posting.')}</div></div><input type="checkbox" data-clip-dl ${S.me.noClipDownloads ? 'checked' : ''}><span class="switch"></span></label>
     <div class="settings-divider"></div>
     <p class="field-hint">${t('Staff can always see accounts and write to you, for moderation and support. Blocking someone still stops them completely.')}</p>`;
   page.onchange = async (e) => {
@@ -132,7 +132,7 @@ function render() {
   const sections = [...SECTIONS, ...(S.me?.ambassador ? [['Ambassador', [['ambassador', 'Ambassador Panel']]]] : []), ...(S.me?.staff ? [['Staff', [['admin', 'Admin Panel']]]] : [])];
   const badge = { tickets: S.me?.ticketsUnread, admin: S.me?.staffUnread };
   $('.settings-nav-inner', layer).innerHTML = sections.map(([title, items]) => `<h4>${title}</h4>${items.map(([id, label]) => `<div class="sn-item ${id === section ? 'active' : ''}" data-sec="${id}">${label}${badge[id] ? `<span class="sn-badge">${badge[id]}</span>` : ''}${id === 'admin' ? icon('arrowOut', 14, 'sn-ext') : ''}</div>`).join('')}<div class="sn-sep"></div>`).join('') +
-    `<div class="sn-item danger" data-logout>Log Out ${icon('logout', 16)}</div><div class="sn-version">UnTidl ${esc(S.version || '')}${native?.appVersion ? ` · ${t('Desktop app')} ${esc(native.appVersion)}` : window.accordMobile?.version ? ` · ${window.accordMobile.platform === 'ios' ? 'iOS' : 'Android'} ${esc(window.accordMobile.version)}` : ''}</div>
+    `<div class="sn-item danger" data-logout>Log Out ${icon('logout', 16)}</div><div class="sn-version">ReTidl ${esc(S.version || '')}${native?.appVersion ? ` · ${t('Desktop app')} ${esc(native.appVersion)}` : window.accordMobile?.version ? ` · ${window.accordMobile.platform === 'ios' ? 'iOS' : 'Android'} ${esc(window.accordMobile.version)}` : ''}</div>
     <div class="sn-legal"><a href="/terms" target="_blank" rel="noopener">${t('Terms of Service')}</a> · <a href="/privacy" target="_blank" rel="noopener">${t('Privacy Policy')}</a> · <a href="/paid-terms" target="_blank" rel="noopener">${t('Paid Item Terms')}</a> · <a href="/legal" target="_blank" rel="noopener">${t('Legal')}</a></div>`;
   const page = $('.settings-page', layer);
   page.onclick = page.oninput = page.onchange = null;
@@ -197,7 +197,7 @@ function account(page) {
     }
     if (e.target.closest('[data-act=email]')) changeEmail();
     // (the date of birth only changes through staff: a ticket, ready to send)
-    if (e.target.closest('[data-act=birth-ticket]')) import('./support.js').then((m) => m.openNewTicket(null, { category: 'account', subject: t('Change my date of birth'), text: t('My date of birth on UnTidl is wrong. My real date of birth is: ') }));
+    if (e.target.closest('[data-act=birth-ticket]')) import('./support.js').then((m) => m.openNewTicket(null, { category: 'account', subject: t('Change my date of birth'), text: t('My date of birth on ReTidl is wrong. My real date of birth is: ') }));
     if (e.target.closest('[data-act=username]')) changeUsername();
     if (e.target.closest('[data-act=convert]')) convertAccount();
     if (e.target.closest('[data-act="totp-on"]')) totpSetup();
@@ -1021,13 +1021,13 @@ function suggestGames(input, onPick) {
   }, 300);
 }
 
-// Settings -> Game Activity: show the game you're playing, and teach UnTidl games it doesn't know.
+// Settings -> Game Activity: show the game you're playing, and teach ReTidl games it doesn't know.
 function gameActivity(page) {
   const render = () => {
     const custom = Object.entries(customGames());
     const now = detectedGame();
     page.innerHTML = `<h2>${t('Game Activity')}</h2>
-      ${canDetect ? '' : `<div class="notice">${icon('gamepad', 20)}<span>${t('UnTidl notices the game you are playing in the <b>desktop app for Windows</b>. A browser or a phone cannot see other programs.')}</span></div>`}
+      ${canDetect ? '' : `<div class="notice">${icon('gamepad', 20)}<span>${t('ReTidl notices the game you are playing in the <b>desktop app for Windows</b>. A browser or a phone cannot see other programs.')}</span></div>`}
       <label class="toggle-row"><div><div class="tr-label">${t('Show the game I am playing')}</div><div class="tr-desc">${t('Friends and server members see "Playing ..." on your profile. Only the name of the game is shared, never the list of programs on your computer.')}</div></div><input type="checkbox" data-toggle="gameActivity" ${detectOn() ? 'checked' : ''}><span class="switch"></span></label>
       ${canDetect ? `<div class="ga-now">${now ? `${icon('gamepad', 18)} ${t('Right now: {game}', { game: `<b data-nt>${esc(now)}</b>` })}` : t('No game detected right now.')}</div>
       <div class="settings-divider"></div>
@@ -1075,7 +1075,7 @@ function gameActivity(page) {
 
 function overlay(page) {
   page.innerHTML = `<h2>Game Overlay</h2>
-    ${native ? '' : `<div class="notice">${icon('layers', 20)}<span>The game overlay is available in the <b>UnTidl desktop app</b>. Settings here are saved and used when you open the desktop app.</span></div>`}
+    ${native ? '' : `<div class="notice">${icon('layers', 20)}<span>The game overlay is available in the <b>ReTidl desktop app</b>. Settings here are saved and used when you open the desktop app.</span></div>`}
     ${toggle('overlay', 'Enable in-game overlay', 'Shows who is talking in your voice channel on top of your games and other apps. Works with windowed and borderless-fullscreen games.')}
     ${toggle('overlayCalls', 'Show incoming calls', 'Pop up incoming calls on top of your game. Answer with your keybinds or by clicking the buttons.')}
     <label class="field-label">Voice Widget Position</label>
@@ -1110,7 +1110,7 @@ const NP = {
   dms: ['chat', 'Direct messages', 'DMs and group chats'], mentionsServer: ['at', 'Mentions in servers', '@you, or a role you have'],
   everyone: ['megaphone', '@everyone and @here', 'In servers'],
 };
-/** Settings → Notifications: a row per kind of thing, a switch for in UnTidl and one for the phone */
+/** Settings → Notifications: a row per kind of thing, a switch for in ReTidl and one for the phone */
 async function drawNotifPrefs(page) {
   const box = page.querySelector('[data-np]');
   const r = await Promise.race([req('notif:prefs'), new Promise((ok) => setTimeout(() => ok({ error: 'late' }), 8000))]);
@@ -1119,18 +1119,18 @@ async function drawNotifPrefs(page) {
   const sw = (cat, where, on) => (on === null ? '<span class="np-none">—</span>' : `<label class="np-sw"><input type="checkbox" data-np="${cat}:${where}" ${on ? 'checked' : ''}><span class="switch"></span></label>`);
   const row = (c) => { const [ic, name, desc] = NP[c.key] || ['bell', c.key, '']; return `<div class="np-row"><span class="np-ic">${icon(ic, 18)}</span><div class="np-t"><b>${esc(t(name))}</b><small>${esc(t(desc))}</small></div>${sw(c.key, 'app', c.app)}${sw(c.key, 'push', c.push)}</div>`; };
   const act = r.cats.filter((c) => c.app !== null), msg = r.cats.filter((c) => c.app === null);
-  box.innerHTML = `<div class="np-head"><span></span><span></span><span>${t('In UnTidl')}</span><span>${t('Phone')}</span></div>${act.map(row).join('')}
+  box.innerHTML = `<div class="np-head"><span></span><span></span><span>${t('In ReTidl')}</span><span>${t('Phone')}</span></div>${act.map(row).join('')}
     <div class="np-sub">${t('Messages')}</div>${msg.map(row).join('')}
-    <label class="toggle-row np-quiet"><div><div class="tr-label">${t('No phone notifications while the PC app is open')}</div><div class="tr-desc">${t('While UnTidl is open on your computer, your phone stays quiet. Calls still ring.')}</div></div><input type="checkbox" data-quietpc ${r.quietWhenPC ? 'checked' : ''}><span class="switch"></span></label>`;
+    <label class="toggle-row np-quiet"><div><div class="tr-label">${t('No phone notifications while the PC app is open')}</div><div class="tr-desc">${t('While ReTidl is open on your computer, your phone stays quiet. Calls still ring.')}</div></div><input type="checkbox" data-quietpc ${r.quietWhenPC ? 'checked' : ''}><span class="switch"></span></label>`;
 }
 
 function notifications(page) {
   const perm = 'Notification' in window ? Notification.permission : 'unsupported';
   page.innerHTML = `<h2>Notifications</h2>
-    ${toggle('notifications', 'Enable Desktop Notifications', perm === 'denied' ? 'Notifications are blocked by your browser for this site.' : 'Get notified about direct messages and mentions when UnTidl is in the background.')}
+    ${toggle('notifications', 'Enable Desktop Notifications', perm === 'denied' ? 'Notifications are blocked by your browser for this site.' : 'Get notified about direct messages and mentions when ReTidl is in the background.')}
     ${perm === 'default' ? '<button class="btn btn-brand btn-sm" data-act="perm">Allow notifications</button>' : ''}
     <h3 class="np-h">${t('What you get notified about')}</h3>
-    <p class="field-hint">${t('In UnTidl: the bell and the pop-up. Phone: notifications on your phone when the app is closed.')}</p>
+    <p class="field-hint">${t('In ReTidl: the bell and the pop-up. Phone: notifications on your phone when the app is closed.')}</p>
     <div class="np-table" data-np><div class="np-loading">${t('Loading…')}</div></div>
     ${toggle('sounds', 'Sounds', 'Message, join/leave, mute and ringtone sounds.')}
     <label class="field-label">Sound Volume</label>
@@ -1250,7 +1250,7 @@ function language(page) {
     ['tr', 'Türkçe', '🇹🇷', 'Turkish'],
   ];
   page.innerHTML = `<h2>${t('Language')}</h2>
-    <p class="field-hint" style="margin:-8px 0 16px">${t('Choose the language UnTidl uses. The app will reload.')}</p>
+    <p class="field-hint" style="margin:-8px 0 16px">${t('Choose the language ReTidl uses. The app will reload.')}</p>
     <div class="lang-list">
       ${opts.map(([code, name, flag, sub]) => `<label class="radio-card lang-card"><input type="radio" name="lang" value="${code}" ${cur === code ? 'checked' : ''}><span class="lang-flag">${flag}</span><div><b ${code === 'auto' ? '' : 'data-nt'}>${esc(name)}</b><small data-nt>${esc(sub)}</small></div><span class="radio"></span></label>`).join('')}
     </div>`;
@@ -1265,7 +1265,7 @@ function language(page) {
   };
 }
 
-// Third-party work UnTidl uses, with the attribution each license asks for.
+// Third-party work ReTidl uses, with the attribution each license asks for.
 const CREDITS = [
   { name: 'Twemoji', what: 'Emoji graphics', by: '© Twitter, Inc. and other contributors', license: 'CC-BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://github.com/jdecked/twemoji' },
   { name: 'Twemoji Mozilla', what: 'Color emoji font (text boxes)', by: 'Mozilla, based on Twemoji by Twitter, Inc.', license: 'CC-BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://github.com/mozilla/twemoji-colr' },
@@ -1469,7 +1469,7 @@ function emailCode(ticket, email) {
 function parseUA(ua = '') {
   const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows'
     : /Mac OS X|Macintosh/.test(ua) ? 'macOS' : /CrOS/.test(ua) ? 'ChromeOS' : /Linux/.test(ua) ? 'Linux' : null;
-  const client = /Electron\//.test(ua) ? 'UnTidl Desktop' : /Edg(A|iOS)?\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera'
+  const client = /Electron\//.test(ua) ? 'ReTidl Desktop' : /Edg(A|iOS)?\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera'
     : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome'
     : /Safari/.test(ua) ? 'Safari' : null;
   return { os, client, mobile: /iPhone|iPad|Android|Mobile/.test(ua) };
@@ -1503,7 +1503,7 @@ function devices(page) {
     const cur = list?.filter((x) => x.current) || [];
     const other = list?.filter((x) => !x.current) || [];
     page.innerHTML = `<h2>${t('Devices')}</h2>
-      <p class="field-hint" style="margin:-8px 0 20px">${t("Here are all the devices that are currently logged in with your UnTidl account. If you see an entry you don't recognize, log out of that device and change your password immediately.")}</p>
+      <p class="field-hint" style="margin:-8px 0 20px">${t("Here are all the devices that are currently logged in with your ReTidl account. If you see an entry you don't recognize, log out of that device and change your password immediately.")}</p>
       ${!list ? `<div class="field-hint">${t('Loading…')}</div>` : `
       <h3>${t('Current Device')}</h3>
       <div class="dev-list">${cur.map(row).join('')}</div>
@@ -1559,13 +1559,20 @@ function serverProfilesHTML() {
 function credits(page) {
   const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
   page.innerHTML = `<h2>${t('Credits')}</h2>
-    <p class="field-hint" style="margin:-8px 0 20px">${t('UnTidl is built with these great open-source projects and services. Thank you!')}</p>
+    <p class="field-hint" style="margin:-8px 0 20px">${t('ReTidl is built with these great open-source projects and services. Thank you!')}</p>
+    <div class="credit-community credit-fork">
+      <div class="cc-icon">${icon('logo', 30)}</div>
+      <div><div class="credit-top"><b>${t('A fork of UnTidl')}</b><span class="credit-what">${t('Developed in China')} 🇨🇳</span></div>
+        <div class="credit-by">${t('UnTidl is an open-source project by Mwixy.')}</div>
+        <p>${t('ReTidl is built on UnTidl’s code, with a new look and more languages. Like UnTidl, it is open source under the AGPL-3.0 license.')}</p>
+        <div class="credit-links">${link('https://github.com/Mwixy/untidl', t('UnTidl on GitHub'))}${link('https://github.com/mingyue-lee/ReTidl', t('ReTidl on GitHub'))}</div></div>
+    </div>
     <div class="credit-community">
       <div class="cc-icon">${icon('friends', 30)}</div>
-      <div><div class="credit-top"><b>${t('The Community')}</b><span class="credit-what">${t('The reason UnTidl exists')}</span></div>
-        <div class="credit-by">${t('Everyone who uses UnTidl. You.')}</div>
+      <div><div class="credit-top"><b>${t('The Community')}</b><span class="credit-what">${t('The reason ReTidl exists')}</span></div>
+        <div class="credit-by">${t('Everyone who uses ReTidl. You.')}</div>
         <p>${t('You asked for the features, found the bugs, invited your friends, and made this place feel alive. Most of what you see here started as a message from one of you.')}</p>
-        <p class="cc-thanks">${t('UnTidl is not built for a community. It is built by one. Thank you for building it with us.')}</p></div>
+        <p class="cc-thanks">${t('ReTidl is not built for a community. It is built by one. Thank you for building it with us.')}</p></div>
     </div>
     <div class="credits">
       ${CREDITS.map((c) => `<div class="credit">
@@ -1574,7 +1581,7 @@ function credits(page) {
         <div class="credit-links"><span class="credit-license">${link(c.licenseUrl, c.license)}</span>${link(c.url, t('Website'))}</div>
       </div>`).join('')}
     </div>
-    <p class="field-hint" style="margin-top:20px">${t('The UnTidl logo, sounds and default avatars are original to UnTidl.')} <button type="button" class="glow-at" data-at data-nt aria-label="The @ Orbit">@</button></p>`;
+    <p class="field-hint" style="margin-top:20px">${t('The logo, sounds and default avatars come from UnTidl, by Mwixy.')} <button type="button" class="glow-at" data-at data-nt aria-label="The @ Orbit">@</button></p>`;
   page.onclick = (e) => { if (e.target.closest('[data-at]')) openAtOrbit(); };
 }
 
@@ -1599,7 +1606,7 @@ function advanced(page) {
   // (in the phone app: the older web looks, folded away at the very bottom; the app opens in Native again next time)
   const older = window.accordMobile?.uiModes && ['native', 'page'].includes(window.accordMobile?.shell) ? `<div class="settings-divider"></div>
     <details class="older-looks"><summary>${t('Older app looks')}</summary>
-      <p class="field-hint">${t('Phone web gets no new updates: new features only come to the new look. It will stop working on 1 January 2027, and UnTidl will then open in the new look.')}</p>
+      <p class="field-hint">${t('Phone web gets no new updates: new features only come to the new look. It will stop working on 1 January 2027, and ReTidl will then open in the new look.')}</p>
       <div class="ui-looks">${UI_LOOKS.filter(([k]) => k !== 'native').map(([k, name, hint]) => `<button type="button" class="ui-look" data-uilook="${k}"><img src="/img/looks/${k}.jpg" alt="" loading="lazy" draggable="false"><span><b>${t(name)}</b><small>${t(hint)}</small></span></button>`).join('')}</div>
     </details>` : '';
   page.innerHTML = `<h2>Advanced</h2>
@@ -1607,7 +1614,7 @@ function advanced(page) {
   page.onclick = async (e) => {
     const look = e.target.closest('[data-uilook]')?.dataset.uilook;
     if (look) {
-      if (await confirmModal({ title: t('Use an older look?'), body: t('Phone web gets no new updates: new features only come to the new look. It will stop working on 1 January 2027, and UnTidl will then open in the new look.'), submit: t('Use it') })) window.ReactNativeWebView?.postMessage(JSON.stringify({ type: 'uiMode', mode: look }));
+      if (await confirmModal({ title: t('Use an older look?'), body: t('Phone web gets no new updates: new features only come to the new look. It will stop working on 1 January 2027, and ReTidl will then open in the new look.'), submit: t('Use it') })) window.ReactNativeWebView?.postMessage(JSON.stringify({ type: 'uiMode', mode: look }));
       return;
     }
     const act = e.target.closest('[data-act]')?.dataset.act;
@@ -1629,7 +1636,7 @@ const lookBest = () => 'native'; // (Native, on iPhone and Android alike)
 export function openLookModal() {
   const m = modal({
     title: t('App look'), footer: false, cls: 'look-modal',
-    body: `<p class="field-hint" style="margin:-4px 0 16px">${t('How the UnTidl app looks on this phone.')}</p>${appLookHTML().replace(/<h2>[\s\S]*?<\/p>/, '').replace('<div class="settings-divider"></div>', '')}`,
+    body: `<p class="field-hint" style="margin:-4px 0 16px">${t('How the ReTidl app looks on this phone.')}</p>${appLookHTML().replace(/<h2>[\s\S]*?<\/p>/, '').replace('<div class="settings-divider"></div>', '')}`,
     onOpen: (f) => f.addEventListener('click', (e) => {
       const look = e.target.closest('[data-uilook]')?.dataset.uilook;
       if (!look) return;
@@ -1640,7 +1647,7 @@ export function openLookModal() {
 }
 const uiLook = () => { const a = window.accordMobile; return a?.shell === 'native' ? 'native' : a?.browser ? 'browser' : 'web'; };
 const appLookHTML = () => (!window.accordMobile?.uiModes ? '' : `<h2>${t('App look')}</h2>
-  <p class="field-hint" style="margin:-8px 0 14px">${t('How the UnTidl app looks on this phone.')}</p>
+  <p class="field-hint" style="margin:-8px 0 14px">${t('How the ReTidl app looks on this phone.')}</p>
   <div class="ui-looks">${UI_LOOKS.map(([k, name, hint]) => `<button type="button" class="ui-look ${uiLook() === k ? 'active' : ''}" data-uilook="${k}" aria-pressed="${uiLook() === k}">${k === lookBest() ? `<em class="ui-look-best">${t('Recommended')}</em>` : ''}<img src="/img/looks/${k}.jpg" alt="" loading="lazy" draggable="false"><span><b>${uiLook() === k ? icon('check', 15) : ''}${t(name)}</b><small>${t(hint)}</small></span></button>`).join('')}</div>
   <div class="settings-divider"></div>`);
 
@@ -1661,7 +1668,7 @@ function themes(page) {
       </button>`;
     };
     page.innerHTML = `${['native', 'page'].includes(window.accordMobile?.shell) ? '' : appLookHTML()}<h2>${t('Themes')}</h2>
-      <p class="field-hint" style="margin:-8px 0 20px">${t('Pick a look for UnTidl. Your choice is saved on this device.')}</p>
+      <p class="field-hint" style="margin:-8px 0 20px">${t('Pick a look for ReTidl. Your choice is saved on this device.')}</p>
       <div class="theme-bigs">${big('light', 'Light', 'sun')}${big('graphite', 'Dark', 'moon')}</div>
       <label class="toggle-row theme-auto"><div><div class="tr-label">${t('Automatic')}</div><div class="tr-desc">${t('Light or dark with your phone or computer, changing by itself when it does.')}</div></div><input type="checkbox" data-theme-auto ${auto ? 'checked' : ''}><span class="switch"></span></label>
       <h3 class="theme-more">${t('More themes')}</h3>

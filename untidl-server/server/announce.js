@@ -1,4 +1,4 @@
-// Announcements from the UnTidl team (Home → Announcements). Staff write them in the Admin Panel.
+// Announcements from the ReTidl team (Home → Announcements). Staff write them in the Admin Panel.
 //   D.announcements = [{ id, title, body, image, pinned, by, at, editedAt }]
 //   users[id].annSeen = time of the newest announcement they've seen (pop-ups on login show the ones after it)
 

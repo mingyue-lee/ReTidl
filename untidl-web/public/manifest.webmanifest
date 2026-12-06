@@ -1,7 +1,7 @@
 {
-  "name": "UnTidl",
-  "short_name": "UnTidl",
-  "description": "Sohbet, sesli ve görüntülü arama, sunucular — UnTidl",
+  "name": "ReTidl",
+  "short_name": "ReTidl",
+  "description": "Sohbet, sesli ve görüntülü arama, sunucular — ReTidl",
   "id": "/app",
   "start_url": "/app",
   "scope": "/",

@@ -6,7 +6,7 @@ import { S } from './data';
 export function permsOf(s, uid = S.me?.id) {
   if (!s || !s.members?.includes(uid)) return new Set();
   if (s.ownerId === uid) return new Set(['*']);
-  if (uid === S.me?.id && S.me?.founder) return new Set(['*']); // (UnTidl's founder: an administrator everywhere)
+  if (uid === S.me?.id && S.me?.founder) return new Set(['*']); // (ReTidl's founder: an administrator everywhere)
   const mine = new Set(s.memberRoles?.[uid] || []);
   const out = new Set(s.everyonePerms || []);
   for (const r of s.roles || []) if (mine.has(r.id)) (r.perms || []).forEach((p) => out.add(p));
@@ -17,5 +17,5 @@ export function can(s, perm) {
   const p = permsOf(typeof s === 'string' ? S.servers[s] : s);
   return p.has('*') || p.has(perm);
 }
-/** may I open Server Settings (any of the permissions that have a page there, or UnTidl staff) */
+/** may I open Server Settings (any of the permissions that have a page there, or ReTidl staff) */
 export const canOpenSettings = (s) => !!S.me?.founder || ['manageServer', 'manageRoles', 'kickMembers', 'banMembers'].some((p) => can(s, p));

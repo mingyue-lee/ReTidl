@@ -1,6 +1,6 @@
 // Google Play's package ownership check (Play Console → "APK imzalayıp yükleyin"): the APK must carry this snippet
 // in assets/adi-registration.properties, signed with the app's key. The android folder is made at build time, so the
-// file is written into it here. The snippet is not secret: it only ties com.untidl.app to the UnTidl developer account.
+// file is written into it here. The snippet is not secret: it only ties com.untidl.app to the ReTidl developer account.
 const fs = require('fs');
 const path = require('path');
 const { withDangerousMod } = require('expo/config-plugins');

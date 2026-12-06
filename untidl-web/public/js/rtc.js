@@ -51,8 +51,8 @@ export const rtc = {
   // OmTidl: you can leave any time, but not mute or deafen yourself (talking is the point; otherwise it's a chat room)
   get inOm() { return S.channels[this.channelId || this.joiningId]?.type === 'om'; },
   omNoMute() { toast(t("You can leave OmTidl any time, but you can't mute yourself: talking is the point, otherwise it's just a chat room."), 'error'); },
-  // muted by UnTidl staff: in voice you can listen, but your mic, camera and screen share stay off until it ends
-  // muted by UnTidl staff, or in voice by the admins of the server this call is in
+  // muted by ReTidl staff: in voice you can listen, but your mic, camera and screen share stay off until it ends
+  // muted by ReTidl staff, or in voice by the admins of the server this call is in
   get silenced() { return (S.me?.mute?.until || 0) > Date.now() || !!S.voice[S.me?.id]?.serverMuted; },
   silencedToast() {
     if (!((S.me?.mute?.until || 0) > Date.now())) return toast(t('A server admin muted you in voice. You can listen, but not talk or share.'), 'error');
@@ -215,7 +215,7 @@ export const rtc = {
     req('voice:leave');
     this.cleanup();
     if (!silent) sfx(type === 'dm' || type === 'group' ? 'callEnd' : 'disconnect');
-    if (!silent) setTimeout(() => import('./subs.js').then((m) => m.donateNag('call')), 1500); // (UnTidl needs donations)
+    if (!silent) setTimeout(() => import('./subs.js').then((m) => m.donateNag('call')), 1500); // (ReTidl needs donations)
   },
 
   cleanup() {
@@ -365,7 +365,7 @@ export const rtc = {
   videoLocked() {
     const l = S.me?.videoLock;
     if (!l) return false;
-    const msg = { staff: 'The UnTidl team turned off your camera and screen sharing.', reported: 'Your camera and screen sharing are turned off for a while because people in a call reported your video.', new: 'New accounts can turn on their camera or share their screen after {days} days.', email: 'Add an email address to your account to turn on your camera or share your screen.' }[l.reason];
+    const msg = { staff: 'The ReTidl team turned off your camera and screen sharing.', reported: 'Your camera and screen sharing are turned off for a while because people in a call reported your video.', new: 'New accounts can turn on their camera or share their screen after {days} days.', email: 'Add an email address to your account to turn on your camera or share your screen.' }[l.reason];
     toast(t(msg, { days: S.me?.videoMinDays ?? 7 }), 'error');
     return true;
   },
@@ -431,7 +431,7 @@ export const rtc = {
       this.screenQuality = q;
       const s = await navigator.mediaDevices.getDisplayMedia({
         video: q === 'std' ? { frameRate: 30 } : { frameRate: q === 'hd60' ? 60 : 30, width: { ideal: 1920 }, height: { ideal: 1080 } },
-        // The sound of the screen / app / tab. Echo cancellation uses UnTidl's own playback as the reference,
+        // The sound of the screen / app / tab. Echo cancellation uses ReTidl's own playback as the reference,
         // so the call itself is removed from the shared sound and nobody hears themselves back.
         audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false, restrictOwnAudio: true, suppressLocalAudioPlayback: false },
         systemAudio: 'include',

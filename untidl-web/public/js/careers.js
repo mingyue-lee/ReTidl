@@ -1,12 +1,12 @@
-// Careers at UnTidl (server/careers.js): the page for everyone (open roles, search, a role's page, applying with your
-// UnTidl account) and, for the founder, the tools to create / edit / close roles and read the applications.
+// Careers at ReTidl (server/careers.js): the page for everyone (open roles, search, a role's page, applying with your
+// ReTidl account) and, for the founder, the tools to create / edit / close roles and read the applications.
 // Signed in = the website's own login (localStorage accord.token), sent as a Bearer token.
 const LANG = document.documentElement.lang === 'tr' ? 'tr' : 'en';
 const TR = {
-  'Careers at UnTidl': 'UnTidl’da Kariyer', 'Work at UnTidl': 'UnTidl’da Çalış', 'How we pay': 'Nasıl öderiz', 'Life at UnTidl': 'UnTidl’da Hayat',
-  'Search roles': 'Rolleri ara', 'Create a role': 'Rol oluştur', 'Applications': 'Başvurular', 'Open UnTidl': 'UnTidl’ı aç', 'Privacy Policy': 'Gizlilik Politikası', 'Terms': 'Şartlar',
-  'UnTidl is for everyone. We welcome applications from people of every background, identity and ability, and we judge applications only on the work and the person. Some roles have an age limit (shown on the role); paid roles in money are for 18 and over.':
-    'UnTidl herkes içindir. Her geçmişten, kimlikten ve yetenekten insanın başvurusunu memnuniyetle karşılarız ve başvuruları yalnızca işe ve kişiye bakarak değerlendiririz. Bazı rollerin yaş sınırı vardır (rolde yazar); parayla ödenen roller 18 yaş ve üzeri içindir.',
+  'Careers at ReTidl': 'ReTidl’da Kariyer', 'Work at ReTidl': 'ReTidl’da Çalış', 'How we pay': 'Nasıl öderiz', 'Life at ReTidl': 'ReTidl’da Hayat',
+  'Search roles': 'Rolleri ara', 'Create a role': 'Rol oluştur', 'Applications': 'Başvurular', 'Open ReTidl': 'ReTidl’ı aç', 'Privacy Policy': 'Gizlilik Politikası', 'Terms': 'Şartlar',
+  'ReTidl is for everyone. We welcome applications from people of every background, identity and ability, and we judge applications only on the work and the person. Some roles have an age limit (shown on the role); paid roles in money are for 18 and over.':
+    'ReTidl herkes içindir. Her geçmişten, kimlikten ve yetenekten insanın başvurusunu memnuniyetle karşılarız ve başvuruları yalnızca işe ve kişiye bakarak değerlendiririz. Bazı rollerin yaş sınırı vardır (rolde yazar); parayla ödenen roller 18 yaş ve üzeri içindir.',
   'We only ask for what we need to look at your application, and we keep it only while it is open. See the Privacy Policy.': 'Yalnızca başvuruna bakmak için gerekenleri isteriz ve yalnızca başvuru açıkken saklarız. Gizlilik Politikası’na bak.',
   'Build it with us.': 'Bizimle birlikte yap.', 'The place where friends talk, play and make things together is still being built. Come build it.': 'Arkadaşların konuştuğu, oynadığı ve birlikte bir şeyler yaptığı yer hâlâ yapılıyor. Gel, birlikte yapalım.',
   'See open roles': 'Açık rolleri gör', 'open roles': 'açık rol',
@@ -14,17 +14,17 @@ const TR = {
   'Engineering, design, moderation, community, art and more. Small team, real impact: what you make ships to everyone, fast.': 'Mühendislik, tasarım, moderasyon, topluluk, sanat ve daha fazlası. Küçük ekip, gerçek etki: yaptığın şey hızla herkese ulaşır.',
   'Paid your way.': 'İstediğin gibi ödenir.', 'Every role says up front how it is paid. Some pay in money, some in Dalga or badges, and some are for people who simply want to help.': 'Her rol nasıl ödendiğini baştan söyler. Bazıları parayla, bazıları Dalga ya da rozetlerle öder, bazıları da sadece yardım etmek isteyenler içindir.',
   'Money': 'Para', 'A salary or a fee, paid to you. For 18 and over.': 'Sana ödenen maaş ya da ücret. 18 yaş ve üzeri için.',
-  'Dalga': 'Dalga', 'UnTidl’s own currency, straight to your account. Spend it in the Store, on gifts and more.': 'UnTidl’ın kendi parası, doğrudan hesabına. Mağazada, hediyelerde ve daha fazlasında harca.',
-  'Badges': 'Rozetler', 'A badge on your profile that shows you helped build UnTidl. Only people on the team get it.': 'Profilinde UnTidl’ı yapmaya yardım ettiğini gösteren bir rozet. Yalnızca ekiptekiler alır.',
+  'Dalga': 'Dalga', 'ReTidl’s own currency, straight to your account. Spend it in the Store, on gifts and more.': 'ReTidl’ın kendi parası, doğrudan hesabına. Mağazada, hediyelerde ve daha fazlasında harca.',
+  'Badges': 'Rozetler', 'A badge on your profile that shows you helped build ReTidl. Only people on the team get it.': 'Profilinde ReTidl’ı yapmaya yardım ettiğini gösteren bir rozet. Yalnızca ekiptekiler alır.',
   'Tide': 'Tide', 'Months of Tide, Tide Plus or Tide Pro, on us.': 'Bizden aylarca Tide, Tide Plus ya da Tide Pro.',
   'Volunteer': 'Gönüllü', 'Help because you love it: experience, credit, your name in the credits and a great team.': 'Sevdiğin için yardım et: deneyim, emeğinin tanınması, jenerikte adın ve harika bir ekip.',
   'Mixed': 'Karışık', 'Some roles combine them: money and a badge, Dalga and Tide.': 'Bazı roller bunları birleştirir: para ve rozet, Dalga ve Tide.',
   'Our values are': 'Değerlerimiz', 'part of everything': 'her şeyin bir parçası', 'we build, including this team.': 've bu ekip de öyle.',
-  'Safety first': 'Önce güvenlik', 'Most of the people on UnTidl are young. Every decision starts with keeping them safe.': 'UnTidl’daki insanların çoğu genç. Her karar onları güvende tutmakla başlar.',
+  'Safety first': 'Önce güvenlik', 'Most of the people on ReTidl are young. Every decision starts with keeping them safe.': 'ReTidl’daki insanların çoğu genç. Her karar onları güvende tutmakla başlar.',
   'Privacy': 'Gizlilik', 'We keep as little as we can, and never sell anything about anyone.': 'Olabildiğince az şey saklarız ve kimseyle ilgili hiçbir şeyi satmayız.',
   'Made in Türkiye': 'Türkiye’de yapıldı', 'Built here, for everyone. Turkish and English from day one.': 'Burada, herkes için yapıldı. İlk günden Türkçe ve İngilizce.',
   'Creativity': 'Yaratıcılık', 'Clips, art, stickers, frames: we build tools for people who make things.': 'Klipler, sanat, çıkartmalar, çerçeveler: bir şeyler yapan insanlar için araçlar yaparız.',
-  'Community': 'Topluluk', 'We listen. Many features started as a message from someone using UnTidl.': 'Dinleriz. Birçok özellik UnTidl kullanan birinin mesajıyla başladı.',
+  'Community': 'Topluluk', 'We listen. Many features started as a message from someone using ReTidl.': 'Dinleriz. Birçok özellik ReTidl kullanan birinin mesajıyla başladı.',
   'Learn by building': 'Yaparak öğren', 'You don’t need a diploma. Show us what you can do.': 'Diplomaya gerek yok. Ne yapabildiğini göster.',
   'Search for what you love to do.': 'Sevdiğin işi ara.', 'Search by role or keyword': 'Role ya da anahtar kelimeye göre ara',
   'Find your role.': 'Rolünü bul.', 'Filters': 'Filtreler', 'Clear all': 'Hepsini temizle', 'Team': 'Ekip', 'Type': 'Tür', 'Pay': 'Ödeme',
@@ -32,10 +32,10 @@ const TR = {
   'See full role': 'Rolün tamamını gör', 'Apply': 'Başvur', 'Applied': 'Başvuruldu', 'Closed': 'Kapalı', 'Edit': 'Düzenle', 'Open it': 'Aç', 'Close it': 'Kapat', 'Delete': 'Sil',
   'Back to roles': 'Rollere dön', 'About the role': 'Rol hakkında', 'What you’ll do': 'Ne yapacaksın', 'What you’ll need': 'Neler gerekli', 'Nice to have': 'Olsa iyi olur',
   'Location': 'Konum', 'Hours a week': 'Haftalık saat', 'Age': 'Yaş', '{n}+': '{n}+', 'Posted': 'Yayınlandı', 'Languages': 'Diller',
-  'Sign in to apply': 'Başvurmak için giriş yap', 'Sign in to UnTidl at untidl.com/app, then come back to this page.': 'untidl.com/app adresinden UnTidl’a giriş yap, sonra bu sayfaya geri dön.',
+  'Sign in to apply': 'Başvurmak için giriş yap', 'Sign in to ReTidl at untidl.com/app, then come back to this page.': 'untidl.com/app adresinden ReTidl’a giriş yap, sonra bu sayfaya geri dön.',
   'Apply for {title}': '{title} için başvur', 'Why do you want this role?': 'Bu rolü neden istiyorsun?', 'What have you done before? (projects, experience)': 'Daha önce ne yaptın? (projeler, deneyim)',
   'Links (portfolio, GitHub, art…), one per line': 'Bağlantılar (portfolyo, GitHub, sanat…), her satıra bir tane', 'Hours you can give a week': 'Haftada verebileceğin saat', 'Country / city': 'Ülke / şehir',
-  'Send application': 'Başvuruyu gönder', 'How do you want to be paid?': 'Nasıl ödenmek istersin?', 'Question {n}': 'Soru {n}', 'Pick one: you get one of these, not all of them.': 'Birini seç: bunlardan biri ödenir, hepsi değil.', 'Choose how you want to be paid (one of the options).': 'Nasıl ödenmek istediğini seç (seçeneklerden biri).', 'or': 'ya da', 'Paid with': 'Ödeme', 'You pick one when you apply.': 'Başvururken birini seçersin.', 'Cancel': 'İptal', 'Sent! We’ll look at it and let you know in UnTidl.': 'Gönderildi! Bakıp UnTidl’da sana haber vereceğiz.',
+  'Send application': 'Başvuruyu gönder', 'How do you want to be paid?': 'Nasıl ödenmek istersin?', 'Question {n}': 'Soru {n}', 'Pick one: you get one of these, not all of them.': 'Birini seç: bunlardan biri ödenir, hepsi değil.', 'Choose how you want to be paid (one of the options).': 'Nasıl ödenmek istediğini seç (seçeneklerden biri).', 'or': 'ya da', 'Paid with': 'Ödeme', 'You pick one when you apply.': 'Başvururken birini seçersin.', 'Cancel': 'İptal', 'Sent! We’ll look at it and let you know in ReTidl.': 'Gönderildi! Bakıp ReTidl’da sana haber vereceğiz.',
   'Your applications': 'Başvuruların', 'Withdraw': 'Geri çek', 'new': 'yeni', 'reviewing': 'inceleniyor', 'interview': 'görüşme', 'accepted': 'kabul edildi', 'declined': 'kabul edilmedi', 'withdrawn': 'geri çekildi',
   'Signed in as {name}': '{name} olarak giriş yapıldı',
   'engineering': 'Mühendislik', 'design': 'Tasarım', 'moderation': 'Moderasyon', 'support': 'Destek', 'community': 'Topluluk', 'content': 'İçerik', 'marketing': 'Pazarlama', 'translation': 'Çeviri', 'art': 'Sanat', 'other': 'Diğer',
@@ -87,7 +87,7 @@ for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.da
 $('#year').textContent = new Date().getFullYear();
 $('#langSwitch').textContent = LANG === 'tr' ? 'English' : 'Türkçe';
 $('#langSwitch').onclick = (e) => { e.preventDefault(); location.href = (LANG === 'tr' ? '/en' : '/tr') + location.pathname.replace(/^\/(tr|en)/, ''); };
-document.title = t('Careers at UnTidl');
+document.title = t('Careers at ReTidl');
 
 // ---------------------------------------------------------------- the home page
 function homeHTML() {
@@ -104,7 +104,7 @@ function homeHTML() {
   </section>
 
   <section class="lead" id="work">
-    <h2 class="eyebrow" data-reveal>${esc(t('Work at UnTidl'))}</h2>
+    <h2 class="eyebrow" data-reveal>${esc(t('Work at ReTidl'))}</h2>
     <div class="words-stage" data-words><p class="big words">${words(t('Join a team and') + ' ' + t('shape what people use every day.'))}</p></div>
     <p class="body" data-reveal>${esc(t('Engineering, design, moderation, community, art and more. Small team, real impact: what you make ships to everyone, fast.'))}</p>
   </section>
@@ -114,7 +114,7 @@ function homeHTML() {
     <p class="big" data-reveal><span class="g-warm">${esc(t('Paid your way.'))}</span></p>
     <p class="body" data-reveal>${esc(t('Every role says up front how it is paid. Some pay in money, some in Dalga or badges, and some are for people who simply want to help.'))}</p>
     <div class="pay-grid">
-      ${[['💵', 'Money', 'A salary or a fee, paid to you. For 18 and over.'], ['🌊', 'Dalga', 'UnTidl’s own currency, straight to your account. Spend it in the Store, on gifts and more.'], ['🏅', 'Badges', 'A badge on your profile that shows you helped build UnTidl. Only people on the team get it.'], ['💎', 'Tide', 'Months of Tide, Tide Plus or Tide Pro, on us.'], ['🤝', 'Volunteer', 'Help because you love it: experience, credit, your name in the credits and a great team.'], ['✨', 'Mixed', 'Some roles combine them: money and a badge, Dalga and Tide.']]
+      ${[['💵', 'Money', 'A salary or a fee, paid to you. For 18 and over.'], ['🌊', 'Dalga', 'ReTidl’s own currency, straight to your account. Spend it in the Store, on gifts and more.'], ['🏅', 'Badges', 'A badge on your profile that shows you helped build ReTidl. Only people on the team get it.'], ['💎', 'Tide', 'Months of Tide, Tide Plus or Tide Pro, on us.'], ['🤝', 'Volunteer', 'Help because you love it: experience, credit, your name in the credits and a great team.'], ['✨', 'Mixed', 'Some roles combine them: money and a badge, Dalga and Tide.']]
         .map(([i, h, p], n) => `<div class="pay-card" data-reveal data-tilt style="--d:${n * 80}ms"><span class="pay-ic">${i}</span><h3>${esc(t(h))}</h3><p>${esc(t(p))}</p></div>`).join('')}
     </div>
   </section>
@@ -123,7 +123,7 @@ function homeHTML() {
     <div class="values-stick">
     <h2 class="values-h" data-reveal>${esc(t('Our values are'))} <span class="g-full">${esc(t('part of everything'))}</span> ${esc(t('we build, including this team.'))}</h2>
     <div class="values-row">
-      ${[['🛡️', 'Safety first', 'Most of the people on UnTidl are young. Every decision starts with keeping them safe.'], ['🔒', 'Privacy', 'We keep as little as we can, and never sell anything about anyone.'], ['🎨', 'Creativity', 'Clips, art, stickers, frames: we build tools for people who make things.'], ['💬', 'Community', 'We listen. Many features started as a message from someone using UnTidl.'], ['🛠️', 'Learn by building', 'You don’t need a diploma. Show us what you can do.']]
+      ${[['🛡️', 'Safety first', 'Most of the people on ReTidl are young. Every decision starts with keeping them safe.'], ['🔒', 'Privacy', 'We keep as little as we can, and never sell anything about anyone.'], ['🎨', 'Creativity', 'Clips, art, stickers, frames: we build tools for people who make things.'], ['💬', 'Community', 'We listen. Many features started as a message from someone using ReTidl.'], ['🛠️', 'Learn by building', 'You don’t need a diploma. Show us what you can do.']]
         .map(([i, h, p]) => `<div class="value"><span class="value-ic">${i}</span><h3>${esc(t(h))}</h3><p>${esc(t(p))}</p></div>`).join('')}
     </div>
     </div>
@@ -260,7 +260,7 @@ async function rolePage(id) {
   const main = $('#main');
   if (r.error) { main.innerHTML = `<section class="role-page"><p class="empty">${esc(r.error)}</p><a class="link" href="${base}" data-go="home">← ${esc(t('Back to roles'))}</a></section>`; return; }
   const x = r.role;
-  document.title = `${x.title} · ${t('Careers at UnTidl')}`;
+  document.title = `${x.title} · ${t('Careers at ReTidl')}`;
   const applied = me.applied?.some((a) => a.roleId === x.id && a.status !== 'withdrawn');
   const list = (h, items) => (items?.length ? `<h2>${esc(t(h))}</h2><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
   main.innerHTML = `<section class="role-page rp-in">
@@ -299,7 +299,7 @@ const errBox = (card, m) => { const b = card.querySelector('.m-err'); b.hidden =
 
 async function applyTo(id) {
   if (!me.user) {
-    return modal(`<h2>${esc(t('Sign in to apply'))}</h2><p>${esc(t('Sign in to UnTidl at untidl.com/app, then come back to this page.'))}</p><a class="btn-pill" href="/app">${esc(t('Open UnTidl'))}</a>`);
+    return modal(`<h2>${esc(t('Sign in to apply'))}</h2><p>${esc(t('Sign in to ReTidl at untidl.com/app, then come back to this page.'))}</p><a class="btn-pill" href="/app">${esc(t('Open ReTidl'))}</a>`);
   }
   const r = await api('/role/' + encodeURIComponent(id));
   if (r.error) return alert(r.error);
@@ -328,7 +328,7 @@ async function applyTo(id) {
       const res = await api(`/role/${encodeURIComponent(x.id)}/apply`, { why: f.why.value, experience: f.experience.value, links: f.links.value.split('\n'), hours: f.hours.value, country: f.country.value, pay: many ? +picked.value : 0, extra: (x.questions || []).map((_, i) => f['extra' + i].value) });
       btn.disabled = false;
       if (res.error) return errBox(card, res.error);
-      card.innerHTML = `<div class="done"><span>✓</span><h2>${esc(t('Sent! We’ll look at it and let you know in UnTidl.'))}</h2></div>`;
+      card.innerHTML = `<div class="done"><span>✓</span><h2>${esc(t('Sent! We’ll look at it and let you know in ReTidl.'))}</h2></div>`;
       setTimeout(close, 2200);
       await loadMe();
       route();
@@ -437,7 +437,7 @@ async function loadRoles() { const r = await api(''); roles = r.roles || []; TEA
 function route() {
   const m = /\/careers\/([a-z0-9]+)$/i.exec(location.pathname);
   if (m) return rolePage(m[1]);
-  document.title = t('Careers at UnTidl');
+  document.title = t('Careers at ReTidl');
   $('#main').innerHTML = homeHTML();
   drawResults();
   motion();

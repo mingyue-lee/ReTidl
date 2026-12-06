@@ -9,7 +9,7 @@ async function ask(get, request, what) {
   let p = await get();
   if (!p.granted && p.canAskAgain !== false) p = await request();
   if (p.granted) return true;
-  Alert.alert(what, t('Allow it in Settings to use it in UnTidl.'), [
+  Alert.alert(what, t('Allow it in Settings to use it in ReTidl.'), [
     { text: t('Cancel'), style: 'cancel' },
     { text: t('Settings'), onPress: () => Linking.openSettings() },
   ]);
@@ -27,5 +27,5 @@ export async function askPhotos() {
   } catch { /* the picker works without it */ }
   return true;
 }
-/** true once UnTidl may use the camera */
-export const askCamera = () => ask(ImagePicker.getCameraPermissionsAsync, ImagePicker.requestCameraPermissionsAsync, t('UnTidl needs access to your camera'));
+/** true once ReTidl may use the camera */
+export const askCamera = () => ask(ImagePicker.getCameraPermissionsAsync, ImagePicker.requestCameraPermissionsAsync, t('ReTidl needs access to your camera'));

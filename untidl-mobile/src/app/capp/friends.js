@@ -58,7 +58,7 @@ function Birth({ onDone }) {
       <View style={st.dateRow}>{box(d, setD, t('DD'), 2, mRef)}{box(m, setM, t('MM'), 2, yRef, mRef)}{box(y, setY, t('YYYY'), 4, null, yRef)}</View>
       <Pressable onPress={go} disabled={busy} style={({ pressed }) => [st.cta, (pressed || busy) && { opacity: 0.8 }]}>{busy ? <ActivityIndicator color="#1b1530" /> : <Text style={st.ctaText}>{t('Continue')}</Text>}</Pressable>
       <Skip />
-      <Text style={st.fine}>{t('Only you and UnTidl staff can see it. If you made a mistake, staff can fix it: open a ticket.')}</Text>
+      <Text style={st.fine}>{t('Only you and ReTidl staff can see it. If you made a mistake, staff can fix it: open a ticket.')}</Text>
     </ScrollView>
   );
 }
@@ -262,7 +262,7 @@ export default function FriendTidl() {
       await req('ft:report', { userId: card.id });
       req('report:create', { type: 'user', userId: card.id, field: 'friendtidl', category, details: `FriendTidl: ${why}` });
       setCards((l) => (l || []).filter((c) => c.id !== card.id));
-      Alert.alert('FriendTidl', t('Thanks. You won\'t see them again, and UnTidl staff will look at it.'));
+      Alert.alert('FriendTidl', t('Thanks. You won\'t see them again, and ReTidl staff will look at it.'));
     };
     Alert.alert(t('Report {name}', { name: uname(card.user) }), t('What\'s wrong?'), [
       { text: t('Dating or flirting'), onPress: () => send('inappropriate', 'dating') },
@@ -306,7 +306,7 @@ export default function FriendTidl() {
         {ns === 'review' || ns === 'rejected' ? (
           <Pressable onPress={() => ns === 'rejected' && router.push('/ftedit')} style={[st.nameNote, ns === 'rejected' && { backgroundColor: 'rgba(255,84,112,0.16)', borderColor: RED }]}>
             <Icon name={ns === 'rejected' ? 'error-outline' : 'hourglass-top'} size={18} color={ns === 'rejected' ? RED : '#ffd23f'} />
-            <Text style={st.nameNoteText}>{ns === 'rejected' ? `${t('Your first name wasn\'t accepted. Tap to write your real first name.')}${me.profile.nameReason ? ` (${me.profile.nameReason})` : ''}` : t('UnTidl is checking your first name. Others see your card once it\'s approved.')}</Text>
+            <Text style={st.nameNoteText}>{ns === 'rejected' ? `${t('Your first name wasn\'t accepted. Tap to write your real first name.')}${me.profile.nameReason ? ` (${me.profile.nameReason})` : ''}` : t('ReTidl is checking your first name. Others see your card once it\'s approved.')}</Text>
           </Pressable>
         ) : null}
         <Deck>{(box) => cards.slice(0, 2).reverse().map((c) => <Card key={c.id} box={box} card={c} top={c.id === cards[0].id} second={c.id === cards[1]?.id} onSwipe={swiped} onReport={report} ref={c.id === cards[0].id ? topRef : undefined} />)}</Deck>

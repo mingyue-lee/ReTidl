@@ -125,7 +125,7 @@ export default function Story() {
     setReply('');
     setTyping(false);
     const r = await req('story:reply', { id: story.id, text: v });
-    if (r.error) Alert.alert('UnTidl', r.error); else haptic.success();
+    if (r.error) Alert.alert('ReTidl', r.error); else haptic.success();
   };
   const remove = () => Alert.alert(t('Delete this story?'), t('This cannot be undone.'), [
     { text: t('Cancel'), style: 'cancel' },

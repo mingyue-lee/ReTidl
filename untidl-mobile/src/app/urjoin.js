@@ -1,5 +1,5 @@
-// Joining UnReads (native), as on the web: "Log in with UnTidl ID" (your username and password, or just carry on as
-// the account you're logged in with), your profile (bio, link, Import from UnTidl), the people you follow on UnTidl to
+// Joining UnReads (native), as on the web: "Log in with ReTidl ID" (your username and password, or just carry on as
+// the account you're logged in with), your profile (bio, link, Import from ReTidl), the people you follow on ReTidl to
 // follow here, how UnReads works, Join. With ?edit=1: only the profile, to change it.
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
@@ -38,7 +38,7 @@ export default function Join() {
     const r = await req('reads:login', { login, password: pw });
     setBusy(false);
     if (r.error) { setPw(''); return setErr(t(r.error)); }
-    if (!r.me) return Alert.alert(t('Use another UnTidl account'), t('Log in to that account in UnTidl first (Menu → your profile → switch accounts), then open UnReads again.'));
+    if (!r.me) return Alert.alert(t('Use another ReTidl account'), t('Log in to that account in ReTidl first (Menu → your profile → switch accounts), then open UnReads again.'));
     setErr('');
     setStep('profile');
   };
@@ -81,7 +81,7 @@ export default function Join() {
           <URLogo size={84} color={c.text} />
           <Text style={[st.h1, { color: c.text }]}>UnReads</Text>
           <Text style={{ color: c.muted, textAlign: 'center', marginBottom: 26 }}>{t('Say it in a few words. Read what your people are saying.')}</Text>
-          <Text style={{ color: c.text, fontWeight: '700', marginBottom: 10 }}>{t('Log in with UnTidl ID')}</Text>
+          <Text style={{ color: c.text, fontWeight: '700', marginBottom: 10 }}>{t('Log in with ReTidl ID')}</Text>
           <TextInput value={login} onChangeText={setLogin} autoCapitalize="none" autoCorrect={false} placeholder={t('Username or email')} placeholderTextColor={c.muted} style={[st.input, { backgroundColor: c.bg2, borderColor: c.line, color: c.text }]} textContentType="username" />
           <TextInput value={pw} onChangeText={setPw} secureTextEntry placeholder={t('Password')} placeholderTextColor={c.muted} style={[st.input, { backgroundColor: c.bg2, borderColor: c.line, color: c.text }]} textContentType="password" onSubmitEditing={doLogin} returnKeyType="go" />
           {err ? <Text style={{ color: c.like, alignSelf: 'stretch', marginBottom: 6 }}>{err}</Text> : null}
@@ -126,11 +126,11 @@ export default function Join() {
               </View>
             </View>
             <View style={{ height: 16 }} />
-            {!edit ? big(t('Import from UnTidl'), () => { setBio(String(s.me?.about || '').replace(/<[@#&]?[^>]*>/g, '').trim().slice(0, 150)); haptic.success(); }, true, 'download') : null}
+            {!edit ? big(t('Import from ReTidl'), () => { setBio(String(s.me?.about || '').replace(/<[@#&]?[^>]*>/g, '').trim().slice(0, 150)); haptic.success(); }, true, 'download') : null}
             <View style={{ height: 10 }} />
             {big(t(edit ? 'Save' : 'Next'), edit ? saveProfile : () => setStep('follow'), !!edit)}
             {edit ? (
-              <Pressable onPress={() => Alert.alert(t('Delete UnReads profile?'), t('Your reads, replies, follows, likes and UnReads activity are deleted. This cannot be undone. Your UnTidl account, messages, clips and friends are not touched.'), [
+              <Pressable onPress={() => Alert.alert(t('Delete UnReads profile?'), t('Your reads, replies, follows, likes and UnReads activity are deleted. This cannot be undone. Your ReTidl account, messages, clips and friends are not touched.'), [
                 { text: t('Cancel'), style: 'cancel' },
                 { text: t('Delete'), style: 'destructive', onPress: async () => {
                   const r = await req('reads:leave');
@@ -149,10 +149,10 @@ export default function Join() {
       ) : step === 'follow' ? (
         <View style={{ flex: 1 }}>
           {head(t('Next'), () => setStep('how'))}
-          <Text style={[st.h2, { color: c.text, paddingHorizontal: 24 }]}>{t('Follow the same people you follow on UnTidl?')}</Text>
+          <Text style={[st.h2, { color: c.text, paddingHorizontal: 24 }]}>{t('Follow the same people you follow on ReTidl?')}</Text>
           {!people ? <ActivityIndicator color={c.muted} style={{ marginTop: 30 }} /> : (
             <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 120 }}>
-              {!people.length ? <Text style={{ color: c.muted, textAlign: 'center', marginTop: 20 }}>{t("You don't follow anyone on UnTidl yet. You can find people on UnReads later.")}</Text> : null}
+              {!people.length ? <Text style={{ color: c.muted, textAlign: 'center', marginTop: 20 }}>{t("You don't follow anyone on ReTidl yet. You can find people on UnReads later.")}</Text> : null}
               {people.map((u) => {
                 const on = picked.has(u.id);
                 return (
@@ -177,9 +177,9 @@ export default function Join() {
           {head(null, null)}
           <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 130 }}>
             <Text style={[st.h2, { color: c.text, marginBottom: 30 }]}>{t('How UnReads works')}</Text>
-            {[['forum', 'Powered by UnTidl', 'UnReads is part of UnTidl and uses your UnTidl account: your name, username and picture come from it. Change them on UnTidl and they change here too.'],
-              ['people', 'Your own followers', "Who you follow on UnReads is separate from UnTidl. People you block on UnTidl can't see or answer your reads."],
-              ['shield', 'Your data', 'By joining UnReads you agree to the UnTidl Terms and acknowledge the Privacy Policy. Reads are public to everyone on UnTidl.']].map(([ic, h, p]) => (
+            {[['forum', 'Powered by ReTidl', 'UnReads is part of ReTidl and uses your ReTidl account: your name, username and picture come from it. Change them on ReTidl and they change here too.'],
+              ['people', 'Your own followers', "Who you follow on UnReads is separate from ReTidl. People you block on ReTidl can't see or answer your reads."],
+              ['shield', 'Your data', 'By joining UnReads you agree to the ReTidl Terms and acknowledge the Privacy Policy. Reads are public to everyone on ReTidl.']].map(([ic, h, p]) => (
               <View key={h} style={{ flexDirection: 'row', gap: 16, marginBottom: 24 }}>
                 <Icon name={ic} size={26} color={c.text} />
                 <View style={{ flex: 1 }}>
@@ -188,7 +188,7 @@ export default function Join() {
                 </View>
               </View>
             ))}
-            <Text style={{ color: c.blue, textAlign: 'center' }} onPress={() => Linking.openURL(`${SERVER}/terms`)}>{t('UnTidl Terms')} · <Text onPress={() => Linking.openURL(`${SERVER}/privacy`)}>{t('Privacy Policy')}</Text></Text>
+            <Text style={{ color: c.blue, textAlign: 'center' }} onPress={() => Linking.openURL(`${SERVER}/terms`)}>{t('ReTidl Terms')} · <Text onPress={() => Linking.openURL(`${SERVER}/privacy`)}>{t('Privacy Policy')}</Text></Text>
           </ScrollView>
           <View style={[st.bottom, { paddingBottom: ins.bottom + 14, backgroundColor: c.bg }]}>{big(t('Join UnReads'), join)}</View>
         </View>

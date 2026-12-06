@@ -1,4 +1,4 @@
-// What each person wants to be told about (Settings → Notifications): per kind of thing, in UnTidl (the bell's list
+// What each person wants to be told about (Settings → Notifications): per kind of thing, in ReTidl (the bell's list
 // and the pop-up) and on their phone (push). Everything is on until switched off.
 //   users[id].notifPrefs = { [cat]: { app: false?, push: false? } }   (only what was switched off is kept)
 const CATS = {

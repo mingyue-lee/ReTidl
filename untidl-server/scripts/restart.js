@@ -1,4 +1,4 @@
-// `npm run restart`: asks the running UnTidl to restart, without a gap (scripts/run.js: a new server starts next to
+// `npm run restart`: asks the running ReTidl to restart, without a gap (scripts/run.js: a new server starts next to
 // the running one, everyone moves over, nothing reloads). It waits and says how it went.
 // (A server started the old way restarts the old way: a short gap, the apps show a small "updating" bar.)
 const fs = require('fs');
@@ -15,7 +15,7 @@ const readStatus = () => { try { return JSON.parse(fs.readFileSync(STATUS, 'utf8
 (async () => {
   let there = false;
   for (let i = 0; i < 5 && !there; i++) { there = await up(); if (!there) await sleep(1500); }
-  if (!there) return console.log(`No UnTidl server is answering on port ${PORT}. Start it with: npm start`);
+  if (!there) return console.log(`No ReTidl server is answering on port ${PORT}. Start it with: npm start`);
   const t0 = Date.now();
   fs.writeFileSync(FLAG, String(t0));
   let taken = false;

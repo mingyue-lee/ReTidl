@@ -79,7 +79,7 @@ function CallBar() {
   );
 }
 
-// A message from the UnTidl team (a warning, a mute, live access taken away): the web app's pop-up (public/js/notices.js),
+// A message from the ReTidl team (a warning, a mute, live access taken away): the web app's pop-up (public/js/notices.js),
 // one after the other, each once while the app is open. A screen that is open goes first.
 function Notices() {
   const s = useS();

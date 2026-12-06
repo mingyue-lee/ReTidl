@@ -223,7 +223,7 @@ export function drawOm(body) {
     body.innerHTML = `<div class="om-gone">
       <div class="om-gone-ic">${icon('shuffle', 40)}</div>
       <h2>${t('OmTidl has been discontinued')}</h2>
-      <p>${t('Too few people were using OmTidl, so we turned it off to focus on the parts of UnTidl you use most. Thank you to everyone who tried it!')}</p>
+      <p>${t('Too few people were using OmTidl, so we turned it off to focus on the parts of ReTidl you use most. Thank you to everyone who tried it!')}</p>
       <button type="button" class="btn btn-brand" data-om-home>${t('Back to Home')}</button>
     </div>`;
     body.querySelector('[data-om-home]').onclick = () => import('./app.js').then((a) => a.navigate('@me', null));

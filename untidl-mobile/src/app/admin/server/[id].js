@@ -1,5 +1,5 @@
 // Admin Panel → a server (public/js/admin.js serverDetail): delete it, warn its owner, its marks (official, made by
-// UnTidl, never in Discover), its special invite link, owner, channels, reports and members.
+// ReTidl, never in Discover), its special invite link, owner, channels, reports and members.
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -33,7 +33,7 @@ export default function AdminServer() {
         {staffCan('warn') && s.owner ? <Btn icon="warning" label={t('Warn Owner')} onPress={() => warnUser(s.owner.id, uname(s.owner))} /> : null}
       </Btns>
       <Toggle label={t('Official server')} desc={t('A blue tick next to the server name, everywhere the name is shown.')} value={s.official} onChange={(on) => mark('official', on)} />
-      <Toggle label={t('Made by UnTidl')} desc={t('A "Made by UnTidl" badge on the server. For servers UnTidl itself runs.')} value={s.byUntidl} onChange={(on) => mark('byUntidl', on)} />
+      <Toggle label={t('Made by ReTidl')} desc={t('A "Made by ReTidl" badge on the server. For servers ReTidl itself runs.')} value={s.byUntidl} onChange={(on) => mark('byUntidl', on)} />
       <Toggle label={t('Never allow in Discover')} desc={`${t('Takes this server out of Discover and stops its owner from making it public again, until you turn this off.')}${s.public ? ' ' + t('It is public right now.') : ''}`} value={s.noPublic}
         onChange={async (on) => { const x = await req('admin:server:nopublic', { serverId: id, on }); if (x.error) return toast(t(x.error), true); toast(t(x.noPublic ? 'This server can no longer be public.' : 'This server may be made public again.')); load(); }} />
       {staffCan('vanity') ? (

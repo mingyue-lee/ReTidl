@@ -110,8 +110,8 @@ export function userMenu(e, uid, ctx = {}) {
       label: 'Report', icon: 'flag', danger: true, action: () => reportWhat(uid),
     },
     'sep',
-    // UnTidl staff: the real ban (the whole account, logged out everywhere), not just from one server
-    staffCan('ban') && !me && !user(uid).deleted && { label: t('Ban {name} from UnTidl', { name: uname(user(uid)) }), icon: 'gavel', danger: true, action: () => import('./admin.js').then((m) => m.banUser(uid, uname(user(uid)))) },
+    // ReTidl staff: the real ban (the whole account, logged out everywhere), not just from one server
+    staffCan('ban') && !me && !user(uid).deleted && { label: t('Ban {name} from ReTidl', { name: uname(user(uid)) }), icon: 'gavel', danger: true, action: () => import('./admin.js').then((m) => m.banUser(uid, uname(user(uid)))) },
     // the "Onurlu" (Prideful) rainbow badge, given or taken right here
     staffCan('verify') && !user(uid).deleted && (user(uid).badges || []).includes('pride')
       ? { label: t('Remove Prideful badge'), icon: 'star', action: async () => { const r = await req('admin:pride', { userId: uid, pride: false }); toast(r.error ? t(r.error) : t('Prideful badge removed'), r.error ? 'error' : 'info'); } }

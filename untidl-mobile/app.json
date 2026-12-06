@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "UnTidl",
+    "name": "ReTidl",
     "slug": "untidl",
     "scheme": "untidl",
     "version": "1.5.0",
@@ -12,15 +12,15 @@
       "bundleIdentifier": "com.untidl.app",
       "supportsTablet": true,
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "UnTidl uses the microphone for voice calls.",
-        "NSCameraUsageDescription": "UnTidl uses the camera for video calls and photos.",
-        "NSPhotoLibraryUsageDescription": "UnTidl lets you send photos from your library.",
+        "NSMicrophoneUsageDescription": "ReTidl uses the microphone for voice calls.",
+        "NSCameraUsageDescription": "ReTidl uses the camera for video calls and photos.",
+        "NSPhotoLibraryUsageDescription": "ReTidl lets you send photos from your library.",
         "UIBackgroundModes": [
           "audio",
           "remote-notification",
           "voip"
         ],
-        "NSPhotoLibraryAddUsageDescription": "UnTidl saves photos and clips you download to your library.",
+        "NSPhotoLibraryAddUsageDescription": "ReTidl saves photos and clips you download to your library.",
         "RTCAppGroupIdentifier": "group.com.untidl.app",
         "RTCScreenSharingExtension": "com.untidl.app.broadcast"
       },
@@ -86,15 +86,15 @@
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "UnTidl uses the camera for video calls and going live.",
-          "microphonePermission": "UnTidl uses the microphone for voice calls and going live."
+          "cameraPermission": "ReTidl uses the camera for video calls and going live.",
+          "microphonePermission": "ReTidl uses the microphone for voice calls and going live."
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "UnTidl lets you send photos from your library.",
-          "cameraPermission": "UnTidl uses the camera for video calls and photos."
+          "photosPermission": "ReTidl lets you send photos from your library.",
+          "cameraPermission": "ReTidl uses the camera for video calls and photos."
         }
       ],
       [
@@ -113,7 +113,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "UnTidl uses the camera for video calls, photos and scanning QR codes.",
+          "cameraPermission": "ReTidl uses the camera for video calls, photos and scanning QR codes.",
           "recordAudioAndroid": false
         }
       ],

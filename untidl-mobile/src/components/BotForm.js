@@ -19,11 +19,11 @@ export default function BotForm() {
   const close = () => { S.form = null; setValues({}); changed(); };
   const send = async () => {
     const list = (f.fields || []).map((_, i) => (values[i] || '').trim());
-    if (list.some((v) => !v)) return Alert.alert('UnTidl', t('Answer every question.'));
+    if (list.some((v) => !v)) return Alert.alert('ReTidl', t('Answer every question.'));
     setBusy(true);
     const r = await req('form:submit', { channelId: f.channelId, botId: f.botId, formId: f.id, values: list });
     setBusy(false);
-    if (r.error) return Alert.alert('UnTidl', t(r.error));
+    if (r.error) return Alert.alert('ReTidl', t(r.error));
     haptic.success();
     close();
   };

@@ -1,5 +1,5 @@
-// UnTidl Sosyal as its own app inside the app, as on the web (clips.js .capp): its own tab bar (the system's, liquid
-// glass on iPhone) with Home, Explore, + to post, Profile, and Chats to go back to the rest of UnTidl. Opened by the
+// ReTidl Sosyal as its own app inside the app, as on the web (clips.js .capp): its own tab bar (the system's, liquid
+// glass on iPhone) with Home, Explore, + to post, Profile, and Chats to go back to the rest of ReTidl. Opened by the
 // Sosyal tab ((tabs)/clips), over everything. Icons only, no words under them (as TikTok's: they say what they are).
 import { useCallback } from 'react';
 import { BackHandler, Platform } from 'react-native';

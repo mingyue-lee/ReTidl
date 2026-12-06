@@ -9,7 +9,7 @@ import { mountCaptcha } from './captcha.js';
 const ALONE = document.documentElement.classList.contains('standalone-unreads') || !!document.querySelector('meta[name="accord-standalone"][content="unreads"]');
 const UR_LOGO = '<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M24 4C12.4 4 4 12.2 4 23.4c0 6 2.5 11 6.6 14.4L9 44l7.4-3.4c2.4.8 4.9 1.2 7.6 1.2 11.6 0 20-8.2 20-19.4S35.6 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><path d="M15.5 17v8.2c0 3.6 2.4 5.8 5.6 5.8s5.6-2.2 5.6-5.8V17M31.5 31V22.5c0-3 1.7-4.9 4.6-4.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';
 
-// "Continue with UnTidl": untidl.com asks which of its logged-in accounts, and sends back a one-time code (server/sso.js)
+// "Continue with ReTidl": untidl.com asks which of its logged-in accounts, and sends back a one-time code (server/sso.js)
 const ssoUrl = () => {
   const home = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin : location.origin;
   return `${home}/connect?client=unreads&redirect=${encodeURIComponent(location.origin + '/')}`;
@@ -42,9 +42,9 @@ export function renderAuth(onToken, mode = (urlCode || urlRef) && !renderAuth.us
       <form class="auth-card ${qr ? 'auth-wide' : ''}" autocomplete="on" novalidate>
        <div class="auth-main">
         ${ALONE ? `<div class="auth-logo ur-auth-logo">${UR_LOGO}<span>UnReads</span></div>
-        <h1>${t(reg ? 'Create your UnTidl ID' : 'Log in with UnTidl ID')}</h1>
-        <p class="auth-sub">${t(reg ? 'One account for UnTidl and UnReads.' : 'Say it in a few words. Read what your people are saying.')}</p>
-        ${reg ? '' : `<a class="btn btn-block ur-sso" href="${esc(ssoUrl())}">${icon('logo', 20)}<span>${t('Continue with UnTidl')}</span></a>
+        <h1>${t(reg ? 'Create your ReTidl ID' : 'Log in with ReTidl ID')}</h1>
+        <p class="auth-sub">${t(reg ? 'One account for ReTidl and UnReads.' : 'Say it in a few words. Read what your people are saying.')}</p>
+        ${reg ? '' : `<a class="btn btn-block ur-sso" href="${esc(ssoUrl())}">${icon('logo', 20)}<span>${t('Continue with ReTidl')}</span></a>
         <div class="ur-or"><span>${t('or log in with your username and password')}</span></div>`}` : `
         <h1>${t(reg ? 'Create an account' : 'Welcome back!')}</h1>
         ${reg ? '' : `<p class="auth-sub">${t("We're so excited to see you again!")}</p>`}`}
@@ -69,14 +69,14 @@ export function renderAuth(onToken, mode = (urlCode || urlRef) && !renderAuth.us
         </div>
         <label class="field-label" data-f="ref">${t('Invite Code')} <small class="opt">${t('(optional)')}</small><span class="field-err"></span></label>
         <input class="input big" name="ref" maxlength="32" spellcheck="false" autocomplete="off" value="${esc(lsGet('accord.ref', '') || '')}" placeholder="${esc(t('A friend invited you? Their code goes here.'))}">
-        <label class="check-row auth-news"><input type="checkbox" name="news"><span>${t('(Optional) It’s okay to send me emails with UnTidl updates, tips, and special offers. You can opt out at any time.')}</span></label>` : `
+        <label class="check-row auth-news"><input type="checkbox" name="news"><span>${t('(Optional) It’s okay to send me emails with ReTidl updates, tips, and special offers. You can opt out at any time.')}</span></label>` : `
         <label class="field-label" data-f="login">${t('Email or Username')} <span class="req">*</span><span class="field-err"></span></label>
         <input class="input big" name="login" autocomplete="username" required autofocus spellcheck="false">
         ${mode === 'code' ? '' : `<label class="field-label" data-f="password">${t('Password')} <span class="req">*</span><span class="field-err"></span></label>
         <input class="input big" name="password" type="password" autocomplete="current-password" required>`}`}
         ${login ? `<div class="auth-links"><a data-mode="code">${t('Forgot your password?')}</a></div>` : ''}
         <div class="auth-captcha" data-f="captcha"><div data-captcha></div><span class="field-err"></span></div>
-        ${reg ? `<p class="auth-fine" data-f="agree">${t('By clicking “Create Account,” you agree to UnTidl’s {terms} and have read the {privacy}.', { terms: `<a href="/terms" target="_blank" rel="noopener">${t('Terms of Service')}</a>`, privacy: `<a href="/privacy" target="_blank" rel="noopener">${t('Privacy Policy')}</a>` })}<span class="field-err"></span></p>` : ''}
+        ${reg ? `<p class="auth-fine" data-f="agree">${t('By clicking “Create Account,” you agree to ReTidl’s {terms} and have read the {privacy}.', { terms: `<a href="/terms" target="_blank" rel="noopener">${t('Terms of Service')}</a>`, privacy: `<a href="/privacy" target="_blank" rel="noopener">${t('Privacy Policy')}</a>` })}<span class="field-err"></span></p>` : ''}
         <button class="btn btn-brand btn-block auth-submit" type="submit">${t(reg ? 'Create Account' : mode === 'code' ? 'Send Login Code' : 'Log In')}</button>
         ${reg || qr ? '' : `<div class="auth-or"><span>${t('or')}</span></div>
         ${window.accordMobile ? `<button type="button" class="btn btn-grey btn-block auth-appcode" data-appcode>${t('Log In via Code')}</button>` : ''}
@@ -87,7 +87,7 @@ export function renderAuth(onToken, mode = (urlCode || urlRef) && !renderAuth.us
        ${qr ? `<div class="auth-side">
           <div data-qr></div>
           <h2>${t('Log in with QR Code')}</h2>
-          <p class="aqr-hint">${t('Scan this with the {app} to log in instantly.', { app: `<b>${t('UnTidl mobile app')}</b>` })}</p>
+          <p class="aqr-hint">${t('Scan this with the {app} to log in instantly.', { app: `<b>${t('ReTidl mobile app')}</b>` })}</p>
           <p class="aqr-hint-scanned">${t('Tap “Yes, log in” on your phone.')}</p>
           <a data-mode="code">${t('Or log in with an email code')}</a>
         </div>` : ''}
@@ -224,7 +224,7 @@ export async function showAppCode() {
   const shown = r.code.replace(/(\d{5})(?=\d)/g, '$1-');
   modal({
     title: t('Your login code'), submit: 'Copy', cancel: 'Close',
-    desc: t('Paste this in the UnTidl app. It works once, for 10 minutes. Never give it to anyone.'),
+    desc: t('Paste this in the ReTidl app. It works once, for 10 minutes. Never give it to anyone.'),
     body: `<div class="gift-code">${esc(shown)}</div>`,
     onSubmit: async () => { await copy(r.code); toast(t('Copied')); return false; }, // (stays open, to copy it again)
   });
@@ -250,7 +250,7 @@ function renderVerify(onToken, { ticket, email, endpoint, back, needPassword, ne
       <form class="auth-card auth-verify" autocomplete="on" novalidate>
         <div class="auth-mail">${icon(app ? 'smartphone' : 'mail', 34)}</div>
         <h1>${twoFactor || app ? 'Two-Factor Authentication' : 'Check your email'}</h1>
-        <p class="auth-sub" data-sub>${esc(app ? t('Open your authenticator app and enter the 6-digit code for UnTidl.') : parent ? t("We sent a 6-digit code to your parent's email {email}. Ask them for the code.", { email }) : t('We sent a 6-digit code to {email}.', { email }))}</p>
+        <p class="auth-sub" data-sub>${esc(app ? t('Open your authenticator app and enter the 6-digit code for ReTidl.') : parent ? t("We sent a 6-digit code to your parent's email {email}. Ask them for the code.", { email }) : t('We sent a 6-digit code to {email}.', { email }))}</p>
         <label class="field-label" data-f="code">Code <span class="req">*</span><span class="field-err"></span></label>
         <input class="input big auth-code" name="code" inputmode="${app ? 'text' : 'numeric'}" autocomplete="one-time-code" maxlength="${app ? 9 : 6}" placeholder="000000" required autofocus>
         ${app ? '' : `<div class="field-hint auth-spam">📬 ${t('No email? Check your Spam or Junk folder. It can take a minute.')}</div>`}
@@ -283,7 +283,7 @@ function renderVerify(onToken, { ticket, email, endpoint, back, needPassword, ne
     const backupLink = $('[data-backup]', form);
     backupLink.onclick = () => {
       backupMode = !backupMode;
-      $('[data-sub]', form).textContent = backupMode ? t('Enter one of the backup codes you saved when you set up the authenticator app. Each one works once.') : t('Open your authenticator app and enter the 6-digit code for UnTidl.');
+      $('[data-sub]', form).textContent = backupMode ? t('Enter one of the backup codes you saved when you set up the authenticator app. Each one works once.') : t('Open your authenticator app and enter the 6-digit code for ReTidl.');
       $('[data-f="code"]', form).firstChild.textContent = backupMode ? t('Backup code') + ' ' : t('Code') + ' ';
       codeInput.placeholder = backupMode ? 'xxxx-xxxx' : '000000';
       codeInput.inputMode = backupMode ? 'text' : 'numeric';

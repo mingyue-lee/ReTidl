@@ -1,5 +1,5 @@
-// Careers at UnTidl (public/careers.html + js/careers.js): open roles anyone can read at /careers (/tr/careers,
-// /en/careers, /careers/<id>), applying with your UnTidl account, and for the founder: creating, editing and closing
+// Careers at ReTidl (public/careers.html + js/careers.js): open roles anyone can read at /careers (/tr/careers,
+// /en/careers, /careers/<id>), applying with your ReTidl account, and for the founder: creating, editing and closing
 // roles and reading the applications, all on the same page (REST, the account's own login token as Bearer).
 //   D.careers = {
 //     roles: { id: { id, title, team, type, place, hours, minAge, summary, about, doing: [..], need: [..], nice: [..],
@@ -82,7 +82,7 @@ module.exports = function careers({ D, store, str, isFounder, userOfToken, pub, 
     // applying (one application per role; at most 10 a day)
     app.post('/api/careers/role/:id/apply', json, wrap((req) => {
       const uid = who(req);
-      if (!uid) throw err('Sign in to UnTidl to apply.', 401);
+      if (!uid) throw err('Sign in to ReTidl to apply.', 401);
       const r = C.roles[req.params.id];
       if (!r || !r.open) throw err('This role is not open.', 404);
       const age = ageOf?.(D.users[uid].birthDate);
@@ -173,7 +173,7 @@ module.exports = function careers({ D, store, str, isFounder, userOfToken, pub, 
       if ('note' in (req.body || {})) a.note = str(req.body.note, 1000);
       if (['accepted', 'declined'].includes(s)) a.decidedAt = Date.now();
       store.save();
-      // (the applicant hears when it moves on: an UnTidl notice)
+      // (the applicant hears when it moves on: an ReTidl notice)
       if (was !== s && ['interview', 'accepted', 'declined'].includes(s)) {
         const t = C.roles[a.roleId]?.title || 'a role';
         try { notifyUser?.(a.uid, s === 'accepted' ? `Your application for "${t}" was accepted! We'll be in touch.` : s === 'interview' ? `We'd like to talk about your application for "${t}". Watch your messages.` : `Your application for "${t}" wasn't selected this time. Thank you for applying.`); } catch { /* extra */ }

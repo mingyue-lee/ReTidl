@@ -11,7 +11,7 @@ import { t, LOCALE } from './i18n.js';
 S.awards = [];
 const when = (ts) => new Date(+ts).toLocaleString(LOCALE, { dateStyle: 'medium', timeStyle: 'short' });
 const PHASE = { draft: 'Draft', upcoming: 'Upcoming', active: 'Live', drawing: 'Drawing soon', ended: 'Ended' };
-export const DEFAULT_FINE_PRINT = 'No purchase necessary. Free to join. UnTidl staff who run the awards cannot take part. Not affiliated with or endorsed by Riot Games.';
+export const DEFAULT_FINE_PRINT = 'No purchase necessary. Free to join. ReTidl staff who run the awards cannot take part. Not affiliated with or endorsed by Riot Games.';
 
 export function ruleText(r) {
   const n = r.goal;
@@ -50,16 +50,16 @@ function progressHTML(a) {
 function statusHTML(a) {
   if (a.won) {
     return `<div class="aw-won">${icon('gift', 22)}<div><b>${t('You won {prize}!', { prize: esc(a.prize) })}</b>
-      ${a.won.claimedAt ? `<div class="aw-claim">${a.won.claimInfo ? `<p data-nt>${esc(a.won.claimInfo)}</p>` : ''}${a.won.note ? `<div class="aw-note"><small>${t('Message from UnTidl Staff')}</small><p data-nt>${esc(a.won.note)}</p></div>` : ''}</div>`
+      ${a.won.claimedAt ? `<div class="aw-claim">${a.won.claimInfo ? `<p data-nt>${esc(a.won.claimInfo)}</p>` : ''}${a.won.note ? `<div class="aw-note"><small>${t('Message from ReTidl Staff')}</small><p data-nt>${esc(a.won.note)}</p></div>` : ''}</div>`
         : `<button class="btn btn-brand btn-sm" data-claim="${a.id}">${t('Claim Prize')}</button>`}</div></div>`;
   }
-  if (a.staff) return `<div class="aw-note-line">${icon('shield', 16)} ${t('UnTidl staff who run awards cannot join them.')}</div>`;
+  if (a.staff) return `<div class="aw-note-line">${icon('shield', 16)} ${t('ReTidl staff who run awards cannot join them.')}</div>`;
   const open = a.phase === 'active' || a.phase === 'upcoming';
   if (!a.joined) {
     if (!open) return `<div class="aw-note-line">${t('This award has ended.')}</div>`;
     if (a.appOnly && !window.accordNative) {
       return `<button class="btn btn-brand" disabled>${icon('gift', 18)} ${t('Join')}</button>
-        <div class="aw-note-line">${icon('computer', 16)} ${t('This campaign is only available in the UnTidl App.')} <a data-goto-download>${t('Get the app')}</a></div>`;
+        <div class="aw-note-line">${icon('computer', 16)} ${t('This campaign is only available in the ReTidl App.')} <a data-goto-download>${t('Get the app')}</a></div>`;
     }
     return `<button class="btn btn-brand" data-join="${a.id}">${icon('gift', 18)} ${t('Join')}</button>`;
   }
@@ -100,7 +100,7 @@ export async function renderAwardsTab(section) {
     const live = list.filter((a) => ['active', 'upcoming', 'drawing'].includes(a.phase) || (a.won && !a.won.claimedAt));
     const past = list.filter((a) => !live.includes(a));
     section.innerHTML = `<div class="aw-wrap">
-      <div class="aw-hero">${icon('gift', 28)}<div><h2>${t('Awards')}</h2><p>${t('Take part in UnTidl events, track your progress and win prizes.')}</p></div></div>
+      <div class="aw-hero">${icon('gift', 28)}<div><h2>${t('Awards')}</h2><p>${t('Take part in ReTidl events, track your progress and win prizes.')}</p></div></div>
       ${live.length ? live.map(cardHTML).join('') : `<div class="empty-note">${icon('gift', 40)}<p>${t('No awards are running right now. Check back soon!')}</p></div>`}
       ${past.length ? `<h3 class="aw-past-h">${t('Past awards')}</h3>${past.map(cardHTML).join('')}` : ''}
     </div>`;
@@ -144,7 +144,7 @@ export function awardsPopup(openTab, tries = 0) {
     cls: 'aw-pop',
     title: '',
     body: `<div class="aw-pop-hero">${icon('gift', 34)}</div>
-      <h2>${t("There's something happening on UnTidl!")}</h2>
+      <h2>${t("There's something happening on ReTidl!")}</h2>
       <p class="aw-pop-sub">${t('Join an award, keep chatting with your friends and win prizes.')}</p>
       ${fresh.slice(0, 3).map((a) => `<div class="aw-pop-item">${a.image ? `<img class="aw-pop-img" src="${esc(a.image)}" alt="">` : ''}<b data-nt>${esc(a.title)}</b><span data-nt>${esc(a.prize)}</span><small>${esc(ruleText(a.rule))} · ${a.mode === 'lottery' ? t('Random draw') : t('Everyone who qualifies')}${a.appOnly ? ' · ' + t('PC app only') : ''}</small></div>`).join('')}`,
     submit: 'View Awards',
@@ -199,7 +199,7 @@ function editor(page, L, state, a) {
       <div class="aw-rule-row"><select class="input" name="ruleType">${RULE_TYPES.map(([k, l]) => `<option value="${k}" ${x.rule.type === k ? 'selected' : ''}>${t(l)}</option>`).join('')}</select>
         <span>N =</span><input class="input" type="number" name="goal" min="1" max="365" value="${x.rule.goal}"></div>
       <label class="check-row aw-streak"><input type="checkbox" name="streak" ${x.rule.streak ? 'checked' : ''}><span>${t('Days must be in a row (a streak)')}</span></label>
-      <label class="check-row"><input type="checkbox" name="appOnly" ${x.appOnly ? 'checked' : ''}><span>${t('Only for people using the UnTidl PC app')}</span></label>
+      <label class="check-row"><input type="checkbox" name="appOnly" ${x.appOnly ? 'checked' : ''}><span>${t('Only for people using the ReTidl PC app')}</span></label>
       <div class="aw-preview"></div>
       <div class="aw-times-grid">
         <div><label class="field-label">${t('Starts')}</label><input class="input" type="datetime-local" name="startsAt" value="${toLocal(x.startsAt)}"></div>

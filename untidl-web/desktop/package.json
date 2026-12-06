@@ -3,7 +3,7 @@
   "version": "0.321.0",
   "private": true,
   "license": "AGPL-3.0-only",
-  "description": "UnTidl for Windows: an Electron window around the UnTidl web app.",
+  "description": "ReTidl for Windows: an Electron window around the ReTidl web app.",
   "main": "electron/main.js",
   "scripts": {
     "app": "electron .",
@@ -16,8 +16,8 @@
   },
   "build": {
     "appId": "com.untidl.app",
-    "productName": "UnTidl",
-    "copyright": "UnTidl",
+    "productName": "ReTidl",
+    "copyright": "ReTidl",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -37,7 +37,7 @@
         }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "UnTidl-Setup-${version}.exe"
+      "artifactName": "ReTidl-Setup-${version}.exe"
     },
     "nsis": {
       "oneClick": true,
@@ -47,7 +47,7 @@
       "uninstallerIcon": "build/icon.ico",
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "UnTidl",
+      "shortcutName": "ReTidl",
       "runAfterFinish": true
     }
   }

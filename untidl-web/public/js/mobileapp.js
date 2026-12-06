@@ -1,4 +1,4 @@
-// Glue between the web app and the UnTidl mobile app (Expo, Android/iOS), which shows this page in a WebView.
+// Glue between the web app and the ReTidl mobile app (Expo, Android/iOS), which shows this page in a WebView.
 // The app injects window.accordMobile before the page loads; nothing here runs in a normal browser.
 //   page -> app:  window.ReactNativeWebView.postMessage(JSON)   (session, call state, "back not handled")
 //   app -> page:  'accord:mobile' events                         (push token, on screen or not, back, call actions)
@@ -158,8 +158,8 @@ function oldIphoneApp() {
     lsSet('accord.oldAppNote', String(Date.now()));
     const tr = LANG === 'tr';
     setTimeout(() => post({ type: 'notice', text: tr
-      ? `UnTidl'ın yeni bir sürümü var! Sende ${app.version} var. TestFlight'ı (ya da App Store'u) aç ve UnTidl'ı güncelle: yeni özellikler ve düzeltmeler ancak güncelleyince gelir.`
-      : `A new version of UnTidl is out! You have ${app.version}. Open TestFlight (or the App Store) and update UnTidl: new features and fixes only reach you after updating.` }), 2500);
+      ? `ReTidl'ın yeni bir sürümü var! Sende ${app.version} var. TestFlight'ı (ya da App Store'u) aç ve ReTidl'ı güncelle: yeni özellikler ve düzeltmeler ancak güncelleyince gelir.`
+      : `A new version of ReTidl is out! You have ${app.version}. Open TestFlight (or the App Store) and update ReTidl: new features and fixes only reach you after updating.` }), 2500);
   }, 1000);
 }
 
@@ -274,9 +274,9 @@ async function openTarget(to, arg) {
     'dalga-send': () => import('./dalga.js').then((m) => m.sendDalga(arg)),
     sounds: () => import('./sounds.js').then((m) => m.openSounds()),
     tickets: () => import('./settings.js').then((m) => m.openSettings('tickets')),
-    // a message from the UnTidl team, one at a time (the app says when: mobile/src/app/_layout.js Notices)
+    // a message from the ReTidl team, one at a time (the app says when: mobile/src/app/_layout.js Notices)
     notices: () => import('./notices.js').then((m) => { if (!m.showNotices()) post({ type: 'close' }); }),
-    // UnTidl's own staff: the Admin Panel
+    // ReTidl's own staff: the Admin Panel
     admin: () => import('./admin.js').then((m) => m.openAdmin()),
     themes: () => import('./settings.js').then((m) => m.openSettings('themes')),
     'buy-boosts': () => import('./boosts.js').then((m) => m.buyBoosts()),

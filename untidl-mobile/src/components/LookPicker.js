@@ -54,7 +54,7 @@ export default function LookPicker() {
     <Reanimated.View entering={FadeIn.duration(250)} exiting={FadeOut.duration(200)} style={[StyleSheet.absoluteFill, st.wrap, { paddingTop: insets.top + 18, paddingBottom: insets.bottom + 16 }]}>
       {step === 0 ? (
         <Reanimated.View key="pick" entering={FadeInDown.duration(300)} style={{ flex: 1 }}>
-          <Text style={st.h}>{t('How do you want UnTidl to look?')}</Text>
+          <Text style={st.h}>{t('How do you want ReTidl to look?')}</Text>
           <Text style={st.sub}>{t('Pick a look. You can change it any time.')}</Text>
           <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 12 }} showsVerticalScrollIndicator={false}>
             <View style={st.row}>

@@ -1,4 +1,4 @@
-// Home → Announcements (news from the UnTidl team) and the Admin Panel pages for announcements
+// Home → Announcements (news from the ReTidl team) and the Admin Panel pages for announcements
 // and ambassador codes.
 import { waitForTour } from './tourgate.js';
 import { S, staffCan } from './state.js';
@@ -22,7 +22,7 @@ function markSeen(at) {
 
 const cardHTML = (a) => `${a.image ? `<img class="ann-img" src="${esc(a.image)}" alt="" loading="lazy">` : ''}
   <div class="ann-body">
-    <div class="ann-meta">${a.pinned ? `<span class="ann-pin">${icon('star', 12)} ${t('Pinned')}</span>` : ''}<span>${icon('shield', 12)} ${t('UnTidl Team')}</span><span>${when(a.at)}</span></div>
+    <div class="ann-meta">${a.pinned ? `<span class="ann-pin">${icon('star', 12)} ${t('Pinned')}</span>` : ''}<span>${icon('shield', 12)} ${t('ReTidl Team')}</span><span>${when(a.at)}</span></div>
     <h3 data-nt>${esc(a.title)}</h3>
     ${a.body ? `<div class="ann-text" data-nt>${md(a.body)}</div>` : ''}
   </div>`;
@@ -67,7 +67,7 @@ export async function renderAnnouncementsPage(section) {
   markSeen(Math.max(S.latestAnnouncement || 0, ...list.map((a) => a.at)));
   import('./app.js').then((m) => m.renderSidebar?.());
   section.innerHTML = `<div class="ann-wrap">
-    <div class="aw-hero ann-hero">${icon('megaphone', 26)}<div><h2>${t('Announcements')}</h2><p>${t('News and updates from the UnTidl team.')}</p></div></div>
+    <div class="aw-hero ann-hero">${icon('megaphone', 26)}<div><h2>${t('Announcements')}</h2><p>${t('News and updates from the ReTidl team.')}</p></div></div>
     ${list.map((a) => `<article class="ann-card ${a.pinned ? 'pinned' : ''}">${cardHTML(a)}</article>`).join('') || `<div class="empty-note">${icon('megaphone', 40)}<p>${t('No announcements yet.')}</p></div>`}
   </div>`;
 }
