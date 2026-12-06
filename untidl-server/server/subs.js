@@ -21,6 +21,7 @@
 //   users[id].subLog    = [{ at, tier, days, kind, from?, code?, paid? }]   every time time was added (the last 50)
 const { SITE_URL, SITE_HOST } = require('./site'); // (the configured domain: server/site.js)
 const DAY = 86400e3;
+const LOCK = require('./lockdown');
 const monthKey = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit' }).format(new Date());
 
 // What each tier gives. Tier 0 is everyone. "screen": std = as always, hd = 1080p high quality, hd60 = the same at 60 fps.
@@ -98,7 +99,10 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
   const testBuy = (u) => !u.sub.stripe && !u.sub.play && !stripe.enabled && (u.sub.via ? u.sub.via.kind === 'test' : u.sub.by === u.id);
   // a gifted tier that was set to renew (the "Keep it" button used to allow it): it would have renewed for free forever
   for (const u of Object.values(D.users)) if (u.sub?.renews && !u.sub.stripe && !u.sub.play && !testBuy(u)) { u.sub.renews = false; store.save(); }
-  const tierOf = (uid) => {
+  // ReTidl: everything is free forever (server/lockdown.js freeForever): everyone has every perk of the top tier.
+  // realTier is what someone actually has (the old subscription records); tierOf is what they get.
+  const tierOf = (uid) => (LOCK.freeForever ? TIERS.length - 1 : realTier(uid));
+  const realTier = (uid) => {
     const s = D.users[uid]?.sub;
     if (s && s.renews && !s.stripe && s.until <= Date.now() && testBuy(D.users[uid])) { while (s.until <= Date.now()) s.until += 30 * DAY; store.save(); } // (a test "renewal": nothing is charged; a paid one is renewed by Stripe)
     return s && s.until > Date.now() && TIERS[s.tier] ? s.tier : 0;
@@ -109,7 +113,7 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
   // Open to everyone: when the config says so, and also by itself once a LIVE Stripe key is in (unless the config
   // says "public": false). Someone who has a tier always sees the page, however they got the tier (a gift code).
   const open = () => config.public === true || (config.public !== false && stripe.enabled && !stripe.testMode);
-  const visible = (uid) => open() || tester(uid) || tierOf(uid) > 0;
+  const visible = (uid) => open() || tester(uid) || realTier(uid) > 0;
   const canBuy = (uid) => tester(uid) || (open() && stripe.enabled && !stripe.testMode);
   const inBeta = canBuy;
   const BASE = (stripeConfig.baseUrl || SITE_URL).replace(/\/+$/, '');
@@ -146,12 +150,12 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
   const verified = new Map(); // uid -> when they confirmed their email and password (good for 10 minutes)
   /** what the app is told about someone's own tier */
   const mine = (uid) => {
-    const u = D.users[uid], tier = tierOf(uid);
+    const u = D.users[uid], tier = realTier(uid);
     const f = u.freezes?.month === monthKey() ? u.freezes.used : 0;
     return {
-      payKey: D.settings.stripePublishableKey || '', tier, boosts: boostSlots(uid), boostPrice: BOOST_PRICE, until: tier ? u.sub.until : 0, since: tier ? u.sub.since : 0, renews: !!(tier && u.sub.renews), yearly: !!(tier && u.sub.yearly), yearMonths: YEAR_MONTHS, canRenew: !!(tier && (u.sub.stripe || testBuy(u))), beta: canBuy(uid), visible: visible(uid), paid: !!(tier && u.sub.stripe), founder: safety.isFounder(uid),
+      payKey: D.settings.stripePublishableKey || '', tier: tierOf(uid), realTier: tier, boosts: boostSlots(uid), boostPrice: BOOST_PRICE, until: tier ? u.sub.until : 0, since: tier ? u.sub.since : 0, renews: !!(tier && u.sub.renews), yearly: !!(tier && u.sub.yearly), yearMonths: YEAR_MONTHS, canRenew: !!(tier && (u.sub.stripe || testBuy(u))), beta: canBuy(uid), visible: visible(uid), paid: !!(tier && u.sub.stripe), founder: safety.isFounder(uid),
       pay: stripe.enabled ? (stripe.testMode ? 'stripe-test' : 'stripe') : 'none', effect: u.profileEffect || '',
-      perks: TIERS[tier], freezesLeft: Math.max(0, TIERS[tier].freezes - f),
+      perks: perks(uid), freezesLeft: Math.max(0, perks(uid).freezes - f), free: !!LOCK.freeForever,
       noGift: !!(tier && u.sub.noGift), // (a tier from a free code can come without the monthly gift code)
       giftLeft: TIERS[tier].gift && !(tier && u.sub.noGift) && u.giftMonth !== monthKey() ? 1 : 0,
       nameStyle: u.nameStyle || null,
@@ -170,7 +174,7 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
 
   /** can this person be given a month of this tier? (not when they have a higher tier, or pay for this one themselves) */
   const canGift = (toId, tier) => {
-    const cur = tierOf(toId);
+    const cur = realTier(toId);
     if (cur > tier) fail('That person already has a higher tier.');
     if (cur === tier && D.users[toId].sub.stripe) fail('That person already has this tier.');
   };
@@ -198,7 +202,7 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
   }
   function grant(uid, tier, days, by, via = {}) {
     const u = D.users[uid];
-    const now = Date.now(), cur = tierOf(uid);
+    const now = Date.now(), cur = realTier(uid);
     if (cur === tier && !u.sub.stripe && !u.sub.play) u.sub.until += days * DAY;       // the same tier: more time
     else if (cur >= tier && cur) u.giftCredit = (u.giftCredit || 0) + days; // (a higher tier, or one whose dates belong to Stripe)
     else u.sub = { tier, until: now + days * DAY, since: cur ? u.sub.since : now, by, via }; // a higher tier: it starts now
@@ -212,7 +216,7 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
   function setPlay(uid, { tier, until, renews, token, productId }) {
     const u = D.users[uid];
     if (!u || !TIERS[tier]) return;
-    const cur = tierOf(uid), fresh = !u.sub?.play || u.sub.play !== token || u.sub.tier !== tier;
+    const cur = realTier(uid), fresh = !u.sub?.play || u.sub.play !== token || u.sub.tier !== tier;
     if (u.sub?.stripe && cur && !u.sub.play) return; // (a Stripe subscription running: that one counts)
     u.sub = { tier, until, since: cur && u.sub?.since ? u.sub.since : Date.now(), by: 'play', renews: !!renews, play: token, playProduct: productId, via: { kind: 'play' } };
     if (fresh && until > Date.now()) logSub(uid, tier, 30, { kind: 'play' });
@@ -259,7 +263,7 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
     // Admin Panel → Supporters: everyone with a tier right now, and where it came from
     on('admin:subs:list', () => {
       if (!safety.can(uid, 'subs')) fail("You don't have permission to do that.");
-      const list = Object.values(D.users).filter((u) => !u.deleted && tierOf(u.id)).map((u) => {
+      const list = Object.values(D.users).filter((u) => !u.deleted && realTier(u.id)).map((u) => {
         const src = sourceOf(u);
         return {
           user: who(u.id), tier: u.sub.tier, since: u.sub.since || 0, until: u.sub.until, renews: !!u.sub.renews, paid: !!u.sub.stripe, credit: u.giftCredit || 0,
@@ -278,12 +282,12 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
       if (tier < 0 || tier > 3) fail('Choose a tier.');
       // (taking a tier away, lowering it or shortening it: only the founder; other admins can give and raise)
       if (!safety.isFounder(uid)) {
-        const cur = tierOf(u.id), days0 = Math.max(1, Math.min(3660, Math.round(Number(d.days)) || 30));
+        const cur = realTier(u.id), days0 = Math.max(1, Math.min(3660, Math.round(Number(d.days)) || 30));
         if (tier < cur || (tier === cur && Date.now() + days0 * DAY < (u.sub?.until || 0))) fail('Only the founder can take a tier away or make it shorter.');
       }
       if (!tier) { delete u.sub; store.save(); changed(u.id); safety.log(uid, 'sub_remove', 'user', u.id); return { sub: mine(u.id) }; }
       const days = Math.max(1, Math.min(3660, Math.round(Number(d.days)) || 30));
-      u.sub = { tier, until: Date.now() + days * DAY, since: tierOf(u.id) ? u.sub.since : Date.now(), by: uid, via: { kind: 'staff', from: uid } };
+      u.sub = { tier, until: Date.now() + days * DAY, since: realTier(u.id) ? u.sub.since : Date.now(), by: uid, via: { kind: 'staff', from: uid } };
       logSub(u.id, tier, days, { kind: 'staff', from: uid });
       u.subBeta = true; // (they can now try the test buy screen too)
       store.save();
@@ -301,7 +305,7 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
       const u = D.users[uid];
       if (!stripe.enabled) fail('The free trial needs card payments, which are not set up yet.');
       if (u.trialUsed) fail('You have already had your free trial.');
-      if (tierOf(uid) && u.sub?.stripe) fail('You already have a subscription.');
+      if (realTier(uid) && u.sub?.stripe) fail('You already have a subscription.');
       try { return { url: await stripe.checkout(uid, 3, false, { trial: true }) }; } catch (e) { console.error('[stripe] trial', e.message); fail('The payment page could not be opened. Try again in a moment.'); }
     });
     on('sub:buy', async (d) => {
@@ -309,7 +313,7 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
       const u = D.users[uid];
       const tier = Math.round(Number(d.tier)) || 0;
       if (tier < 1 || tier > 3) fail('Choose a tier.');
-      const cur = tierOf(uid);
+      const cur = realTier(uid);
       const yearly = !!d.yearly;
       if (cur === tier && u.sub.renews && !!u.sub.yearly === yearly) fail('You already have this tier.');
       if (stripe.enabled) {
@@ -391,11 +395,11 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
       const u = D.users[uid];
       if (stripe.enabled) { try { await stripe.refresh(uid); } catch (e) { console.error('[stripe] refresh', e.message); } }
       let card = null;
-      if (tierOf(uid) && u.sub.stripe && stripe.enabled && stripe.subOf(uid)) { try { card = await stripe.card(uid); } catch (e) { console.error('[stripe] card', e.message); } }
-      return { sub: mine(uid), card, cardChange: !!(tierOf(uid) && u.sub.stripe && stripe.enabled && stripe.subOf(uid)) };
+      if (realTier(uid) && u.sub.stripe && stripe.enabled && stripe.subOf(uid)) { try { card = await stripe.card(uid); } catch (e) { console.error('[stripe] card', e.message); } }
+      return { sub: mine(uid), card, cardChange: !!(realTier(uid) && u.sub.stripe && stripe.enabled && stripe.subOf(uid)) };
     });
     on('sub:card', async () => {
-      if (!tierOf(uid) || !D.users[uid].sub.stripe || !stripe.enabled || !stripe.subOf(uid)) fail('There is no card to change on this tier.');
+      if (!realTier(uid) || !D.users[uid].sub.stripe || !stripe.enabled || !stripe.subOf(uid)) fail('There is no card to change on this tier.');
       try { return { url: await stripe.cardPortal(uid, BASE + '/app') }; } catch (e) {
         console.error('[stripe] portal', e.message);
         fail(/configuration/i.test(e.message) ? 'Changing the card is not set up yet. Try again later.' : 'That did not work. Try again in a moment.');
@@ -417,7 +421,7 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
 
     on('sub:cancel', async (d) => {
       const u = D.users[uid];
-      if (!tierOf(uid)) fail('You have no tier to cancel.');
+      if (!realTier(uid)) fail('You have no tier to cancel.');
       if (!d.resume) mustVerify();
       if (stripe.enabled && !stripe.subOf(uid)) { try { await stripe.refresh(uid); } catch (e) { console.error('[stripe] refresh', e.message); } }
       if (stripe.subOf(uid) && stripe.enabled) {
@@ -437,7 +441,7 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
     // End my tier right now (not at the end of the month, as cancelling does). Nothing is paid back.
     on('sub:end', async () => {
       const u = D.users[uid];
-      if (!tierOf(uid)) fail('You have no tier to cancel.');
+      if (!realTier(uid)) fail('You have no tier to cancel.');
       mustVerify();
       if (stripe.enabled && !stripe.subOf(uid)) { try { await stripe.refresh(uid); } catch (e) { console.error('[stripe] refresh', e.message); } }
       if (stripe.subOf(uid) && stripe.enabled) {
@@ -506,9 +510,9 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
         return { sub: mine(uid), boosts: g.boosts };
       }
       // (not when you already have a higher tier, or pay for this one yourself: the code stays good for someone else)
-      if (tierOf(uid) > g.tier) fail('You already have a higher tier. Give this code to someone else.');
-      if (tierOf(uid) === g.tier && D.users[uid].sub.stripe && stripe.subOf(uid)) fail('You already pay for this tier. Give this code to someone else.');
-      if (tierOf(uid) === g.tier && D.users[uid].sub.stripe) delete D.users[uid].sub.stripe; // (a leftover from Stripe's other mode: it is ours to extend now)
+      if (realTier(uid) > g.tier) fail('You already have a higher tier. Give this code to someone else.');
+      if (realTier(uid) === g.tier && D.users[uid].sub.stripe && stripe.subOf(uid)) fail('You already pay for this tier. Give this code to someone else.');
+      if (realTier(uid) === g.tier && D.users[uid].sub.stripe) delete D.users[uid].sub.stripe; // (a leftover from Stripe's other mode: it is ours to extend now)
       g.claimedBy = uid;
       g.claimedAt = Date.now(); taken(g);
       const before = D.users[uid].sub;
@@ -592,8 +596,8 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
       if (!chat.sees(uid, g.channelId)) fail('That gift is gone.');
       if (g.from === uid) fail('You cannot take your own gift.');
       // (not when you already have a higher tier, or pay for this one yourself: the gift stays for someone else)
-      if (tierOf(uid) > g.tier) fail('You already have a higher tier. Leave this gift for someone else.');
-      if (tierOf(uid) === g.tier && D.users[uid].sub.stripe) fail('You already pay for this tier. Leave this gift for someone else.');
+      if (realTier(uid) > g.tier) fail('You already have a higher tier. Leave this gift for someone else.');
+      if (realTier(uid) === g.tier && D.users[uid].sub.stripe) fail('You already pay for this tier. Leave this gift for someone else.');
       g.claimedBy = uid;
       g.claimedAt = Date.now(); taken(g);
       grant(uid, g.tier, 30, g.from, { kind: 'chatgift', from: g.from, paid: !!g.paid });
@@ -685,5 +689,5 @@ module.exports = function subs({ D, store, fail, str, safety, findByName, dmNote
     store.save();
     changed(uid);
   }
-  return { setPlay, EFFECTS, effectOk, onEffectRule: (fn) => { effectRule = fn; }, revoke, paidGift, makeItem, onGiftItem: (fn) => { giveItem = fn; }, onDalga: (fn) => { dalgaPaid = fn; }, dalgaCheckout: (uid, n, gift, total) => stripe.dalgaCheckout(uid, n, gift, total), mayPay, TIERS, YEAR_MONTHS, yearPrice, tierOf, perks, mine, nameStyle, effect, useFreeze, grant, attach, boostSlots, BOOST_PRICE, claimDonations, webhook: stripe.webhook };
+  return { setPlay, EFFECTS, effectOk, onEffectRule: (fn) => { effectRule = fn; }, revoke, paidGift, makeItem, onGiftItem: (fn) => { giveItem = fn; }, onDalga: (fn) => { dalgaPaid = fn; }, dalgaCheckout: (uid, n, gift, total) => stripe.dalgaCheckout(uid, n, gift, total), mayPay, TIERS, YEAR_MONTHS, yearPrice, tierOf, realTier, perks, mine, nameStyle, effect, useFreeze, grant, attach, boostSlots, BOOST_PRICE, claimDonations, webhook: stripe.webhook };
 };

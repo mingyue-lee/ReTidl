@@ -335,7 +335,6 @@ ${url('/', 'landing.js', '1.0')}
 ${landing.PAGES.filter((pg) => pg !== 'klasik').flatMap((pg) => ['tr', 'en'].map((lg) => url(`/${lg}${pg ? '/' + pg : ''}`, 'landing.js', pg ? '0.8' : '0.9'))).join('\n')}
 ${url('/terms', 'terms.html', '0.3')}
 ${url('/privacy', 'privacy.html', '0.3')}
-${url('/paid-terms', 'paid-terms.html', '0.3')}
 ${url('/legal', 'legal.html', '0.3')}
 ${url('/child-safety', 'child-safety.html', '0.3')}
 ${url('/ios', 'ios.html', '0.6')}
@@ -394,7 +393,8 @@ app.get('/form', (_req, res) => { res.set('Cache-Control', 'no-cache'); res.redi
 app.get('/at', (_req, res) => { res.set('Cache-Control', 'no-cache'); res.type('html').send(clean.file(path.join(PUBLIC, 'at.html'))); });
 
 // Terms of Service & Privacy Policy (static pages, English + Turkish)
-for (const pg of ['terms', 'privacy', 'delete-account', 'paid-terms', 'legal', 'child-safety', 'ios']) {
+app.get('/paid-terms', (_req, res) => res.redirect(301, '/terms')); // (ReTidl: everything is free, there are no paid terms)
+for (const pg of ['terms', 'privacy', 'delete-account', 'legal', 'child-safety', 'ios']) {
   app.get('/' + pg, (_req, res) => { res.set('Cache-Control', 'no-cache'); res.type('html').send(clean.file(path.join(PUBLIC, pg + '.html'))); });
 }
 
@@ -1432,7 +1432,7 @@ function badges(u) {
   const out = [];
   const n = joinOrder.get(u.id) ?? Infinity;
   if (u.verified) out.push('verified');
-  if (subs.tierOf(u.id)) out.push('sup' + subs.tierOf(u.id)); // supporter: bronze, silver or gold
+  if (subs.realTier(u.id)) out.push('sup' + subs.realTier(u.id)); // supporter: bronze, silver or gold
   if (u.ambassador) out.push('ambassador');
   if (u.guide) out.push('guide'); // "Rehber": someone who helps new people (given by staff)
   if (u.pride) out.push('pride'); // "Onurlu" (Prideful), a rainbow: given by staff from the person's profile
@@ -1492,6 +1492,7 @@ const frameOk = (uid, f) => {
   // comes with a tier, for as long as you have that tier. A free frame is claimed in the Store first ("Get for free"),
   // so the frame picker shows only what is yours. A frame with only a price is free for people who can't use Dalga yet
   if (D.users[uid]?.frames?.includes(f)) return true;
+  if (LOCK.freeForever && D.users[uid]) return true; // (ReTidl: every frame is everyone's, free)
   const r = frameRule(f);
   return r.tier ? subs.tierOf(uid) >= r.tier : !!(r.price && !dalga?.allowed(uid));
 };
@@ -1648,7 +1649,7 @@ function pub(u) {
   return {
     id: u.id, username: u.username, displayName: u.displayName || null, avatar: u.avatar || null,
     avatarColor: u.avatarColor, bannerColor: u.bannerColor || null, banner: u.banner || null, about: u.about || '', themeColors: u.themeColors || null,
-    ...(subs.nameStyle(u) ? { nameStyle: subs.nameStyle(u) } : {}), ...(subs.effect(u) ? { profileEffect: subs.effect(u) } : {}), ...(subs.tierOf(u.id) ? { supSince: u.sub.since } : {}),
+    ...(subs.nameStyle(u) ? { nameStyle: subs.nameStyle(u) } : {}), ...(subs.effect(u) ? { profileEffect: subs.effect(u) } : {}), ...(subs.realTier(u.id) ? { supSince: u.sub.since } : {}),
     ...(u.aboutMentions?.length ? { aboutUsers: u.aboutMentions.map((id) => D.users[id]).filter((x) => x && !x.deleted).map((x) => ({ id: x.id, username: x.username, displayName: x.displayName || null })) } : {}),
     customStatus: u.customStatus || '', statusEmoji: u.statusEmoji || '', pronouns: u.pronouns || '',
     tag: u.tagText ? { text: u.tagText, emoji: u.tagEmoji || '' } : null,

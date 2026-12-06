@@ -7,7 +7,11 @@
 //   maintenance  the whole site and app show "Bakım Modu" (only the payment, email and age-check webhooks stay
 //                open). The founder gets in with the bypass link the server writes in its log at start
 //                ([bakım] bypass: …), which leaves a cookie for 30 days
+//   freeForever  (ReTidl) everything is free, for everyone, forever: every perk of the top tier (Tide Pro) without a
+//                subscription, and everything in the Store (frames, effects, packs, boosts, more stickers) costs nothing.
+//                The Tide page, the Dalga packs and the Paid Services Terms are gone with it
 module.exports = {
+  freeForever: true,
   noSales: true,
   englishOnly: false, // (ReTidl: every language is on)
   maintenance: false,
