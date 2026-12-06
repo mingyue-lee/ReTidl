@@ -312,7 +312,7 @@ function draw() {
         <span class="grow"></span>
         <input class="input st-search" data-search placeholder="${esc(t('Search the store'))}" value="${esc(F.q)}" data-no-emoji>
         ${D.founder ? `<button type="button" class="btn btn-grey btn-sm" data-gen>${t('Gift cards')}</button><button type="button" class="btn btn-grey btn-sm" data-make-pack>${t('Make a pack')}</button><button type="button" class="btn btn-brand btn-sm" data-add>${t('Add')}</button>` : ''}
-        <button type="button" class="st-balance" data-dalga></button>
+        <button type="button" class="st-balance" data-dalga ${S.me?.noWave ? 'hidden' : ''}></button>
       </div>
       ${NO_PAY ? `<p class="field-hint dl-center st-nopay">${t('You cannot buy from the app.')}</p>` : ''}
       <div class="st-body"></div></div>`;
