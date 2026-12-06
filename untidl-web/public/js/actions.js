@@ -86,7 +86,7 @@ export function userMenu(e, uid, ctx = {}) {
       bind: (n) => { n.querySelector('input').oninput = (ev) => rtc.setStreamVolume(uid, +ev.target.value); },
     },
     'sep',
-    !me && rel === 'friend' && window.accordMobile?.platform !== 'ios' && { label: 'Send Dalga', icon: 'wave', action: () => import('./dalga.js').then((m) => m.sendDalga(uid)) },
+    !me && rel === 'friend' && !S.me.noWave && window.accordMobile?.platform !== 'ios' && { label: 'Send Dalga', icon: 'wave', action: () => import('./dalga.js').then((m) => m.sendDalga(uid)) },
     !me && rel === 'friend' && { label: 'Remove Friend', action: () => friendAction('remove', uid) },
     !me && rel === 'incoming' && { label: 'Accept Friend Request', action: () => friendAction('accept', uid) },
     !me && rel === 'outgoing' && { label: 'Cancel Friend Request', action: () => friendAction('remove', uid) },

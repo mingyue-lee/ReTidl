@@ -10,8 +10,10 @@
 //   freeForever  (ReTidl) everything is free, for everyone, forever: every perk of the top tier (Tide Pro) without a
 //                subscription, and everything in the Store (frames, effects, packs, boosts, more stickers) costs nothing.
 //                The Tide page, the Dalga packs and the Paid Services Terms are gone with it
+//   noWave       (ReTidl) no Wave (Dalga) in the app: its page, its menu entries, tips, gifts and commissions are hidden
 module.exports = {
   freeForever: true,
+  noWave: true, // (ReTidl: no Wave page, tips, gifts or commissions in the app)
   noSales: true,
   englishOnly: false, // (ReTidl: every language is on)
   maintenance: false,

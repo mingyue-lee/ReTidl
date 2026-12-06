@@ -836,7 +836,7 @@ async function drawFeed(body, { following = false } = {}) {
     panel.dataset.clip = c.id;
     panel.hidden = false;
     body.classList.add('with-comments');
-    panel.innerHTML = `<div class="cm-top"><b>${t('Comments')} <span data-cm-count>${c.comments || 0}</span></b>${window.accordMobile?.platform === 'ios' ? '' : `<button type="button" class="cm-gift" data-cm-tip>${icon('wave', 16)} ${t('Send a gift')}</button>`}<button type="button" data-cm-close aria-label="${t('Close')}">${icon('close', 20)}</button></div>
+    panel.innerHTML = `<div class="cm-top"><b>${t('Comments')} <span data-cm-count>${c.comments || 0}</span></b>${window.accordMobile?.platform === 'ios' || S.me?.noWave ? '' : `<button type="button" class="cm-gift" data-cm-tip>${icon('wave', 16)} ${t('Send a gift')}</button>`}<button type="button" data-cm-close aria-label="${t('Close')}">${icon('close', 20)}</button></div>
       <div class="cm-list"><div class="cm-empty">${t('Loading…')}</div></div>
       <div class="cm-replying" hidden><span></span><button type="button" data-cm-noreply aria-label="${t('Cancel')}">${icon('close', 16)}</button></div>
       <form class="cm-form" data-custom-emoji><input class="input" name="text" maxlength="300" autocomplete="off" placeholder="${esc(t('Add a comment…'))}"><button type="button" class="cm-gif-btn" data-cm-image data-tip="${t('Send a photo')}">${icon('image', 18)}</button><button type="button" class="cm-gif-btn" data-cm-sticker data-keep-popout data-tip="${t('Send a sticker')}">${icon('sticker', 18)}</button><button type="button" class="cm-gif-btn" data-cm-gif data-keep-popout data-tip="${t('Send a GIF')}">GIF</button><button class="btn btn-brand btn-sm" aria-label="${t('Send')}">${icon('send', 18)}</button></form>`;
