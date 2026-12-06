@@ -20,7 +20,7 @@ gmx.com gmx.net gmx.de gmx.at gmx.ch gmx.fr gmx.us web.de t-online.de freenet.de
 zoho.com zohomail.com zohomail.eu tutanota.com tutanota.de tuta.io tuta.com fastmail.com fastmail.fm hey.com mail.com email.com
 orange.fr free.fr laposte.net sfr.fr wanadoo.fr libero.it virgilio.it tiscali.it seznam.cz wp.pl o2.pl onet.pl interia.pl
 qq.com 163.com 126.com sina.com naver.com daum.net hanmail.net
-mynet.com superonline.com ttmail.com turk.net ${SITE_HOST} mail.de
+mynet.com superonline.com ttmail.com turk.net ${SITE_HOST} retidl.tech mail.de
 `;
 // schools and public institutions: any address under these
 const SUFFIXES = ['edu', 'edu.tr', 'k12.tr', 'gov.tr', 'ac.uk', 'edu.au', 'ac.jp'];
