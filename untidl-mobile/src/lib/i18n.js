@@ -1,5 +1,11 @@
-// The native screens' words in Turkish (the web pages inside the app translate themselves).
+// The native screens' words in other languages (the web pages inside the app translate themselves).
+// Turkish is below; every other language is in locales/<code>.js. A missing string stays in English.
 import { LANG } from './config';
+import ZH from './locales/zh';
+import JA from './locales/ja';
+import KO from './locales/ko';
+import ES from './locales/es';
+import RU from './locales/ru';
 
 const TR = {
   Chats: 'Sohbetler', Servers: 'Sunucular', Clips: 'Klipler', Notifications: 'Bildirimler', You: 'Sen',
@@ -1778,9 +1784,12 @@ const TR = {
   "Send a commission": "Sipariş gönder",
 };
 
+const DICTS = { tr: TR, zh: ZH, ja: JA, ko: KO, es: ES, ru: RU };
+const DICT = DICTS[LANG] || null;
+
 export function t(s, vars) {
-  let x = (LANG === 'tr' && TR[s]) || s;
-  if (LANG !== 'tr' && typeof x === 'string' && x.includes('Dalga')) x = x.replace(/\bDalga\b/g, 'Wave'); // (English: the coin is Wave)
+  let x = (DICT && DICT[s]) || s;
+  if (LANG !== 'tr' && typeof x === 'string' && x.includes('Dalga')) x = x.replace(/\bDalga\b/g, 'Wave'); // (other languages: the coin is Wave)
   if (vars) for (const k of Object.keys(vars)) x = x.split(`{${k}}`).join(String(vars[k]));
   return x;
 }

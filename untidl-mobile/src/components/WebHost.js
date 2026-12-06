@@ -16,7 +16,7 @@ import * as Notifications from 'expo-notifications';
 import * as SplashScreen from 'expo-splash-screen';
 import { router } from 'expo-router';
 import UntidlCall from '../../modules/untidl-call/src/UntidlCallModule';
-import { C, IOS, LANG, PREFS, SERVER, VERSION } from '../lib/config';
+import { C, IOS, LANG, LANGS, PREFS, SERVER, VERSION } from '../lib/config';
 import * as SecureStore from 'expo-secure-store';
 import * as Updates from 'expo-updates';
 import { S, changed, req, setToken, logout, useS, onEvent, showCall, setUiMode } from '../lib/data';
@@ -41,7 +41,7 @@ const stable = (o) => (o && typeof o === 'object' ? JSON.stringify(Object.keys(o
 let prefsReloaded = false;
 function keepPrefs(m, legacy) {
   // (no language sent: the saved one stays; it isn't a change)
-  const lang = m.lang === 'tr' || m.lang === 'en' ? m.lang : PREFS.lang || null;
+  const lang = LANGS.includes(m.lang) ? m.lang : PREFS.lang || null;
   const theme = m.theme || PREFS.theme || null;
   if (lang === (PREFS.lang || null) && stable(theme) === stable(PREFS.theme || null)) return;
   try { SecureStore.setItem('untidl.prefs', JSON.stringify({ lang, theme })); } catch { return; }

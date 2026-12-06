@@ -9,9 +9,12 @@ export const IOS = Platform.OS === 'ios';
 let saved = {};
 try { saved = JSON.parse(SecureStore.getItem('untidl.prefs') || '{}') || {}; } catch { saved = {}; }
 export const PREFS = saved;
-// English only (server/lockdown.js englishOnly): the founder's switch. false = Turkish comes back
-const ENGLISH_ONLY = true;
-export const LANG = ENGLISH_ONLY ? 'en' : saved.lang === 'tr' || saved.lang === 'en' ? saved.lang : /^tr/i.test(Intl.DateTimeFormat().resolvedOptions().locale) ? 'tr' : 'en';
+// the languages ReTidl speaks (the same codes as public/js/i18n.js LANGS)
+export const LANGS = ['en', 'zh', 'tr', 'ja', 'ko', 'es', 'ru'];
+// English only (server/lockdown.js englishOnly): UnTidl's switch. ReTidl turns it off: every language is on.
+const ENGLISH_ONLY = false;
+const DEVICE_LANG = (Intl.DateTimeFormat().resolvedOptions().locale || '').slice(0, 2).toLowerCase();
+export const LANG = ENGLISH_ONLY ? 'en' : LANGS.includes(saved.lang) ? saved.lang : LANGS.includes(DEVICE_LANG) ? DEVICE_LANG : 'en';
 export const VERSION = Constants.expoConfig?.version || '';
 
 // the web app's default theme, "Nebula" (public/css/app.css :root), or the one picked in its Settings

@@ -9,6 +9,6 @@
 //                ([bakım] bypass: …), which leaves a cookie for 30 days
 module.exports = {
   noSales: true,
-  englishOnly: true,
+  englishOnly: false, // (ReTidl: every language is on)
   maintenance: false,
 };
