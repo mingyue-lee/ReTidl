@@ -44,7 +44,7 @@ const C = {
         ['Voice channels you just join', "Instead of calling everyone, a voice channel is always there: whoever is free joins, and leaves when they want. It's how friend groups actually hang out, with screen sharing for games and studying."],
         ['No phone number, no ads', "You can sign up with an email, or with a code from your class ambassador, so your number isn't shared with a whole class. And there are no ads anywhere in ReTidl."],
       ],
-      faq: [['Can I use ReTidl and WhatsApp together?', "Of course. Many people keep WhatsApp for family and use ReTidl for their class and friend servers."], ['Is ReTidl free?', 'Yes. Everything you need is free. Tide tiers are optional extras like name colours and higher screen sharing quality.'], ['Do I need a phone number for ReTidl?', 'No. An email is enough, or a class ambassador code.']],
+      faq: [['Can I use ReTidl and WhatsApp together?', "Of course. Many people keep WhatsApp for family and use ReTidl for their class and friend servers."], ['Is ReTidl free?', 'Yes. Everything is free, forever: there are no subscriptions and nothing to buy.'], ['Do I need a phone number for ReTidl?', 'No. An email is enough, or a class ambassador code.']],
       verdict: 'WhatsApp is great for one-to-one texting and family. For a class, a team or a friend group that talks every day, ReTidl gives you channels, voice rooms, clips and posts in one place.',
     },
     tr: {
@@ -58,7 +58,7 @@ const C = {
         ['Girip çıktığın ses kanalları', 'Herkesi tek tek aramak yerine bir ses kanalı hep oradadır: müsait olan girer, istediğinde çıkar. Arkadaş grupları gerçekten böyle takılır; oyun ve ders için ekran paylaşımı da var.'],
         ['Telefon numarası yok, reklam yok', 'E-postayla ya da sınıf elçinin koduyla kaydolabilirsin; numaran bütün sınıfla paylaşılmaz. ReTidl\'ın hiçbir yerinde reklam yok.'],
       ],
-      faq: [['ReTidl ile WhatsApp\'ı birlikte kullanabilir miyim?', 'Tabii. Çoğu kişi aile için WhatsApp\'ı tutup sınıf ve arkadaş sunucuları için ReTidl kullanıyor.'], ['ReTidl ücretsiz mi?', 'Evet. İhtiyacın olan her şey ücretsiz. Tide seviyeleri isim renkleri ve daha yüksek ekran paylaşım kalitesi gibi isteğe bağlı ekstralardır.'], ['ReTidl için telefon numarası gerekir mi?', 'Hayır. E-posta yeter, ya da bir sınıf elçisi kodu.']],
+      faq: [['ReTidl ile WhatsApp\'ı birlikte kullanabilir miyim?', 'Tabii. Çoğu kişi aile için WhatsApp\'ı tutup sınıf ve arkadaş sunucuları için ReTidl kullanıyor.'], ['ReTidl ücretsiz mi?', 'Evet. Her şey sonsuza dek ücretsiz: abonelik yok, satın alınacak bir şey yok.'], ['ReTidl için telefon numarası gerekir mi?', 'Hayır. E-posta yeter, ya da bir sınıf elçisi kodu.']],
       verdict: 'WhatsApp birebir yazışma ve aile için harika. Her gün konuşan bir sınıf, takım ya da arkadaş grubu için ReTidl kanalları, ses odalarını, klipleri ve gönderileri tek yerde verir.',
     },
   },
@@ -137,7 +137,7 @@ const C = {
         ['Your number stays yours', 'Signing up to ReTidl needs an email, not a phone number, so joining a big community never shares your number.'],
         ['More than messages', "Clips, short posts on UnReads, study rooms with Pomodoro and Reddit-style forums: ReTidl is where a class or a friend group spends the whole day."],
       ],
-      faq: [['Can I make bots for ReTidl?', 'Yes: with code through the Developer Portal, or without code in the Bot Builder.'], ['How big can an ReTidl server be?', 'Big enough for a whole school, with roles to keep it organised.'], ['Is ReTidl free?', 'Yes. Supporter tiers are optional.']],
+      faq: [['Can I make bots for ReTidl?', 'Yes: with code through the Developer Portal, or without code in the Bot Builder.'], ['How big can an ReTidl server be?', 'Big enough for a whole school, with roles to keep it organised.'], ['Is ReTidl free?', 'Yes, everything is free, forever.']],
       verdict: 'Telegram is excellent for huge groups and broadcast channels. For a community that talks, calls and hangs out every day, with no phone numbers shared, ReTidl is the better home.',
     },
     tr: {
@@ -151,7 +151,7 @@ const C = {
         ['Numaran sende kalır', 'ReTidl\'a kaydolmak için telefon numarası değil e-posta gerekir; büyük bir topluluğa katılmak numaranı paylaşmak demek değildir.'],
         ['Mesajdan fazlası', 'Klipler, UnReads\'te kısa gönderiler, Pomodoro\'lu çalışma odaları ve Reddit tarzı forumlar: ReTidl bir sınıfın ya da arkadaş grubunun bütün gününü geçirdiği yer.'],
       ],
-      faq: [['ReTidl için bot yapabilir miyim?', 'Evet: Geliştirici Portalı\'ndan kodla, ya da Bot Yapıcı ile kodsuz.'], ['Bir ReTidl sunucusu ne kadar büyük olabilir?', 'Koca bir okula yetecek kadar; düzen için roller de var.'], ['ReTidl ücretsiz mi?', 'Evet. Tide seviyeleri isteğe bağlı.']],
+      faq: [['ReTidl için bot yapabilir miyim?', 'Evet: Geliştirici Portalı\'ndan kodla, ya da Bot Yapıcı ile kodsuz.'], ['Bir ReTidl sunucusu ne kadar büyük olabilir?', 'Koca bir okula yetecek kadar; düzen için roller de var.'], ['ReTidl ücretsiz mi?', 'Evet, her şey sonsuza dek ücretsiz.']],
       verdict: 'Telegram çok büyük gruplar ve yayın kanalları için mükemmel. Her gün konuşan, arayan ve takılan, kimsenin numarasının paylaşılmadığı bir topluluk için ReTidl daha iyi bir yuva.',
     },
   },
@@ -224,7 +224,7 @@ const C = {
       desc: 'X is the world\'s town square. ReTidl is your group\'s home: servers, voice channels, clips and UnReads posts, with no ads.',
       h1: 'ReTidl or X?',
       lead: 'X is where you talk to the whole world. ReTidl is where you talk to your people, and post to them on UnReads.',
-      rows: (l) => [row(l, 'posts', 'Yes, its strength', 'tie'), row(l, 'servers', 'Communities, no voice channels'), ['Live audio', 'Voice channels any time, with screen sharing', 'Spaces', 'tie'], row(l, 'ads', 'Ads in the timeline'), ['Paid features', 'Optional Tide tiers from ₺60/month', 'X Premium subscription', 'us'], row(l, 'clips', 'Videos in the timeline'), ['News and public conversation', 'Smaller and closer', 'Very large', 'them'], row(l, 'study', 'No')],
+      rows: (l) => [row(l, 'posts', 'Yes, its strength', 'tie'), row(l, 'servers', 'Communities, no voice channels'), ['Live audio', 'Voice channels any time, with screen sharing', 'Spaces', 'tie'], row(l, 'ads', 'Ads in the timeline'), ['Paid features', 'None: everything is free', 'X Premium subscription', 'us'], row(l, 'clips', 'Videos in the timeline'), ['News and public conversation', 'Smaller and closer', 'Very large', 'them'], row(l, 'study', 'No')],
       sections: [
         ['A calmer place to post', 'On UnReads you post to the people who follow you on ReTidl. Replies are a conversation, not a pile-on.'],
         ['Everything around the post', 'A read can turn into a chat, a voice channel or a clip, without leaving the app.'],
@@ -238,7 +238,7 @@ const C = {
       desc: 'X dünyanın meydanı. ReTidl ise grubunun evi: sunucular, ses kanalları, klipler ve UnReads gönderileri; reklamsız.',
       h1: 'ReTidl mi, X mi?',
       lead: 'X bütün dünyayla konuştuğun yer. ReTidl ise kendi insanlarınla konuştuğun, UnReads\'te onlara paylaştığın yer.',
-      rows: (l) => [row(l, 'posts', 'Var, en güçlü yanı', 'tie'), row(l, 'servers', 'Topluluklar, ses kanalı yok'), ['Canlı ses', 'Her an ses kanalları, ekran paylaşımıyla', 'Spaces', 'tie'], row(l, 'ads', 'Zaman akışında reklam'), ['Ücretli özellikler', 'Aylık ₺60\'tan isteğe bağlı Tide', 'X Premium aboneliği', 'us'], row(l, 'clips', 'Akışta videolar'), ['Haber ve kamusal sohbet', 'Daha küçük ve yakın', 'Çok büyük', 'them'], row(l, 'study', 'Yok')],
+      rows: (l) => [row(l, 'posts', 'Var, en güçlü yanı', 'tie'), row(l, 'servers', 'Topluluklar, ses kanalı yok'), ['Canlı ses', 'Her an ses kanalları, ekran paylaşımıyla', 'Spaces', 'tie'], row(l, 'ads', 'Zaman akışında reklam'), ['Ücretli özellikler', 'Yok: her şey ücretsiz', 'X Premium aboneliği', 'us'], row(l, 'clips', 'Akışta videolar'), ['Haber ve kamusal sohbet', 'Daha küçük ve yakın', 'Çok büyük', 'them'], row(l, 'study', 'Yok')],
       sections: [
         ['Paylaşmak için daha sakin bir yer', 'UnReads\'te seni ReTidl\'da takip edenlere paylaşırsın. Yanıtlar linç değil, sohbettir.'],
         ['Gönderinin etrafındaki her şey', 'Bir read uygulamadan çıkmadan sohbete, ses kanalına ya da bir klibe dönüşebilir.'],

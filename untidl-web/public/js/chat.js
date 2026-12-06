@@ -100,9 +100,9 @@ export function renderChat(main, c) {
             ${noFiles ? '<span class="composer-pad"></span>' : `<button type="button" class="composer-btn" data-act="attach" data-tip="Upload an image">${icon('addCircle', 24)}</button>`}
             <textarea id="composer-input" rows="1" placeholder="${esc(photoOnly ? t('You can only send photos, GIFs and stickers here.') : placeholder)}" maxlength="4000" spellcheck="true" ${photoOnly ? 'readonly class="photo-only"' : ''}></textarea>
             ${noFiles ? '' : `<button type="button" class="composer-btn gif-btn" data-act="gif" data-tip="Send a GIF" data-keep-popout><span>GIF</span></button>`}
-            ${S.me.sub?.beta ? `<button type="button" class="composer-btn" data-act="gift" data-tip="${esc(t('Send a gift'))}">${icon('gift', 24)}</button>` : ''}
+            ${S.me.sub?.beta && !S.me.noWave ? `<button type="button" class="composer-btn" data-act="gift" data-tip="${esc(t('Send a gift'))}">${icon('gift', 24)}</button>` : ''}
             ${srv && !canIn(c, 'sendStickers') ? '' : `<button type="button" class="composer-btn" data-act="sticker" data-tip="${esc(t('Send a sticker'))}" data-keep-popout>${icon('sticker', 24)}</button>`}
-            ${photoOnly || phoneWebUI() ? '' : `<button type="button" class="composer-btn" data-act="commission" data-tip="${esc(t('Send a commission'))}">${icon('palette', 24)}</button>`}
+            ${photoOnly || phoneWebUI() || S.me.noWave ? '' : `<button type="button" class="composer-btn" data-act="commission" data-tip="${esc(t('Send a commission'))}">${icon('palette', 24)}</button>`}
             ${photoOnly ? '' : `<button type="button" class="composer-btn" data-act="poll" data-tip="Create a poll">${icon('poll', 24)}</button>
             <button type="button" class="composer-btn" data-act="emoji" data-tip="Select emoji" data-keep-popout>${icon('emoji', 24)}</button>`}
             ${noFiles || photoOnly ? '' : `<button type="button" class="composer-btn mic-btn" data-act="voice" data-tip="${esc(t('Voice message'))}" aria-label="${esc(t('Voice message'))}">${icon('mic', 24)}</button>`}

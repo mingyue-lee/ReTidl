@@ -65,7 +65,7 @@ export function renderFriends(main, isRefresh = false) {
   if (tab === 'awards') renderAwardsTab(f);
   if (tab === 'contests') import('./contests.js').then((m) => m.renderContestsTab(f));
   if (tab === 'store') { f.classList.add('sub-tab'); import('./store.js').then((m) => m.storePage(f)); }
-  if (tab === 'dalga') { f.classList.add('sub-tab'); import('./dalga.js').then((m) => m.dalgaPage(f)); }
+  if (tab === 'dalga' && !S.me?.noWave) { f.classList.add('sub-tab'); import('./dalga.js').then((m) => m.dalgaPage(f)); }
   if (tab === 'sub') {
     renderFriends.subKey = subKey;
     f.classList.add('sub-tab');

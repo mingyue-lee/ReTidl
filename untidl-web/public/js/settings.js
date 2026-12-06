@@ -133,7 +133,7 @@ function render() {
   const badge = { tickets: S.me?.ticketsUnread, admin: S.me?.staffUnread };
   $('.settings-nav-inner', layer).innerHTML = sections.map(([title, items]) => `<h4>${title}</h4>${items.map(([id, label]) => `<div class="sn-item ${id === section ? 'active' : ''}" data-sec="${id}">${label}${badge[id] ? `<span class="sn-badge">${badge[id]}</span>` : ''}${id === 'admin' ? icon('arrowOut', 14, 'sn-ext') : ''}</div>`).join('')}<div class="sn-sep"></div>`).join('') +
     `<div class="sn-item danger" data-logout>Log Out ${icon('logout', 16)}</div><div class="sn-version">ReTidl ${esc(S.version || '')}${native?.appVersion ? ` · ${t('Desktop app')} ${esc(native.appVersion)}` : window.accordMobile?.version ? ` · ${window.accordMobile.platform === 'ios' ? 'iOS' : 'Android'} ${esc(window.accordMobile.version)}` : ''}</div>
-    <div class="sn-legal"><a href="/terms" target="_blank" rel="noopener">${t('Terms of Service')}</a> · <a href="/privacy" target="_blank" rel="noopener">${t('Privacy Policy')}</a> · <a href="/paid-terms" target="_blank" rel="noopener">${t('Paid Item Terms')}</a> · <a href="/legal" target="_blank" rel="noopener">${t('Legal')}</a></div>`;
+    <div class="sn-legal"><a href="/terms" target="_blank" rel="noopener">${t('Terms of Service')}</a> · <a href="/privacy" target="_blank" rel="noopener">${t('Privacy Policy')}</a> · <a href="/legal" target="_blank" rel="noopener">${t('Legal')}</a></div>`;
   const page = $('.settings-page', layer);
   page.onclick = page.oninput = page.onchange = null;
   ({ sub: (p) => import('./subs.js').then((m) => m.subPage(p, render)), account, profile, privacy: privacyPage, devices, tickets: ticketsPage, ambassador: (p) => import('./announcements.js').then((m) => m.adminCodesPage(p, true)), voice, overlay, activity: gameActivity, notifications, keybinds, language, advanced, credits, themes, developer: (p) => import('./bots.js').then((m) => m.devPortal(p)) })[section](page);
@@ -257,7 +257,7 @@ function profile(page) {
   const dirty = () => JSON.stringify(draft) !== JSON.stringify(orig);
 
   page.innerHTML = `<h2>Profiles</h2>
-    <div class="pe-slots">${slotsBarHTML()}<p class="field-hint">${t('Fast-Change: 5 profiles of your own (10 with any Tide tier). What you change is saved on the profile you are on; pick another to put it on at once (an empty one starts as a copy).')}</p></div>
+    <div class="pe-slots">${slotsBarHTML()}<p class="field-hint">${t('Fast-Change: 10 profiles of your own. What you change is saved on the profile you are on; pick another to put it on at once (an empty one starts as a copy).')}</p></div>
     ${serverProfilesHTML()}
     <div class="profile-editor">
       <div class="pe-form">

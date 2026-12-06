@@ -1,9 +1,10 @@
 // The website's new home page (untidl.com): one big hero panel with streaks of light, a bento of ReTidl's facts, a
 // statement, a bright "join" block, a Tide strip, and a download pill that stays at the bottom. The previous home
 // page is still there at /klasik (landing.js BODIES.classic), not deleted.
+const SL = require('./sitelang');
 const COPY = {
   tr: {
-    badge: "Türkiye'de yapıldı",
+    badge: "Çin'de yapıldı",
     h1: ['Bütün sosyal medyan,', 'tek', 'uygulamada.'],
     lead: "Sunucular ve ses kanalları, kısa video klipler, hikayeler, kısa gönderiler ve mesajlar: ayrı ayrı uygulamalar yerine hepsi tek hesapta, aynı arkadaşlarla. Reklamsız ve ücretsiz.",
     appsKicker: 'HEPSİ TEK UYGULAMADA', appsTitle: 'Bir sohbet uygulamasından çok daha fazlası', appsLead: 'Normalde beş ayrı uygulamada yaptığın her şey, ReTidl\'da aynı yerde.', instead: 'yerine',
@@ -19,7 +20,7 @@ const COPY = {
     android: 'Android için indir', ios: "iPhone için indir (TestFlight)", web: 'Tarayıcıda aç', windows: 'Windows için İndir', windowsSoon: 'Tarayıcıda Aç',
     cards: [
       ['dark', 'REKLAM', '0', 'Hiç reklam yok: ne sohbetlerde, ne hikayelerde, ne de kliplerin arasında. Verilerin reklam için kullanılmaz.', 'ads'],
-      ['white', 'EKRAN PAYLAŞIMI', 'Sesli', "Bilgisayarının sesiyle ekran paylaşımı, ücretsiz ve 720p sınırı olmadan. Tide Plus ile 1080p ve 60 fps.", 'screen'],
+      ['white', 'EKRAN PAYLAŞIMI', 'Sesli', "Bilgisayarının sesiyle 1080p ve 60 fps ekran paylaşımı, herkese ücretsiz.", 'screen'],
       ['lime', 'TEK HESAP, HER YERDE', '{n}+', "Web'de, Windows'ta ve Android'de aynı hesap, aynı arkadaşlar.", 'users'],
       ['lime', 'BEŞİ BİR ARADA', '5 → 1', 'Sohbet, arama, klip, hikaye ve UnReads gönderileri: beş uygulama yerine bir tane.', 'all'],
       ['white', 'DERS ODALARI', '25:5', 'Bütün odaya ortak bir Pomodoro sayacı: çalışırken herkes sessizde, molada sohbet.', 'study'],
@@ -31,7 +32,7 @@ const COPY = {
     supTitle: "ReTidl'ı ayakta tut", supText: 'Reklam yok. Sunucuları ve yeni özellikleri, isteğe bağlı Tide paketleriyle siz ayakta tutuyorsunuz.', supBtn: 'Tide al',
   },
   en: {
-    badge: 'Made in Türkiye',
+    badge: 'Made in China',
     h1: ['All your social media,', 'one', 'app.'],
     lead: 'Servers and voice channels, short video clips, stories, short posts and messages: instead of separate apps, all on one account, with the same friends. No ads, free.',
     appsKicker: 'ALL IN ONE APP', appsTitle: 'Much more than a chat app', appsLead: 'Everything you would do in five different apps, in one place on ReTidl.', instead: 'instead of',
@@ -47,7 +48,7 @@ const COPY = {
     android: 'Download for Android', ios: 'Download for iPhone (TestFlight)', web: 'Open in browser', windows: 'Download for Windows', windowsSoon: 'Open in Browser',
     cards: [
       ['dark', 'ADS', '0', "No ads at all: not in chats, not in stories, not between clips. Your data isn't used for ads.", 'ads'],
-      ['white', 'SCREEN SHARING', 'With sound', "Share your screen with your computer's sound, free and without a 720p limit. 1080p and 60 fps with Tide Plus.", 'screen'],
+      ['white', 'SCREEN SHARING', 'With sound', "Share your screen with your computer's sound in 1080p and 60 fps, free for everyone.", 'screen'],
       ['lime', 'ONE ACCOUNT, EVERYWHERE', '{n}+', 'On the web, Windows and Android: the same account, the same friends.', 'users'],
       ['lime', 'FIVE IN ONE', '5 → 1', 'Chat, calls, clips, stories and UnReads posts: one app instead of five.', 'all'],
       ['white', 'STUDY ROOMS', '25:5', 'One shared Pomodoro timer for the whole room: muted while working, talking in the break.', 'study'],
@@ -62,9 +63,9 @@ const COPY = {
 
 /** the page's body; `h` holds landing.js's helpers (esc, icon, mascot, the comparisons, the app mock) */
 function body(lang, ctx, href, h) {
-  const W = COPY[lang] || COPY.en;
+  const W = COPY[lang] || (SL.LANGS[lang] ? (COPY[lang] = SL.tree(COPY.en, lang)) : COPY.en);
   const { esc, icon } = h;
-  const n = ctx.stats?.users ? Math.max(10, Math.floor(ctx.stats.users / (ctx.stats.users >= 1000 ? 100 : 10)) * (ctx.stats.users >= 1000 ? 100 : 10)).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US') : null;
+  const n = ctx.stats?.users ? Math.max(10, Math.floor(ctx.stats.users / (ctx.stats.users >= 1000 ? 100 : 10)) * (ctx.stats.users >= 1000 ? 100 : 10)).toLocaleString((SL.LANGS[lang] || SL.LANGS.en).locale) : null;
   const fill = (s) => s.replace('{n}', n || '');
   const win = ctx.installer;
   const dl = win
@@ -73,17 +74,18 @@ function body(lang, ctx, href, h) {
   const rounds = `<a class="nw-round" href="${ctx.apk ? '/download/android' : ctx.downloadPage}" title="${esc(W.android)}" aria-label="${esc(W.android)}">${icon('android', 20)}</a><a class="nw-round" href="/ios" title="${esc(W.ios)}" aria-label="${esc(W.ios)}">${icon('apple', 20)}</a>${win ? `<a class="nw-round" href="/app" title="${esc(W.web)}" aria-label="${esc(W.web)}">${icon('globe', 20)}</a>` : ''}`;
   const av = (letter, color, size = 34) => `<i class="nw-av" style="background:${color};--z:${size}px">${esc(letter)}</i>`;
   const tr = lang === 'tr';
-  const clipInner = `<div class="nw-clip"><span class="nw-play">${icon('play', 34)}</span><div class="nw-cap"><b>@deniz</b><p>${tr ? '#ders molası' : '#study break'} 📚</p></div><div class="nw-acts"><span>${icon('heart', 22)}<small>12K</small></span><span>${icon('chat', 20)}<small>312</small></span></div></div>`;
+  const t = (en, trText) => (tr ? trText : SL.tx(lang, en));
+  const clipInner = `<div class="nw-clip"><span class="nw-play">${icon('play', 34)}</span><div class="nw-cap"><b>@小林</b><p>${t('#study break', '#ders molası')} 📚</p></div><div class="nw-acts"><span>${icon('heart', 22)}<small>12K</small></span><span>${icon('chat', 20)}<small>312</small></span></div></div>`;
   const phoneClip = `<div class="nw-phone nw-shot-phone" aria-hidden="true"><i class="nw-notch"></i>${clipInner}</div>`;
   const ring = (l, c, label, on = true) => `<span class="nw-st ${on ? 'ring' : ''}">${av(l, c, 46)}<small>${esc(label)}</small></span>`;
-  const storyRow = `<div class="nw-shot-stories" aria-hidden="true">${ring('S', '#8b5cf6', tr ? 'Sen' : 'You', false)}${ring('A', '#4f9cf0', 'Ali')}${ring('Z', '#eb5ea4', 'Zeynep')}${ring('M', '#f0b232', 'Mert')}</div>`;
-  const readCard = `<div class="nw-read nw-shot-read" aria-hidden="true">${av('D', '#9b6cf0')}<div><b>deniz <small>2${tr ? 'dk' : 'm'}</small></b><p>${tr ? 'yeni ders odasının ilk günü ve gerçekten işe yarıyor' : 'first day of the new study room and it actually works'} <em>#${tr ? 'günaydın' : 'goodmorning'}</em></p><span>${icon('heart', 14)} 48 &nbsp; ${icon('chat', 14)} 7</span></div></div>`;
+  const storyRow = `<div class="nw-shot-stories" aria-hidden="true">${ring('我', '#8b5cf6', t('You', 'Sen'), false)}${ring('杰', '#4f9cf0', '阿杰')}${ring('萱', '#eb5ea4', '雨萱')}${ring('浩', '#f0b232', '浩然')}</div>`;
+  const readCard = `<div class="nw-read nw-shot-read" aria-hidden="true">${av('林', '#9b6cf0')}<div><b>小林 <small>2${t('m', 'dk')}</small></b><p>${t('first day of the new study room and it actually works', 'yeni ders odasının ilk günü ve gerçekten işe yarıyor')} <em>#${t('goodmorning', 'günaydın')}</em></p><span>${icon('heart', 14)} 48 &nbsp; ${icon('chat', 14)} 7</span></div></div>`;
   const pics = {
-    chat: `<div class="nw-mini-chat"><div class="nw-mc-side"><span class="on">${icon('hash', 14)} ${tr ? 'genel' : 'general'}</span><span>${icon('hash', 14)} ${tr ? 'ödev' : 'homework'}</span><span>${icon('speaker', 14)} ${tr ? 'ders odası' : 'study room'}</span></div><div class="nw-mc-msgs"><p>${av('A', '#4f9cf0', 24)}<span>${tr ? '4. soruyu çözen var mı?' : 'anyone solved question 4?'}</span></p><p>${av('D', '#9b6cf0', 24)}<span>${tr ? 'evet, atıyorum 👍' : 'yes, posting it 👍'}</span></p></div></div>`,
+    chat: `<div class="nw-mini-chat"><div class="nw-mc-side"><span class="on">${icon('hash', 14)} ${t('general', 'genel')}</span><span>${icon('hash', 14)} ${t('homework', 'ödev')}</span><span>${icon('speaker', 14)} ${t('study room', 'ders odası')}</span></div><div class="nw-mc-msgs"><p>${av('杰', '#4f9cf0', 24)}<span>${t('anyone solved question 4?', '4. soruyu çözen var mı?')}</span></p><p>${av('林', '#9b6cf0', 24)}<span>${t('yes, posting it 👍', 'evet, atıyorum 👍')}</span></p></div></div>`,
     clips: `<div class="nw-phone nw-phone-sm"><i class="nw-notch"></i>${clipInner}</div>`,
-    stories: `<div class="nw-story-card"><div class="nw-story-bars"><i class="on"></i><i></i><i></i></div><div class="nw-story-who">${av('Z', '#eb5ea4', 26)}<b>Zeynep</b><small>3${tr ? 'sa' : 'h'}</small></div><span class="nw-story-sticker">${tr ? 'Sınav bitti!' : 'Exams over!'} 🎉</span></div>`,
-    reads: `<div class="nw-read">${av('D', '#9b6cf0')}<div><b>deniz <small>2${tr ? 'dk' : 'm'}</small></b><p>${tr ? 'reklamsız bir akış ne kadar rahatlatıcıymış' : 'a feed with no ads is so relaxing'} <em>#UnReads</em></p><span>${icon('heart', 14)} 128 &nbsp; ${icon('chat', 14)} 14</span></div></div>`,
-    calls: `<div class="nw-call"><div class="nw-tile big"><span class="nw-live">${tr ? 'CANLI' : 'LIVE'}</span><div class="nw-scr"><i></i><i></i><i></i></div></div><div class="nw-tile" style="background:#2d74c4">${av('A', '#4f9cf0', 36)}</div><div class="nw-tile" style="background:#a83c79">${av('Z', '#eb5ea4', 36)}</div><div class="nw-tile" style="background:#a8761a">${av('M', '#f0b232', 36)}</div></div>`,
+    stories: `<div class="nw-story-card"><div class="nw-story-bars"><i class="on"></i><i></i><i></i></div><div class="nw-story-who">${av('萱', '#eb5ea4', 26)}<b>雨萱</b><small>3${t('h', 'sa')}</small></div><span class="nw-story-sticker">${t('Exams over!', 'Sınav bitti!')} 🎉</span></div>`,
+    reads: `<div class="nw-read">${av('林', '#9b6cf0')}<div><b>小林 <small>2${t('m', 'dk')}</small></b><p>${t('a feed with no ads is so relaxing', 'reklamsız bir akış ne kadar rahatlatıcıymış')} <em>#UnReads</em></p><span>${icon('heart', 14)} 128 &nbsp; ${icon('chat', 14)} 14</span></div></div>`,
+    calls: `<div class="nw-call"><div class="nw-tile big"><span class="nw-live">${t('LIVE', 'CANLI')}</span><div class="nw-scr"><i></i><i></i><i></i></div></div><div class="nw-tile" style="background:#2d74c4">${av('杰', '#4f9cf0', 36)}</div><div class="nw-tile" style="background:#a83c79">${av('萱', '#eb5ea4', 36)}</div><div class="nw-tile" style="background:#a8761a">${av('浩', '#f0b232', 36)}</div></div>`,
     one: `<div class="nw-one">${av('E', '#8b5cf6', 64)}<div class="nw-one-links">${['chat', 'play', 'camera', 'speaker', 'hash'].map((i) => `<span>${icon(i, 18)}</span>`).join('')}</div></div>`,
   };
   const extra = {
@@ -103,11 +105,11 @@ function body(lang, ctx, href, h) {
         <div class="nw-ctas">${dl}${rounds}</div>
         ${n ? `<p class="nw-meta">${icon('person', 15)} ${esc(fill(W.users))} · ${esc(W.where)}</p>` : `<p class="nw-meta">${esc(W.where)}</p>`}
       </div>
-      <div class="nw-shot"><div class="nw-real"><div class="nw-real-bar"><i></i><i></i><i></i></div><img src="/img/site/app-${lang === 'tr' ? 'tr' : 'en'}-1x.webp" srcset="/img/site/app-${lang === 'tr' ? 'tr' : 'en'}-1x.webp 1x, /img/site/app-${lang === 'tr' ? 'tr' : 'en'}.webp 2x" width="1440" height="860" alt="${esc(tr ? 'ReTidl uygulaması: bir sunucunun kanalları, sohbet ve ses odasındakiler' : 'The ReTidl app: the channels of a server, the chat and who is in the voice room')}" fetchpriority="high"></div>${phoneClip}${storyRow}${readCard}</div>
+      <div class="nw-shot"><div class="nw-real"><div class="nw-real-bar"><i></i><i></i><i></i></div><img src="/img/site/app-${lang === 'tr' ? 'tr' : 'en'}-1x.webp" srcset="/img/site/app-${lang === 'tr' ? 'tr' : 'en'}-1x.webp 1x, /img/site/app-${lang === 'tr' ? 'tr' : 'en'}.webp 2x" width="1440" height="860" alt="${esc(t('The ReTidl app: the channels of a server, the chat and who is in the voice room', 'ReTidl uygulaması: bir sunucunun kanalları, sohbet ve ses odasındakiler'))}" fetchpriority="high"></div>${phoneClip}${storyRow}${readCard}</div>
     </section>
     <section class="nw-sec"><div class="nw-wrap">
       <div class="nw-head"><small>${esc(W.appsKicker)}</small><h2>${esc(W.appsTitle)}</h2><p>${esc(W.appsLead)}</p></div>
-      <div class="nw-apps">${W.apps.map(([k, title, text, inst]) => `<div class="nw-app nw-app-${k}"><div class="nw-app-pic">${pics[k]}</div><div class="nw-app-t"><b>${esc(title)}</b><p>${esc(text)}</p>${inst ? `<span class="nw-instead">${lang === 'tr' ? `${esc(inst)} ${esc(W.instead)}` : `${esc(W.instead)} ${esc(inst)}`}</span>` : ''}</div></div>`).join('')}</div>
+      <div class="nw-apps">${W.apps.map(([k, title, text, inst]) => `<div class="nw-app nw-app-${k}"><div class="nw-app-pic">${pics[k]}</div><div class="nw-app-t"><b>${esc(title)}</b><p>${esc(text)}</p>${inst ? `<span class="nw-instead">${['tr', 'ja', 'ko'].includes(lang) ? `${esc(inst)} ${esc(W.instead)}` : `${esc(W.instead)} ${esc(inst)}`}</span>` : ''}</div></div>`).join('')}</div>
     </div></section>
     <section class="nw-sec"><div class="nw-wrap nw-bento">
       ${cards.map(([tone, k, big, text, key]) => `<div class="nw-card nw-${tone} nw-${key}"><small>${esc(k)}</small><b>${esc(fill(big))}</b>${extra[key]}<p>${esc(text)}</p></div>`).join('')}

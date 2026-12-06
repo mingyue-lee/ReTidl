@@ -199,7 +199,7 @@ export function startSession(token) {
     startSession.noDalga = true;
     let at = 0;
     window.addEventListener('accord:noDalga', () => {
-      if (Date.now() - at < 4000) return;
+      if (Date.now() - at < 4000 || S.me?.noWave) return;
       at = Date.now();
       if (window.ReactNativeWebView) return window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'dalga' }));
       if (window.accordMobile?.platform === 'ios') return;
@@ -1078,7 +1078,7 @@ function appYouHTML() {
       <button type="button" class="ap-pill" data-act="me-status"><span class="status inline s-${st}"></span>${me.customStatus || me.statusEmoji ? `${emo(esc(me.statusEmoji || ''))} ${emo(esc(me.customStatus || ''))}` : esc(STATUS_LABEL[me.status])}</button>
     </div>
     <div class="ap-group">${row('edit', 'Edit Profile', 'me-edit')}${row('friends', 'Friends', 'friends', num(incoming))}${row('settings', 'Settings', 'me-settings')}</div>
-    <div class="ap-group">${S.me.sub?.visible ? row('heart', 'Tide', 'sub') : ''}${row('wave', 'Dalga', 'dalga')}${row('gift', 'Awards', 'awards', num(openAwardCount()))}${row('star', 'Competitions', 'contests')}${row('megaphone', 'Announcements', 'news', unreadAnnouncements() ? '<span class="at-dot"></span>' : '')}</div>
+    <div class="ap-group">${S.me.sub?.visible ? row('heart', 'Tide', 'sub') : ''}${S.me.noWave ? '' : row('wave', 'Dalga', 'dalga')}${row('gift', 'Awards', 'awards', num(openAwardCount()))}${row('star', 'Competitions', 'contests')}${row('megaphone', 'Announcements', 'news', unreadAnnouncements() ? '<span class="at-dot"></span>' : '')}</div>
     <div class="ap-group">${row('clips', 'Clips', 'me-clips')}${NO_OM || OM_GONE ? '' : row('shuffle', 'OmTidl', 'me-omtidl')}${row('book', 'Tutorials', 'me-tutorials')}</div>
     <div class="ap-group">${row('personAdd', 'Invite Friends', 'invites')}${row('help', 'Help', 'help')}</div>
     <div class="ap-ver">ReTidl ${esc(S.version || '')}</div>
@@ -1106,7 +1106,7 @@ function homeSidebar() {
       <div class="sb-nav ${friendsActive ? 'active' : ''}" data-act="friends">${icon('friends', 24)}<span>Friends</span>${incoming ? `<span class="badge">${incoming}</span>` : ''}</div>
       <div class="sb-nav ${notifsActive ? 'active' : ''}" data-act="notifs">${icon('bell', 24)}<span>Notifications</span>${S.notifUnread ? `<span class="badge">${S.notifUnread > 99 ? '99+' : S.notifUnread}</span>` : ''}</div>
       ${S.me.sub?.visible && !S.me.salesPaused ? `<div class="sb-nav sb-sub ${subActive ? 'active' : ''}" data-act="sub">${icon('heart', 24)}<span>Tide</span>${S.me.sub.trial && !S.me.sub.tier && S.me.sub.beta && !window.accordMobile ? `<em class="sb-trial">${esc(tt('7 days free'))}</em>` : ''}</div>` : ''}
-      <div class="sb-nav sb-sub sb-dalga ${home && S.view.friendsTab === 'dalga' ? 'active' : ''}" data-act="dalga">${icon('wave', 24)}<span>Dalga</span></div>
+      ${S.me.noWave ? '' : `<div class="sb-nav sb-sub sb-dalga ${home && S.view.friendsTab === 'dalga' ? 'active' : ''}" data-act="dalga">${icon('wave', 24)}<span>Dalga</span></div>`}
       <div class="sb-nav sb-store ${home && S.view.friendsTab === 'store' ? 'active' : ''}" data-act="store">${icon('store', 24)}<span>${tt('Store')}</span></div>
       <div class="sb-nav sb-unreads" data-act="unreads"><svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><path d="M24 4C12.4 4 4 12.2 4 23.4c0 6 2.5 11 6.6 14.4L9 44l7.4-3.4c2.4.8 4.9 1.2 7.6 1.2 11.6 0 20-8.2 20-19.4S35.6 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><path d="M15.5 17v8.2c0 3.6 2.4 5.8 5.6 5.8s5.6-2.2 5.6-5.8V17M31.5 31V22.5c0-3 1.7-4.9 4.6-4.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span>UnReads</span><span class="badge ur-new-badge">${tt('New')}</span></div>
       <div class="sb-nav sb-wrapped" data-act="wrapped"><span class="sb-wrap-ic">✨</span><span>Wrapped 2026</span><span class="badge ur-new-badge">${tt('New')}</span></div>
@@ -1477,6 +1477,7 @@ export function openTutorials(id) {
 
 /** Home → Tide (the supporter tiers) */
 export function openDalgaTab() {
+  if (S.me?.noWave) return; // (ReTidl: no Wave)
   S.view.friendsTab = 'dalga';
   navigate('@me', null);
 }

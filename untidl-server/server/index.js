@@ -200,7 +200,7 @@ async function sendLanding(req, res, page, lang) {
     if (LOCK.englishOnly) lang = 'en';
     if (!lang) {
       const country = await visitorCountry(req);
-      lang = country === 'TR' || /^tr\b/i.test(req.headers['accept-language'] || '') ? 'tr' : 'en';
+      lang = require('./sitelang').guess(country, req.headers['accept-language']);
     }
     res.set('Cache-Control', 'no-cache');
     res.set('Vary', 'Accept-Language');
@@ -215,7 +215,8 @@ async function sendLanding(req, res, page, lang) {
 app.use((req, res, next) => {
   if (!isUnreadsHost(req) || (req.method !== 'GET' && req.method !== 'HEAD')) return next();
   if (['/', '/app', '/login', '/index.html'].includes(req.path)) return sendIndex(req, res);
-  const site = new Set(landing.PAGES.filter(Boolean).flatMap((p) => ['/' + p, '/en/' + p, '/tr/' + p]).concat(['/en', '/tr', '/terms', '/privacy', '/download']));
+  const LGS = require('./sitelang').CODES;
+  const site = new Set(landing.PAGES.filter(Boolean).flatMap((p) => ['/' + p, ...LGS.map((c) => `/${c}/${p}`)]).concat(LGS.map((c) => '/' + c), ['/terms', '/privacy', '/download']));
   if (site.has(req.path)) return res.redirect(302, SITE_URL + req.originalUrl);
   next();
 });
@@ -224,7 +225,10 @@ for (const page of landing.PAGES) {
   const p = page ? '/' + page : '';
   app.get(p || '/', (req, res) => sendLanding(req, res, page));
   app.get('/en' + p, (req, res) => sendLanding(req, res, page, 'en'));
-  app.get('/tr' + p, (req, res) => (LOCK.englishOnly ? res.redirect(302, '/en' + p + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '')) : sendLanding(req, res, page, 'tr')));
+  // every other language of the website (server/sitelang.js): /tr/…, /zh/…, /ja/…, /ko/…, /es/…, /ru/…
+  for (const lg of require('./sitelang').CODES.filter((c) => c !== 'en')) {
+    app.get('/' + lg + p, (req, res) => (LOCK.englishOnly ? res.redirect(302, '/en' + p + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '')) : sendLanding(req, res, page, lg)));
+  }
 }
 app.get(['/app', '/index.html'], sendIndex);
 // Careers at ReTidl: one page (public/careers.html + js/careers.js) for the list, a role (/careers/<id>) and applying;
@@ -331,7 +335,6 @@ ${url('/', 'landing.js', '1.0')}
 ${landing.PAGES.filter((pg) => pg !== 'klasik').flatMap((pg) => ['tr', 'en'].map((lg) => url(`/${lg}${pg ? '/' + pg : ''}`, 'landing.js', pg ? '0.8' : '0.9'))).join('\n')}
 ${url('/terms', 'terms.html', '0.3')}
 ${url('/privacy', 'privacy.html', '0.3')}
-${url('/paid-terms', 'paid-terms.html', '0.3')}
 ${url('/legal', 'legal.html', '0.3')}
 ${url('/child-safety', 'child-safety.html', '0.3')}
 ${url('/ios', 'ios.html', '0.6')}
@@ -390,7 +393,8 @@ app.get('/form', (_req, res) => { res.set('Cache-Control', 'no-cache'); res.redi
 app.get('/at', (_req, res) => { res.set('Cache-Control', 'no-cache'); res.type('html').send(clean.file(path.join(PUBLIC, 'at.html'))); });
 
 // Terms of Service & Privacy Policy (static pages, English + Turkish)
-for (const pg of ['terms', 'privacy', 'delete-account', 'paid-terms', 'legal', 'child-safety', 'ios']) {
+app.get('/paid-terms', (_req, res) => res.redirect(301, '/terms')); // (ReTidl: everything is free, there are no paid terms)
+for (const pg of ['terms', 'privacy', 'delete-account', 'legal', 'child-safety', 'ios']) {
   app.get('/' + pg, (_req, res) => { res.set('Cache-Control', 'no-cache'); res.type('html').send(clean.file(path.join(PUBLIC, pg + '.html'))); });
 }
 
@@ -1401,8 +1405,8 @@ function presence(uid) {
   const st = D.users[uid]?.status || 'online';
   return st === 'invisible' ? 'offline' : st;
 }
-// Registration order, used for the Early Supporter / Founder badges.
-const joinOrder = new Map(Object.values(D.users).sort((a, b) => a.createdAt - b.createdAt).map((u, i) => [u.id, i]));
+// Registration order, used for the Early Supporter / Founder badges. (Bots are not counted: on ReTidl the first real account is the founder.)
+const joinOrder = new Map(Object.values(D.users).filter((u) => !u.bot).sort((a, b) => a.createdAt - b.createdAt).map((u, i) => [u.id, i]));
 // Early Supporter badge: the first 50 accounts. The owner's own accounts (@ege, @ege1) keep the badge
 // but don't use up any of the 50 spots. Their ids are remembered so this never changes later.
 D.settings ||= {};
@@ -1428,7 +1432,7 @@ function badges(u) {
   const out = [];
   const n = joinOrder.get(u.id) ?? Infinity;
   if (u.verified) out.push('verified');
-  if (subs.tierOf(u.id)) out.push('sup' + subs.tierOf(u.id)); // supporter: bronze, silver or gold
+  if (subs.realTier(u.id)) out.push('sup' + subs.realTier(u.id)); // supporter: bronze, silver or gold
   if (u.ambassador) out.push('ambassador');
   if (u.guide) out.push('guide'); // "Rehber": someone who helps new people (given by staff)
   if (u.pride) out.push('pride'); // "Onurlu" (Prideful), a rainbow: given by staff from the person's profile
@@ -1488,6 +1492,7 @@ const frameOk = (uid, f) => {
   // comes with a tier, for as long as you have that tier. A free frame is claimed in the Store first ("Get for free"),
   // so the frame picker shows only what is yours. A frame with only a price is free for people who can't use Dalga yet
   if (D.users[uid]?.frames?.includes(f)) return true;
+  if (LOCK.freeForever && D.users[uid]) return true; // (ReTidl: every frame is everyone's, free)
   const r = frameRule(f);
   return r.tier ? subs.tierOf(uid) >= r.tier : !!(r.price && !dalga?.allowed(uid));
 };
@@ -1644,7 +1649,7 @@ function pub(u) {
   return {
     id: u.id, username: u.username, displayName: u.displayName || null, avatar: u.avatar || null,
     avatarColor: u.avatarColor, bannerColor: u.bannerColor || null, banner: u.banner || null, about: u.about || '', themeColors: u.themeColors || null,
-    ...(subs.nameStyle(u) ? { nameStyle: subs.nameStyle(u) } : {}), ...(subs.effect(u) ? { profileEffect: subs.effect(u) } : {}), ...(subs.tierOf(u.id) ? { supSince: u.sub.since } : {}),
+    ...(subs.nameStyle(u) ? { nameStyle: subs.nameStyle(u) } : {}), ...(subs.effect(u) ? { profileEffect: subs.effect(u) } : {}), ...(subs.realTier(u.id) ? { supSince: u.sub.since } : {}),
     ...(u.aboutMentions?.length ? { aboutUsers: u.aboutMentions.map((id) => D.users[id]).filter((x) => x && !x.deleted).map((x) => ({ id: x.id, username: x.username, displayName: x.displayName || null })) } : {}),
     customStatus: u.customStatus || '', statusEmoji: u.statusEmoji || '', pronouns: u.pronouns || '',
     tag: u.tagText ? { text: u.tagText, emoji: u.tagEmoji || '' } : null,
@@ -1692,7 +1697,7 @@ function me(uid) {
   const staff = safety.isStaff(uid);
   return {
     ...pub(u), ...detailsOf(u), privacy: privacyOf(u), frameCustom: u.frameCustom || null, customFit: fitOf(u.frameFit), // (your own custom frame; frameFit is the frame you wear)
-    dalga: u.dalga || 0, stickerRoom: dalga?.extra(uid, 'stickers') || 0, notifUnread: notifs.unread(uid), profileSlot: Math.min(SLOTS - 1, Math.max(0, u.profileSlot | 0)), profileSlots: slotsOf(u), status: u.status || 'online', email: u.email || null, usernameChangedAt: u.usernameChangedAt || 0, stickers: u.stickers || [], sub: subs.mine(uid), twoFactor: !!u.twoFactor, hideLikes: !!u.hideLikes, hasPassword: !!u.hash, salesPaused: !!LOCK.noSales, englishOnly: !!LOCK.englishOnly, hideFrames: !!(u.hideFrames && subs.perks(u.id).hideFrames), // (Hide Frames: Tide Pro; off again when the tier ends) noClipDownloads: !!u.noClipDownloads,
+    dalga: u.dalga || 0, stickerRoom: dalga?.extra(uid, 'stickers') || 0, notifUnread: notifs.unread(uid), profileSlot: Math.min(SLOTS - 1, Math.max(0, u.profileSlot | 0)), profileSlots: slotsOf(u), status: u.status || 'online', email: u.email || null, usernameChangedAt: u.usernameChangedAt || 0, stickers: u.stickers || [], sub: subs.mine(uid), twoFactor: !!u.twoFactor, hideLikes: !!u.hideLikes, hasPassword: !!u.hash, salesPaused: !!LOCK.noSales, noWave: !!LOCK.noWave, englishOnly: !!LOCK.englishOnly, hideFrames: !!(u.hideFrames && subs.perks(u.id).hideFrames), // (Hide Frames: Tide Pro; off again when the tier ends) noClipDownloads: !!u.noClipDownloads,
     themeSync: u.themeSync || null, chatMute: chatMutes(uid),
     totp: !!u.totp, backupCodesLeft: u.totp ? u.totp.backup.length : 0, videoLock: videoLock(uid) || undefined, videoMinDays: D.settings.videoMinDays ?? 7,
     staff, staffPerms: staff ? safety.staffPerms(uid) : undefined, adminTestPending: adminTest.pending(uid) ? true : undefined, adminTestApproved: staff && !safety.isFounder(uid) && adminTest.approved(uid) ? true : undefined, founder: safety.isFounder(uid), ambassador: !!u.ambassador, needsEmail: !!u.needsEmail, underage: u.underage ? true : undefined, ageGate: ageLock.gateMode(uid) || undefined, birthDate: u.birthDate || null, child: u.ageGroup === '10-12', annSeen: u.annSeen || 0, canClearLogs: safety.canClearLogs(uid), mute: safety.mutedInfo(u),
