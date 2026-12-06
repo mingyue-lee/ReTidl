@@ -1405,8 +1405,8 @@ function presence(uid) {
   const st = D.users[uid]?.status || 'online';
   return st === 'invisible' ? 'offline' : st;
 }
-// Registration order, used for the Early Supporter / Founder badges.
-const joinOrder = new Map(Object.values(D.users).sort((a, b) => a.createdAt - b.createdAt).map((u, i) => [u.id, i]));
+// Registration order, used for the Early Supporter / Founder badges. (Bots are not counted: on ReTidl the first real account is the founder.)
+const joinOrder = new Map(Object.values(D.users).filter((u) => !u.bot).sort((a, b) => a.createdAt - b.createdAt).map((u, i) => [u.id, i]));
 // Early Supporter badge: the first 50 accounts. The owner's own accounts (@ege, @ege1) keep the badge
 // but don't use up any of the 50 spots. Their ids are remembered so this never changes later.
 D.settings ||= {};
