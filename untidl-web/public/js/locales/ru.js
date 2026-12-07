@@ -1,6 +1,13 @@
 // Russian (ru). English strings are the keys, as in i18n.js TR.
 // Anything not listed here shows in English. Add strings freely: the key must match the English text exactly.
 export default {
+  // the official bots' descriptions (botkit.js CATALOG)
+  "Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.": "Уровни и XP, карточки ранга и рейтинг, приветственные карточки, модерация, автомодерация, роли за реакции, свои команды, таймеры, дни рождения, розыгрыши и встроенные сообщения.",
+  "Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.": "Картинки приветствия и прощания, автоответчик, встроенные сообщения, уровни в чате и голосе, автороли, журналы, цвета, роли на выбор, антирейд, защита VIP, доска звёзд, автомодерация, тикеты поддержки, кредиты и репутация.",
+  "Reaction roles (unique, verify, reverse, binding, temporary), automod, logs, tags, embeds, a starboard, suggestions, welcome messages, auto roles, reminders, polls and moderation with cases.": "Роли за реакции (единственная, проверка, обратная, закреплённая, временная), автомодерация, журналы, теги, встроенные сообщения, доска звёзд, предложения, приветствия, автороли, напоминания, опросы и модерация со случаями.",
+  "Moderation with mod logs and notes, automod with automatic punishments, auto roles, joinable ranks, announcements, timers, reminders, custom commands, AFK, auto-delete, a starboard, action logs, new-account blocking and giveaways.": "Модерация с журналом и заметками, автомодерация с автоматическими наказаниями, автороли, ранги на выбор, объявления, таймеры, напоминания, свои команды, AFK, автоудаление, доска звёзд, журнал действий, защита от новых аккаунтов и розыгрыши.",
+  "Support tickets: panels with buttons, ticket types, questions before opening, claiming, close confirmation, reopening, close requests, closing inactive tickets and transcripts you can open on the web.": "Тикеты поддержки: панели с кнопками, типы тикетов, вопросы перед открытием, взятие тикета, подтверждение закрытия, повторное открытие, запрос на закрытие, закрытие неактивных тикетов и переписка, которую можно открыть в браузере.",
+  "Truth or dare? /truth, /dare or /dc gives you a question, and buttons keep the game going. Lots of questions that are fine for everyone, and servers can add their own.": "Правда или действие? /truth, /dare или /dc дают вопрос, а кнопки продолжают игру. Много вопросов, подходящих для всех, и сервер может добавить свои.",
   "Cancel": "Отмена",
   "Okay": "ОК",
   "Save": "Сохранить",

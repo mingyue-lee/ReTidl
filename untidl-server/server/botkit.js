@@ -4,53 +4,55 @@
 // (CATALOG below), a dashboard per server (Server Settings → Bots → the bot), and its own data per server.
 //   D.botcfg[serverId][botKey]  = { moduleKey: { on, ...settings } }      (what the dashboard edits)
 //   D.botdata[serverId][botKey] = { xp, cases, notes, reminders, giveaways, suggestions, afk, credits, birthdays, stars, tt, ... }
-// Every bot speaks Turkish or English (Utility → Language, Turkish unless changed): what a bot writes is given in both
-// (x.t('English', 'Türkçe', vars)). Commands run from the message box ("/rank"), see bots.js. Things that happen in the
+// Every bot speaks the server's chosen language (Utility → Language, Turkish unless changed): what a bot writes is given
+// in English and Turkish (x.t('English', 'Türkçe', vars)); Chinese, Japanese, Korean, Spanish and Russian come from
+// botlang/, looked up by the English text. Commands run from the message box ("/rank"), see bots.js. Things that happen in the
 // server (a message, someone joining, a reaction) come in through the on* functions, called from index.js.
 const crypto = require('crypto');
+const LANG = require('./botlang');
 
 // ---------------------------------------------------------------- the bots
 const CATALOG = {
   mee7: {
     username: 'automod', displayName: 'AutoMod', color: '#4f8cff', prefix: '!', avatar: 'mee7',
-    description: 'Seviyeler ve XP, sıralama kartları ve liderlik tablosu, karşılama kartları, moderasyon, otomatik moderasyon, tepki rolleri, özel komutlar, zamanlayıcılar, doğum günleri, çekilişler ve gömülü mesajlar.',
+    description: 'Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.',
     modules: ['utility', 'levels', 'welcome', 'autorole', 'moderation', 'automod', 'reactionroles', 'custom', 'timers', 'birthdays', 'giveaways', 'embeds', 'logs'],
     commands: ['help', 'ping', 'rank', 'profile', 'levels', 'givexp', 'removexp', 'resetxp', 'warn', 'infractions', 'clearwarns', 'kick', 'ban', 'tempban', 'unban', 'mute', 'unmute', 'clear', 'slowmode', 'birthday', 'birthdays', 'giveaway', 'avatar', 'userinfo', 'serverinfo', 'say', 'poll'],
     rename: { purge: 'clear', warnings: 'infractions', leaderboard: 'levels', timeout: 'mute', levelprofile: 'profile' },
   },
   pbot: {
     username: 'pbot', displayName: 'PBot', color: '#7b5cff', prefix: '#', avatar: 'pbot',
-    description: 'Karşılama ve veda resimleri, otomatik cevaplayıcı, gömülü mesajlar, yazı ve ses seviyeleri, otomatik roller, kayıtlar, renkler, kendin seçilen roller, baskın koruması, VIP koruması, yıldız panosu, otomatik moderasyon, destek talepleri, kredi ve itibar.',
+    description: 'Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.',
     modules: ['utility', 'welcome', 'custom', 'embeds', 'levels', 'autorole', 'logs', 'colors', 'reactionroles', 'antiraid', 'vip', 'starboard', 'automod', 'tickets', 'social', 'moderation'],
     commands: ['help', 'ping', 'avatar', 'user', 'server', 'roll', 'rank', 'top', 'profile', 'daily', 'credits', 'rep', 'color', 'colors', 'invite', 'ban', 'unban', 'kick', 'mute', 'unmute', 'warn', 'warnings', 'clear', 'lock', 'unlock', 'slowmode', 'role', 'ticket', 'close', 'add', 'say'],
     rename: { userinfo: 'user', serverinfo: 'server', leaderboard: 'top', purge: 'clear', timeout: 'mute' },
   },
   turtle: {
     username: 'turtlebot', displayName: 'Turtle-bot', color: '#2fbf71', prefix: '!', avatar: 'turtle',
-    description: 'Tepki rolleri (tekil, doğrulama, ters, bağlayıcı, geçici), otomatik moderasyon, kayıtlar, etiketler, gömülü mesajlar, yıldız panosu, öneriler, karşılama mesajları, otomatik roller, hatırlatıcılar, anketler ve vakalı moderasyon.',
+    description: 'Reaction roles (unique, verify, reverse, binding, temporary), automod, logs, tags, embeds, a starboard, suggestions, welcome messages, auto roles, reminders, polls and moderation with cases.',
     modules: ['utility', 'reactionroles', 'automod', 'logs', 'custom', 'embeds', 'starboard', 'suggestions', 'welcome', 'autorole', 'reminders', 'moderation'],
     commands: ['help', 'ping', 'tag', 'tags', 'suggest', 'approve', 'deny', 'consider', 'remind', 'poll', 'choose', 'avatar', 'userinfo', 'serverinfo', 'roleinfo', 'warn', 'kick', 'ban', 'tempban', 'unban', 'mute', 'unmute', 'purge', 'case', 'reason', 'modlogs', 'slowmode', 'lock', 'unlock', 'role', 'say'],
     rename: { timeout: 'mute' },
   },
   dino: {
     username: 'dinasour', displayName: 'Dinasour', color: '#3aa6c4', prefix: '?', avatar: 'dino',
-    description: 'Mod kayıtları ve notlarla moderasyon, otomatik cezalı otomatik moderasyon, otomatik roller, katılınabilir rütbeler, duyurular, zamanlayıcılar, hatırlatıcılar, özel komutlar, AFK, otomatik silme, yıldız panosu, işlem kaydı, yeni hesap engeli ve çekilişler.',
+    description: 'Moderation with mod logs and notes, automod with automatic punishments, auto roles, joinable ranks, announcements, timers, reminders, custom commands, AFK, auto-delete, a starboard, action logs, new-account blocking and giveaways.',
     modules: ['utility', 'moderation', 'automod', 'autorole', 'ranks', 'welcome', 'timers', 'reminders', 'custom', 'afk', 'autodelete', 'starboard', 'logs', 'antiraid', 'giveaways'],
     commands: ['help', 'ping', 'warn', 'warnings', 'delwarn', 'mute', 'unmute', 'kick', 'ban', 'tempban', 'softban', 'unban', 'purge', 'lock', 'unlock', 'slowmode', 'role', 'note', 'notes', 'modlogs', 'rank', 'ranks', 'remindme', 'afk', 'giveaway', 'avatar', 'whois', 'serverinfo', 'membercount', 'roll', 'flip', 'randomcolor', '8ball', 'say'],
     rename: { userinfo: 'whois', timeout: 'mute', joinrank: 'rank', remind: 'remindme' },
   },
   tiketci: {
     username: 'tiketci', displayName: 'Tiketçi', color: '#f0b232', prefix: '$', avatar: 'tiketci',
-    description: 'Destek talepleri: butonlu paneller, talep türleri, açmadan önce sorular, talebi üstlenme, kapatma onayı, yeniden açma, kapatma isteği, hareketsiz talepleri kapatma ve web üzerinden görülebilen dökümler.',
+    description: 'Support tickets: panels with buttons, ticket types, questions before opening, claiming, close confirmation, reopening, close requests, closing inactive tickets and transcripts you can open on the web.',
     modules: ['utility', 'tickettool'],
     commands: ['help', 'ping', 'say', 'new', 'close', 'closerequest', 'add', 'remove', 'rename', 'claim', 'unclaim', 'transcript', 'tickets'],
     rename: {},
   },
   dc: {
     username: 'dogrulukcesaret', displayName: 'Doğruluk Cesaret', color: '#7048e8', prefix: '!', avatar: 'dc',
-    description: 'Doğruluk mu cesaret mi? /dogruluk, /cesaret ya da /dc ile soru gelir, butonlarla oyun devam eder. Herkese uygun yüzlerce soru; sunucuya özel sorular da eklenebilir.',
+    description: 'Truth or dare? /truth, /dare or /dc gives you a question, and buttons keep the game going. Lots of questions that are fine for everyone, and servers can add their own.',
     modules: ['utility', 'truthordare'],
-    commands: ['help', 'ping', 'dogruluk', 'cesaret', 'dc'],
+    commands: ['help', 'ping', 'dogruluk', 'cesaret', 'dc', 'truth', 'dare'],
     rename: {},
   },
 };
@@ -61,7 +63,7 @@ const F = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const ACTIONS = [['none', 'Only delete the message'], ['warn', 'Delete and warn'], ['timeout', 'Delete and time out'], ['kick', 'Delete and kick'], ['ban', 'Delete and ban']];
 const STYLES = [['primary', 'Blue'], ['secondary', 'Grey'], ['success', 'Green'], ['danger', 'Red']];
 const MODULES = {
-  utility: { name: 'Utility', icon: 'help', desc: 'Help, info and fun commands: avatar, user and server info, dice, polls…', fields: [F('lang', 'select', 'Language', { options: [['tr', 'Türkçe'], ['en', 'English']] }), F('cmdChannels', 'channels', 'Channels where commands work (empty: all of them; moderators can use them anywhere)')] },
+  utility: { name: 'Utility', icon: 'help', desc: 'Help, info and fun commands: avatar, user and server info, dice, polls…', fields: [F('lang', 'select', 'Language', { options: LANG.LANGS.map((l) => [l, LANG.NAMES[l]]) }), F('cmdChannels', 'channels', 'Channels where commands work (empty: all of them; moderators can use them anywhere)')] },
   levels: {
     name: 'Levels', icon: 'star', desc: 'Members earn XP by chatting and level up. Rank cards, a leaderboard and role rewards.',
     fields: [
@@ -299,20 +301,20 @@ module.exports = function botkit(api) {
       if (m === 'custom' && !all[m].prefixSet) { all[m].prefix = CATALOG[key].prefix; all[m].prefixSet = true; }
     }
     // the starting texts in the bot's language (texts saved before languages existed were English: swapped once)
-    if (!all._langInit) { all._langInit = true; swapTexts(all, all.utility.lang === 'en' ? 'en' : 'tr'); }
+    if (!all._langInit) { all._langInit = true; swapTexts(all, LANG.norm(all.utility.lang)); }
     return all;
   }
   function swapTexts(all, lang) {
     for (const [path, pair] of Object.entries(TEXTS)) {
       const [mod, k] = path.split('.');
       if (!all[mod]) continue;
-      if (!all[mod][k] || pair.includes(all[mod][k])) all[mod][k] = pair[lang === 'en' ? 0 : 1];
+      if (!all[mod][k] || LANG.allForms(...pair).includes(all[mod][k])) all[mod][k] = LANG.pick(lang, pair[0], pair[1]);
     }
   }
-  const langOf = (sid, key) => (cfgOf(sid, key).utility.lang === 'en' ? 'en' : 'tr');
+  const langOf = (sid, key) => LANG.norm(cfgOf(sid, key).utility.lang);
   const sub = (s, v = {}) => String(s).replace(/\{(\w+)\}/g, (a, k) => (k in v ? v[k] : a));
   /** what a bot says, in its language: T('Hi {name}', 'Selam {name}', { name }) */
-  const tOf = (lang) => (en, tr, v) => sub(lang === 'en' ? en : tr, v);
+  const tOf = (lang) => (en, tr, v) => sub(LANG.pick(lang, en, tr), v);
   const tFor = (s, key) => tOf(langOf(s.id, key));
   const on = (sid, key, mod) => CATALOG[key].modules.includes(mod) && cfgOf(sid, key)[mod].on;
   const dataOf = (sid, key) => ((D.botdata[sid] ||= {})[key] ||= {});
@@ -327,7 +329,7 @@ module.exports = function botkit(api) {
   const textChan = (s, id) => { const c = chan(id); return c && c.serverId === s.id && (c.type === 'text' || c.type === 'forum') ? c : null; };
   const role = (s, id) => s.roles.find((r) => r.id === id);
   const color = (hex, dflt = '#5865f2') => (/^#[0-9a-f]{6}$/i.test(hex || '') ? hex : dflt);
-  const date = (t, lang) => new Date(t).toLocaleDateString(lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Istanbul' });
+  const date = (t, lang) => new Date(t).toLocaleDateString(LANG.LOCALE[lang] || 'tr-TR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Istanbul' });
   function ago(t, lang) {
     const T = tOf(lang), d = Math.floor((Date.now() - t) / 86400e3);
     if (d < 1) return T('today', 'bugün');
@@ -349,7 +351,7 @@ module.exports = function botkit(api) {
     const parts = [];
     for (const [u, en, tr] of [[86400e3, 'day', 'gün'], [3600e3, 'hour', 'saat'], [60e3, 'minute', 'dakika'], [1e3, 'second', 'saniye']]) {
       const n = Math.floor(ms / u);
-      if (n) { parts.push(`${n} ${lang === 'en' ? en + (n > 1 ? 's' : '') : tr}`); ms -= n * u; }
+      if (n) { parts.push(LANG.unit(lang, en, n) || `${n} ${lang === 'en' ? en + (n > 1 ? 's' : '') : tr}`); ms -= n * u; }
       if (parts.length === 2) break;
     }
     return parts.join(' ') || tOf(lang)('0 seconds', '0 saniye');
@@ -408,9 +410,10 @@ module.exports = function botkit(api) {
   }
   const userCard = (id) => { const u = pub(id); return u && { id: u.id, username: u.username, displayName: u.displayName, avatar: u.avatar, avatarColor: u.avatarColor }; };
   const PERM_TR = { manageServer: 'Sunucuyu Yönet', manageRoles: 'Rolleri Yönet', manageMessages: 'Mesajları Yönet', kickMembers: 'Üyeleri At', muteMembers: 'Üyelere Zaman Aşımı Uygula', banMembers: 'Üyeleri Yasakla', manageChannels: 'Kanalları Yönet', administrator: 'Yönetici', createInvite: 'Davet Oluştur', sendMessages: 'Mesaj Gönder', attachFiles: 'Dosya Ekle', addReactions: 'Tepki Ekle', connectVoice: 'Sese Bağlan', mentionEveryone: "@everyone'dan Bahset", voiceMute: 'Seste Sustur' };
-  const permName = (p, lang) => (lang === 'en' ? p.replace(/([A-Z])/g, ' $1').replace(/^./, (x) => x.toUpperCase()) : PERM_TR[p] || p);
+  const permEn = (p) => p.replace(/([A-Z])/g, ' $1').replace(/^./, (x) => x.toUpperCase());
+  const permName = (p, lang) => (lang === 'tr' ? PERM_TR[p] || p : LANG.pick(lang, permEn(p), permEn(p)));
   const CASE_TR = { warn: 'UYARI', timeout: 'ZAMAN AŞIMI', kick: 'ATMA', ban: 'YASAK', tempban: 'GEÇİCİ YASAK', softban: 'YUMUŞAK YASAK', unban: 'YASAK KALDIRMA', untimeout: 'ZAMAN AŞIMI BİTTİ', note: 'NOT', purge: 'TEMİZLEME' };
-  const caseName = (type, lang) => (lang === 'en' ? type.toUpperCase() : CASE_TR[type] || type.toUpperCase());
+  const caseName = (type, lang) => (lang === 'tr' ? CASE_TR[type] || type.toUpperCase() : LANG.pick(lang, type.toUpperCase(), type.toUpperCase()));
   const eph = (content) => ({ ephemeral: true, content });
 
   // ---------------------------------------------------------------- levels
@@ -497,7 +500,7 @@ module.exports = function botkit(api) {
     if (!cfgOf(s.id, key).moderation?.dmUser) return;
     const lang = langOf(s.id, key), T = tOf(lang);
     const words = { warned: ['warned', 'uyarıldın'], 'timed out': ['timed out', 'zaman aşımına alındın'], kicked: ['kicked', 'atıldın'], banned: ['banned', 'yasaklandın'] }[what];
-    dm(key, uid, { embed: embed({ color: '#ed4245', description: T('You were **{what}** in **{server}**{len}.{why}', '**{server}** sunucusunda **{what}**{len}.{why}', { what: words[lang === 'en' ? 0 : 1], server: s.name, len: ms ? T(' for {t}', ' ({t})', { t: human(ms, lang) }) : '', why: reason ? T('\nReason: {r}', '\nSebep: {r}', { r: reason }) : '' }) }) });
+    dm(key, uid, { embed: embed({ color: '#ed4245', description: T('You were **{what}** in **{server}**{len}.{why}', '**{server}** sunucusunda **{what}**{len}.{why}', { what: LANG.pick(lang, words[0], words[1]), server: s.name, len: ms ? T(' for {t}', ' ({t})', { t: human(ms, lang) }) : '', why: reason ? T('\nReason: {r}', '\nSebep: {r}', { r: reason }) : '' }) }) });
   }
   const modCheck = (x, target) => {
     const { s, key, uid, t: T } = x;
@@ -563,7 +566,8 @@ module.exports = function botkit(api) {
     '8ball': { desc: ['Ask the magic 8-ball', 'Sihirli 8 topuna sor'], opts: 'text', run: (x, [q]) => {
       const en = ['It is certain.', 'Without a doubt.', 'Yes.', 'Most likely.', 'Ask again later.', 'Better not tell you now.', 'Cannot predict now.', "Don't count on it.", 'My reply is no.', 'Very doubtful.'];
       const tr = ['Kesinlikle.', 'Hiç şüphesiz.', 'Evet.', 'Büyük ihtimalle.', 'Sonra tekrar sor.', 'Şimdi söylemesem daha iyi.', 'Şu an tahmin edemiyorum.', 'Pek güvenme.', 'Cevabım hayır.', 'Çok şüpheli.'];
-      return { content: `🎱 *${q}*\n**${(x.lang === 'en' ? en : tr)[rand(0, 9)]}**` };
+      const i = rand(0, 9);
+      return { content: `🎱 *${q}*\n**${LANG.pick(x.lang, en[i], tr[i])}**` };
     } },
     randomcolor: { desc: ['A random color', 'Rastgele bir renk'], run: () => { const c = '#' + rand(0, 0xffffff).toString(16).padStart(6, '0'); return { embed: embed({ color: c, title: c.toUpperCase(), description: '■■■■■■■■' }) }; } },
     invite: { desc: ['An invite link to this server', 'Bu sunucunun davet bağlantısı'], run: (x) => ({ content: x.t('🔗 Invite your friends: {url}', '🔗 Arkadaşlarını davet et: {url}', { url: api.inviteUrl(x.s.id, x.uid) }) }) },
@@ -756,7 +760,7 @@ module.exports = function botkit(api) {
       const m = /^(\d{1,2})[-./](\d{1,2})$/.exec(w);
       if (!m || +m[1] > 31 || +m[2] > 12 || +m[1] < 1 || +m[2] < 1) return eph(x.t('Write it as day-month, like `21-03`.', 'Gün-ay olarak yaz, örneğin `21-03`.'));
       d[x.uid] = `${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; store.save();
-      return { content: x.t("🎂 Saved! {u}'s birthday is {d}.", '🎂 Kaydedildi! {u} doğum günü: {d}.', { u: at(x.uid), d: new Date(2000, +m[2] - 1, +m[1]).toLocaleDateString(x.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long' }) }) };
+      return { content: x.t("🎂 Saved! {u}'s birthday is {d}.", '🎂 Kaydedildi! {u} doğum günü: {d}.', { u: at(x.uid), d: new Date(2000, +m[2] - 1, +m[1]).toLocaleDateString(LANG.LOCALE[x.lang] || 'tr-TR', { day: 'numeric', month: 'long' }) }) };
     } },
     birthdays: { desc: ['Upcoming birthdays', 'Yaklaşan doğum günleri'], mod: 'birthdays', run: (x) => {
       const today = istanbulMD(), list = Object.entries(dataOf(x.s.id, x.key).birthdays || {}).filter(([id]) => x.s.members.includes(id)).sort((a, b) => ((a[1] < today) - (b[1] < today)) || a[1].localeCompare(b[1]));
@@ -838,7 +842,7 @@ module.exports = function botkit(api) {
     } },
   };
   // the same command under another bot's name (rank → AutoMod's level card, Dinasour's joinable rank)
-  const ALIASES = { infractions: 'warnings', levels: 'leaderboard', top: 'leaderboard', mute: 'timeout', clear: 'purge', user: 'userinfo', server: 'serverinfo', whois: 'userinfo', remindme: 'remind' };
+  const ALIASES = { truth: 'dogruluk', dare: 'cesaret', infractions: 'warnings', levels: 'leaderboard', top: 'leaderboard', mute: 'timeout', clear: 'purge', user: 'userinfo', server: 'serverinfo', whois: 'userinfo', remindme: 'remind' };
   function commandFor(key, name) {
     const c = CATALOG[key];
     if (!c.commands.includes(name)) return null;
@@ -871,7 +875,7 @@ module.exports = function botkit(api) {
   function tod(x, kind, target) {
     const cfg = cfgOf(x.s.id, x.key).truthordare;
     const own = String((kind === 'truth' ? cfg.truths : cfg.dares) || '').split('\n').map((q) => q.trim()).filter(Boolean);
-    const pool = [...(cfg.builtin !== false ? TOD[x.lang === 'en' ? 'en' : 'tr'][kind] : []), ...own];
+    const pool = [...(cfg.builtin !== false ? (TOD[x.lang] || TOD.en)[kind] : []), ...own];
     if (!pool.length) return eph(x.t('There are no questions yet: add some in the bot\'s settings.', 'Henüz soru yok: botun ayarlarından ekle.'));
     const d = dataOf(x.s.id, x.key);
     const recent = (d.todRecent ||= []);
@@ -899,12 +903,14 @@ module.exports = function botkit(api) {
     };
   }
   const OPT_TR = { user: 'kullanıcı', role: 'rol', channel: 'kanal', number: 'sayı', duration: 'süre', word: 'kelime', text: 'metin' };
-  const usageOf = (opts, lang) => (opts || '').split(/\s+/).filter(Boolean).map((o) => { const n = o.replace('?', ''), w = lang === 'en' ? n : OPT_TR[n] || n; return o.endsWith('?') ? `[${w}]` : `<${w}>`; }).join(' ');
+  const usageOf = (opts, lang) => (opts || '').split(/\s+/).filter(Boolean).map((o) => { const n = o.replace('?', ''), w = lang === 'tr' ? OPT_TR[n] || n : LANG.pick(lang, n, n); return o.endsWith('?') ? `[${w}]` : `<${w}>`; }).join(' ');
   /** the commands a built-in bot offers in this server (modules switched off take theirs away), in its language */
   function commandsOf(key, s) {
     const lang = s ? langOf(s.id, key) : 'tr';
-    return CATALOG[key].commands.map((n) => commandFor(key, n)).filter((c) => c && (!c.mod || !s || on(s.id, key, c.mod)))
-      .map((c) => ({ name: c.name, desc: c.desc[lang === 'en' ? 0 : 1], usage: usageOf(c.opts, lang), perm: c.perm || null,
+    // Doğruluk Cesaret: /dogruluk and /cesaret on Turkish servers, /truth and /dare in every other language (both always work)
+    const hide = key === 'dc' ? (lang === 'tr' ? ['truth', 'dare'] : ['dogruluk', 'cesaret']) : [];
+    return CATALOG[key].commands.filter((n) => !hide.includes(n)).map((n) => commandFor(key, n)).filter((c) => c && (!c.mod || !s || on(s.id, key, c.mod)))
+      .map((c) => ({ name: c.name, desc: LANG.pick(lang, c.desc[0], c.desc[1]), usage: usageOf(c.opts, lang), perm: c.perm || null,
         // (what each option is, so the app can offer members, channels or roles while it's typed)
         opts: String(c.opts || '').split(/\s+/).filter(Boolean).map((o) => ({ type: o.replace('?', ''), required: !o.endsWith('?') })) }));
   }
@@ -930,7 +936,7 @@ module.exports = function botkit(api) {
     if (m) { m.embed = sugEmbed(g, x.lang); api.updateMessage(c, m); }
     const log = textChan(x.s, cfgOf(x.s.id, x.key).suggestions.logChannel);
     if (log && log.id !== g.channelId) post(x.key, log.id, { embed: sugEmbed(g, x.lang) });
-    const word = SUG[status][x.lang === 'en' ? 0 : 1];
+    const word = LANG.pick(x.lang, SUG[status][0], SUG[status][1]);
     dm(x.key, g.uid, { content: x.t('Your suggestion #{n} in **{s}**: **{w}**.{r}', '**{s}** sunucusundaki #{n} numaralı önerin: **{w}**.{r}', { n, s: x.s.name, w: word, r: reply ? ` ${reply}` : '' }) });
     store.save();
     return eph(x.t('Suggestion #{n}: {w}.', 'Öneri #{n}: {w}.', { n, w: word }));
@@ -1093,9 +1099,9 @@ module.exports = function botkit(api) {
     if (!tr || typeof k !== 'string' || tr.key !== k) return null;
     const T = tOf(tr.lang), esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
     const safe = (u) => (/^(https?:\/\/|\/)/.test(u) ? esc(u) : '');
-    const when = (t) => new Date(t).toLocaleString(tr.lang === 'en' ? 'en-GB' : 'tr-TR', { timeZone: 'Europe/Istanbul' });
+    const when = (t) => new Date(t).toLocaleString(LANG.LOCALE[tr.lang] || 'tr-TR', { timeZone: 'Europe/Istanbul' });
     const rows = tr.msgs.map((m) => `<div class="m"><div class="av">${safe(m.av) ? `<img src="${safe(m.av)}" alt="">` : esc((m.n || '?')[0])}</div><div class="b"><div class="h"><b>${esc(m.n)}</b>${m.bot ? '<span class="tag">BOT</span>' : ''}<time>${esc(when(m.ts))}</time></div>${m.c ? `<div class="c">${esc(m.c)}</div>` : ''}${m.e ? `<div class="e">${esc(m.e)}</div>` : ''}${m.img.map((u) => (safe(u) ? `<img class="i" src="${safe(u)}" alt="">` : '')).join('')}</div></div>`).join('');
-    return `<!doctype html><html lang="${tr.lang === 'en' ? 'en' : 'tr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(T('Transcript', 'Döküm'))} · #${esc(tr.name)}</title>
+    return `<!doctype html><html lang="${LANG.norm(tr.lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(T('Transcript', 'Döküm'))} · #${esc(tr.name)}</title>
 <style>body{margin:0;background:#0c0a14;color:#dbdee1;font:15px/1.4 system-ui,sans-serif}header{padding:20px 24px;background:#2b2d31;border-bottom:1px solid #111}h1{margin:0 0 6px;font-size:20px;color:#fff}header p{margin:0;color:#949ba4;font-size:13px}main{max-width:900px;margin:0 auto;padding:12px 16px}.m{display:flex;gap:12px;padding:8px 0}.av{width:40px;height:40px;border-radius:50%;background:#5865f2;flex-shrink:0;display:grid;place-items:center;color:#fff;font-weight:700;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}.b{min-width:0}.h{display:flex;gap:8px;align-items:baseline}.h b{color:#fff}.tag{background:#5865f2;color:#fff;font-size:10px;font-weight:700;padding:0 5px;border-radius:3px}time{color:#949ba4;font-size:12px}.c{white-space:pre-wrap;word-break:break-word}.e{white-space:pre-wrap;border-left:4px solid #f0b232;background:#2b2d31;padding:8px 10px;border-radius:4px;margin-top:4px}.i{max-width:320px;max-height:240px;border-radius:6px;margin-top:4px;display:block}</style></head>
 <body><header><h1>#${esc(tr.name)}</h1><p>${esc(tr.server)} · ${esc(tr.type)} · ${esc(T('Opened by {a}, closed by {b}', 'Açan: {a}, kapatan: {b}', { a: tr.opener, b: tr.closer }))} · ${esc(T('{n} messages', '{n} mesaj', { n: tr.msgs.length }))} · ${esc(when(tr.at))}</p></header><main>${rows}</main></body></html>`;
   }

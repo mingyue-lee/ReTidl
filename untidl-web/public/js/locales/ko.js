@@ -1,6 +1,13 @@
 // Korean (ko). English strings are the keys, as in i18n.js TR.
 // Anything not listed here shows in English. Add strings freely: the key must match the English text exactly.
 export default {
+  // the official bots' descriptions (botkit.js CATALOG)
+  "Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.": "레벨과 XP, 랭크 카드와 순위표, 환영 카드, 관리, 자동 관리, 반응 역할, 사용자 지정 명령어, 타이머, 생일, 경품 추첨, 임베드 메시지.",
+  "Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.": "환영 및 작별 이미지, 자동 응답, 임베드 메시지, 텍스트·음성 레벨, 자동 역할, 로그, 색상, 직접 고르는 역할, 레이드 방지, VIP 보호, 스타보드, 자동 관리, 지원 티켓, 크레딧과 평판.",
+  "Reaction roles (unique, verify, reverse, binding, temporary), automod, logs, tags, embeds, a starboard, suggestions, welcome messages, auto roles, reminders, polls and moderation with cases.": "반응 역할(단일, 인증, 반대, 고정, 임시), 자동 관리, 로그, 태그, 임베드 메시지, 스타보드, 제안, 환영 메시지, 자동 역할, 알림, 투표, 사건 기록이 있는 관리.",
+  "Moderation with mod logs and notes, automod with automatic punishments, auto roles, joinable ranks, announcements, timers, reminders, custom commands, AFK, auto-delete, a starboard, action logs, new-account blocking and giveaways.": "관리 기록과 메모가 있는 관리, 자동 처벌 자동 관리, 자동 역할, 가입 가능한 랭크, 공지, 타이머, 알림, 사용자 지정 명령어, 자리 비움, 자동 삭제, 스타보드, 작업 로그, 신규 계정 차단, 경품 추첨.",
+  "Support tickets: panels with buttons, ticket types, questions before opening, claiming, close confirmation, reopening, close requests, closing inactive tickets and transcripts you can open on the web.": "지원 티켓: 버튼 패널, 티켓 종류, 열기 전 질문, 맡기, 닫기 확인, 다시 열기, 닫기 요청, 비활성 티켓 닫기, 웹에서 볼 수 있는 기록.",
+  "Truth or dare? /truth, /dare or /dc gives you a question, and buttons keep the game going. Lots of questions that are fine for everyone, and servers can add their own.": "진실 혹은 도전? /truth, /dare, /dc로 질문이 나오고 버튼으로 게임이 이어져요. 모두에게 괜찮은 질문이 많고, 서버만의 질문도 추가할 수 있어요.",
   "Cancel": "취소",
   "Okay": "확인",
   "Save": "저장",

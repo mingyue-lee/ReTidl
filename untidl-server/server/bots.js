@@ -11,6 +11,7 @@
 // Anyone who can manage a server can add a bot to it; the bot gets its own role (right under the person who added it).
 // Anyone in a group DM can add a bot to the group too: there it works like in a tiny server (see placeOf).
 const crypto = require('crypto');
+const LANG = require('./botlang');
 
 const BOT_EVENTS = new Set(['message:send', 'message:edit', 'message:delete', 'reaction:toggle', 'messages:fetch', 'messages:peek', 'typing', 'server:kick', 'server:ban', 'server:unban', 'server:bans', 'server:timeout',
   'member:roles', 'role:create', 'role:update', 'role:delete', 'channel:create', 'channel:update', 'channel:delete', 'channel:perms', 'commands:set', 'interaction:reply', 'search:messages']);
@@ -274,7 +275,7 @@ module.exports = function bots(api) {
     // a Bot Builder bot: ReTidl runs it ("not one of my commands")
     if (builder.live(bot, s)) { builder.command(c, s, bot, uid, name, text, parse, via); return; }
     // someone's own bot: it gets an "interaction" and has 5 seconds to answer
-    const T = kit.tOf(lang === 'en' ? 'en' : 'tr');
+    const T = kit.tOf(LANG.norm(lang));
     const cmd = (bot.bot.commands || []).find((x) => x.name === name);
     if (!cmd) return void ephemeral(c, bot.id, uid, name, T("`/{n}` is not one of {b}'s commands.", '`/{n}`, {b} botunun komutlarından biri değil.', { n: name, b: botName }));
     const p = parse(s, cmd.options, text);
@@ -324,7 +325,7 @@ module.exports = function bots(api) {
         try { sendResult(c, bot.id, uid, null, kit.onButton(s, c, m, uid, btn.id)); } finally { askOn = null; }
         return { ok: true };
       }
-      if (!api.isOnline(bot.id)) return void ephemeral(c, bot.id, uid, null, kit.tOf(d.lang === 'en' ? 'en' : 'tr')('{b} is offline right now.', '{b} şu an çevrimdışı.', { b: bot.displayName || bot.username }));
+      if (!api.isOnline(bot.id)) return void ephemeral(c, bot.id, uid, null, kit.tOf(LANG.norm(d.lang))('{b} is offline right now.', '{b} şu an çevrimdışı.', { b: bot.displayName || bot.username }));
       const id = store.id();
       pending.set(id, { uid, channelId: c.id, botId: bot.id, name: null, at: Date.now() });
       toUsers([bot.id], 'interaction', { id, type: 'button', serverId: s.id, channelId: c.id, messageId: m.id, user: pub(uid), customId: btn.id });

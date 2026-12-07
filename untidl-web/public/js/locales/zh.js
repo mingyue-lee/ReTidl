@@ -3,6 +3,13 @@
 // Glossary: Server 服务器 · Channel 频道 · DM 私信 · Clip 短视频 · Story 快拍 · Streak 火花 · Boost 助力
 //           Dalga/Wave (the coin) 浪花 · Role 身份组 · Frame 头像框 · Tier 等级 · Tip 打赏 · Ticket 工单
 export default {
+  // the official bots' descriptions (botkit.js CATALOG)
+  "Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.": "等级和经验值、等级卡片和排行榜、欢迎卡片、管理、自动管理、反应身份组、自定义命令、定时消息、生日、抽奖和嵌入消息。",
+  "Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.": "欢迎和告别图片、自动回复、嵌入消息、文字和语音等级、自动身份组、日志、颜色、自选身份组、防突袭、VIP 保护、星标板、自动管理、支持工单、积分和声望。",
+  "Reaction roles (unique, verify, reverse, binding, temporary), automod, logs, tags, embeds, a starboard, suggestions, welcome messages, auto roles, reminders, polls and moderation with cases.": "反应身份组（单选、验证、反向、绑定、临时）、自动管理、日志、标签、嵌入消息、星标板、建议、欢迎消息、自动身份组、提醒、投票和带案例记录的管理。",
+  "Moderation with mod logs and notes, automod with automatic punishments, auto roles, joinable ranks, announcements, timers, reminders, custom commands, AFK, auto-delete, a starboard, action logs, new-account blocking and giveaways.": "带管理记录和备注的管理、自动处罚的自动管理、自动身份组、可加入的等级、公告、定时消息、提醒、自定义命令、离开状态、自动删除、星标板、操作日志、新账号拦截和抽奖。",
+  "Support tickets: panels with buttons, ticket types, questions before opening, claiming, close confirmation, reopening, close requests, closing inactive tickets and transcripts you can open on the web.": "支持工单：带按钮的面板、工单类型、创建前提问、认领、关闭确认、重新打开、关闭请求、自动关闭不活跃工单，以及可在网页上查看的记录。",
+  "Truth or dare? /truth, /dare or /dc gives you a question, and buttons keep the game going. Lots of questions that are fine for everyone, and servers can add their own.": "真心话还是大冒险？用 /truth、/dare 或 /dc 出题，按钮让游戏继续。大量适合所有人的问题，服务器也可以添加自己的问题。",
   "ReTidl": "ReTidl",
   "Cancel": "取消",
   "Okay": "好的",

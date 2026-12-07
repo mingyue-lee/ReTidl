@@ -157,6 +157,8 @@ export function commandRowHTML(cmd, sel) {
 // ---------------------------------------------------------------- Server Settings → Bots
 
 const PERM_LABEL = { manageRoles: 'Manage Roles', manageMessages: 'Manage Messages', kickMembers: 'Kick Members', muteMembers: 'Time Out Members', banMembers: 'Ban Members', manageChannels: 'Manage Channels', createInvite: 'Create Invite', sendMessages: 'Send Messages', mentionEveryone: 'Mention @everyone', attachFiles: 'Attach Files', addReactions: 'Add Reactions' };
+// the official bots' descriptions are written in English and shown in the app's language
+const botDesc = (b) => (b.builtin || b.botVerified ? t(b.description || '') : b.description || '');
 const botTag = (b) => `<span class="bot-tag">${b.botVerified || b.builtin ? icon('check', 12) : ''}BOT</span>`;
 
 export async function serverBotsPage(page, serverId, open = null) {
@@ -167,11 +169,11 @@ export async function serverBotsPage(page, serverId, open = null) {
   if (!page.isConnected) return;
   if (r.error) { page.innerHTML = `<h2>${esc(t('Bots'))}</h2><p>${esc(t(r.error))}</p>`; return; }
   const inServer = [...r.builtin, ...r.others].filter((b) => b.inServer);
-  const row = (b) => `<div class="bs-row">${avatar(b, 40, { frame: false })}<div class="bs-who"><b data-nt>${esc(b.displayName || b.username)}</b>${botTag(b)}<small data-nt>${esc(b.description || '')}</small></div>
+  const row = (b) => `<div class="bs-row">${avatar(b, 40, { frame: false })}<div class="bs-who"><b data-nt>${esc(b.displayName || b.username)}</b>${botTag(b)}<small data-nt>${esc(botDesc(b))}</small></div>
     ${b.builtin || b.dashboard ? `<button class="btn btn-brand btn-sm" data-dash="${esc(b.id)}">${icon('settings', 16)} ${esc(t('Dashboard'))}</button>` : `<span class="bs-cmds">${esc(t('{n} commands', { n: b.commands }))}</span>`}
     <button class="btn btn-grey btn-sm" data-rm="${esc(b.id)}" data-name="${esc(b.displayName || b.username)}">${esc(t('Remove'))}</button></div>`;
   const cardOf = (b) => `<div class="bs-card" style="--bc:${esc(b.color || '#5865f2')}"><div class="bs-band"></div>${avatar(b, 64, { frame: false })}
-    <div class="bs-name"><b data-nt>${esc(b.displayName || b.username)}</b>${botTag(b)}</div><p data-nt>${esc(b.description || t('No description.'))}</p>
+    <div class="bs-name"><b data-nt>${esc(b.displayName || b.username)}</b>${botTag(b)}</div><p data-nt>${esc(botDesc(b) || t('No description.'))}</p>
     <div class="bs-meta">${esc(t('{n} commands', { n: b.commands }))}${b.owner ? ` · ${esc(t('by {name}', { name: uname(b.owner) }))}` : ''}</div>
     ${b.inServer ? `<button class="btn btn-grey btn-sm" disabled>${icon('check', 14)} ${esc(t('Added'))}</button>` : `<button class="btn btn-brand btn-sm" data-add="${esc(b.id)}">${icon('plus', 14)} ${esc(t('Add to Server'))}</button>`}</div>`;
   page.innerHTML = `<h2>${esc(t('Bots'))}</h2>
@@ -204,7 +206,7 @@ export async function openGroupBots(channelId) {
   if (r.error) return toast(t(r.error), 'error');
   const c = S.channels[channelId];
   const list = [...r.builtin, ...r.others];
-  const row = (b) => `<div class="bs-row">${avatar(b, 40, { frame: false })}<div class="bs-who"><b data-nt>${esc(b.displayName || b.username)}</b>${botTag(b)}<small data-nt>${esc(b.description || '')}</small></div>
+  const row = (b) => `<div class="bs-row">${avatar(b, 40, { frame: false })}<div class="bs-who"><b data-nt>${esc(b.displayName || b.username)}</b>${botTag(b)}<small data-nt>${esc(botDesc(b))}</small></div>
     ${c?.recipients.includes(b.id) ? `<button class="btn btn-grey btn-sm" disabled>${icon('check', 14)} ${esc(t('Added'))}</button>` : `<button type="button" class="btn btn-brand btn-sm" data-gadd="${esc(b.id)}">${icon('plus', 14)} ${esc(t('Add'))}</button>`}</div>`;
   const m = modal({
     title: t('Add a bot to the group'), submit: t('Done'), cancel: '',
@@ -236,7 +238,7 @@ export async function addBot(serverId, botId, done) {
   const perms = r.perms.filter((p) => can(s, p));
   modal({
     title: t('Add {name} to {server}', { name: b.displayName || b.username, server: s.name }), submit: t('Authorize'),
-    body: `<div class="ab-head">${avatar(b, 64, { frame: false })}<div><b data-nt>${esc(b.displayName || b.username)}</b>${botTag(b)}<p class="field-hint" data-nt>${esc(b.description || '')}</p></div></div>
+    body: `<div class="ab-head">${avatar(b, 64, { frame: false })}<div><b data-nt>${esc(b.displayName || b.username)}</b>${botTag(b)}<p class="field-hint" data-nt>${esc(botDesc(b))}</p></div></div>
       <label class="field-label">${esc(t('Its role may'))}</label>
       <div class="ab-perms">${perms.map((p) => `<label class="ab-perm"><input type="checkbox" name="p" value="${p}" checked> ${esc(t(PERM_LABEL[p] || p))}</label>`).join('')}</div>
       <p class="field-hint">${esc(t("Its role is put right under your highest role, so it can moderate the members below you. You can't give it permissions you don't have."))}</p>`,
@@ -268,7 +270,7 @@ async function dashboard(page, serverId, botId) {
 
   const draw = () => {
     page.innerHTML = `<button class="btn-link bd-back" data-back>${icon('chevronRight', 14)} ${esc(t('All bots'))}</button>
-      <div class="bd-head" style="--bc:${esc(b.color || '#5865f2')}">${avatar(b, 72, { frame: false })}<div><h2 data-nt>${esc(b.displayName)} ${botTag(b)}</h2><p data-nt>${esc(b.description)}</p></div></div>
+      <div class="bd-head" style="--bc:${esc(b.color || '#5865f2')}">${avatar(b, 72, { frame: false })}<div><h2 data-nt>${esc(b.displayName)} ${botTag(b)}</h2><p data-nt>${esc(botDesc(b))}</p></div></div>
       <div class="bd-mods">${r.modules.map(modHTML).join('')}</div>
       <h3>${esc(t('Commands'))}</h3>
       <p class="field-hint">${esc(t('Write / in the message box to use them.'))}</p>

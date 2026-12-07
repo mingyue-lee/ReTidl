@@ -1,6 +1,13 @@
 // Japanese (ja). English strings are the keys, as in i18n.js TR.
 // Anything not listed here shows in English. Add strings freely: the key must match the English text exactly.
 export default {
+  // the official bots' descriptions (botkit.js CATALOG)
+  "Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.": "レベルとXP、ランクカードとランキング、ウェルカムカード、モデレーション、自動モデレーション、リアクションロール、カスタムコマンド、タイマー、誕生日、プレゼント企画、埋め込みメッセージ。",
+  "Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.": "ウェルカム・お別れ画像、自動応答、埋め込みメッセージ、テキストとボイスのレベル、自動ロール、ログ、カラー、自分で選べるロール、レイド対策、VIP保護、スターボード、自動モデレーション、サポートチケット、クレジットと評価。",
+  "Reaction roles (unique, verify, reverse, binding, temporary), automod, logs, tags, embeds, a starboard, suggestions, welcome messages, auto roles, reminders, polls and moderation with cases.": "リアクションロール（単一・認証・反転・固定・一時）、自動モデレーション、ログ、タグ、埋め込みメッセージ、スターボード、提案、ウェルカムメッセージ、自動ロール、リマインダー、投票、ケース付きモデレーション。",
+  "Moderation with mod logs and notes, automod with automatic punishments, auto roles, joinable ranks, announcements, timers, reminders, custom commands, AFK, auto-delete, a starboard, action logs, new-account blocking and giveaways.": "モデレーション記録とメモ付きのモデレーション、自動処罰付きの自動モデレーション、自動ロール、参加できるランク、お知らせ、タイマー、リマインダー、カスタムコマンド、AFK、自動削除、スターボード、操作ログ、新規アカウントのブロック、プレゼント企画。",
+  "Support tickets: panels with buttons, ticket types, questions before opening, claiming, close confirmation, reopening, close requests, closing inactive tickets and transcripts you can open on the web.": "サポートチケット：ボタン付きパネル、チケットの種類、作成前の質問、担当、クローズ確認、再オープン、クローズのお願い、放置チケットの自動クローズ、Webで見られる記録。",
+  "Truth or dare? /truth, /dare or /dc gives you a question, and buttons keep the game going. Lots of questions that are fine for everyone, and servers can add their own.": "真実か挑戦か？/truth、/dare、/dc で質問が出て、ボタンでゲームが続きます。誰でも楽しめる質問がたくさん。サーバー独自の質問も追加できます。",
   "Cancel": "キャンセル",
   "Okay": "OK",
   "Save": "保存",

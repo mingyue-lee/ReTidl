@@ -133,7 +133,7 @@ function namesHTML(u, { big = false } = {}) {
 const unreadsChip = (u) => (u.unreads ? `<button type="button" class="pf-unreads" data-unreads="${esc(u.id)}" data-nt><svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><path d="M24 4C12.4 4 4 12.2 4 23.4c0 6 2.5 11 6.6 14.4L9 44l7.4-3.4c2.4.8 4.9 1.2 7.6 1.2 11.6 0 20-8.2 20-19.4S35.6 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><path d="M15.5 17v8.2c0 3.6 2.4 5.8 5.6 5.8s5.6-2.2 5.6-5.8V17M31.5 31V22.5c0-3 1.7-4.9 4.6-4.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span>UnReads · @${esc(u.username)}</span></button>` : '');
 // (has a FriendTidl card: its avatar, and a way to FriendTidl)
 const ftChip = (u) => (u.ft ? `<button type="button" class="pf-unreads pf-ft" data-ftchip data-nt><img src="${ftUri(u.ft)}" alt="" width="24" height="24"><span>FriendTidl</span></button>` : '');
-const bioHTML = (u) => (u.about ? `<div class="pf-bio">${md(u.about, u.aboutUsers)}</div>` : '') + unreadsChip(u) + ftChip(u);
+const bioHTML = (u) => (u.about ? `<div class="pf-bio">${md(u.botVerified ? t(u.about) : u.about, u.aboutUsers)}</div>` : '') + unreadsChip(u) + ftChip(u);
 // (the UnReads link: their UnReads profile, over everything)
 document.addEventListener('click', (e) => {
   const f = e.target.closest?.('[data-ftchip]');
