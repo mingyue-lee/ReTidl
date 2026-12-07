@@ -1,7 +1,7 @@
 // Live translate: messages in another language, shown in yours.
 //   - the translate button on a message (hover, or the message menu) translates that one; again shows the original
-//   - the translate button at the top of a chat turns on auto-translate there: every message that isn't in your
-//     language is translated as it comes in (remembered per chat, on this device)
+//   - auto-translate is on everywhere (DMs, groups and server channels): every message that isn't in your
+//     language is translated as it comes in. The button at the top of a chat turns it off there (remembered on this device)
 // Server channels and unencrypted DMs go through ReTidl's server (server/translate.js, DeepL). End-to-end encrypted
 // messages never leave this device: they are translated by the browser's own translator (newer Chrome / Edge), and
 // where there is none, they simply aren't translated.
@@ -12,18 +12,19 @@ import { lsGet, lsSet, toast, esc } from './util.js';
 import { icon } from './icons.js';
 
 const tr = new Map(); // message id -> { v: its edit, pending } | { v, text, from, orig } | { v, same } | { v, none }
-const auto = new Set(lsGet('accord.autotr', []));
+// (on by default in every chat; the button at the top turns it off for that chat, remembered on this device)
+const off = new Set(lsGet('accord.autotr.off', []));
 let quietUntil = 0; // (the server said no, e.g. the month's amount is used up: auto-translate rests a while)
 
 export const serverOn = () => !!S.me?.translate;
 export const deviceOn = () => typeof self !== 'undefined' && 'Translator' in self && 'LanguageDetector' in self;
 /** is there any way to translate in this chat (the button at the top shows only then) */
 export const available = (c) => serverOn() || (deviceOn() && (c?.type === 'dm' || c?.type === 'group'));
-export const isAuto = (id) => auto.has(id);
+export const isAuto = (id) => !off.has(id);
 export function toggleAuto(c) {
-  if (auto.has(c.id)) auto.delete(c.id); else auto.add(c.id);
-  lsSet('accord.autotr', [...auto]);
-  toast(auto.has(c.id) ? t('Auto-translate is on in this chat. Messages in other languages are shown in yours.') : t('Auto-translate is off in this chat.'));
+  if (off.has(c.id)) off.delete(c.id); else off.add(c.id);
+  lsSet('accord.autotr.off', [...off]);
+  toast(!off.has(c.id) ? t('Auto-translate is on in this chat. Messages in other languages are shown in yours.') : t('Auto-translate is off in this chat.'));
   redraw(c.id);
 }
 
@@ -127,7 +128,7 @@ export function translateOne(c, m) {
 
 /** chat.js, each time the messages are drawn: in an auto-translate chat, the shown ones not in my language */
 export function autoTranslate(c, list) {
-  if (!auto.has(c.id) || Date.now() < quietUntil) return;
+  if (off.has(c.id) || Date.now() < quietUntil) return;
   const todo = list.filter((m) => m.authorId !== S.me.id && !m.pending && (m.type || 'default') === 'default' && m.content?.trim() && !current(m) && (!m.e2e || m.e2eOk) && !inMyLanguage(m.content));
   if (todo.length) setTimeout(() => run(c, todo.filter((m) => !current(m))), 0);
 }

@@ -7,7 +7,9 @@
 //
 // What it costs is kept small:
 //   - every translation is remembered (message id + its last edit + the language), so a busy channel where 30
-//     people turn on auto-translate asks DeepL once per message and language, not 30 times
+//     people read the same message asks DeepL once per message and language, not 30 times. The cache is kept in
+//     <data>/translations.json too, so a restart or a deploy doesn't pay for the same messages again; translations
+//     of messages deleted or edited since are dropped when it is read back
 //   - each person can ask for at most PER_USER messages in 10 minutes
 //   - DeepL Free stops at 500,000 characters a month (it answers 456): translation then pauses until the 1st,
 //     and there is never a bill
@@ -16,17 +18,53 @@ const CACHE_MAX = 20000;
 const PER_USER = 300; // messages in 10 minutes (auto-translate in a busy channel asks for a screenful at a time)
 const BATCH = 25;
 
-module.exports = function translate({ D, fail, fileConfig, canAccess, findMessage }) {
+const fs = require('fs');
+const path = require('path');
+
+module.exports = function translate({ D, fail, fileConfig, canAccess, findMessage, store }) {
   const key = String(process.env.DEEPL_API_KEY || fileConfig.deepl?.apiKey || fileConfig.deepl?.key || '').trim();
   const base = process.env.DEEPL_API_URL || (key.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com');
   const cache = new Map(); // "id:edited:lang" -> { text, from } | { same: true, from }
   const used = new Map(); // uid -> times asked, last 10 minutes
   let pausedUntil = 0; // (the month's free amount is used up: until the 1st of next month)
 
+  // ---- the cache on disk: "id:edited:lang" -> { c: channel, text, from } | { c, same: true, from }
+  const FILE = store?.DIR ? path.join(store.DIR, 'translations.json') : null;
+  let saveTimer = null;
+  function saveNow() {
+    clearTimeout(saveTimer); saveTimer = null;
+    if (!FILE || store.isFrozen?.()) return; // (handed over to the new server: it writes from now on)
+    try {
+      fs.writeFileSync(FILE + '.tmp', JSON.stringify({ pausedUntil, entries: [...cache] }));
+      fs.renameSync(FILE + '.tmp', FILE);
+    } catch (e) { console.error('[translate] could not save the cache:', e.message); }
+  }
+  const saveSoon = () => { if (!saveTimer) { saveTimer = setTimeout(saveNow, 15000); saveTimer.unref?.(); } };
+  if (FILE) {
+    try {
+      const j = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+      if (j.pausedUntil > Date.now()) pausedUntil = j.pausedUntil;
+      let dropped = 0;
+      for (const [k, v] of j.entries || []) {
+        const [id, edited] = k.split(':');
+        const m = v?.c && findMessage(v.c, id);
+        // (gone, or edited since, or encrypted now: not kept)
+        if (!m || String(m.edited || 0) !== edited || m.e2e) { dropped++; continue; }
+        cache.set(k, v);
+      }
+      while (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
+      console.log(`[translate] ${cache.size} cached translations read back${dropped ? `, ${dropped} of deleted or edited messages dropped` : ''}`);
+      if (dropped) saveSoon();
+    } catch (e) { if (e.code !== 'ENOENT') console.error('[translate] the saved cache could not be read:', e.message); }
+    store.onExit?.(saveNow);
+  }
   const remember = (k, v) => {
+    cache.delete(k);
     cache.set(k, v);
     if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
+    saveSoon();
   };
+  const shown = ({ c, ...v }) => v; // (what the app gets: without the channel)
   function charge(uid, n) {
     const now = Date.now();
     const list = (used.get(uid) || []).filter((t) => now - t < 10 * 60e3);
@@ -67,6 +105,7 @@ module.exports = function translate({ D, fail, fileConfig, canAccess, findMessag
     if (r.status === 456) {
       const n = new Date();
       pausedUntil = Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, 1);
+      saveSoon();
       console.warn('[translate] DeepL: the monthly amount is used up; paused until', new Date(pausedUntil).toISOString());
       fail("Translation has used up this month's free amount. It comes back on the 1st.");
     }
@@ -90,7 +129,7 @@ module.exports = function translate({ D, fail, fileConfig, canAccess, findMessag
       // (encrypted, empty or system messages: nothing the server can or should translate)
       if (!m || m.e2e || !m.content?.trim() || (m.type && m.type !== 'default')) { out[id] = { skip: true }; continue; }
       const k = `${m.id}:${m.edited || 0}:${lang}`;
-      if (cache.has(k)) out[id] = cache.get(k);
+      if (cache.has(k)) { const v = cache.get(k); cache.delete(k); cache.set(k, v); out[id] = shown(v); } // (used again: kept longest)
       else ask.push({ id, k, text: m.content.slice(0, 4000) });
     }
     if (ask.length) {
@@ -100,7 +139,7 @@ module.exports = function translate({ D, fail, fileConfig, canAccess, findMessag
         const r = res[i];
         if (!r) return;
         const v = r.from === lang.slice(0, 2) || r.text.trim() === a.text.trim() ? { same: true, from: r.from } : { text: r.text, from: r.from };
-        remember(a.k, v);
+        remember(a.k, { c: c.id, ...v });
         out[a.id] = v;
       });
     }

@@ -2302,7 +2302,7 @@ const onboard = require('./onboarding')({ D, R, str, fail });
 // end-to-end encrypted DMs and group DMs: keys and encrypted messages, checked (server/e2ee.js)
 const e2e = require('./e2ee')({ D, fail, MSG_MAX });
 // live translate: messages in another language shown in yours, through DeepL (server/translate.js)
-const translator = require('./translate')({ D, fail, fileConfig, canAccess, findMessage });
+const translator = require('./translate')({ D, fail, fileConfig, canAccess, findMessage, store });
 R.setOnboarding(onboard.pending);
 // Careers at ReTidl (server/careers.js, public/careers.html): open roles, applying, and the founder's tools
 const careers = require('./careers')({
