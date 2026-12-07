@@ -55,7 +55,12 @@ function guess(text) {
   return best || (words.join('').length < 4 ? null : 'latin');
 }
 // (Latin letters with no Turkish or Spanish sign and no common word of either: most likely English)
-const inMyLanguage = (text) => { const g = guess(text); return g === null || g === LANG || (g === 'latin' && LANG === 'en'); };
+// Auto-translate only translates from ReTidl's own languages. Anything else (other scripts, or Latin letters that
+// match none of English, Turkish or Spanish) is left as it is; the translate button still works on it by hand.
+const SUPPORTED = ['en', 'zh', 'tr', 'ja', 'ko', 'es', 'ru'];
+const OTHER_SCRIPT = /[֐-ۿऀ-෿฀-໿Ͱ-ϿႠ-ჿ԰-֏]/; // Hebrew, Arabic, Indic, Thai, Lao, Greek, Georgian, Armenian
+const wantsAuto = (text) => { if (OTHER_SCRIPT.test(text)) return false; const g = guess(text); return SUPPORTED.includes(g) && g !== LANG; };
+const supported = (from) => !from || SUPPORTED.includes(String(from).slice(0, 2).toLowerCase());
 
 // ---------------------------------------------------------------- what a message shows
 const langName = (code) => { try { return new Intl.DisplayNames([LOCALE || 'en'], { type: 'language' }).of(code) || code; } catch { return code; } };
@@ -99,7 +104,7 @@ async function run(c, msgs, { manual = false } = {}) {
   // encrypted: only on this device
   for (const m of local) {
     const r = await onDevice(m.content);
-    tr.set(m.id, { v: m.edited || 0, ...(r || { none: true }) });
+    tr.set(m.id, { v: m.edited || 0, ...(r && (manual || supported(r.from)) ? r : { none: true }) });
     if (!r && manual) toast(t("Encrypted messages are only translated on your device, and this device can't translate this one right now. The newest Chrome or Edge on a computer can."), 'error');
   }
   // everything else: the server, 25 at a time
@@ -112,7 +117,8 @@ async function run(c, msgs, { manual = false } = {}) {
       quietUntil = Date.now() + 5 * 60e3;
       break;
     }
-    for (const m of part) tr.set(m.id, { v: m.edited || 0, ...(r.out?.[m.id] || { none: true }) });
+    // (auto: what turned out to be in another language than ReTidl's is not shown translated)
+    for (const m of part) { const x = r.out?.[m.id]; tr.set(m.id, { v: m.edited || 0, ...(x && (manual || supported(x.from)) ? x : { none: true }) }); }
   }
   redraw(c.id);
 }
@@ -129,6 +135,6 @@ export function translateOne(c, m) {
 /** chat.js, each time the messages are drawn: in an auto-translate chat, the shown ones not in my language */
 export function autoTranslate(c, list) {
   if (off.has(c.id) || Date.now() < quietUntil) return;
-  const todo = list.filter((m) => m.authorId !== S.me.id && !m.pending && (m.type || 'default') === 'default' && m.content?.trim() && !current(m) && (!m.e2e || m.e2eOk) && !inMyLanguage(m.content));
+  const todo = list.filter((m) => m.authorId !== S.me.id && !m.pending && (m.type || 'default') === 'default' && m.content?.trim() && !current(m) && (!m.e2e || m.e2eOk) && wantsAuto(m.content));
   if (todo.length) setTimeout(() => run(c, todo.filter((m) => !current(m))), 0);
 }

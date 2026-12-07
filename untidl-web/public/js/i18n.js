@@ -2477,6 +2477,16 @@ const SKIP = [
 ].join(',');
 const ATTRS = ['placeholder', 'title', 'aria-label', 'data-tip'];
 
+// A safety net: a text or attribute this translator changes, it watches change again. If two rules ever turn
+// a text back and forth (it happened: Turkish "Wave" -> "Dalga", then the Dalga -> Wave rule back again, on the
+// name-effect button in Profiles), that was an endless loop that froze the whole tab. A node the translator
+// changes more than 8 times within 2 seconds is left alone until things calm down.
+const changes = new WeakMap();
+const tooMany = (node) => {
+  const now = Date.now(), c = changes.get(node);
+  if (!c || now - c.t > 2000) { changes.set(node, { t: now, n: 1 }); return false; }
+  return ++c.n > 8;
+};
 function translateText(node) {
   const raw = node.nodeValue;
   const s = raw.trim();
@@ -2484,7 +2494,7 @@ function translateText(node) {
   const parent = node.parentElement;
   if (!parent || parent.closest(SKIP)) return;
   const out = look(s);
-  if (out != null && out !== s) node.nodeValue = raw.replace(s, out);
+  if (out != null && out !== s && !tooMany(node)) node.nodeValue = raw.replace(s, out);
 }
 function translateAttrs(el) {
   // attributes (tooltips, placeholders) are interface text even inside user-content areas
@@ -2493,7 +2503,7 @@ function translateAttrs(el) {
     const v = el.getAttribute(a);
     if (!v || !/[A-Za-z]/.test(v)) continue;
     const out = look(v.trim());
-    if (out != null && out !== v.trim()) el.setAttribute(a, out);
+    if (out != null && out !== v.trim() && !tooMany(el)) el.setAttribute(a, out);
   }
 }
 function translateTree(root) {
@@ -2508,8 +2518,9 @@ function translateTree(root) {
   }
 }
 
-// (other languages: the whole interface, falling back to English; English: only Dalga → Wave)
-const look = (x) => (LANG === 'en' ? null : lookup(x)) ?? (x.includes('Dalga') ? en(x) : null);
+// (other languages: the whole interface, falling back to English; English: only Dalga → Wave. Not in Turkish:
+// there "Dalga" is the right word, and turning it back into "Wave" made the endless loop above)
+const look = (x) => (LANG === 'en' ? null : lookup(x)) ?? (LANG !== 'tr' && x.includes('Dalga') ? en(x) : null);
 {
   const start = () => {
     translateTree(document.body);
