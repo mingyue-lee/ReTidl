@@ -1,5 +1,5 @@
 import { plainEmoji } from './markdown.js';
-import { S, user, uname, channelTitle, friendsList, serverChannels, sortedDMs, isDMish, nameHTML, tickHTML } from './state.js';
+import { S, persistView, user, uname, channelTitle, friendsList, serverChannels, sortedDMs, isDMish, nameHTML, tickHTML } from './state.js';
 import { req } from './net.js';
 import { $, $$, h, esc, avatar, readImage, pickFile, toast, copy, initials } from './util.js';
 import { icon } from './icons.js';
@@ -252,6 +252,8 @@ export function openCreateChannel(serverId, categoryId = null) {
     onSubmit: async (f) => {
       const r = await req('channel:create', { serverId, name: replaceShortcodes(f.name.value), type: f.type.value, categoryId: f.cat.value || null, study: f.type.value === 'voice' && f.study.checked, talk: f.type.value === 'voice' && f.talk.checked });
       if (r.error) return r;
+      // a closed category shows only the open channel: open it, or the other channels in it look deleted
+      if (f.cat.value && S.collapsed.delete(f.cat.value)) persistView();
       if (f.type.value !== 'voice') navigate(serverId, r.channelId);
     },
   });
