@@ -5019,16 +5019,16 @@ app.use((req, res) => {
 });
 
 // ---------------------------------------------------------------- the official server
-// Off (2026-10-16): new accounts are no longer put in a server by themselves; they join the servers they choose.
-// To turn it back on, name an invite in accord.config.json → "autoJoinInvite" (e.g. "untidl"): new accounts are then
+// On for ReTidl: everyone is put in the official server (retidl.tech/invite/retidl).
+// Another invite can be named in accord.config.json → "autoJoinInvite" ("" turns it off): new accounts are
 // put in that server when they are created (an ordinary membership: they can leave and are not put back; bans there
 // are respected), and the accounts that already existed once, the first time the server starts with it.
-const AUTO_JOIN = fileConfig.autoJoinInvite ?? '';
+const AUTO_JOIN = fileConfig.autoJoinInvite ?? 'retidl';
 function autoJoin(uid, { announce = false } = {}) {
   const inv = AUTO_JOIN ? findInvite(AUTO_JOIN) : null;
   const s = inv && D.servers[inv.serverId];
   const u = D.users[uid];
-  if (!s || !u || u.deleted || s.members.includes(uid)) return false;
+  if (!s || !u || u.deleted || u.bot || s.members.includes(uid)) return false; // (bots are added by hand)
   const ban = R.ensure(s).bans[uid];
   if (ban && (!ban.until || ban.until > Date.now())) return false;
   s.members.push(uid);
