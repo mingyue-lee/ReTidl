@@ -2457,7 +2457,7 @@ hooks.serverChanged = (s) => emitServer(s);
 let bots = null;
 setImmediate(() => {
   bots = require('./bots')({
-    D, store, fail, str, pub, R, toUsers, addMessage, findMessage, canAccess, isDMish, imageData, findByName, TERMS_VERSION, emitServer, emitChannel, dmNote, presence, voice, makePoll, checkSendRate, broadcastUser, channelName, checkName,
+    D, store, fail, str, pub, R, toUsers, addMessage, findMessage, canAccess, isDMish, imageData, findByName, TERMS_VERSION, sysChannel, emitServer, emitChannel, dmNote, presence, voice, makePoll, checkSendRate, broadcastUser, channelName, checkName,
     id: () => store.id(),
     removeMember: (s, uid, how) => removeMember(s, uid, how),
     removeMessages: (c, ids) => deleteMessages(c, ids, true),

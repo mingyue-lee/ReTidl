@@ -401,7 +401,7 @@ module.exports = function bots(api) {
       delete s.bans[u.id];
       store.save();
       api.emitServer(s, [u.id]);
-      const sys = s.channels.map((id) => D.channels[id]).find((c) => c?.type === 'text');
+      const sys = api.sysChannel(s, 'join'); // (Server Settings → System Messages: its channel, or off)
       if (sys) addMessage(sys.id, { authorId: u.id, type: 'join' });
       api.safetyLog?.(uid, 'bot_add', 'server', s.id, u.username);
       builder.onBotAdded(s, u, uid);
