@@ -16,7 +16,7 @@ import { renderForum, onForum } from './forum.js';
 import { unreadAnnouncements, announcementsPopup } from './announcements.js';
 import { syncEmailLock } from './emaillock.js';
 import { syncAgeLock } from './agelock.js';
-import { connect, req, socket, api, serverMoving, serverBack, isMoving } from './net.js';
+import { connect, req, socket, api, serverMoving, serverBack, isMoving, openIncoming } from './net.js';
 import { rtc, bindRtcSocket } from './rtc.js';
 import { $, $$, h, esc, avatar, initials, lsGet, lsSet, prefs, savePrefs, sfx, toast, STATUS_LABEL, sized, setHTML, shortTime, sameDay, haptic } from './util.js';
 import { icon } from './icons.js';
@@ -353,6 +353,7 @@ async function onReady(d) {
   clearTimeout(restartGuard);
   showUpdating(false);
   S.me = d.me;
+  await import('./e2ee.js').then((m) => m.initE2ee()).catch((e) => console.warn('[e2ee]', e)); // (encrypted DMs: the key on this device)
   document.documentElement.classList.toggle('hide-frames', !!S.me.hideFrames); // (Hide Frames, Tide Pro)
   if ('christmas' in d) setXmas(d.christmas); // (Christmas mode, for everyone: the founder's switch)
   S.notifUnread = d.me.notifUnread || 0;
@@ -473,7 +474,7 @@ async function onReady(d) {
   if (!reconnect && lsGet('accord.next', null)) { const n = lsGet('accord.next', null); lsSet('accord.next', null); if (/^\/(connect\?|developers(\/|$))/.test(n)) return void location.assign(n); }
   if (!reconnect && STANDALONE === 'unreads') import('./unreads.js').then((m) => (/^#unreads/.test(location.hash) ? m.maybeOpenFromStart() : m.openUnreads()));
   else if (!reconnect && (lsGet('accord.openUnreads', null) || /^#unreads/.test(location.hash))) import('./unreads.js').then((m) => m.maybeOpenFromStart());
-  if (!reconnect && !STANDALONE) setTimeout(() => import('./onboarding.js').then((m) => m.maybeStartTour()), 900); // (new accounts: the welcome tour, before any other pop-up: tourgate.js)
+  if (!reconnect && !STANDALONE) setTimeout(() => import('./firstrun.js').then((m) => m.maybeFirstRun()), 900); // (new accounts: the setup steps, then the welcome tour, before any other pop-up: firstrun.js, tourgate.js)
   // ReTidl needs donations: the red bar at the top, and the pop-up (subs.js)
   if (!reconnect && !STANDALONE) setTimeout(() => import('./subs.js').then((m) => { m.mountDonateBanner(); m.donateNag('open'); }), 12000);
   setTimeout(showNotices, 600);
@@ -504,6 +505,7 @@ async function onReady(d) {
 function bindSocket(sock) {
   import('./lives.js').then((m) => m.bindLives(sock)); // (lives: server/lives.js)
   sock.on('me', (u) => {
+    if (S.me && S.me.e2ee !== u.e2ee) setTimeout(() => import('./e2ee.js').then((m) => m.refreshState()).then(refresh)); // (encryption turned on, or a new key)
     const composerChanged = !!S.me && (S.me.mute?.until || 0) !== (u.mute?.until || 0);
     const testNow = !!S.me && !S.me.adminTestPending && !!u.adminTestPending; // (the founder let them try again: the test opens now)
     S.me = u;
@@ -574,6 +576,7 @@ function bindSocket(sock) {
   });
   sock.on('server', ({ server, channels, users }) => {
     const isNew = !S.servers[server.id];
+    const wasPending = !!S.servers[server.id]?.onboardPending;
     S.servers[server.id] = server;
     for (const c of Object.values(S.channels)) if (c.serverId === server.id && !server.channels.includes(c.id)) delete S.channels[c.id];
     for (const c of channels) S.channels[c.id] = { ...S.channels[c.id], ...c };
@@ -584,7 +587,12 @@ function bindSocket(sock) {
       for (const c of channels) if (c.lastMessageId) S.lastRead[c.id] = c.lastMessageId;
     }
     if (S.view.guild === server.id && S.view.channel && !S.channels[S.view.channel]) navigate(server.id, null);
-    else refresh();
+    else if (S.view.guild === server.id && wasPending !== !!server.onboardPending) {
+      // (onboarding done, or new rules to accept: the message box changes with it)
+      refresh();
+      renderMain();
+      if (server.onboardPending) import('./serveronboard.js').then((m) => m.maybeOnboard(server.id));
+    } else refresh();
   });
   sock.on('server:delete', ({ id }) => {
     const s = S.servers[id];
@@ -596,8 +604,11 @@ function bindSocket(sock) {
     if (S.view.guild === id) navigate('@me', null);
     else refresh();
   });
-  sock.on('message', (m) => onMessageEvent('create', m));
-  sock.on('message:update', (m) => onMessageEvent('update', m));
+  // (encrypted DM messages are opened first, one after another so they stay in order: e2ee.js)
+  let opening = Promise.resolve();
+  const opened = (kind) => (m) => { opening = opening.then(() => openIncoming(m)).then(() => onMessageEvent(kind, m)); };
+  sock.on('message', opened('create'));
+  sock.on('message:update', opened('update'));
   sock.on('bot:form', (f) => import('./bots.js').then((x) => x.openBotForm(f)));
   // moderators: a camera / screen share was reported in a call (Admin Panel → Live Reports)
   sock.on('staff:live', (d) => {
@@ -790,6 +801,8 @@ export function navigate(guild, channel, { quiet = false, open = true } = {}) {
   updateTitle();
   closeDrawer();
   if (open) showMain(true);
+  // (a server with onboarding: its welcome, rules and questions, serveronboard.js)
+  if (guildChanged && guild !== '@me' && S.servers[guild]?.onboarding?.on) import('./serveronboard.js').then((m) => m.maybeOnboard(guild));
 }
 
 export function animateIn(el, cls = 'view-in') {
@@ -1029,7 +1042,7 @@ function previewLine(c, p) {
     .replace(/<:([a-z0-9_]{2,32}):[a-f0-9]{40}\.[a-z]+>/gi, ':$1:')
     .replace(/<@!?(\d+)>/g, (_, id) => '@' + (S.users[id]?.username || '…'))
     .replace(/[*_~`|>]+/g, '');
-  const kind = { voice: `🎤 ${tt('Voice message')}`, video: `🎬 ${tt('Video')}`, img: `📷 ${tt('Photo')}`, gif: 'GIF', sticker: tt('Sticker'), poll: `📊 ${tt('Poll')}`, gift: `🎁 ${tt('A gift')}` }[p.k];
+  const kind = { e2e: `🔒 ${tt('Encrypted message')}`, voice: `🎤 ${tt('Voice message')}`, video: `🎬 ${tt('Video')}`, img: `📷 ${tt('Photo')}`, gif: 'GIF', sticker: tt('Sticker'), poll: `📊 ${tt('Poll')}`, gift: `🎁 ${tt('A gift')}` }[p.k];
   return esc(who) + emo(esc(text ? (kind ? `${kind} · ${text}` : text) : kind || ''));
 }
 function appChatRow(c) {
@@ -1292,6 +1305,7 @@ function serverDropdown(s) {
   return [
     can(s, 'createInvite') && { label: 'Invite People', brand: true, icon: 'personAdd', action: () => openInvite(s.id) },
     canOpenSettings(s) && { label: 'Server Settings', icon: 'settings', hint: (s.inbox?.appeals || 0) + (s.inbox?.requests || 0) || '', action: () => import('./serversettings.js').then((m) => m.openServerSettings(s.id)) },
+    s.onboarding?.on && { label: 'Onboarding', icon: 'shield', hint: s.onboardPending ? '!' : '', action: () => import('./serveronboard.js').then((m) => m.openOnboarding(s.id)) },
     { label: 'Edit Server Profile', icon: 'person', action: () => import('./actions.js').then((m) => m.editServerProfile(s.id)) },
     { label: 'Boost This Server', icon: 'gem', hint: s.boost?.level ? `${s.boost.level}` : '', action: () => import('./serversettings.js').then((m) => m.openServerSettings(s.id, 'boost')) },
     s.boost?.perks?.serverClips && { label: 'Server Clips', icon: 'clips', action: () => import('./boosts.js').then((m) => m.openServerClips(s.id)) },
@@ -1515,7 +1529,7 @@ function twoFactorReminder(tries = 0) {
   const key = 'accord.2faReminder.' + S.me.id;
   if (Date.now() < (lsGet(key, 0) || 0)) return;
   // wait until other pop-ups (notices, awards) are closed
-  if (document.querySelector('.modal-layer, #tour')) return tries < 40 && setTimeout(() => twoFactorReminder(tries + 1), 3000); // (also the welcome tour)
+  if (document.querySelector('.modal-layer, #tour, .fr-layer, .ob-layer')) return tries < 40 && setTimeout(() => twoFactorReminder(tries + 1), 3000); // (also the welcome tour)
   lsSet(key, Date.now() + 7 * 86400e3);
   const hasEmail = !!S.me.email;
   modal({

@@ -110,7 +110,7 @@ export function voiceMembers(cid) {
 
 /** a message, short (the same shape as previewOf in server/index.js) */
 export function previewOf(m) {
-  const k = m.voice ? 'voice' : m.video ? 'video' : m.attachments?.length ? 'img' : m.gif ? 'gif' : m.sticker ? 'sticker' : m.poll ? 'poll' : m.gift ? 'gift' : m.type !== 'default' ? m.type : null;
+  const k = m.e2e && !m.e2eOk ? 'e2e' : m.voice ? 'voice' : m.video ? 'video' : m.attachments?.length ? 'img' : m.gif ? 'gif' : m.sticker ? 'sticker' : m.poll ? 'poll' : m.gift ? 'gift' : m.type !== 'default' ? m.type : null;
   return { id: m.id, a: m.authorId, ts: m.ts, t: (m.content || '').slice(0, 120), ...(k ? { k } : {}) };
 }
 

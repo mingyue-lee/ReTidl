@@ -50,9 +50,21 @@ export function serverBack() {
 }
 export const isMoving = () => !!moving;
 
+// End-to-end encryption (e2ee.js): DM messages are locked on the way out and opened on the way in, here, so the
+// rest of the app only ever sees the text. (Set by e2ee.js once it has loaded.)
+let hooks = {};
+export function setCryptoHooks(h) { hooks = h; }
+/** what came in with messages in it: opened first (live messages too: app.js) */
+export const openIncoming = (x) => (hooks.in && x && typeof x === 'object' ? hooks.in(x).catch(() => {}) : Promise.resolve());
+
 export function req(ev, data = {}) {
   for (const f of EMOJI_FIELDS[ev] || []) if (typeof data?.[f] === 'string' && data[f].includes(':')) data = { ...data, [f]: customTokens(data[f]) };
-  return new Promise((resolve) => {
+  if (hooks.out && (ev === 'message:send' || ev === 'message:edit')) return hooks.out(ev, data).then((d) => reqRaw(ev, d), () => reqRaw(ev, data));
+  return reqRaw(ev, data);
+}
+function reqRaw(ev, data) {
+  return new Promise((done) => {
+    const resolve = (r) => (r && (r.message || r.messages || r.results) ? openIncoming(r).then(() => done(r)) : done(r));
     const x = { ev, data, resolve };
     if (moving) return void held.push(x);
     if (!socket || !socket.connected) return resolve({ error: 'Not connected to the server.' });

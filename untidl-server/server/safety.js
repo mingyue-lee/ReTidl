@@ -22,6 +22,7 @@ const USER_FIELDS = ['profile', 'name', 'avatar', 'banner', 'bio', 'friendtidl']
 module.exports = function safety(ctx) {
   const { D, store, io, fail, str, pub, broadcastUser, toUsers, endSession, checkPassword, leaveVoice, removeMember,
     deleteServerData, deleteMessages, findMessage, canAccess, isDMish, joinOrder, setRel, rels, R } = ctx;
+  const e2eOpen = (m, key) => ctx.e2eOpen?.(m, key) ?? null; // (reported encrypted messages: server/e2ee.js)
 
   D.tickets ||= {};
   // we don't keep IPs (Privacy Policy): clear them from website tickets saved before this rule
@@ -386,7 +387,8 @@ module.exports = function safety(ctx) {
         const srv = c.serverId ? D.servers[c.serverId] : null;
         target = {
           type: 'messages', channelId: c.id, channelType: c.type, channelName: c.name || null, serverId: srv?.id || null, serverName: srv?.name || null,
-          messages: msgs.map((m) => ({ id: m.id, authorId: m.authorId, author: snapUser(m.authorId), content: m.title ? `${m.title}\n${m.content}` : m.content, attachments: m.attachments || [], gif: m.gif || null, ts: m.ts })),
+          // (an end-to-end encrypted message: its text, opened with the key the reporter's app sent: server/e2ee.js)
+          messages: msgs.map((m) => ({ id: m.id, authorId: m.authorId, author: snapUser(m.authorId), ...(m.e2e && !m.content ? { e2e: true, content: e2eOpen(m, d.e2eKeys?.[m.id]) ?? '[encrypted: the reporter could not open it]' } : { content: m.title ? `${m.title}\n${m.content}` : m.content }), attachments: m.attachments || [], gif: m.gif || null, ts: m.ts })),
         };
       } else if (d.type === 'user') {
         const u = D.users[d.userId];

@@ -761,5 +761,16 @@
  "Yes, everything is free, forever.": "Sí, todo es gratis, para siempre.",
  "None: everything is free": "Ninguna: todo es gratis",
  "Share your screen with your computer's sound in 1080p and 60 fps, free for everyone.": "Comparte tu pantalla con el sonido del ordenador en 1080p y 60 fps, gratis para todos.",
- "Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free forever, with every feature for everyone. On the web, Windows and Android.": "Chat, llamadas de voz y vídeo, pantalla compartida, salas de estudio y servidores para tu clase. 100 % sin anuncios y gratis para siempre, con todas las funciones para todos. En la web, Windows y Android."
+ "Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free forever, with every feature for everyone. On the web, Windows and Android.": "Chat, llamadas de voz y vídeo, pantalla compartida, salas de estudio y servidores para tu clase. 100 % sin anuncios y gratis para siempre, con todas las funciones para todos. En la web, Windows y Android.",
+ "Private chats are end-to-end encrypted, your IP stays hidden in calls, and a real moderation team has your back.": "Los chats privados tienen cifrado de extremo a extremo, tu IP se oculta en las llamadas y un equipo de moderación real te cubre.",
+ "End-to-end encrypted chats": "Chats con cifrado de extremo a extremo",
+ "DMs and group chats are encrypted on your device. Only the people in the chat can read them: not us, not anyone else.": "Los MD y los chats de grupo se cifran en tu dispositivo. Solo las personas del chat pueden leerlos: ni nosotros ni nadie más.",
+ "End-to-end": "De extremo a extremo",
+ "DMs and group chats are end-to-end encrypted: only the people in them can read them. Calls hide your IP too.": "Los MD y los chats de grupo tienen cifrado de extremo a extremo: solo quienes están en ellos pueden leerlos. Las llamadas también ocultan tu IP.",
+ "End-to-end encrypted DMs, no ads and no ad tracking, your IP hidden in calls, two-step login, blocking, and a real moderation team that reviews reports.": "MD con cifrado de extremo a extremo, sin anuncios ni rastreo publicitario, tu IP oculta en llamadas, inicio de sesión en dos pasos, bloqueo y un equipo de moderación real que revisa los reportes.",
+ "End-to-end encryption": "Cifrado de extremo a extremo",
+ "Every chat, by default": "Todos los chats, por defecto",
+ "DMs and group chats, after a one-time chat PIN": "MD y chats de grupo, tras crear un PIN de chat una vez",
+ "WhatsApp encrypts every chat end to end by default, and almost everyone already has it. ReTidl encrypts DMs and group chats too, but server channels aren't encrypted, and pictures in DMs aren't yet. For family texting WhatsApp is hard to beat; we don't pretend otherwise.": "WhatsApp cifra de extremo a extremo todos los chats por defecto, y casi todo el mundo ya lo tiene. ReTidl también cifra los MD y los chats de grupo, pero los canales de servidor no están cifrados, y las imágenes en los MD todavía no. Para hablar con la familia, WhatsApp es difícil de superar; no vamos a fingir lo contrario.",
+ "Safety & Privacy on ReTidl: Encrypted DMs, No Ads, Real Moderation": "Seguridad y privacidad en ReTidl: MD cifrados, sin anuncios, moderación real"
 }

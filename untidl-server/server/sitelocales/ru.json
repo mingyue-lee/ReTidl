@@ -770,5 +770,16 @@
  "Yes, everything is free, forever.": "Да, всё бесплатно навсегда.",
  "None: everything is free": "Нет: всё бесплатно",
  "Share your screen with your computer's sound in 1080p and 60 fps, free for everyone.": "Показывайте экран со звуком компьютера в 1080p и 60 fps, бесплатно для всех.",
- "Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free forever, with every feature for everyone. On the web, Windows and Android.": "Чат, голосовые и видеозвонки, демонстрация экрана, учебные комнаты и серверы для вашего класса. 100% без рекламы и бесплатно навсегда, все функции для всех. В браузере, на Windows и Android."
+ "Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free forever, with every feature for everyone. On the web, Windows and Android.": "Чат, голосовые и видеозвонки, демонстрация экрана, учебные комнаты и серверы для вашего класса. 100% без рекламы и бесплатно навсегда, все функции для всех. В браузере, на Windows и Android.",
+ "Private chats are end-to-end encrypted, your IP stays hidden in calls, and a real moderation team has your back.": "Личные чаты защищены сквозным шифрованием, в звонках твой IP скрыт, а настоящая команда модераторов всегда рядом.",
+ "End-to-end encrypted chats": "Чаты со сквозным шифрованием",
+ "DMs and group chats are encrypted on your device. Only the people in the chat can read them: not us, not anyone else.": "Личные и групповые чаты шифруются на твоём устройстве. Прочитать их могут только участники чата: ни мы, ни кто-либо ещё.",
+ "End-to-end": "Сквозное",
+ "DMs and group chats are end-to-end encrypted: only the people in them can read them. Calls hide your IP too.": "Личные и групповые чаты защищены сквозным шифрованием: читать их могут только участники. В звонках твой IP тоже скрыт.",
+ "End-to-end encrypted DMs, no ads and no ad tracking, your IP hidden in calls, two-step login, blocking, and a real moderation team that reviews reports.": "Личные сообщения со сквозным шифрованием, без рекламы и рекламной слежки, скрытый IP в звонках, двухэтапный вход, блокировка и настоящая команда модераторов, которая проверяет жалобы.",
+ "End-to-end encryption": "Сквозное шифрование",
+ "Every chat, by default": "Все чаты, по умолчанию",
+ "DMs and group chats, after a one-time chat PIN": "Личные и групповые чаты, после однократной настройки PIN",
+ "WhatsApp encrypts every chat end to end by default, and almost everyone already has it. ReTidl encrypts DMs and group chats too, but server channels aren't encrypted, and pictures in DMs aren't yet. For family texting WhatsApp is hard to beat; we don't pretend otherwise.": "WhatsApp по умолчанию шифрует все чаты сквозным шифрованием, и он уже есть почти у всех. ReTidl тоже шифрует личные и групповые чаты, но каналы серверов не шифруются, а картинки в личных сообщениях пока тоже. Для переписки с семьёй WhatsApp трудно превзойти, и мы не делаем вид, что это не так.",
+ "Safety & Privacy on ReTidl: Encrypted DMs, No Ads, Real Moderation": "Безопасность и приватность в ReTidl: зашифрованные ЛС, без рекламы, настоящая модерация"
 }

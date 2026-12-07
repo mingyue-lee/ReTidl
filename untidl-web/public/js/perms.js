@@ -53,7 +53,7 @@ export function permsOf(s, uid = S.me?.id) {
 /** Until when `uid` is timed out in server `s` (0 = not timed out). */
 export const timeoutUntil = (s, uid = S.me?.id) => ((s?.mutes?.[uid] || 0) > Date.now() ? s.mutes[uid] : 0);
 function timedOut(s, uid, set) {
-  if (timeoutUntil(s, uid)) ['sendMessages', 'attachFiles', 'sendStickers', 'addReactions', 'connectVoice', 'useSounds'].forEach((p) => set.delete(p));
+  if (timeoutUntil(s, uid) || (uid === S.me?.id && s?.onboardPending)) ['sendMessages', 'attachFiles', 'sendStickers', 'addReactions', 'connectVoice', 'useSounds'].forEach((p) => set.delete(p));
   return set;
 }
 /** Can the current user do `perm` in server `s` (object or id)? */

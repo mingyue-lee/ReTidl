@@ -771,5 +771,16 @@
  "Yes, everything is free, forever.": "네, 모든 것이 영원히 무료예요.",
  "None: everything is free": "없음: 모두 무료",
  "Share your screen with your computer's sound in 1080p and 60 fps, free for everyone.": "컴퓨터 소리까지 1080p 60fps로 화면 공유, 모두에게 무료.",
- "Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free forever, with every feature for everyone. On the web, Windows and Android.": "반을 위한 채팅, 음성·영상 통화, 화면 공유, 스터디룸, 서버. 100% 광고 없이 영원히 무료, 모든 기능을 모두에게. 웹, Windows, Android에서."
+ "Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free forever, with every feature for everyone. On the web, Windows and Android.": "반을 위한 채팅, 음성·영상 통화, 화면 공유, 스터디룸, 서버. 100% 광고 없이 영원히 무료, 모든 기능을 모두에게. 웹, Windows, Android에서.",
+ "Private chats are end-to-end encrypted, your IP stays hidden in calls, and a real moderation team has your back.": "개인 채팅은 종단간 암호화되고, 통화에서는 IP가 숨겨지며, 진짜 운영팀이 지켜 줍니다.",
+ "End-to-end encrypted chats": "종단간 암호화 채팅",
+ "DMs and group chats are encrypted on your device. Only the people in the chat can read them: not us, not anyone else.": "DM과 그룹 채팅은 내 기기에서 암호화돼요. 채팅에 있는 사람만 읽을 수 있어요. 우리도, 다른 누구도 못 읽어요.",
+ "End-to-end": "종단간",
+ "DMs and group chats are end-to-end encrypted: only the people in them can read them. Calls hide your IP too.": "DM과 그룹 채팅은 종단간 암호화: 참여한 사람만 읽을 수 있어요. 통화에서는 IP도 숨겨져요.",
+ "End-to-end encrypted DMs, no ads and no ad tracking, your IP hidden in calls, two-step login, blocking, and a real moderation team that reviews reports.": "종단간 암호화 DM, 광고와 광고 추적 없음, 통화 중 IP 숨김, 2단계 로그인, 차단, 신고를 검토하는 진짜 운영팀.",
+ "End-to-end encryption": "종단간 암호화",
+ "Every chat, by default": "모든 채팅, 기본 적용",
+ "DMs and group chats, after a one-time chat PIN": "DM과 그룹 채팅 (채팅 PIN을 한 번 설정한 뒤)",
+ "WhatsApp encrypts every chat end to end by default, and almost everyone already has it. ReTidl encrypts DMs and group chats too, but server channels aren't encrypted, and pictures in DMs aren't yet. For family texting WhatsApp is hard to beat; we don't pretend otherwise.": "WhatsApp은 모든 채팅을 기본으로 종단간 암호화하고, 거의 모두가 이미 쓰고 있어요. ReTidl도 DM과 그룹 채팅을 암호화하지만, 서버 채널은 암호화되지 않고 DM의 사진도 아직이에요. 가족 메시지라면 WhatsApp을 이기기 어렵다는 걸 숨기지 않아요.",
+ "Safety & Privacy on ReTidl: Encrypted DMs, No Ads, Real Moderation": "ReTidl의 안전과 개인정보: 암호화 DM, 광고 없음, 진짜 운영팀"
 }

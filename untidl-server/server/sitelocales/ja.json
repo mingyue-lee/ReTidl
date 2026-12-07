@@ -778,5 +778,16 @@
  "Yes, everything is free, forever.": "はい、すべて永久に無料です。",
  "None: everything is free": "なし：すべて無料",
  "Share your screen with your computer's sound in 1080p and 60 fps, free for everyone.": "PC の音声付きで 1080p・60fps の画面共有、誰でも無料。",
- "Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free forever, with every feature for everyone. On the web, Windows and Android.": "クラスのためのチャット、音声・ビデオ通話、画面共有、自習室、サーバー。100% 広告なしで永久無料、すべての機能を誰でも。Web、Windows、Android で。"
+ "Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free forever, with every feature for everyone. On the web, Windows and Android.": "クラスのためのチャット、音声・ビデオ通話、画面共有、自習室、サーバー。100% 広告なしで永久無料、すべての機能を誰でも。Web、Windows、Android で。",
+ "Private chats are end-to-end encrypted, your IP stays hidden in calls, and a real moderation team has your back.": "個人チャットはエンドツーエンドで暗号化され、通話ではIPが隠れ、本物のモデレーションチームが守ります。",
+ "End-to-end encrypted chats": "エンドツーエンド暗号化チャット",
+ "DMs and group chats are encrypted on your device. Only the people in the chat can read them: not us, not anyone else.": "DMとグループチャットはあなたの端末で暗号化されます。読めるのはチャットにいる人だけ。私たちも、他の誰も読めません。",
+ "End-to-end": "エンドツーエンド",
+ "DMs and group chats are end-to-end encrypted: only the people in them can read them. Calls hide your IP too.": "DMとグループチャットはエンドツーエンドで暗号化：読めるのは参加者だけ。通話ではIPも隠れます。",
+ "End-to-end encrypted DMs, no ads and no ad tracking, your IP hidden in calls, two-step login, blocking, and a real moderation team that reviews reports.": "エンドツーエンド暗号化のDM、広告も広告トラッキングもなし、通話でIPを隠す、2段階ログイン、ブロック、通報を確認する本物のモデレーションチーム。",
+ "End-to-end encryption": "エンドツーエンド暗号化",
+ "Every chat, by default": "すべてのチャットで標準",
+ "DMs and group chats, after a one-time chat PIN": "DMとグループチャット（チャットPINを一度設定後）",
+ "WhatsApp encrypts every chat end to end by default, and almost everyone already has it. ReTidl encrypts DMs and group chats too, but server channels aren't encrypted, and pictures in DMs aren't yet. For family texting WhatsApp is hard to beat; we don't pretend otherwise.": "WhatsAppはすべてのチャットを標準でエンドツーエンド暗号化し、ほぼ誰もが使っています。ReTidlもDMとグループチャットを暗号化しますが、サーバーのチャンネルは暗号化されず、DMの画像もまだです。家族とのやり取りではWhatsAppにかないません。そこはごまかしません。",
+ "Safety & Privacy on ReTidl: Encrypted DMs, No Ads, Real Moderation": "ReTidlの安全とプライバシー：暗号化DM、広告なし、本物のモデレーション"
 }

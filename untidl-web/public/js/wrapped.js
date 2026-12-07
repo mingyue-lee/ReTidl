@@ -142,8 +142,8 @@ function picture(x) {
 export async function wrappedIntro() {
   const key = `accord.wrapSeen.${S.me?.id}`;
   if (!S.me || lsGet(key, false) || window.accordMobile?.shell === 'page' || window.accordMobile?.shell === 'native') return;
-  for (let k = 0; k < 40 && document.querySelector('.modal-layer, #tour'); k++) await new Promise((ok) => setTimeout(ok, 3000));
-  if (document.querySelector('.modal-layer, #tour') || lsGet(key, false)) return;
+  for (let k = 0; k < 40 && document.querySelector('.modal-layer, #tour, .fr-layer, .ob-layer'); k++) await new Promise((ok) => setTimeout(ok, 3000));
+  if (document.querySelector('.modal-layer, #tour, .fr-layer, .ob-layer') || lsGet(key, false)) return;
   lsSet(key, true);
   const m = modal({
     cls: 'wr-intro', footer: false,

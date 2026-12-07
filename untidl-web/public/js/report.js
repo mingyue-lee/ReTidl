@@ -164,7 +164,8 @@ function openMessageReport() {
     preview,
     reasons: REPORT_REASONS.map(([k]) => k).filter((k) => k !== 'inappropriate'),
     send: async (x) => {
-      const r = await req('report:create', { type: 'messages', channelId: sel.channelId, messageIds: [...sel.ids], ...x });
+      const e2eKeys = (await import('./e2ee.js')).keysForReport([...sel.ids]); // (encrypted messages: only these can then be read by the team)
+      const r = await req('report:create', { type: 'messages', channelId: sel.channelId, messageIds: [...sel.ids], e2eKeys, ...x });
       if (!r.error) cancelMessageReport();
       return r;
     },
@@ -177,6 +178,6 @@ export function reportMessages(channelId, ids, previewHTML) {
     title: ids.length === 1 ? t('Report Message') : t('Report {n} Messages', { n: ids.length }),
     preview: previewHTML,
     reasons: REPORT_REASONS.map(([k]) => k).filter((k) => k !== 'inappropriate'),
-    send: (x) => req('report:create', { type: 'messages', channelId, messageIds: ids, ...x }),
+    send: async (x) => req('report:create', { type: 'messages', channelId, messageIds: ids, e2eKeys: (await import('./e2ee.js')).keysForReport(ids), ...x }),
   });
 }

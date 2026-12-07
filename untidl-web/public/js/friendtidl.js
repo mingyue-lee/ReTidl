@@ -447,8 +447,8 @@ export async function friendtidlIntro() {
   const r = await req('ft:me');
   if (r.error || r.profile || r.tooYoung || r.banned) { if (!r.error) lsSet(key, true); return; }
   // (not over another pop-up: wait for it)
-  for (let i = 0; i < 40 && document.querySelector('.modal-layer, #tour'); i++) await new Promise((ok) => setTimeout(ok, 3000));
-  if (document.querySelector('.modal-layer, #tour') || lsGet(key, false)) return;
+  for (let i = 0; i < 40 && document.querySelector('.modal-layer, #tour, .fr-layer, .ob-layer'); i++) await new Promise((ok) => setTimeout(ok, 3000));
+  if (document.querySelector('.modal-layer, #tour, .fr-layer, .ob-layer') || lsGet(key, false)) return;
   lsSet(key, true);
   const faces = [randomAvatar(), randomAvatar(), randomAvatar()];
   const m = modal({

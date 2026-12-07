@@ -46,7 +46,7 @@ const T = {
         reasons: [
           ['speaker', 'Talk, play, share', 'Crystal-clear calls, screen sharing with sound and a Windows app made for gaming.', 'features'],
           ['book', 'Built for your class', 'Study rooms with a shared Pomodoro timer, Reddit-style forums and sign-up without email.', 'school'],
-          ['lock', 'Your privacy first', 'Your IP stays hidden in calls. Two-factor login and a real moderation team.', 'safety'],
+          ['lock', "Your privacy first", "Private chats are end-to-end encrypted, your IP stays hidden in calls, and a real moderation team has your back.", 'safety'],
         ],
         noAdsKicker: 'NO ADS. NO TRACKING. NO PAYWALL ON THE BASICS.',
         noAdsTitle: "You're never the product.",
@@ -91,13 +91,14 @@ const T = {
         ambBtn: 'Become an ambassador',
       },
       safety: {
-        title: 'Safety & Privacy on ReTidl: No Ads, Hidden IP, Real Moderation',
-        desc: 'No ads means no ad tracking. Calls hide your IP address, two-factor login protects your account, and a moderation team handles reports.',
+        title: 'Safety & Privacy on ReTidl: Encrypted DMs, No Ads, Real Moderation',
+        desc: 'DMs are end-to-end encrypted, and no ads means no ad tracking. Calls hide your IP address, two-factor login protects your account, and a moderation team handles reports.',
         h1: "Your privacy isn't up for negotiation.",
         lead: "We don't sell ads, so we have no reason to track you. Here is everything ReTidl does to keep you and your account safe.",
         cards: [
           ['block', 'No ad tracking', 'There are no ads on ReTidl, so nothing you do is collected to build an advertising profile.'],
-          ['lock', 'Your IP stays hidden', 'Calls go through a relay server by default, so the people you call can\'t see your IP address.'],
+          ['lock', "End-to-end encrypted chats", "DMs and group chats are encrypted on your device. Only the people in the chat can read them: not us, not anyone else."],
+          ['speaker', 'Your IP stays hidden', 'Calls go through a relay server by default, so the people you call can\'t see your IP address.'],
           ['shield', 'Two-factor login', 'Turn on 2FA and every login with your password also needs a code sent to your email.'],
           ['flag', 'Reports & real moderators', 'Report a user, a server or a message. A real moderation team reviews it and can warn, mute or ban.'],
           ['person', 'Block anyone', 'Blocked people can\'t message you, call you or add you as a friend.'],
@@ -184,7 +185,7 @@ const T = {
         reasons: [
           ['speaker', 'Konuş, oyna, paylaş', 'Pürüzsüz aramalar, sesli ekran paylaşımı ve oyun için yapılmış bir Windows uygulaması.', 'features'],
           ['book', 'Sınıfın için yapıldı', 'Ortak Pomodoro sayaçlı ders odaları, Reddit tarzı forumlar ve e-postasız kayıt.', 'school'],
-          ['lock', 'Önce gizliliğin', 'Aramalarda IP adresin gizli kalır. İki adımlı giriş ve gerçek bir moderasyon ekibi.', 'safety'],
+          ['lock', "Önce gizliliğin", "Özel sohbetler uçtan uca şifreli, aramalarda IP adresin gizli ve arkanda gerçek bir moderasyon ekibi var.", 'safety'],
         ],
         noAdsKicker: 'REKLAM YOK. TAKİP YOK. TEMEL ÖZELLİKLERDE ÖDEME DUVARI YOK.',
         noAdsTitle: 'Ürün asla sen değilsin.',
@@ -235,7 +236,8 @@ const T = {
         lead: 'Reklam satmıyoruz, bu yüzden seni takip etmek için bir nedenimiz yok. İşte seni ve hesabını korumak için ReTidl\'ın yaptığı her şey.',
         cards: [
           ['block', 'Reklam takibi yok', "ReTidl'da reklam yok; yaptığın hiçbir şey reklam profili çıkarmak için toplanmaz."],
-          ['lock', 'IP adresin gizli', 'Aramalar varsayılan olarak bir aktarıcı sunucu üzerinden geçer; aradığın kişiler IP adresini göremez.'],
+          ['lock', "Uçtan uca şifreli sohbetler", "DM ve grup sohbetleri cihazında şifrelenir. Onları sadece sohbetteki kişiler okuyabilir: ne biz ne de başkası."],
+          ['speaker', 'IP adresin gizli', 'Aramalar varsayılan olarak bir aktarıcı sunucu üzerinden geçer; aradığın kişiler IP adresini göremez.'],
           ['shield', 'İki adımlı giriş', "2FA'yı aç; şifrenle yapılan her giriş, e-postana gönderilen bir kodu da ister."],
           ['flag', 'Şikâyet ve gerçek moderatörler', 'Bir kullanıcıyı, sunucuyu ya da mesajı şikâyet et. Gerçek bir moderasyon ekibi inceler; uyarabilir, susturabilir ya da yasaklayabilir.'],
           ['person', 'İstediğini engelle', 'Engellediğin kişiler sana mesaj atamaz, seni arayamaz ve arkadaş olarak ekleyemez.'],

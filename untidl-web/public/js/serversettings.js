@@ -56,6 +56,7 @@ export function openServerSettings(serverId, initial) {
       const items = [
         (can(s, 'manageServer') || staffCan('vanity')) && ['overview', 'Overview'],
         can(s, 'manageRoles') && ['roles', 'Roles'],
+        can(s, 'manageServer') && ['onboarding', 'Onboarding'],
         (can(s, 'manageRoles') || can(s, 'kickMembers') || can(s, 'banMembers')) && ['members', 'Members'],
         can(s, 'banMembers') && ['bans', 'Bans', { badge: s.inbox?.appeals || 0 }],
         can(s, 'manageServer') && ['emoji', 'Emoji'],
@@ -76,6 +77,7 @@ export function openServerSettings(serverId, initial) {
     },
     pages: {
       bots(page) { import('./bots.js').then((m) => m.serverBotsPage(page, serverId)); },
+      onboarding(page) { import('./serveronboard.js').then((m) => m.onboardingPage(page, serverId)); },
       boost(page) { import('./boosts.js').then((m) => m.boostPage(page, serverId)); },
       overview(page) {
         const s = srv();

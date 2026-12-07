@@ -38,7 +38,14 @@ function privacyPage(page) {
     ['dm', 'Who can message me', 'Direct messages and direct calls. People already in a group with you can still write there.', [
       ['everyone', 'Everyone', 'Anyone can message and call you.', 'chat'], ['servers', 'Friends and people in my servers', 'Your friends, and people who are in a server with you.', 'hash'], ['friends', 'Friends only', 'Only your friends.', 'lock']]],
   ];
+  // end-to-end encryption (e2ee.js): where this account and device are, and the chat PIN
+  const st = S.e2ee?.state || 'none';
+  const e2eCard = `<div class="e2-card ${st === 'ready' ? 'on' : ''}"><div class="e2-card-ic">${icon('lock', 26)}</div><div class="grow"><h3>${t('End-to-end encryption')}</h3>
+      <p class="field-hint">${t('Your DMs and group DMs are locked on your device. Only the people in the chat can read them, not even ReTidl.')}</p>
+      <div class="e2-state">${t(st === 'ready' ? 'On for this device' : st === 'locked' ? 'On, but locked on this device: enter your chat PIN' : 'Off: create a chat PIN to turn it on')}</div>
+      <div class="row-gap">${st === 'none' ? `<button class="btn btn-brand btn-sm" data-e2="setup">${t('Turn on encryption')}</button>` : st === 'locked' ? `<button class="btn btn-brand btn-sm" data-e2="unlock">${t('Unlock')}</button>` : `<button class="btn btn-grey btn-sm" data-e2="pin">${t('Change chat PIN')}</button><button class="btn btn-grey btn-sm" data-e2="lock">${t('Lock on this device')}</button>`}</div></div></div>`;
   page.innerHTML = `<h2>${t('Privacy')}</h2>
+    ${e2eCard}<div class="settings-divider"></div>
     ${GROUPS.map(([key, title, desc, opts]) => `<h3>${t(title)}</h3><p class="field-hint">${t(desc)}</p>
       <div class="pv-opts">${opts.map(([v, label, hint, ic]) => `<label class="pv-opt ${p[key] === v ? 'on' : ''}"><input type="radio" name="pv-${key}" value="${v}" ${p[key] === v ? 'checked' : ''}><span class="pv-ic">${icon(ic, 20)}</span><span class="pv-text"><b>${t(label)}</b><small>${t(hint)}</small></span></label>`).join('')}</div>`).join('<div class="settings-divider"></div>')}
     <div class="settings-divider"></div>
@@ -46,6 +53,16 @@ function privacyPage(page) {
     <label class="toggle-row"><div><div class="tr-label">${t('Disallow downloading my clips')}</div><div class="tr-desc">${t('Turn on so nobody can download any of your clips. When off, people can download them with a moving ReTidl watermark that has your name, and you can still disallow it for a single clip while posting.')}</div></div><input type="checkbox" data-clip-dl ${S.me.noClipDownloads ? 'checked' : ''}><span class="switch"></span></label>
     <div class="settings-divider"></div>
     <p class="field-hint">${t('Staff can always see accounts and write to you, for moderation and support. Blocking someone still stops them completely.')}</p>`;
+  page.onclick = async (e) => {
+    const a = e.target.closest('[data-e2]')?.dataset.e2;
+    if (!a) return;
+    const m = await import('./e2ee.js');
+    if (a === 'setup') await m.setupPin();
+    if (a === 'unlock') await m.unlock();
+    if (a === 'pin') return m.changePin();
+    if (a === 'lock') await m.lockThisDevice();
+    privacyPage(page);
+  };
   page.onchange = async (e) => {
     const dl = e.target.closest('[data-clip-dl]');
     if (dl) {

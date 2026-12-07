@@ -957,8 +957,8 @@ export async function unreadsIntro() {
   const ready = await Promise.race([req('reads:me'), new Promise((ok) => setTimeout(() => ok({ error: 'late' }), 8000))]);
   if (ready.error || lsGet(key, false)) return;
   // (not over another pop-up: wait for it)
-  for (let i = 0; i < 40 && document.querySelector('.modal-layer, #tour'); i++) await new Promise((ok) => setTimeout(ok, 3000));
-  if (document.querySelector('.modal-layer, #tour') || root) return;
+  for (let i = 0; i < 40 && document.querySelector('.modal-layer, #tour, .fr-layer, .ob-layer'); i++) await new Promise((ok) => setTimeout(ok, 3000));
+  if (document.querySelector('.modal-layer, #tour, .fr-layer, .ob-layer') || root) return;
   lsSet(key, true);
   const { modal } = await import('./ui.js');
   const fake = [['ipek', '#eb459e', t('just joined UnReads 👀 who else is here?')], ['miraç', '#3ba55c', t('hot take: pineapple belongs on pizza 🍍')], ['ege', '#5865f2', t('welcome to UnReads! say it in a few words ✨')]];

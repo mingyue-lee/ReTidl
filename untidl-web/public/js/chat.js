@@ -94,6 +94,7 @@ export function renderChat(main, c) {
             ? `<div class="composer-blocked">You cannot send messages to a user you have blocked. <button type="button" class="btn btn-grey btn-sm" data-act="unblock">Unblock</button></div>`
             : gone ? note(t("This account is deactivated or deleted, so it can't receive messages."))
             : muted ? note(t('You are muted until {date}.', { date: new Date(S.me.mute.until).toLocaleString(LOCALE, { dateStyle: 'medium', timeStyle: 'short' }) }))
+            : srv?.onboardPending ? `<div class="composer-blocked">${icon('shield', 18)} ${esc(t('Finish this server\'s onboarding to talk here.'))} <button type="button" class="btn btn-brand btn-sm" data-act="onboard">${esc(t('Continue'))}</button></div>`
             : timedOutUntil ? note(t('You are timed out in this server until {date}.', { date: new Date(timedOutUntil).toLocaleString(LOCALE, { dateStyle: 'medium', timeStyle: 'short' }) }))
             : noSend && !photoOnly ? note(t('You do not have permission to send messages in this channel.'))
             : `<div class="composer-box">
@@ -212,6 +213,10 @@ function chatBgMenu(c) {
   });
 }
 
+// end-to-end encryption (e2ee.js): on in a DM or group when this device has the key and everyone in it has one
+const e2eOn = (c) => isDMish(c) && S.e2ee?.state === 'ready' && (c.recipients || []).every((id) => id === S.me.id || S.users[id]?.e2ee);
+const e2eBtn = (c) => `<button class="hdr-btn hdr-e2e ${e2eOn(c) ? 'on' : ''}" data-act="e2e" data-tip="${esc(t(e2eOn(c) ? 'End-to-end encrypted' : 'Not encrypted yet'))}" data-tip-pos="bottom">${icon('lock', 22)}</button>`;
+
 function renderHeader() {
   const el = $('#chat-header');
   const c = S.channels[S.view.channel];
@@ -227,10 +232,10 @@ function renderHeader() {
   } else if (c.type === 'dm') {
     const o = dmOther(c);
     el.innerHTML = `<div class="hdr-left">${avatar(o, 24, { status: true })}<h1 class="clickable" data-act="profile">${nameHTML(o)}</h1><button class="hdr-streak" data-act="streak" data-tip="${t('Streak & Pet')}" data-tip-pos="bottom">${petHTML(c, 26)}${streakChip(c, { always: true })}</button></div>
-      <div class="hdr-right">${btn('call', 'phone', 'Start Voice Call')}${btn('video', 'video', 'Start Video Call')}${btn('chatbg', 'image', t('Chat background'))}${btn('add-group', 'personAdd', 'Add Friends to DM')}${btn('members', 'person', S.showMembers ? 'Hide User Profile' : 'Show User Profile', S.showMembers)}</div>`;
+      <div class="hdr-right">${e2eBtn(c)}${btn('call', 'phone', 'Start Voice Call')}${btn('video', 'video', 'Start Video Call')}${btn('chatbg', 'image', t('Chat background'))}${btn('add-group', 'personAdd', 'Add Friends to DM')}${btn('members', 'person', S.showMembers ? 'Hide User Profile' : 'Show User Profile', S.showMembers)}</div>`;
   } else {
     el.innerHTML = `<div class="hdr-left"><span class="clickable" data-act="rename">${dmIcon(c, 24)}</span><h1 class="clickable" data-act="rename" data-tip="Edit Group" data-tip-pos="bottom">${esc(channelTitle(c))}</h1></div>
-      <div class="hdr-right">${btn('call', 'phone', 'Start Voice Call')}${btn('video', 'video', 'Start Video Call')}${btn('chatbg', 'image', t('Chat background'))}${btn('add-group', 'personAdd', 'Add Friends to DM')}${btn('add-bot', 'bot', 'Add a bot')}${btn('members', 'friends', S.showMembers ? 'Hide Member List' : 'Show Member List', S.showMembers)}</div>`;
+      <div class="hdr-right">${e2eBtn(c)}${btn('call', 'phone', 'Start Voice Call')}${btn('video', 'video', 'Start Video Call')}${btn('chatbg', 'image', t('Chat background'))}${btn('add-group', 'personAdd', 'Add Friends to DM')}${btn('add-bot', 'bot', 'Add a bot')}${btn('members', 'friends', S.showMembers ? 'Hide Member List' : 'Show Member List', S.showMembers)}</div>`;
   }
   $('.hdr-left', el)?.insertAdjacentHTML('afterbegin', BACK_BTN);
   $('.hdr-right', el)?.insertAdjacentHTML('afterbegin', searchBoxHTML(c));
@@ -368,13 +373,15 @@ function welcomeHTML(c) {
     const rel = S.rels[o.id];
     return `<div class="welcome">${avatar(o, 80)}<h1>${nameHTML(o)}</h1><div class="welcome-username">${esc(o.username)}</div>
       <p>${t('This is the beginning of your direct message history with {name}.', { name: `<b>${esc(uname(o))}${tickHTML(o)}</b>` })}</p>
+      ${e2eWelcome(c)}
       <div class="welcome-actions">
         ${rel === 'friend' ? `<button class="btn btn-grey btn-sm" data-act="unfriend">Remove Friend</button>` : rel === 'outgoing' ? `<button class="btn btn-brand btn-sm" disabled>Friend Request Sent</button>` : rel === 'incoming' ? `<button class="btn btn-brand btn-sm" data-act="accept">Accept</button>` : rel === 'blocked' ? '' : `<button class="btn btn-brand btn-sm" data-act="addfriend">Add Friend</button>`}
         ${rel === 'blocked' ? `<button class="btn btn-grey btn-sm" data-act="unblock">Unblock</button>` : `<button class="btn btn-grey btn-sm" data-act="block">Block</button>`}
       </div></div>`;
   }
-  return `<div class="welcome">${dmIcon(c, 80)}<h1>${esc(channelTitle(c))}</h1><p>${t('Welcome to the beginning of the {name} group.', { name: `<b>${esc(channelTitle(c))}</b>` })}</p></div>`;
+  return `<div class="welcome">${dmIcon(c, 80)}<h1>${esc(channelTitle(c))}</h1><p>${t('Welcome to the beginning of the {name} group.', { name: `<b>${esc(channelTitle(c))}</b>` })}</p>${e2eWelcome(c)}</div>`;
 }
+const e2eWelcome = (c) => `<button type="button" class="e2-welcome ${e2eOn(c) ? 'on' : ''}" data-act="e2e">${icon('lock', 14)} ${esc(t(e2eOn(c) ? 'Messages here are end-to-end encrypted. Only the people in this chat can read them.' : 'Messages here are not end-to-end encrypted yet. Tap to see why.'))}</button>`;
 
 // Only a window of a chat's messages is drawn (WIN of them): reading far back would otherwise put thousands of
 // messages, pictures and embeds on the page. Scrolling near the top or the bottom of what's drawn moves the window
@@ -616,7 +623,7 @@ function msgHTML(m, grouped, c) {
     const r = findMsg(c.id, m.replyTo) || replyRefs.get(m.replyTo);
     if (r === undefined) missingRefs.add(m.replyTo);
     reply = r === undefined ? `<div class="msg-reply"><span class="msg-reply-text"><i>…</i></span></div>` : r
-      ? `<div class="msg-reply" data-jump="${r.id}">${avatar(user(r.authorId), 16)}<span class="msg-reply-name" data-user="${r.authorId}">${nameHTML(user(r.authorId))}</span><span class="msg-reply-text">${r.content ? esc(plainEmoji(r.content).slice(0, 200)) : r.poll ? `${icon('poll', 14)} ${esc(r.poll.question.slice(0, 200))}` : `<i>${t(r.sticker ? 'Sticker' : r.gif ? 'GIF' : 'Click to see attachment')}</i>`}</span></div>`
+      ? `<div class="msg-reply" data-jump="${r.id}">${avatar(user(r.authorId), 16)}<span class="msg-reply-name" data-user="${r.authorId}">${nameHTML(user(r.authorId))}</span><span class="msg-reply-text">${r.content ? esc(plainEmoji(r.content).slice(0, 200)) : r.e2e ? `${icon('lock', 12)} <i>${t('Encrypted message')}</i>` : r.poll ? `${icon('poll', 14)} ${esc(r.poll.question.slice(0, 200))}` : `<i>${t(r.sticker ? 'Sticker' : r.gif ? 'GIF' : 'Click to see attachment')}</i>`}</span></div>`
       : `<div class="msg-reply"><span class="msg-reply-text"><i>${t('Original message was deleted')}</i></span></div>`;
   }
   // a shared clip, tutorial or story shows as its card, not as a link
@@ -628,7 +635,9 @@ function msgHTML(m, grouped, c) {
     ? `<div class="edit-box"><textarea class="edit-input" rows="1"></textarea><div class="edit-hint">${t('escape to {cancel} • enter to {save}', { cancel: `<a data-act="edit-cancel">${t('cancel')}</a>`, save: `<a data-act="edit-save">${t('save')}</a>` })}</div></div>`
     : shown
       ? `<div class="msg-content ${isJumbo(shown) ? 'jumbo' : ''}">${md(shown)}${m.edited ? `<span class="edited" data-tip="${esc(fmtTime(m.edited))}">(edited)</span>` : ''}</div>`
-      : '');
+      : m.e2eLocked
+        ? `<button type="button" class="msg-content e2-locked" data-act="e2e-open">${icon('lock', 14)} ${esc(t(m.e2eLocked === 'pin' ? 'Encrypted message. Enter your chat PIN to read it.' : m.e2eLocked === 'nokey' ? 'Encrypted message. Turn on encryption to read it.' : 'This encrypted message was sent to an older key and can no longer be opened.'))}</button>`
+        : '');
 
   // a reply to a story shows which story it answers (the small card opens it while it is still up)
   const storyRef = m.storyId ? `<div class="story-reply"><small>${icon('reply', 14)} ${t(m.authorId === S.me.id ? 'You replied to their story' : 'Replied to your story')}</small><div class="clip-embed story-embed mini" data-story-id="${esc(m.storyId)}"></div></div>` : '';
@@ -819,6 +828,13 @@ function renderComposerTop() {
   if (S.reply && S.reply.channelId === S.view.channel) {
     const m = findMsg(S.reply.channelId, S.reply.messageId);
     if (m) html += `<div class="reply-bar">Replying to <b>${nameHTML(user(m.authorId))}</b><button type="button" data-act="cancel-reply">${icon('close', 16)}</button></div>`;
+  }
+  const ec = S.channels[S.view.channel];
+  if (isDMish(ec) && !e2eOn(ec)) {
+    const st = S.e2ee?.state;
+    const missing = (ec.recipients || []).filter((id) => id !== S.me.id && !S.users[id]?.e2ee && !S.users[id]?.bot).map((id) => uname(user(id)));
+    if (st === 'none' || st === 'locked') html += `<div class="e2-bar">${icon('lock', 14)} <span>${esc(t(st === 'none' ? 'Turn on end-to-end encryption so only this chat can read your messages.' : 'Enter your chat PIN to send and read encrypted messages here.'))}</span><button type="button" class="btn btn-brand btn-xs" data-act="e2e-open">${esc(t(st === 'none' ? 'Turn on' : 'Unlock'))}</button></div>`;
+    else if (missing.length) html += `<div class="e2-bar off">${icon('lock', 14)} <span>${esc(t('Not encrypted yet: {names} has not turned on encryption.', { names: missing.slice(0, 3).join(', ') }))}</span></div>`;
   }
   el.innerHTML = html;
   $('#composer')?.classList.toggle('has-top', !!html);
@@ -1040,6 +1056,8 @@ function bindChat(c) {
       return setTimeout(() => $('#hs-input')?.focus(), 300);
     }
     if (act === 'chatbg') return chatBgMenu(c);
+    if (act === 'e2e') return import('./e2ee.js').then((m) => m.showChatSecurity(c));
+    if (act === 'e2e-open') return import('./e2ee.js').then((m) => (S.e2ee?.state === 'locked' ? m.unlock() : S.e2ee?.state === 'none' ? m.setupPin() : null)).then(() => renderComposerTop());
     if (act === 'call') startCall(c.id);
     if (act === 'video') startCall(c.id, true);
     if (act === 'add-group') openGroupPicker(c.type === 'group' ? c.id : null, e.target.closest('[data-act]'), c.type === 'dm' ? [dmOther(c).id] : []);
@@ -1071,6 +1089,10 @@ function bindChat(c) {
       if (sm) toggleReportSelection(sm);
       return;
     }
+    // end-to-end encryption: the note at the start of a DM, and a message this device can't open yet
+    const ea = e.target.closest('[data-act="e2e"], [data-act="e2e-open"]')?.dataset.act;
+    if (ea === 'e2e') return import('./e2ee.js').then((m) => m.showChatSecurity(c));
+    if (ea === 'e2e-open') return import('./e2ee.js').then((m) => (S.e2ee?.state === 'locked' ? m.unlock() : S.e2ee?.state === 'none' ? m.setupPin() : null)).then(() => { renderComposerTop(); renderHeader(); renderMessages(); });
     const u = e.target.closest('[data-user]');
     if (u && !e.target.closest('.msg-actions')) return showProfile(u.dataset.user, u, 'right');
     const claim = e.target.closest('[data-claim]');
@@ -1190,7 +1212,9 @@ function bindChat(c) {
     if (act === 'commission') import('./art.js').then((a) => a.openOfferEditor(null, null, c.id));
     if (act === 'emoji') emojiPicker(e.target.closest('[data-act]'), (em) => { insertAtCursor(input, em); }, { side: 'top', custom: 'text', stay: true });
     if (act === 'cancel-reply') { S.reply = null; renderComposerTop(); renderMessages(); }
+    if (act === 'e2e-open') import('./e2ee.js').then((m) => (S.e2ee?.state === 'locked' ? m.unlock() : S.e2ee?.state === 'none' ? m.setupPin() : null)).then(() => { renderComposerTop(); renderHeader(); renderMessages(); });
     if (act === 'unblock') friendAction('unblock', dmOther(c).id);
+    if (act === 'onboard') import('./serveronboard.js').then((m) => m.openOnboarding(c.serverId));
   };
   if (!input) return;
   input.addEventListener('input', () => {

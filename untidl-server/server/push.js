@@ -140,6 +140,7 @@ module.exports = function push({ D, store, rels, isDMish, R, desktopOpen = () =>
         const body = m.type === 'bio_mention' ? L(lang, 'Tagged you in their bio', 'Biyografisinde senden bahsetti')
           : m.type === 'story_mention' ? L(lang, 'Mentioned you in their story', 'Hikayesinde senden bahsetti')
           : m.type === 'profile_like' ? L(lang, 'Liked your profile', 'Profilini beğendi')
+          : m.e2e && !m.content ? L(lang, '🔒 Encrypted message', '🔒 Şifreli mesaj') // (end-to-end encrypted: nobody but the chat can read it)
           : m.content ? m.content.replace(/<:([a-z0-9_]{2,32}):[a-f0-9]{40}\.[a-z]+>/gi, ':$1:').slice(0, 180) // (custom emoji as :name:)
           : m.poll ? L(lang, `Poll: ${m.poll.question}`, `Anket: ${m.poll.question}`)
           : m.gift ? L(lang, 'Sent a gift', 'Bir hediye gönderdi')

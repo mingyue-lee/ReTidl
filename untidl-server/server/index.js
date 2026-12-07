@@ -1661,6 +1661,7 @@ function pub(u) {
     games: u.games || [], movies: u.movies || [], music: u.music || [], ...(u.socials ? { socials: u.socials } : {}), ...frameOf(u), badges: badges(u), ...(u.donated > 0 ? { donated: u.donated } : {}), ...((earlyOrder.get(u.id) ?? Infinity) < EARLY_SPOTS ? { earlyNo: earlyOrder.get(u.id) + 1 } : {}), ...(u.ambassadorCode ? { invitedBy: inviterName(u) } : {}),
     status: presence(u.id), createdAt: u.createdAt, activity: presence(u.id) === 'offline' ? null : games.activityOf(u.id),
     ...(u.bot ? { bot: true, ...(u.bot.builtin ? { botVerified: true } : {}) } : {}),
+    ...(u.e2ee?.pub && !u.bot ? { e2ee: u.e2ee.pub } : {}), // (end-to-end encryption: their public key, server/e2ee.js)
     // a private profile: its details are not sent to everyone (the people allowed ask for them: profile:get)
     ...(privacyOf(u).profile !== 'everyone' ? { about: '', banner: null, pronouns: '', games: [], movies: [], music: [], socials: undefined, aboutUsers: undefined, privateProfile: privacyOf(u).profile } : {}),
   };
@@ -1701,7 +1702,7 @@ function me(uid) {
   return {
     ...pub(u), ...detailsOf(u), privacy: privacyOf(u), frameCustom: u.frameCustom || null, customFit: fitOf(u.frameFit), // (your own custom frame; frameFit is the frame you wear)
     dalga: u.dalga || 0, stickerRoom: dalga?.extra(uid, 'stickers') || 0, notifUnread: notifs.unread(uid), profileSlot: Math.min(SLOTS - 1, Math.max(0, u.profileSlot | 0)), profileSlots: slotsOf(u), status: u.status || 'online', email: u.email || null, usernameChangedAt: u.usernameChangedAt || 0, stickers: u.stickers || [], sub: subs.mine(uid), twoFactor: !!u.twoFactor, hideLikes: !!u.hideLikes, hasPassword: !!u.hash, salesPaused: !!LOCK.noSales, noWave: !!LOCK.noWave, englishOnly: !!LOCK.englishOnly, hideFrames: !!(u.hideFrames && subs.perks(u.id).hideFrames), // (Hide Frames: Tide Pro; off again when the tier ends) noClipDownloads: !!u.noClipDownloads,
-    themeSync: u.themeSync || null, chatMute: chatMutes(uid),
+    themeSync: u.themeSync || null, chatMute: chatMutes(uid), e2eeBackup: u.e2ee?.backup || null,
     totp: !!u.totp, backupCodesLeft: u.totp ? u.totp.backup.length : 0, videoLock: videoLock(uid) || undefined, videoMinDays: D.settings.videoMinDays ?? 7,
     staff, staffPerms: staff ? safety.staffPerms(uid) : undefined, adminTestPending: adminTest.pending(uid) ? true : undefined, adminTestApproved: staff && !safety.isFounder(uid) && adminTest.approved(uid) ? true : undefined, founder: safety.isFounder(uid), ambassador: !!u.ambassador, needsEmail: !!u.needsEmail, underage: u.underage ? true : undefined, ageGate: ageLock.gateMode(uid) || undefined, birthDate: u.birthDate || null, child: u.ageGroup === '10-12', annSeen: u.annSeen || 0, canClearLogs: safety.canClearLogs(uid), mute: safety.mutedInfo(u),
     notices: (u.notices || []).filter((n) => !n.ack), ticketsUnread: safety.unreadTickets(uid),
@@ -1783,6 +1784,7 @@ function serverPayload(s, uid, users = null) {
       voiceMutes: Object.keys(s.voiceMutes || {}),
       profiles: Object.fromEntries(Object.entries(profilesOf(s)).filter(([id]) => !blockedMe(uid, id) && !(apart(uid, id) && !safety.isStaff(uid)))),
       inbox: serverInbox(s, uid),
+      ...onboard.payload(s, uid),
     },
     channels: visible.map((id) => D.channels[id]),
     users: (users || s.members.map(pub).filter(Boolean)).map((u) => (uid && (blockedMe(uid, u.id) || iBlocked(uid, u.id)) ? pubFor(uid, u.id) : u)),
@@ -1884,7 +1886,7 @@ function readyPayload(uid) {
 
 /** a message, short: what a chat list shows under the name (the same shape as previewOf in public/js/state.js) */
 function previewOf(m) {
-  const k = m.voice ? 'voice' : m.video ? 'video' : m.attachments?.length ? 'img' : m.gif ? 'gif' : m.sticker ? 'sticker' : m.poll ? 'poll' : m.gift ? 'gift' : m.type !== 'default' ? m.type : null;
+  const k = m.e2e && !m.content ? 'e2e' : m.voice ? 'voice' : m.video ? 'video' : m.attachments?.length ? 'img' : m.gif ? 'gif' : m.sticker ? 'sticker' : m.poll ? 'poll' : m.gift ? 'gift' : m.type !== 'default' ? m.type : null;
   return { id: m.id, a: m.authorId, ts: m.ts, t: (m.content || '').slice(0, 120), ...(k ? { k } : {}) };
 }
 
@@ -2291,9 +2293,15 @@ const safety = require('./safety')({
   ticketFiles, hooks, ipBans, guard: { linksOf: (id) => guard.linksOf(id) }, releaseMedia, voiceMuteChanged: (id) => { const v = voice.get(id); if (v) broadcastVoice(id, v.channelId, stateOf(silenceIfMuted(id, v))); },
   D, store, io, fail, str, pub, broadcastUser, toUsers, endSession, checkPassword, leaveVoice, removeMember, ftInfo: (id) => friendtidl.adminInfo(id), ftPending: () => friendtidl.pendingNames(),
   deleteServerData, deleteMessages, hideBanned, findMessage, canAccess, isDMish, joinOrder, setRel, rels, R, voice, online, earlyChanged, mail,
+  e2eOpen: (m, key) => e2e.openReported(m, key),
 });
 R.setMonitor((uid) => safety.can(uid, 'badge')); // (badge staff see every channel, roles.js)
 R.setFounder((uid) => safety.isFounder(uid)); // (the founder is an administrator in every server they're in)
+// server onboarding: rules to accept and questions that give roles (server/onboarding.js)
+const onboard = require('./onboarding')({ D, R, str, fail });
+// end-to-end encrypted DMs and group DMs: keys and encrypted messages, checked (server/e2ee.js)
+const e2e = require('./e2ee')({ D, fail, MSG_MAX });
+R.setOnboarding(onboard.pending);
 // Careers at ReTidl (server/careers.js, public/careers.html): open roles, applying, and the founder's tools
 const careers = require('./careers')({
   D, store, str, pub, isFounder: (uid) => safety.isFounder(uid), userOfToken: (t) => (typeof t === 'string' && D.tokens[t]) || null,
@@ -4013,6 +4021,38 @@ io.on('connection', (socket) => {
     bots.onRoles(s, d.userId, current, s.memberRoles[d.userId] || [], uid);
   });
 
+  // ---------------- end-to-end encryption: the account's key and its PIN-locked backup (server/e2ee.js)
+  on('e2ee:setup', (d) => {
+    e2e.setup(uid, d);
+    store.save();
+    broadcastUser(uid); // (everyone who writes to them gets the new public key)
+    return { ok: true };
+  });
+  on('e2ee:pin', (d) => {
+    e2e.newPin(uid, d);
+    store.save();
+    io.to('user:' + uid).emit('me', me(uid));
+    return { ok: true };
+  });
+
+  // ---------------- onboarding: set up (Server Settings → Onboarding) and gone through (by members)
+  on('onboarding:set', (d) => {
+    const s = serverPerm(uid, d.serverId, 'manageServer');
+    s.onboarding = onboard.clean(s, d.onboarding, uid);
+    store.save();
+    emitServer(s);
+    return { onboarding: s.onboarding };
+  });
+  on('onboarding:done', (d) => {
+    const s = D.servers[d.serverId];
+    if (!s?.members.includes(uid)) fail('Server not found.');
+    const { before, after } = onboard.complete(s, uid, d);
+    store.save();
+    emitServer(s);
+    bots.onRoles(s, uid, before, after, uid);
+    return { ok: true };
+  });
+
   // special invite links (${SITE_HOST}/invite/turnuva) - ReTidl moderators only
   on('server:vanity', (d) => {
     const s = D.servers[d.serverId];
@@ -4444,7 +4484,9 @@ io.on('connection', (socket) => {
       if (D.users[other]?.deleted || D.users[other]?.deactivated || isBanned(D.users[other])) fail("This account is deactivated or deleted, so it can't receive messages.");
       if (rels(other)[uid] === 'blocked' || rels(uid)[other] === 'blocked') fail('Your message could not be delivered. This is usually because you don\'t share a server with the recipient or the recipient is only accepting direct messages from friends.');
     }
-    const content = typeof d.content === 'string' ? d.content.slice(0, MSG_MAX).trim() : '';
+    // (end-to-end encrypted, in DMs and group DMs: the text is in enc and can't be read here: server/e2ee.js)
+    const enc = isDMish(c) && d.e2e ? e2e.cleanMessage(c, uid, d.e2e) : null;
+    const content = enc ? '' : typeof d.content === 'string' ? d.content.slice(0, MSG_MAX).trim() : '';
     // mass mentions (the way raids ping everyone): a few people per message, unless you moderate this server
     if (content.includes('@') && !(srv && R.has(srv, uid, 'manageMessages')) && !safety.isStaff(uid)) {
       const tagged = new Set([...content.matchAll(/@([a-zA-Z0-9_.]{2,32})/g)].map((x) => x[1].toLowerCase()));
@@ -4470,7 +4512,7 @@ io.on('connection', (socket) => {
       sticker = { url: found.url, name: found.name };
     }
     const extras = bots.botExtras(uid, d);
-    if (!content && !attachments.length && !gif && !poll && !sticker && !extras.embed && !d.video && !d.voice) fail('Message is empty.');
+    if (!content && !enc && !attachments.length && !gif && !poll && !sticker && !extras.embed && !d.video && !d.voice) fail('Message is empty.');
     // a video (uploaded first, POST /api/chat/video): the message goes in now, the video shows when it's converted
     const vjob = d.video ? chatVideo.take(uid, d.video) : null;
     const vnote = d.voice && !vjob ? voiceNotes.take(uid, d.voice) : null; // (a voice message: recorded and listened to first)
@@ -4480,7 +4522,7 @@ io.on('connection', (socket) => {
     // roles tagged as <@&roleId>: they notify the role's members if the role lets anyone tag it, or the sender may use @everyone
     const roleMentions = srv ? [...new Set([...content.matchAll(/<@&(\d{6,24})>/g)].map((x) => x[1]))]
       .filter((id) => srv.roles.some((r) => r.id === id && (r.mentionable || R.hasIn(srv, uid, c, 'mentionEveryone')))).slice(0, 10) : [];
-    const message = addMessage(c.id, { authorId: uid, content, attachments, gif, poll, sticker, replyTo, ...(vjob ? { video: { key: vjob.key, processing: true } } : {}), ...(vnote ? { voice: vnote } : {}), nonce: str(d.nonce, 64) || undefined, ...(everyone ? { everyone: true } : {}), ...(roleMentions.length ? { roleMentions } : {}), ...(extras.embed ? { embed: extras.embed } : {}), ...(extras.components?.length ? { components: extras.components } : {}) });
+    const message = addMessage(c.id, { authorId: uid, content, ...(enc ? { e2e: enc } : {}), attachments, gif, poll, sticker, replyTo, ...(vjob ? { video: { key: vjob.key, processing: true } } : {}), ...(vnote ? { voice: vnote } : {}), nonce: str(d.nonce, 64) || undefined, ...(everyone ? { everyone: true } : {}), ...(roleMentions.length ? { roleMentions } : {}), ...(extras.embed ? { embed: extras.embed } : {}), ...(extras.components?.length ? { components: extras.components } : {}) });
     if (vjob && message) chatVideo.convert(c, message.id, vjob);
     if (vnote && message) voiceNotes.sent(c, message);
     if (nonceKey && message) { sentNonces.set(nonceKey, { id: message.id, channelId: c.id, at: Date.now() }); if (sentNonces.size > 20000) for (const [k, v] of sentNonces) { if (Date.now() - v.at > 180e3) sentNonces.delete(k); } }
@@ -4633,10 +4675,12 @@ io.on('connection', (socket) => {
     if (!canAccess(uid, c)) fail('Channel not found.');
     const m = findMessage(c.id, d.id);
     if (!m || m.authorId !== uid || m.type !== 'default' || m.gif || m.poll) fail('Cannot edit that message.');
-    const content = typeof d.content === 'string' ? d.content.slice(0, MSG_MAX).trim() : '';
-    if (!content && !m.attachments.length && !m.gif && !m.embed && !m.video && !m.voice) fail('Message is empty.');
+    const enc = isDMish(c) && d.e2e ? e2e.cleanMessage(c, uid, d.e2e) : null; // (end-to-end encrypted: server/e2ee.js)
+    const content = enc ? '' : typeof d.content === 'string' ? d.content.slice(0, MSG_MAX).trim() : '';
+    if (!content && !enc && !m.attachments.length && !m.gif && !m.embed && !m.video && !m.voice) fail('Message is empty.');
     const before = m.content;
     m.content = content;
+    if (enc) m.e2e = enc; else delete m.e2e;
     if (bots.isBot(uid) && 'embed' in d) m.embed = bots.botExtras(uid, d).embed;
     if (bots.isBot(uid) && 'components' in d) m.components = bots.botExtras(uid, d).components;
     m.edited = Date.now();

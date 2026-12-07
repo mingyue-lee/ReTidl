@@ -4,6 +4,7 @@
 //   s.memberRoles   { userId: [roleId, ...] }
 //   s.bans          { userId: { reason, by, at, until } }   until: null = permanent
 //   s.mutes         { userId: { reason, by, at, until } }   timeout: can read, can't write/react/join voice
+//   s.onboarding    the same until the forced parts of onboarding are done (server/onboarding.js)
 //   c.overrides     per-channel rules: { everyone | roleId: { allow: [...], deny: [...] } }
 //   s.joinedAt      { userId: when they joined }   (readHistory: without it, only messages from after this; members
 //                   from before it was kept count as there from the start)
@@ -73,7 +74,7 @@ function permsOf(s, uid) {
 const TIMEOUT_TAKES = ['sendMessages', 'attachFiles', 'sendStickers', 'addReactions', 'connectVoice', 'useSounds'];
 const isTimedOut = (s, uid) => (ensure(s).mutes[uid]?.until || 0) > Date.now();
 function timedOut(s, uid, set) {
-  if (isTimedOut(s, uid)) TIMEOUT_TAKES.forEach((p) => set.delete(p));
+  if (isTimedOut(s, uid) || onboardPending(s, uid)) TIMEOUT_TAKES.forEach((p) => set.delete(p));
   return set;
 }
 const has = (s, uid, perm) => permsOf(s, uid).has(perm);
@@ -133,6 +134,8 @@ function permsIn(s, uid, c) {
 let monitor = () => false;
 const setMonitor = (fn) => { monitor = fn; };
 let founder = () => false;
+let onboardPending = () => false;
+const setOnboarding = (fn) => { onboardPending = fn; };
 const setFounder = (fn) => { founder = fn; };
 const hasIn = (s, uid, c, perm) => permsIn(s, uid, c).has(perm);
 
@@ -147,4 +150,4 @@ function cleanOverrides(s, ov) {
   return out;
 }
 
-module.exports = { setMonitor, setFounder, isTimedOut, PERMS, DEFAULT_EVERYONE, CHANNEL_PERMS, ensure, cleanPerms, rolesOf, permsOf, has, permsIn, hasIn, cleanOverrides, rank, roleRank, outranks, colorOf };
+module.exports = { setMonitor, setFounder, setOnboarding, isTimedOut, PERMS, DEFAULT_EVERYONE, CHANNEL_PERMS, ensure, cleanPerms, rolesOf, permsOf, has, permsIn, hasIn, cleanOverrides, rank, roleRank, outranks, colorOf };

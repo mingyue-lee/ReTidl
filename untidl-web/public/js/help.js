@@ -26,6 +26,10 @@ const TR = [
     ['Grubun adını nasıl değiştiririm?', 'Grup sohbetinin üstündeki ada tıkla ve yeni adı yaz.'],
     ['Bir sohbeti listeden nasıl kaldırırım?', 'Listede sohbetin üzerine gel ve çarpıya bas. Mesajlar silinmez; o kişi yazınca sohbet geri gelir. Gruptan tamamen çıkmak için gruba sağ tıklayıp "Gruptan Ayrıl"ı seç.'],
     ['"Görüldü" ne demek?', 'Direkt mesajlarda, son mesajını karşı taraf gördüğünde altında "Görüldü" yazar. Gruplarda görenlerin adları gösterilir.'],
+    ["Mesajlarım uçtan uca şifreli mi?", "Evet, DM ve grup sohbetlerinde. Mesaj senin cihazında kilitlenir ve sadece sohbetteki kişilerin cihazında açılır; ReTidl sunucusu sadece okunamayan bir karmaşa saklar. Sohbetin üstündeki kilit mor olunca sohbet şifrelidir. Sunucu kanalları şifreli değildir, DM'lerdeki resim ve dosyalar da henüz değil."],
+    ["Şifrelemeyi nasıl açarım? Sohbet PIN'i nedir?", "Ayarlar → Gizlilik → Uçtan uca şifreleme, ya da bir DM'deki \"Aç\" düğmesi. En az 6 karakterlik bir sohbet PIN'i seçersin. Anahtarın bu PIN ile kilitlenip saklanır; yeni bir cihazda giriş yapınca PIN'i yazarak eski mesajlarını açarsın. PIN cihazından hiç çıkmaz."],
+    ["Sohbet PIN'imi unutursam ne olur?", "Kimse onu senin için açamaz, biz de. \"PIN'imi unuttum\" ile yeni bir anahtar yaparsın: yeni mesajlar şifreli devam eder, ama eski şifreli mesajlar artık açılamaz."],
+    ["Şifreli bir mesajı şikâyet edebilir miyim?", "Evet. Şikâyet ettiğin mesajlar için uygulaman sadece o mesajların anahtarını gönderir; moderasyon ekibi sadece onları okuyabilir, sohbetin geri kalanını değil."],
   ]],
   ['Mesaj yazma', [
     ['Birini nasıl etiketlerim?', 'Mesaj kutusuna @ yaz; etiketleyebileceğin kişiler listelenir. Yazmaya devam edince liste daralır. Ok tuşlarıyla seç, Enter ya da Tab ile ekle. Etiketlenen kişi bildirim alır.'],
@@ -63,6 +67,7 @@ const TR = [
     ['Birini nasıl atarım, yasaklarım ya da sustururum?', 'Kişiye sağ tıkla ya da Sunucu Ayarları → Üyeler\'de yanındaki üç noktaya bas. "Zaman aşımı" bir süreliğine yazmasını engeller, "At" sunucudan çıkarır (tekrar katılabilir), "Yasakla" geri gelmesini engeller.'],
     ['Beyaz liste nedir?', 'Sunucu Ayarları → Beyaz Liste. Açınca davet bağlantısıyla yalnızca listeye yazdığın kullanıcı adları katılabilir. İstersen listede olmayanların "beni ekle" diye mesaj bırakmasına izin verebilirsin; mesajlar aynı sayfada görünür.'],
     ['Yasak itirazı nedir?', 'Sunucudan yasaklanan biri davet bağlantısını denediğinde bir itiraz yazabilir. İtirazlar Sunucu Ayarları → Yasaklar\'da görünür: "Kabul Et ve Yasağı Kaldır" ya da "Reddet". Bu özelliği aynı sayfadan kapatabilirsin.'],
+    ["Sunucu karşılaması (onboarding) nedir?", "Sunucu Ayarları → Onboarding. Yeni gelenlere önce kuralları kabul ettirir, sonra soruları tek tek sorar; seçtikleri cevaplar onlara rol verir. \"Zorunlu\" işaretli adımlar bitmeden yazamaz ve sese giremezler. Kuralları ya da zorunlu soruları değiştirirsen herkes karşılamayı yeniden yapar."],
     ['Sunucumu nasıl silerim?', 'Sunucu Ayarları\'nın en altındaki "Sunucuyu Sil". Kanallar ve mesajlar herkes için silinir ve geri alınamaz.'],
   ]],
   ['Profil', [
@@ -153,6 +158,10 @@ const EN = [
     ['How do I rename a group?', 'Click the name at the top of the group chat and type a new one.'],
     ['How do I remove a chat from the list?', 'Hover the chat in the list and press the cross. Messages are not deleted; the chat comes back when that person writes. To leave a group for good, right-click it and choose "Leave Group".'],
     ['What does "Read" mean?', 'In direct messages, "Read" appears under your last message once the other person has seen it. In groups you see the names of those who have.'],
+    ["Are my messages end-to-end encrypted?", "Yes, in DMs and group chats. A message is locked on your device and only opens on the devices of the people in the chat; the ReTidl server only keeps scrambled text it cannot read. When the lock at the top of the chat is purple, the chat is encrypted. Server channels are not encrypted, and pictures and files in DMs are not yet."],
+    ["How do I turn on encryption? What is the chat PIN?", "Settings → Privacy → End-to-end encryption, or the \"Turn on\" button in a DM. You choose a chat PIN of at least 6 characters. Your key is locked with it and kept, so on a new device you type the PIN to open your old messages. The PIN never leaves your device."],
+    ["What if I forget my chat PIN?", "Nobody can open it for you, not even us. \"Forgot your PIN?\" makes a new key: new messages stay encrypted, but old encrypted messages can no longer be opened."],
+    ["Can I report an encrypted message?", "Yes. For the messages you report, your app sends only those messages' keys, so the moderation team can read them and nothing else in the chat."],
   ]],
   ['Writing messages', [
     ['How do I tag someone?', 'Type @ in the message box; the people you can mention are listed. Keep typing to narrow it. Use the arrow keys, then Enter or Tab. The person gets a notification.'],
@@ -190,6 +199,7 @@ const EN = [
     ['How do I kick, ban or time someone out?', 'Right-click the person, or press the three dots next to them in Server Settings → Members. "Timeout" stops them writing for a while, "Kick" removes them (they can rejoin), "Ban" keeps them out.'],
     ['What is the whitelist?', 'Server Settings → Whitelist. When it is on, only the usernames you list can join with an invite link. You can let people who are not on it leave a "please add me" message; those show on the same page.'],
     ['What is a ban appeal?', 'Someone banned from the server can write an appeal when they try the invite link. Appeals show in Server Settings → Bans: "Accept and Unban" or "Reject". You can turn the feature off on that page.'],
+    ["What is server onboarding?", "Server Settings → Onboarding. New members accept the rules first, then answer questions one at a time; the answers they pick give them roles. Until the steps marked \"Required\" are done they can't write or join voice. If you change the rules or the required questions, everyone goes through onboarding again."],
     ['How do I delete my server?', '"Delete Server" at the bottom of Server Settings. Channels and messages are deleted for everyone and cannot be brought back.'],
   ]],
   ['Profile', [

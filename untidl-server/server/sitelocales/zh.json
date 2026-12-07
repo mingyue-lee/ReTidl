@@ -777,5 +777,16 @@
  "Yes, everything is free, forever.": "是的，一切永久免费。",
  "None: everything is free": "没有：一切免费",
  "Share your screen with your computer's sound in 1080p and 60 fps, free for everyone.": "共享屏幕时带上电脑声音，1080p 60 帧，所有人免费。",
- "Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free forever, with every feature for everyone. On the web, Windows and Android.": "为你的班级提供聊天、语音和视频通话、屏幕共享、自习室和服务器。100% 无广告，永久免费，所有功能对所有人开放。支持网页、Windows 和 Android。"
+ "Chat, voice and video calls, screen sharing, study rooms and servers for your class. 100% ad-free and free forever, with every feature for everyone. On the web, Windows and Android.": "为你的班级提供聊天、语音和视频通话、屏幕共享、自习室和服务器。100% 无广告，永久免费，所有功能对所有人开放。支持网页、Windows 和 Android。",
+ "Private chats are end-to-end encrypted, your IP stays hidden in calls, and a real moderation team has your back.": "私聊和群聊均为端到端加密，通话中隐藏你的 IP，还有真正的审核团队守护你。",
+ "End-to-end encrypted chats": "端到端加密聊天",
+ "DMs and group chats are encrypted on your device. Only the people in the chat can read them: not us, not anyone else.": "私信和群聊在你的设备上加密。只有聊天中的人能读到：我们不能，任何其他人也不能。",
+ "End-to-end": "端到端",
+ "DMs and group chats are end-to-end encrypted: only the people in them can read them. Calls hide your IP too.": "私信和群聊均为端到端加密：只有其中的人能读到。通话中也会隐藏你的 IP。",
+ "End-to-end encrypted DMs, no ads and no ad tracking, your IP hidden in calls, two-step login, blocking, and a real moderation team that reviews reports.": "端到端加密私信，无广告、无广告追踪，通话中隐藏 IP，两步验证登录，拉黑功能，以及真正审核举报的团队。",
+ "End-to-end encryption": "端到端加密",
+ "Every chat, by default": "所有聊天，默认开启",
+ "DMs and group chats, after a one-time chat PIN": "私信和群聊，设置一次聊天 PIN 后",
+ "WhatsApp encrypts every chat end to end by default, and almost everyone already has it. ReTidl encrypts DMs and group chats too, but server channels aren't encrypted, and pictures in DMs aren't yet. For family texting WhatsApp is hard to beat; we don't pretend otherwise.": "WhatsApp 默认对所有聊天进行端到端加密，而且几乎人人都在用。ReTidl 也会加密私信和群聊，但服务器频道不加密，私信中的图片暂时也不加密。论家人聊天，WhatsApp 很难被超越；我们不会假装不是这样。",
+ "Safety & Privacy on ReTidl: Encrypted DMs, No Ads, Real Moderation": "ReTidl 的安全与隐私：加密私信、无广告、真人审核"
 }
