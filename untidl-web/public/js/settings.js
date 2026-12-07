@@ -271,7 +271,31 @@ function profile(page) {
   });
   const orig = snapshot();
   const draft = snapshot();
-  const dirty = () => JSON.stringify(draft) !== JSON.stringify(orig);
+  // (a picture is compared by its length and its end, not by all of its megabytes, on every keystroke)
+  const brief = (k, v) => (typeof v === 'string' && v.length > 300 ? `${v.length}:${v.slice(-80)}` : v);
+  const origKey = JSON.stringify(orig, brief);
+  const dirty = () => JSON.stringify(draft, brief) !== origKey;
+  // A picture just picked is a data: URL, often several megabytes. Put into the preview as it is, every keystroke
+  // re-read megabytes of HTML and decoded the picture again: enough to freeze the tab, or crash it on a phone.
+  // The preview gets a short blob: link to the same picture instead (made once, let go when no longer used).
+  const blobs = new Map(); // data: URL -> blob: URL
+  const light = (u) => {
+    if (typeof u !== 'string' || !u.startsWith('data:')) return u;
+    if (!blobs.has(u)) {
+      try {
+        const [head, b64] = u.split(',');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        blobs.set(u, URL.createObjectURL(new Blob([bytes], { type: head.slice(5).split(';')[0] })));
+      } catch { return u; }
+    }
+    return blobs.get(u);
+  };
+  const sweep = () => {
+    const live = new Set([draft.avatar, draft.banner]);
+    for (const [u, b] of blobs) if (!live.has(u)) { URL.revokeObjectURL(b); blobs.delete(u); }
+  };
 
   page.innerHTML = `<h2>Profiles</h2>
     <div class="pe-slots">${slotsBarHTML()}<p class="field-hint">${t('Fast-Change: 10 profiles of your own. What you change is saved on the profile you are on; pick another to put it on at once (an empty one starts as a copy).')}</p></div>
@@ -444,7 +468,7 @@ function profile(page) {
   ];
   FRAME_NAMES.custom = 'Custom Frame';
   // (the custom frame's picture and fit: always the latest, they are saved on their own)
-  const pic = () => ({ ...me, avatar: draft.avatar, avatarColor: draft.avatarColor, frameImg: S.me.frameCustom, frameFit: S.me.customFit });
+  const pic = () => ({ ...me, avatar: light(draft.avatar), avatarColor: draft.avatarColor, frameImg: S.me.frameCustom, frameFit: S.me.customFit });
   // in the editor: the frame you have now, and the button that opens all of them
   const renderFrames = () => {
     $('.frame-now', page).innerHTML = `<div class="fn-pic">${avatar(withFrame(draft.frame), 64)}</div>
@@ -685,9 +709,13 @@ function profile(page) {
     return m;
   };
 
-  const update = () => {
+  let drawing = 0;
+  const update = () => { if (!drawing) drawing = requestAnimationFrame(() => { drawing = 0; draw(); }); };
+  const draw = () => {
+    if (!page.isConnected) { sweep(); for (const b of blobs.values()) URL.revokeObjectURL(b); blobs.clear(); return; } // (the page was closed or drawn again)
+    sweep();
     const fake = {
-      ...me, ...draft, displayName: draft.displayName || null, about: customTokens(draft.about),
+      ...me, ...draft, avatar: light(draft.avatar), banner: light(draft.banner), displayName: draft.displayName || null, about: customTokens(draft.about),
       nameStyle: S.me.nameStyle, profileEffect: S.me.profileEffect, // (saved on their own, so always the latest)
       tag: draft.tagText ? { text: draft.tagText, emoji: draft.tagEmoji } : null,
       games: draft.games.filter((g) => g.name.trim()),
@@ -700,10 +728,10 @@ function profile(page) {
     // the preview doubles as an editor: click the avatar or banner to change them
     const pa = $('.pe-card .pf-avatar', page);
     const pb = $('.pe-card .pf-banner', page);
-    pa.dataset.tip = 'Click to change avatar';
-    pa.insertAdjacentHTML('beforeend', `<span class="edit-overlay round">${icon('edit', 20)}</span>`);
-    pb.dataset.tip = 'Click to change banner';
-    pb.insertAdjacentHTML('beforeend', `<span class="edit-overlay">${icon('image', 18)} ${t('Change Banner')}</span>`);
+    if (pa) pa.dataset.tip = 'Click to change avatar';
+    pa?.insertAdjacentHTML('beforeend', `<span class="edit-overlay round">${icon('edit', 20)}</span>`);
+    if (pb) pb.dataset.tip = 'Click to change banner';
+    pb?.insertAdjacentHTML('beforeend', `<span class="edit-overlay">${icon('image', 18)} ${t('Change Banner')}</span>`);
     $$('[data-sw]', page).forEach((sw) => $$('.swatch', sw).forEach((b) => b.classList.toggle('on', (draft[sw.dataset.sw] || '') === b.dataset.c)));
     $$('[data-theme-color]', page).forEach((inp) => { if (document.activeElement !== inp) inp.value = draft.themeColors?.[+inp.dataset.themeColor] || '#3e284f'; });
     $('[data-act=rm-theme-colors]', page).hidden = !draft.themeColors;

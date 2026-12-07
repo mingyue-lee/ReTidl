@@ -24,7 +24,7 @@ export function cropImage(file, { aspect = null, round = false, title = 'Crop Ph
     img.onerror = () => { free(); resolve(isUrl ? null : file); }; // can't show it: let the caller deal with the file
     img.onload = () => {
       const iw = img.naturalWidth, ih = img.naturalHeight;
-      const free = !aspect;
+      const anyShape = !aspect; // (no shape given: the person picks one. Not named free: that is the cleanup above)
       let ratio = aspect || iw / ih;
       let fw = 0, fh = 0, zoom = 1, ox = 0, oy = 0, done = false;
       const m = modal({
@@ -32,7 +32,7 @@ export function cropImage(file, { aspect = null, round = false, title = 'Crop Ph
         cls: 'crop-modal',
         submit: 'Apply',
         body: `<div class="crop-stage"><div class="crop-frame ${round ? 'round' : ''}"><img src="${esc(url)}" alt="" draggable="false"></div></div>
-          ${free ? `<div class="crop-shapes">${SHAPES.map(([id, name]) => `<button type="button" data-shape="${id}" class="${id === 'orig' ? 'on' : ''}">${t(name)}</button>`).join('')}</div>` : ''}
+          ${anyShape ? `<div class="crop-shapes">${SHAPES.map(([id, name]) => `<button type="button" data-shape="${id}" class="${id === 'orig' ? 'on' : ''}">${t(name)}</button>`).join('')}</div>` : ''}
           <label class="field-label">${t('Zoom')}</label>
           <input type="range" class="crop-zoom" min="100" max="400" value="100">
           <p class="field-hint">${t('Drag the photo to move it. Zoom with the slider or the mouse wheel.')}</p>`,
