@@ -1,39 +1,46 @@
 <p align="center">
-  <img src="untidl-web/public/logo-512.png" alt="ReTidl logo" width="96" height="96">
+  <img src="untidl-web/public/logo-512.png" alt="ReTidl" width="88" height="88">
 </p>
 
 <h1 align="center">ReTidl</h1>
 
-<p align="center"><b>A purple, futuristic fork of <a href="https://github.com/Mwixy/untidl">UnTidl</a>, in more languages. Developed in China 🇨🇳</b></p>
-
-<p align="center">An all-in-one social app: servers with text and voice channels, DMs, calls, a short-video feed, stories, posts and live streams. On the web, Windows, iPhone and Android, with one Node.js server behind all of them.</p>
-
 <p align="center">
-  <a href="untidl-server"><img src="https://img.shields.io/badge/Server-Node.js%20%2B%20Socket.IO-8b5cf6" alt="Server: Node.js + Socket.IO"></a>
-  <a href="untidl-web"><img src="https://img.shields.io/badge/Web-vanilla%20JS%2C%20no%20build-f59e0b" alt="Web: vanilla JS, no build step"></a>
-  <a href="untidl-mobile"><img src="https://img.shields.io/badge/Mobile-Expo%2058%20%2F%20React%20Native-3b82f6" alt="Mobile: Expo 58 / React Native"></a>
-  <a href="untidl-web/desktop"><img src="https://img.shields.io/badge/Desktop-Electron%2033-8b5cf6" alt="Desktop: Electron 33"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-111114" alt="AGPL-3.0 license"></a>
+  Chat, call and share with your friends. Free forever, open source, no ads.<br>
+  <sub>和朋友聊天、通话、分享。永久免费，开源，无广告。</sub>
 </p>
 
 <p align="center">
-  <img src="untidl-web/public/img/site/app-en.webp" alt="The web app: a server with text and voice channels (screenshot from UnTidl, before the ReTidl theme)" width="820">
+  <img src="https://img.shields.io/badge/price-free%20forever-8b5cf6?style=flat-square" alt="Free forever">
+  <img src="https://img.shields.io/badge/languages-7-8b5cf6?style=flat-square" alt="7 languages">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-8b5cf6?style=flat-square" alt="AGPL-3.0"></a>
+  <img src="https://img.shields.io/badge/made%20in-China-8b5cf6?style=flat-square" alt="Made in China">
 </p>
 
-> [!NOTE]
-> **ReTidl is a fork.** [UnTidl](https://github.com/Mwixy/untidl) is an open-source project by [Mwixy](https://github.com/Mwixy), released under the AGPL-3.0 license. ReTidl builds on its code and keeps the same license. UnTidl itself is no longer run as a service.
+<p align="center">
+  <img src="docs/screenshot.png" alt="ReTidl: a server with text and voice channels" width="820">
+</p>
 
-## What's different in ReTidl
+## Why I made ReTidl
 
-- **Free forever:** no tiers, no subscriptions, nothing to buy. Every account gets every feature (1080p/60 fps screen sharing, longer clips, more stickers, name styles, effects, server profiles, the bot builder), and everything in the Store is everyone's. There is no Paid Services Terms page any more.
-- **No Wave:** the in-app coin is gone from the app: no Wave page, tips, gifts or paid commissions.
-- **New look:** the "Nebula" theme. Near-black violet surfaces, an electric violet accent, cyan links and soft glows. The olive presets are now Amethyst, Deep Space and Synthwave.
-- **New name:** ReTidl everywhere people see it. Folder names and code identifiers keep `untidl`, so changes from upstream still merge cleanly.
-- **Seven languages:** English, 简体中文, Türkçe, 日本語, 한국어, Español and Русский on the website (every page, at `/en`, `/zh`, `/tr`, `/ja`, `/ko`, `/es`, `/ru`). The app is fully translated into Simplified Chinese as well as Turkish.
-- **Language picker** the first time someone opens the website or the app, and a **Made in China** banner on the site.
-- **Developed in China** 🇨🇳
+Hi, I'm 明月 ([@mingyue-lee](https://github.com/mingyue-lee)), and I build ReTidl from China.
 
-The switches for these are in [`server/lockdown.js`](untidl-server/server/lockdown.js): `freeForever`, `noWave`, `noSales` and `englishOnly`.
+I wanted one app where my friends and I could talk, call, share clips and hang out, without paying for the good parts and without it only speaking English. ReTidl started from [UnTidl](https://github.com/Mwixy/untidl), an open-source project by [Mwixy](https://github.com/Mwixy). I took it in my own direction:
+
+- **Everything is free, for everyone.** No tiers, no subscriptions, no coins, no donations. 1080p screen sharing, long clips, every sticker and every frame are just there.
+- **It speaks your language.** English, 简体中文, Türkçe, 日本語, 한국어, Español and Русский on the website, with the app fully in Chinese and Turkish. You pick your language the first time you open it.
+- **It has its own look.** A dark, violet "Nebula" theme, with Amethyst, Deep Space and Synthwave presets.
+
+If you try it, break it or have an idea, [open an issue](https://github.com/mingyue-lee/ReTidl/issues). I read them all.
+
+## What you get
+
+Servers with text and voice channels, DMs and group chats, voice and video calls with screen sharing, a short-video feed, stories, short posts, live streams, bots and more. On the web, Windows, iPhone and Android, with one Node.js server behind all of them. The full list is [below](#features).
+
+<details>
+<summary>The switches behind "free forever"</summary>
+
+They live in [`untidl-server/server/lockdown.js`](untidl-server/server/lockdown.js): `freeForever` (every perk for everyone), `noWave` (no in-app coin), `noSales` (no payments or donations) and `englishOnly` (off: all languages are on). Folder names and code identifiers keep `untidl`, so changes from upstream still merge cleanly.
+</details>
 
 ## What's in the repo
 
@@ -82,7 +89,7 @@ To host it for other people, set `"domain"` in `accord.config.json` to your addr
 - **Stories** that disappear after 24 hours
 - **UnReads**: short text posts with threads and follows, like Threads
 - **Lives**: live streams
-- IRL posts, an art board where people offer, order and share art, study rooms with a focus timer, games, tournaments, contests, streaks and a yearly *Wrapped*
+- IRL posts, an art board for sharing art, study rooms with a focus timer, games, tournaments, contests, streaks and a yearly *Wrapped*
 
 ### For developers
 - **Bots**: a bot API, plus a no-code bot builder in the app
@@ -144,4 +151,4 @@ ReTidl, like UnTidl, is licensed under the [GNU AGPL-3.0](LICENSE). You can use 
 
 If you publish your own version, **please give it your own name and logo** so people don't mix it up with the original UnTidl. (That is UnTidl's request, and ReTidl follows it.) The third-party fonts, emoji and libraries keep their own licenses, listed in [CREDITS.md](CREDITS.md).
 
-<p align="center"><sub>UnTidl made by <a href="https://github.com/Mwixy">Mwixy</a> in 2026. ReTidl developed in China.</sub></p>
+<p align="center"><sub>Made with care in China by <a href="https://github.com/mingyue-lee">明月</a>. Built on <a href="https://github.com/Mwixy/untidl">UnTidl</a> by <a href="https://github.com/Mwixy">Mwixy</a>.</sub></p>
