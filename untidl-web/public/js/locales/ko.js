@@ -1,6 +1,24 @@
 // Korean (ko). English strings are the keys, as in i18n.js TR.
 // Anything not listed here shows in English. Add strings freely: the key must match the English text exactly.
 export default {
+  // live translate (translate.js)
+  "Translate": "번역",
+  "Translating…": "번역 중…",
+  "Translated from {lang}": "{lang}에서 번역됨",
+  "Show original": "원문 보기",
+  "Show translation": "번역 보기",
+  "Auto-translate this chat": "이 채팅 자동 번역",
+  "Auto-translate is on": "자동 번역 켜짐",
+  "Auto-translate is on in this chat. Messages in other languages are shown in yours.": "이 채팅에서 자동 번역이 켜졌어요. 다른 언어로 된 메시지가 내 언어로 보여요.",
+  "Auto-translate is off in this chat.": "이 채팅의 자동 번역이 꺼졌어요.",
+  "This message is already in your language.": "이 메시지는 이미 내 언어예요.",
+  "Encrypted messages are only translated on your device, and this device can't translate this one right now. The newest Chrome or Edge on a computer can.": "암호화된 메시지는 내 기기에서만 번역되는데, 이 기기는 지금 이 메시지를 번역할 수 없어요. 컴퓨터의 최신 Chrome이나 Edge는 할 수 있어요.",
+  "Translation is not set up on this server.": "이 서버에는 번역이 설정되어 있지 않아요.",
+  "Translation has used up this month's free amount. It comes back on the 1st.": "이번 달 무료 번역량을 다 썼어요. 1일에 다시 돌아와요.",
+  "You are translating a lot right now. Try again in a few minutes.": "지금 번역을 너무 많이 하고 있어요. 몇 분 뒤 다시 시도해 주세요.",
+  "Translation is busy. Try again in a moment.": "번역이 바빠요. 잠시 뒤 다시 시도해 주세요.",
+  "Translation is not answering right now. Try again in a moment.": "번역이 응답하지 않아요. 잠시 뒤 다시 시도해 주세요.",
+  "Translation did not work. Try again later.": "번역하지 못했어요. 나중에 다시 시도해 주세요.",
   // the official bots' descriptions (botkit.js CATALOG)
   "Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.": "레벨과 XP, 랭크 카드와 순위표, 환영 카드, 관리, 자동 관리, 반응 역할, 사용자 지정 명령어, 타이머, 생일, 경품 추첨, 임베드 메시지.",
   "Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.": "환영 및 작별 이미지, 자동 응답, 임베드 메시지, 텍스트·음성 레벨, 자동 역할, 로그, 색상, 직접 고르는 역할, 레이드 방지, VIP 보호, 스타보드, 자동 관리, 지원 티켓, 크레딧과 평판.",

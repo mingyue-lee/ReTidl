@@ -3,6 +3,24 @@
 // Glossary: Server 服务器 · Channel 频道 · DM 私信 · Clip 短视频 · Story 快拍 · Streak 火花 · Boost 助力
 //           Dalga/Wave (the coin) 浪花 · Role 身份组 · Frame 头像框 · Tier 等级 · Tip 打赏 · Ticket 工单
 export default {
+  // live translate (translate.js)
+  "Translate": "翻译",
+  "Translating…": "正在翻译…",
+  "Translated from {lang}": "翻译自{lang}",
+  "Show original": "显示原文",
+  "Show translation": "显示译文",
+  "Auto-translate this chat": "自动翻译此聊天",
+  "Auto-translate is on": "自动翻译已开启",
+  "Auto-translate is on in this chat. Messages in other languages are shown in yours.": "此聊天已开启自动翻译。其他语言的消息会以你的语言显示。",
+  "Auto-translate is off in this chat.": "此聊天已关闭自动翻译。",
+  "This message is already in your language.": "这条消息已经是你的语言了。",
+  "Encrypted messages are only translated on your device, and this device can't translate this one right now. The newest Chrome or Edge on a computer can.": "加密消息只会在你的设备上翻译，而此设备暂时无法翻译这条消息。电脑上最新版的 Chrome 或 Edge 可以。",
+  "Translation is not set up on this server.": "此服务器尚未设置翻译。",
+  "Translation has used up this month's free amount. It comes back on the 1st.": "本月的免费翻译额度已用完，下月 1 日恢复。",
+  "You are translating a lot right now. Try again in a few minutes.": "你现在翻译得太多了，请几分钟后再试。",
+  "Translation is busy. Try again in a moment.": "翻译服务繁忙，请稍后再试。",
+  "Translation is not answering right now. Try again in a moment.": "翻译服务暂时没有响应，请稍后再试。",
+  "Translation did not work. Try again later.": "翻译失败，请稍后再试。",
   // the official bots' descriptions (botkit.js CATALOG)
   "Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.": "等级和经验值、等级卡片和排行榜、欢迎卡片、管理、自动管理、反应身份组、自定义命令、定时消息、生日、抽奖和嵌入消息。",
   "Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.": "欢迎和告别图片、自动回复、嵌入消息、文字和语音等级、自动身份组、日志、颜色、自选身份组、防突袭、VIP 保护、星标板、自动管理、支持工单、积分和声望。",

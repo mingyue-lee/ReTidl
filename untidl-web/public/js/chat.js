@@ -31,6 +31,7 @@ import { rtc } from './rtc.js';
 import { can, canIn, roleColor, rolesOf, hoisted, timeoutUntil } from './perms.js';
 import { pollHTML, onPollClick, openPollCreator } from './poll.js';
 import { startMessageReport, toggleReportSelection, isSelectable, showReportBar } from './report.js';
+import { view as trView, translateOne, toggleAuto, isAuto as trAuto, available as trAvailable, autoTranslate, serverOn as trServerOn, deviceOn as trDeviceOn } from './translate.js';
 import { searchBoxHTML, bindSearchBox, activeSearch, searchPanelHTML, bindSearchPanel, searchPanelClick, clearSearch, jumpToMessage } from './search.js';
 
 let attachments = [];
@@ -216,8 +217,10 @@ function chatBgMenu(c) {
 // end-to-end encryption (e2ee.js): on in a DM or group when this device has the key and everyone in it has one
 const e2eOn = (c) => isDMish(c) && S.e2ee?.state === 'ready' && (c.recipients || []).every((id) => id === S.me.id || S.users[id]?.e2ee);
 const e2eBtn = (c) => `<button class="hdr-btn hdr-e2e ${e2eOn(c) ? 'on' : ''}" data-act="e2e" data-tip="${esc(t(e2eOn(c) ? 'End-to-end encrypted' : 'Not encrypted yet'))}" data-tip-pos="bottom">${icon('lock', 22)}</button>`;
+// live translate (translate.js): auto-translate this chat
+const trBtn = (c) => (trAvailable(c) ? `<button class="hdr-btn ${trAuto(c.id) ? 'on' : ''}" data-act="autotr" data-tip="${esc(t(trAuto(c.id) ? 'Auto-translate is on' : 'Auto-translate this chat'))}" data-tip-pos="bottom">${icon('translate', 24)}</button>` : '');
 
-function renderHeader() {
+export function renderHeader() {
   const el = $('#chat-header');
   const c = S.channels[S.view.channel];
   if (!el || !c) return;
@@ -228,14 +231,14 @@ function renderHeader() {
   if (document.body.classList.contains('app-shell')) return appHeader(el, c, btn);
   if (c.type === 'text') {
     el.innerHTML = `<div class="hdr-left">${icon('hash', 24, 'hdr-icon')}<h1>${esc(c.name)}</h1>${c.topic ? `<div class="hdr-divider"></div><div class="hdr-topic" data-act="topic">${emo(esc(c.topic))}</div>` : ''}</div>
-      <div class="hdr-right">${btn('invite', 'personAdd', 'Invite People')}${btn('members', 'friends', S.showMembers ? 'Hide Member List' : 'Show Member List', S.showMembers)}</div>`;
+      <div class="hdr-right">${trBtn(c)}${btn('invite', 'personAdd', 'Invite People')}${btn('members', 'friends', S.showMembers ? 'Hide Member List' : 'Show Member List', S.showMembers)}</div>`;
   } else if (c.type === 'dm') {
     const o = dmOther(c);
     el.innerHTML = `<div class="hdr-left">${avatar(o, 24, { status: true })}<h1 class="clickable" data-act="profile">${nameHTML(o)}</h1><button class="hdr-streak" data-act="streak" data-tip="${t('Streak & Pet')}" data-tip-pos="bottom">${petHTML(c, 26)}${streakChip(c, { always: true })}</button></div>
-      <div class="hdr-right">${e2eBtn(c)}${btn('call', 'phone', 'Start Voice Call')}${btn('video', 'video', 'Start Video Call')}${btn('chatbg', 'image', t('Chat background'))}${btn('add-group', 'personAdd', 'Add Friends to DM')}${btn('members', 'person', S.showMembers ? 'Hide User Profile' : 'Show User Profile', S.showMembers)}</div>`;
+      <div class="hdr-right">${e2eBtn(c)}${trBtn(c)}${btn('call', 'phone', 'Start Voice Call')}${btn('video', 'video', 'Start Video Call')}${btn('chatbg', 'image', t('Chat background'))}${btn('add-group', 'personAdd', 'Add Friends to DM')}${btn('members', 'person', S.showMembers ? 'Hide User Profile' : 'Show User Profile', S.showMembers)}</div>`;
   } else {
     el.innerHTML = `<div class="hdr-left"><span class="clickable" data-act="rename">${dmIcon(c, 24)}</span><h1 class="clickable" data-act="rename" data-tip="Edit Group" data-tip-pos="bottom">${esc(channelTitle(c))}</h1></div>
-      <div class="hdr-right">${e2eBtn(c)}${btn('call', 'phone', 'Start Voice Call')}${btn('video', 'video', 'Start Video Call')}${btn('chatbg', 'image', t('Chat background'))}${btn('add-group', 'personAdd', 'Add Friends to DM')}${btn('add-bot', 'bot', 'Add a bot')}${btn('members', 'friends', S.showMembers ? 'Hide Member List' : 'Show Member List', S.showMembers)}</div>`;
+      <div class="hdr-right">${e2eBtn(c)}${trBtn(c)}${btn('call', 'phone', 'Start Voice Call')}${btn('video', 'video', 'Start Video Call')}${btn('chatbg', 'image', t('Chat background'))}${btn('add-group', 'personAdd', 'Add Friends to DM')}${btn('add-bot', 'bot', 'Add a bot')}${btn('members', 'friends', S.showMembers ? 'Hide Member List' : 'Show Member List', S.showMembers)}</div>`;
   }
   $('.hdr-left', el)?.insertAdjacentHTML('afterbegin', BACK_BTN);
   $('.hdr-right', el)?.insertAdjacentHTML('afterbegin', searchBoxHTML(c));
@@ -257,7 +260,7 @@ function appHeader(el, c, btn) {
       <div class="hdr-right"><button class="hdr-streak" data-act="streak" aria-label="${esc(t('Streak & Pet'))}">${petHTML(c, 24)}${streakChip(c, { always: true })}</button>${btn('call', 'phone', 'Start Voice Call')}${btn('video', 'video', 'Start Video Call')}</div>`;
   } else if (c.type === 'text') {
     el.innerHTML = `<div class="hdr-left">${BACK_BTN}${who(`<span class="ah-hash">${icon('hash', 22)}</span>`, esc(c.name), c.topic ? emo(esc(c.topic)) : '', c.topic ? 'topic' : 'none')}</div>
-      <div class="hdr-right">${btn('members', 'friends', 'Member List', S.showMembers)}</div>`;
+      <div class="hdr-right">${trBtn(c)}${btn('members', 'friends', 'Member List', S.showMembers)}</div>`;
   } else {
     el.innerHTML = `<div class="hdr-left">${BACK_BTN}${who(dmIcon(c, 36), esc(channelTitle(c)), esc(t('{n} Members', { n: c.recipients.length })), 'rename')}</div>
       <div class="hdr-right">${btn('call', 'phone', 'Start Voice Call')}${btn('video', 'video', 'Start Video Call')}${btn('chatbg', 'image', t('Chat background'))}${btn('members', 'friends', 'Member List', S.showMembers)}</div>`;
@@ -444,6 +447,7 @@ export function renderMessages({ scroll } = {}) {
   const all = S.messages[c.id];
   const w = windowOf(c, all, scroll, box);
   const list = all.slice(w.start, w.start + WIN);
+  autoTranslate(c, list); // (auto-translate on in this chat: what is shown and not in my language, translate.js)
   // the chat as parts, each with a key (a message, a day line, the "Read" line…): only the parts that changed are
   // drawn again, so scrolling back through hundreds of old messages doesn't redraw all of them on every new message
   const older = w.start > 0 || S.hasMore[c.id];
@@ -631,10 +635,11 @@ function msgHTML(m, grouped, c) {
   // (a clip someone tagged you in: server/index.js tagDM)
   const tagLine = m.tag === 'clip' ? `<div class="msg-tagline">${icon('at', 14)} ${m.authorId === S.me.id ? t('You tagged them in a clip') : t('Tagged you in a clip')}</div>`
     : m.tag === 'commission' ? `<div class="msg-tagline">${icon('palette', 14)} ${m.authorId === S.me.id ? t('You bought their commission') : t('Bought your commission')}</div>` : '';
+  const tv = editing ? null : trView(m, shown); // (live translate: translate.js)
   const content = tagLine + (editing
     ? `<div class="edit-box"><textarea class="edit-input" rows="1"></textarea><div class="edit-hint">${t('escape to {cancel} • enter to {save}', { cancel: `<a data-act="edit-cancel">${t('cancel')}</a>`, save: `<a data-act="edit-save">${t('save')}</a>` })}</div></div>`
     : shown
-      ? `<div class="msg-content ${isJumbo(shown) ? 'jumbo' : ''}">${md(shown)}${m.edited ? `<span class="edited" data-tip="${esc(fmtTime(m.edited))}">(edited)</span>` : ''}</div>`
+      ? `<div class="msg-content ${isJumbo(shown) ? 'jumbo' : ''}">${md(tv?.text ?? shown)}${m.edited ? `<span class="edited" data-tip="${esc(fmtTime(m.edited))}">(edited)</span>` : ''}</div>${tv?.meta || ''}`
       : m.e2eLocked
         ? `<button type="button" class="msg-content e2-locked" data-act="e2e-open">${icon('lock', 14)} ${esc(t(m.e2eLocked === 'pin' ? 'Encrypted message. Enter your chat PIN to read it.' : m.e2eLocked === 'nokey' ? 'Encrypted message. Turn on encryption to read it.' : 'This encrypted message was sent to an older key and can no longer be opened.'))}</button>`
         : '');
@@ -668,6 +673,7 @@ function msgHTML(m, grouped, c) {
   const actions = m.pending || m.ephemeral ? '' : `<div class="msg-actions">
       <button data-act="react" data-tip="Add Reaction" data-keep-popout>${icon('emoji', 20)}</button>
       <button data-act="reply" data-tip="Reply">${icon('reply', 20)}</button>
+      ${canTranslate(m) ? `<button data-act="translate" data-tip="${esc(t('Translate'))}">${icon('translate', 20)}</button>` : ''}
       ${mine && !m.gif && !m.poll ? `<button data-act="edit" data-tip="Edit">${icon('edit', 20)}</button>` : ''}
       ${canDelete ? `<button data-act="delete" data-tip="Delete" class="danger">${icon('trash', 20)}</button>` : ''}
       <button data-act="more" data-tip="More">${icon('more', 20)}</button>
@@ -1056,6 +1062,7 @@ function bindChat(c) {
       return setTimeout(() => $('#hs-input')?.focus(), 300);
     }
     if (act === 'chatbg') return chatBgMenu(c);
+    if (act === 'autotr') return toggleAuto(c);
     if (act === 'e2e') return import('./e2ee.js').then((m) => m.showChatSecurity(c));
     if (act === 'e2e-open') return import('./e2ee.js').then((m) => (S.e2ee?.state === 'locked' ? m.unlock() : S.e2ee?.state === 'none' ? m.setupPin() : null)).then(() => renderComposerTop());
     if (act === 'call') startCall(c.id);
@@ -1166,6 +1173,7 @@ function bindChat(c) {
     if (act === 'edit') return startEdit(m);
     if (act === 'delete') return deleteMessage(c, m, !e.shiftKey);
     if (act === 'more') return messageMenu(e, c, m);
+    if (act === 'translate' || act === 'tr-toggle') return translateOne(c, m);
   };
   box.oncontextmenu = (e) => {
     if (S.reportSel) return e.preventDefault();
@@ -1288,6 +1296,9 @@ function insertAtCursor(input, text) {
   autosize(input);
 }
 
+/** can this message be translated here: the server can (not encrypted), or this device can (encrypted) */
+const canTranslate = (m) => m.authorId !== S.me.id && (m.type || 'default') === 'default' && !!m.content?.trim() && (m.e2e ? m.e2eOk && trDeviceOn() : trServerOn());
+
 function messageMenu(e, c, m) {
   e.preventDefault();
   const mine = m.authorId === S.me.id;
@@ -1306,6 +1317,7 @@ function messageMenu(e, c, m) {
     m.type === 'default' && { label: 'Reply', icon: 'reply', action: () => { S.reply = { channelId: c.id, messageId: m.id }; renderComposerTop(); renderMessages(); $('#composer-input')?.focus(); } },
     mine && m.type === 'default' && !m.gif && !m.poll && { label: 'Edit Message', icon: 'edit', action: () => startEdit(m) },
     m.content && { label: 'Copy Text', icon: 'copy', action: () => copy(m.content) },
+    canTranslate(m) && { label: t('Translate'), icon: 'translate', action: () => translateOne(c, m) },
     { label: 'Mark Unread', action: () => { const list = S.messages[c.id]; const i = list.indexOf(m); S.lastRead[c.id] = i > 0 ? list[i - 1].id : '0'; renderSidebar(); renderRail(); } },
     canDelete && { label: 'Delete Message', danger: true, icon: 'trash', action: () => deleteMessage(c, m) },
     !mine && m.type === 'default' && { label: 'Report Message', danger: true, icon: 'flag', action: () => startMessageReport(c.id, m.id) },

@@ -30,6 +30,7 @@ const TR = [
     ["Şifrelemeyi nasıl açarım? Sohbet PIN'i nedir?", "Ayarlar → Gizlilik → Uçtan uca şifreleme, ya da bir DM'deki \"Aç\" düğmesi. En az 6 karakterlik bir sohbet PIN'i seçersin. Anahtarın bu PIN ile kilitlenip saklanır; yeni bir cihazda giriş yapınca PIN'i yazarak eski mesajlarını açarsın. PIN cihazından hiç çıkmaz."],
     ["Sohbet PIN'imi unutursam ne olur?", "Kimse onu senin için açamaz, biz de. \"PIN'imi unuttum\" ile yeni bir anahtar yaparsın: yeni mesajlar şifreli devam eder, ama eski şifreli mesajlar artık açılamaz."],
     ["Şifreli bir mesajı şikâyet edebilir miyim?", "Evet. Şikâyet ettiğin mesajlar için uygulaman sadece o mesajların anahtarını gönderir; moderasyon ekibi sadece onları okuyabilir, sohbetin geri kalanını değil."],
+    ["Başka dilde yazılan bir mesajı nasıl çeviririm?", "Mesajın üzerine gel ve çeviri simgesine bas (telefonda mesaja uzun bas → \"Çevir\"). Mesaj senin dilinde gösterilir; \"Aslını göster\" ile ilk hâline dönersin. Sohbetin üstündeki çeviri simgesi otomatik çeviriyi açar: o sohbette başka dilde gelen her mesaj kendiliğinden çevrilir. Sunucu kanalları ve şifresiz mesajlar ReTidl üzerinden DeepL ile çevrilir; şifreli mesajlar hiçbir yere gönderilmez, sadece cihazında (bilgisayardaki yeni Chrome ve Edge) çevrilir."],
   ]],
   ['Mesaj yazma', [
     ['Birini nasıl etiketlerim?', 'Mesaj kutusuna @ yaz; etiketleyebileceğin kişiler listelenir. Yazmaya devam edince liste daralır. Ok tuşlarıyla seç, Enter ya da Tab ile ekle. Etiketlenen kişi bildirim alır.'],
@@ -162,6 +163,7 @@ const EN = [
     ["How do I turn on encryption? What is the chat PIN?", "Settings → Privacy → End-to-end encryption, or the \"Turn on\" button in a DM. You choose a chat PIN of at least 6 characters. Your key is locked with it and kept, so on a new device you type the PIN to open your old messages. The PIN never leaves your device."],
     ["What if I forget my chat PIN?", "Nobody can open it for you, not even us. \"Forgot your PIN?\" makes a new key: new messages stay encrypted, but old encrypted messages can no longer be opened."],
     ["Can I report an encrypted message?", "Yes. For the messages you report, your app sends only those messages' keys, so the moderation team can read them and nothing else in the chat."],
+    ["How do I translate a message in another language?", "Hover the message and press the translate icon (on a phone, long-press it → \"Translate\"). It is shown in your language; \"Show original\" brings back what was written. The translate icon at the top of a chat turns on auto-translate: every message there in another language is translated as it comes in. Server channels and unencrypted messages are translated through ReTidl with DeepL; encrypted messages are never sent anywhere and are only translated on your device (newer Chrome and Edge on a computer)."],
   ]],
   ['Writing messages', [
     ['How do I tag someone?', 'Type @ in the message box; the people you can mention are listed. Keep typing to narrow it. Use the arrow keys, then Enter or Tab. The person gets a notification.'],

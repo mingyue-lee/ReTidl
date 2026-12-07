@@ -1,6 +1,24 @@
 // Spanish (es). English strings are the keys, as in i18n.js TR.
 // Anything not listed here shows in English. Add strings freely: the key must match the English text exactly.
 export default {
+  // live translate (translate.js)
+  "Translate": "Traducir",
+  "Translating…": "Traduciendo…",
+  "Translated from {lang}": "Traducido del {lang}",
+  "Show original": "Ver original",
+  "Show translation": "Ver traducción",
+  "Auto-translate this chat": "Traducir este chat automáticamente",
+  "Auto-translate is on": "Traducción automática activada",
+  "Auto-translate is on in this chat. Messages in other languages are shown in yours.": "La traducción automática está activada en este chat. Los mensajes en otros idiomas se muestran en el tuyo.",
+  "Auto-translate is off in this chat.": "La traducción automática está desactivada en este chat.",
+  "This message is already in your language.": "Este mensaje ya está en tu idioma.",
+  "Encrypted messages are only translated on your device, and this device can't translate this one right now. The newest Chrome or Edge on a computer can.": "Los mensajes cifrados solo se traducen en tu dispositivo, y este dispositivo no puede traducir este ahora mismo. La última versión de Chrome o Edge en un ordenador sí puede.",
+  "Translation is not set up on this server.": "La traducción no está configurada en este servidor.",
+  "Translation has used up this month's free amount. It comes back on the 1st.": "La traducción ha agotado la cantidad gratuita de este mes. Vuelve el día 1.",
+  "You are translating a lot right now. Try again in a few minutes.": "Estás traduciendo mucho ahora mismo. Vuelve a intentarlo en unos minutos.",
+  "Translation is busy. Try again in a moment.": "La traducción está ocupada. Inténtalo de nuevo en un momento.",
+  "Translation is not answering right now. Try again in a moment.": "La traducción no responde ahora mismo. Inténtalo de nuevo en un momento.",
+  "Translation did not work. Try again later.": "La traducción no funcionó. Inténtalo más tarde.",
   // the official bots' descriptions (botkit.js CATALOG)
   "Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.": "Niveles y XP, tarjetas de rango y clasificación, tarjetas de bienvenida, moderación, automoderación, roles por reacción, comandos personalizados, temporizadores, cumpleaños, sorteos y mensajes incrustados.",
   "Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.": "Imágenes de bienvenida y despedida, respuestas automáticas, mensajes incrustados, niveles de texto y voz, roles automáticos, registros, colores, roles que eliges tú, antiraid, protección VIP, tablón de estrellas, automoderación, tickets de soporte, créditos y reputación.",

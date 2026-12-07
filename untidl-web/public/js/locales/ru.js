@@ -1,6 +1,24 @@
 // Russian (ru). English strings are the keys, as in i18n.js TR.
 // Anything not listed here shows in English. Add strings freely: the key must match the English text exactly.
 export default {
+  // live translate (translate.js)
+  "Translate": "Перевести",
+  "Translating…": "Перевод…",
+  "Translated from {lang}": "Переведено с языка: {lang}",
+  "Show original": "Показать оригинал",
+  "Show translation": "Показать перевод",
+  "Auto-translate this chat": "Автоперевод этого чата",
+  "Auto-translate is on": "Автоперевод включён",
+  "Auto-translate is on in this chat. Messages in other languages are shown in yours.": "В этом чате включён автоперевод. Сообщения на других языках показываются на твоём.",
+  "Auto-translate is off in this chat.": "В этом чате автоперевод выключен.",
+  "This message is already in your language.": "Это сообщение уже на твоём языке.",
+  "Encrypted messages are only translated on your device, and this device can't translate this one right now. The newest Chrome or Edge on a computer can.": "Зашифрованные сообщения переводятся только на твоём устройстве, а это устройство сейчас не может перевести это сообщение. Новейший Chrome или Edge на компьютере может.",
+  "Translation is not set up on this server.": "Перевод на этом сервере не настроен.",
+  "Translation has used up this month's free amount. It comes back on the 1st.": "Бесплатный объём перевода на этот месяц исчерпан. Он вернётся 1-го числа.",
+  "You are translating a lot right now. Try again in a few minutes.": "Ты сейчас переводишь слишком много. Попробуй через несколько минут.",
+  "Translation is busy. Try again in a moment.": "Перевод сейчас занят. Попробуй чуть позже.",
+  "Translation is not answering right now. Try again in a moment.": "Перевод сейчас не отвечает. Попробуй чуть позже.",
+  "Translation did not work. Try again later.": "Перевод не удался. Попробуй позже.",
   // the official bots' descriptions (botkit.js CATALOG)
   "Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.": "Уровни и XP, карточки ранга и рейтинг, приветственные карточки, модерация, автомодерация, роли за реакции, свои команды, таймеры, дни рождения, розыгрыши и встроенные сообщения.",
   "Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.": "Картинки приветствия и прощания, автоответчик, встроенные сообщения, уровни в чате и голосе, автороли, журналы, цвета, роли на выбор, антирейд, защита VIP, доска звёзд, автомодерация, тикеты поддержки, кредиты и репутация.",

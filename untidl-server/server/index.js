@@ -1702,7 +1702,7 @@ function me(uid) {
   return {
     ...pub(u), ...detailsOf(u), privacy: privacyOf(u), frameCustom: u.frameCustom || null, customFit: fitOf(u.frameFit), // (your own custom frame; frameFit is the frame you wear)
     dalga: u.dalga || 0, stickerRoom: dalga?.extra(uid, 'stickers') || 0, notifUnread: notifs.unread(uid), profileSlot: Math.min(SLOTS - 1, Math.max(0, u.profileSlot | 0)), profileSlots: slotsOf(u), status: u.status || 'online', email: u.email || null, usernameChangedAt: u.usernameChangedAt || 0, stickers: u.stickers || [], sub: subs.mine(uid), twoFactor: !!u.twoFactor, hideLikes: !!u.hideLikes, hasPassword: !!u.hash, salesPaused: !!LOCK.noSales, noWave: !!LOCK.noWave, englishOnly: !!LOCK.englishOnly, hideFrames: !!(u.hideFrames && subs.perks(u.id).hideFrames), // (Hide Frames: Tide Pro; off again when the tier ends) noClipDownloads: !!u.noClipDownloads,
-    themeSync: u.themeSync || null, chatMute: chatMutes(uid), e2eeBackup: u.e2ee?.backup || null,
+    themeSync: u.themeSync || null, chatMute: chatMutes(uid), e2eeBackup: u.e2ee?.backup || null, translate: translator.on,
     totp: !!u.totp, backupCodesLeft: u.totp ? u.totp.backup.length : 0, videoLock: videoLock(uid) || undefined, videoMinDays: D.settings.videoMinDays ?? 7,
     staff, staffPerms: staff ? safety.staffPerms(uid) : undefined, adminTestPending: adminTest.pending(uid) ? true : undefined, adminTestApproved: staff && !safety.isFounder(uid) && adminTest.approved(uid) ? true : undefined, founder: safety.isFounder(uid), ambassador: !!u.ambassador, needsEmail: !!u.needsEmail, underage: u.underage ? true : undefined, ageGate: ageLock.gateMode(uid) || undefined, birthDate: u.birthDate || null, child: u.ageGroup === '10-12', annSeen: u.annSeen || 0, canClearLogs: safety.canClearLogs(uid), mute: safety.mutedInfo(u),
     notices: (u.notices || []).filter((n) => !n.ack), ticketsUnread: safety.unreadTickets(uid),
@@ -2301,6 +2301,8 @@ R.setFounder((uid) => safety.isFounder(uid)); // (the founder is an administrato
 const onboard = require('./onboarding')({ D, R, str, fail });
 // end-to-end encrypted DMs and group DMs: keys and encrypted messages, checked (server/e2ee.js)
 const e2e = require('./e2ee')({ D, fail, MSG_MAX });
+// live translate: messages in another language shown in yours, through DeepL (server/translate.js)
+const translator = require('./translate')({ D, fail, fileConfig, canAccess, findMessage });
 R.setOnboarding(onboard.pending);
 // Careers at ReTidl (server/careers.js, public/careers.html): open roles, applying, and the founder's tools
 const careers = require('./careers')({
@@ -4669,6 +4671,8 @@ io.on('connection', (socket) => {
     toUsers(audience(c), 'message:update', m);
   });
 
+  // live translate (server/translate.js): up to 25 messages of a channel, in the asker's language
+  on('message:translate', async (d) => ({ out: await translator.messages(uid, d) }));
   on('message:edit', (d) => {
     safety.checkNotMuted(uid);
     const c = D.channels[d.channelId];

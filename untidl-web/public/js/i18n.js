@@ -51,6 +51,24 @@ const EXTRA = EXTRA_MOD ? EXTRA_MOD.default : null;
 const EXTRA_PATTERNS = (EXTRA_MOD && EXTRA_MOD.PATTERNS) || [];
 
 const TR = {
+  // live translate (translate.js)
+  "Translate": "Çevir",
+  "Translating…": "Çevriliyor…",
+  "Translated from {lang}": "{lang} dilinden çevrildi",
+  "Show original": "Aslını göster",
+  "Show translation": "Çeviriyi göster",
+  "Auto-translate this chat": "Bu sohbeti otomatik çevir",
+  "Auto-translate is on": "Otomatik çeviri açık",
+  "Auto-translate is on in this chat. Messages in other languages are shown in yours.": "Bu sohbette otomatik çeviri açık. Başka dillerdeki mesajlar senin dilinde gösterilir.",
+  "Auto-translate is off in this chat.": "Bu sohbette otomatik çeviri kapalı.",
+  "This message is already in your language.": "Bu mesaj zaten senin dilinde.",
+  "Encrypted messages are only translated on your device, and this device can't translate this one right now. The newest Chrome or Edge on a computer can.": "Şifreli mesajlar sadece cihazında çevrilir ve bu cihaz şu an bunu çeviremiyor. Bilgisayardaki en yeni Chrome ya da Edge çevirebilir.",
+  "Translation is not set up on this server.": "Bu sunucuda çeviri kurulu değil.",
+  "Translation has used up this month's free amount. It comes back on the 1st.": "Çeviri bu ayın ücretsiz hakkını bitirdi. Ayın 1’inde geri gelir.",
+  "You are translating a lot right now. Try again in a few minutes.": "Şu an çok çeviri yapıyorsun. Birkaç dakika sonra tekrar dene.",
+  "Translation is busy. Try again in a moment.": "Çeviri şu an yoğun. Biraz sonra tekrar dene.",
+  "Translation is not answering right now. Try again in a moment.": "Çeviri şu an cevap vermiyor. Biraz sonra tekrar dene.",
+  "Translation did not work. Try again later.": "Çeviri olmadı. Daha sonra tekrar dene.",
   // the official bots' descriptions (botkit.js CATALOG)
   "Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.": "Seviyeler ve XP, sıralama kartları ve liderlik tablosu, karşılama kartları, moderasyon, otomatik moderasyon, tepki rolleri, özel komutlar, zamanlayıcılar, doğum günleri, çekilişler ve gömülü mesajlar.",
   "Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.": "Karşılama ve veda resimleri, otomatik cevaplayıcı, gömülü mesajlar, yazı ve ses seviyeleri, otomatik roller, kayıtlar, renkler, kendin seçilen roller, baskın koruması, VIP koruması, yıldız panosu, otomatik moderasyon, destek talepleri, kredi ve itibar.",

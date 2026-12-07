@@ -8439,3 +8439,9 @@ html.hide-frames :is(.frame-pick, .st-page, .st-art, .st-mock, .dalga-page) .av-
 .e2-card.on .e2-card-ic { background: linear-gradient(135deg, var(--brand), #22d3ee); color: #fff; }
 .e2-state { font-weight: 600; color: var(--text-strong); margin: 6px 0 10px; font-size: 14px; }
 .e2-card.on .e2-state { color: var(--green); }
+
+/* live translate (js/translate.js): the line under a translated message */
+.tr-meta { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 12px; color: var(--text-muted); }
+.tr-meta svg { opacity: .8; flex: none; }
+.tr-meta a { color: var(--text-link, var(--brand)); cursor: pointer; }
+.tr-meta a:hover { text-decoration: underline; }

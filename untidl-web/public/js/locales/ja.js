@@ -1,6 +1,24 @@
 // Japanese (ja). English strings are the keys, as in i18n.js TR.
 // Anything not listed here shows in English. Add strings freely: the key must match the English text exactly.
 export default {
+  // live translate (translate.js)
+  "Translate": "翻訳",
+  "Translating…": "翻訳中…",
+  "Translated from {lang}": "{lang}から翻訳",
+  "Show original": "原文を表示",
+  "Show translation": "翻訳を表示",
+  "Auto-translate this chat": "このチャットを自動翻訳",
+  "Auto-translate is on": "自動翻訳オン",
+  "Auto-translate is on in this chat. Messages in other languages are shown in yours.": "このチャットで自動翻訳がオンになりました。ほかの言語のメッセージがあなたの言語で表示されます。",
+  "Auto-translate is off in this chat.": "このチャットの自動翻訳をオフにしました。",
+  "This message is already in your language.": "このメッセージはすでにあなたの言語です。",
+  "Encrypted messages are only translated on your device, and this device can't translate this one right now. The newest Chrome or Edge on a computer can.": "暗号化されたメッセージは端末上でのみ翻訳されますが、この端末では今は翻訳できません。パソコンの最新版 Chrome か Edge なら翻訳できます。",
+  "Translation is not set up on this server.": "このサーバーでは翻訳が設定されていません。",
+  "Translation has used up this month's free amount. It comes back on the 1st.": "今月の無料翻訳枠を使い切りました。1日に戻ります。",
+  "You are translating a lot right now. Try again in a few minutes.": "翻訳が多すぎます。数分後にもう一度お試しください。",
+  "Translation is busy. Try again in a moment.": "翻訳が混み合っています。少し後でお試しください。",
+  "Translation is not answering right now. Try again in a moment.": "翻訳が応答していません。少し後でお試しください。",
+  "Translation did not work. Try again later.": "翻訳できませんでした。後でもう一度お試しください。",
   // the official bots' descriptions (botkit.js CATALOG)
   "Levels and XP, rank cards and a leaderboard, welcome cards, moderation, automod, reaction roles, custom commands, timers, birthdays, giveaways and embeds.": "レベルとXP、ランクカードとランキング、ウェルカムカード、モデレーション、自動モデレーション、リアクションロール、カスタムコマンド、タイマー、誕生日、プレゼント企画、埋め込みメッセージ。",
   "Welcome and goodbye images, an auto-responder, embeds, text and voice levels, auto roles, logs, colors, self-assignable roles, anti-raid, VIP protection, a starboard, automod, support tickets, credits and reputation.": "ウェルカム・お別れ画像、自動応答、埋め込みメッセージ、テキストとボイスのレベル、自動ロール、ログ、カラー、自分で選べるロール、レイド対策、VIP保護、スターボード、自動モデレーション、サポートチケット、クレジットと評価。",
