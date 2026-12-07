@@ -883,7 +883,7 @@ function createUser({ username, displayName, salt, hash, email, ambassadorCode, 
     termsVersion: TERMS_VERSION,
   };
   joinOrder.set(id, joinOrder.size);
-  if (!dev) earlyOrder.set(id, earlyOrder.size);
+  if (!dev && joinOrder.get(id) !== 0) earlyOrder.set(id, earlyOrder.size); // (the founder is not an early supporter)
   autoJoin(id, { announce: true });
   store.save();
   return id;
@@ -1417,8 +1417,11 @@ const EARLY_SPOTS = 50;
 // spot to the next person in line. Coming back within the 14 days doesn't bring it back, so nobody gets bumped.
 for (const u of Object.values(D.users)) if ((u.deleted || u.deleteAt) && !u.noEarly && !earlyExcluded.has(u.id)) u.noEarly = true;
 let earlyOrder;
+// Bots and the founder (the first real account, joinOrder 0) are not early supporters: they get no badge and use
+// up none of the 50 spots, so spot #1 is the first person who joins after the founder.
+const notEarly = (u) => !!u.bot || joinOrder.get(u.id) === 0;
 function rebuildEarly() {
-  earlyOrder = new Map(Object.values(D.users).filter((u) => !earlyExcluded.has(u.id) && !u.dev && !u.noEarly).sort((a, b) => a.createdAt - b.createdAt).map((u, i) => [u.id, i]));
+  earlyOrder = new Map(Object.values(D.users).filter((u) => !earlyExcluded.has(u.id) && !u.dev && !u.noEarly && !notEarly(u)).sort((a, b) => a.createdAt - b.createdAt).map((u, i) => [u.id, i]));
 }
 rebuildEarly();
 /** Someone gave up their spot: rebuild the line and tell the person who moved into spot #50. */
