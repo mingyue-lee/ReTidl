@@ -1271,7 +1271,8 @@ function bindSidebar() {
     if (vcu) return userMenu(e, vcu.dataset.user, { server: true });
     const ch = e.target.closest('[data-channel]')?.dataset.channel;
     const cat = !ch && e.target.closest('.server-scroll .cat');
-    if (cat) return import('./channelorder.js').then((m) => m.categoryMenu(e, cat.dataset.cat));
+    // (the browser's own menu has to be stopped now, not after the module loads, or both menus open)
+    if (cat) { e.preventDefault(); return import('./channelorder.js').then((m) => m.categoryMenu(e, cat.dataset.cat)); }
     if (!ch) {
       if (e.target.closest('.server-scroll')) {
         e.preventDefault();
