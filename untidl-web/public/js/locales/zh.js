@@ -6,6 +6,10 @@ export default {
   // live translate (translate.js)
   "Translate": "翻译",
   // "Continue with UnTidl" (untidl.js)
+  // no Wave: boosts and commissions off (clips.js, art.js)
+  "Show off your art here.": "在这里展示你的作品。",
+  "Boosting clips is turned off.": "短视频推广已关闭。",
+  "Commissions are turned off.": "约稿已关闭。",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "{n} 个短视频，连同点赞和评论",
   "People you follow who are on ReTidl: {n}": "你关注且在 ReTidl 的人：{n}",

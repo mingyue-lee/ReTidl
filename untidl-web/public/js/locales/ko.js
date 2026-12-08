@@ -4,6 +4,10 @@ export default {
   // live translate (translate.js)
   "Translate": "번역",
   // "Continue with UnTidl" (untidl.js)
+  // no Wave: boosts and commissions off (clips.js, art.js)
+  "Show off your art here.": "여기서 작품을 보여 주세요.",
+  "Boosting clips is turned off.": "클립 부스트가 꺼져 있어요.",
+  "Commissions are turned off.": "커미션이 꺼져 있어요.",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "클립 {n}개, 좋아요와 댓글 포함",
   "People you follow who are on ReTidl: {n}": "팔로우하고 ReTidl에 있는 사람: {n}",

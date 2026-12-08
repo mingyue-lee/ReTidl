@@ -399,7 +399,7 @@ module.exports = function clips(ctx) {
       reposts: Object.keys(c.reposts || {}).length, reposted: !!c.reposts?.[viewer], myRepostText: rpText(c.reposts?.[viewer]), saved: !!D.clipSaves[viewer]?.[c.id],
       ...repostedBy(c, viewer),
       ...(own || staff ? { views: c.stats.views, reason: c.reason || '' } : {}),
-      ...((b) => (b ? { boosted: true, ...boostView(b, own) } : own && c.status === 'approved' && !c.tutorial ? { canBoost: true } : {}))(liveBoost(c)),
+      ...((b) => (b ? { boosted: true, ...boostView(b, own) } : own && c.status === 'approved' && !c.tutorial && !require('./lockdown').noWave ? { canBoost: true } : {}))(liveBoost(c)), // (ReTidl, lockdown.js noWave: no boosting)
       ...(staff ? { reports: Object.values(c.reports) } : {}),
       ...(c.appeal && (own || staff) ? { appeal: { text: c.appeal.text, at: c.appeal.at, was: c.appeal.was } } : {}),
       ...extra,
@@ -1237,6 +1237,7 @@ module.exports = function clips(ctx) {
       const c = D.clips[id];
       if (!c || c.userId !== uid) fail('Clip not found.');
       if (c.status !== 'approved' || c.tutorial) fail('Only a clip that is live in the feed can be boosted.');
+      if (require('./lockdown').noWave) fail('Boosting clips is turned off.'); // (ReTidl: no Wave, so no boosts either)
       if (D.users[uid]?.ageGroup === '10-12') fail('Boosting is for people 13 and over.');
       if (!dalga()?.allowed(uid)) fail('Dalga is not open yet.');
       return c;
@@ -1256,7 +1257,7 @@ module.exports = function clips(ctx) {
     // (it remembers when it was shown: users[id].boostPromoAt)
     on('clips:boost:promo', () => {
       const u = D.users[uid];
-      if (!u || u.ageGroup === '10-12' || !dalga()?.allowed(uid) || Date.now() - (u.boostPromoAt || 0) < 3 * 86400e3) return {};
+      if (!u || require('./lockdown').noWave || u.ageGroup === '10-12' || !dalga()?.allowed(uid) || Date.now() - (u.boostPromoAt || 0) < 3 * 86400e3) return {};
       const c = myBoostable()[0];
       if (!c) return {};
       u.boostPromoAt = Date.now();

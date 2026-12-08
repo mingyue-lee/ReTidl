@@ -789,7 +789,7 @@ async function drawFeed(body, { following = false } = {}) {
       menu(r.left - 190, r.top, [
         c.download && { label: t('Download'), icon: 'download', action: () => downloadClip(c) },
         !c.photos && { label: t('Turn into sticker'), icon: 'sticker', action: () => clipToSticker(c) },
-        own && c.canBoost && CAN_BOOST && { label: t('Boost'), icon: 'rocket', action: () => openBoost(c) },
+        own && c.canBoost && canBoostHere() && { label: t('Boost'), icon: 'rocket', action: () => openBoost(c) },
         own && !c.photos && !c.downloadsLocked && { label: t(c.downloads ? 'Turn off downloads' : 'Turn on downloads'), icon: c.downloads ? 'block' : 'download', action: async () => {
           const x = await req('clips:downloads', { id: c.id, on: !c.downloads });
           if (x.error) return toast(t(x.error), 'error');
@@ -1194,7 +1194,7 @@ function cardHTML(c, { review = false } = {}) {
       ${c.appeal ? `<small class="cc-appeal">${icon('flag', 12)} ${review ? `${t('Appeal')}: ` : c.status === 'rejected' ? `${t('Appeal rejected')}: ` : `${t('Appealed')}: `}<span data-nt>“${esc(c.appeal.text)}”</span>${review && c.appeal.was ? ` · ${t('Rejected before for')}: ${esc(t(c.appeal.was))}` : ''}</small>` : ''}
       ${c.reports?.length ? `<small class="cc-reason">${t('Reported for')}: ${c.reports.map((r) => t(REPORT_REASONS.find(([id]) => id === r)?.[1] || r)).join(', ')}</small>` : ''}
       <small>${when(c.createdAt)}${c.status === 'approved' ? ` · <span class="cc-stat">${icon('eye', 13)} ${c.views || 0}</span> · <span class="cc-stat">${icon('heart', 12)} ${c.likes}</span>` : ''}</small>
-      ${review ? '' : c.boost ? `<small class="cc-boost">${icon('rocket', 12)} ${t('Boosted: {n} of {m} people', { n: c.boost.n, m: c.boost.people })}</small>` : c.canBoost && CAN_BOOST ? `<button type="button" class="cc-boost-nudge" data-act="boost">${icon('rocket', 13)} ${t('This clip could have reached way more people. Boost it')}</button>` : ''}
+      ${review ? '' : c.boost ? `<small class="cc-boost">${icon('rocket', 12)} ${t('Boosted: {n} of {m} people', { n: c.boost.n, m: c.boost.people })}</small>` : c.canBoost && canBoostHere() ? `<button type="button" class="cc-boost-nudge" data-act="boost">${icon('rocket', 13)} ${t('This clip could have reached way more people. Boost it')}</button>` : ''}
       <div class="cc-acts">${review
         ? (c.censoring ? `<span class="cc-stat">${icon('hourglass', 14)} ${t('Being censored…')}</span>` : `<button class="btn btn-brand btn-sm" data-act="approve">${t('Approve')}</button>${c.photos ? '' : `<button class="btn btn-grey btn-sm" data-act="censor">${icon('eye', 14)} ${t('Censor')}</button>`}<button class="btn btn-grey btn-sm" data-act="reject">${t('Reject')}</button>`)
         : `${c.status === 'approved' ? `<button class="btn btn-grey btn-sm" data-act="link">${icon('forward', 16)} ${t('Share')}</button>` : ''}${c.status === 'rejected' && !c.appeal ? `<button class="btn btn-brand btn-sm" data-act="appeal">${icon('flag', 14)} ${t('Appeal')}</button>` : ''}<button class="btn btn-grey btn-sm" data-act="delete">${icon('trash', 14)} ${t('Delete')}</button>`}</div>
@@ -2431,15 +2431,17 @@ export async function fillProfileClips(pane, userId, open) {
 // ---------------------------------------------------------------- boosting a clip (server/clips.js BOOST_PLANS)
 // A creator pays Dalga for their clip to be shown to more people. Boosted clips carry a "Boosted" label (paid promotion
 // must say so). Not in the iPhone app: it can't sell anything outside Apple's in-app purchase.
-const CAN_BOOST = window.accordMobile?.platform !== 'ios';
+// (not on iPhone; and not on ReTidl at all, server/lockdown.js noWave: no Wave, so no boosts. Read each time: S.me comes later)
+const canBoostHere = () => window.accordMobile?.platform !== 'ios' && !S.me?.noWave;
 /** under the creator's own clip: what a boost would do, or how the boost is going */
 function boostNoteHTML(c) {
   if (c.user?.id !== S.me?.id) return '';
   if (c.boost) return `<small class="clip-boost-note on">${icon('rocket', 13)} ${t('Boosted: {n} of {m} people', { n: c.boost.n, m: c.boost.people })}</small>`;
-  if (!c.canBoost || !CAN_BOOST) return '';
+  if (!c.canBoost || !canBoostHere()) return '';
   return `<button type="button" class="clip-boost-note" data-act="boost">${icon('rocket', 14)} <span>${t('This clip could have been way more popular if it was boosted.')} <b>${t('Boost it')}</b></span></button>`;
 }
 export async function openBoost(c, done, closed) {
+  if (!canBoostHere()) return closed?.();
   const r = await req('clips:boost:plans', { id: c.id });
   if (r.error) { toast(t(r.error), 'error'); return closed?.(); }
   if (r.boost) { toast(t('Boosted: {n} of {m} people', { n: r.boost.n, m: r.boost.people })); return closed?.(); }
@@ -2542,7 +2544,7 @@ export async function openBoost(c, done, closed) {
  * isn't boosted. `clip`: from clips:boost:promo; the phone app's Yerel look opens it as a web screen ('boost-promo')
  * and gives only its id. `closed`: when it goes away. */
 export async function boostPromo(clip = null, closed = null) {
-  if (!CAN_BOOST) return closed?.();
+  if (!canBoostHere()) return closed?.();
   let c = clip;
   if (!c) {
     const r = await req('clips:boost:promo');

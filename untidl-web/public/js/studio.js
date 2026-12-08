@@ -12,6 +12,8 @@ import { t, LOCALE } from './i18n.js';
 
 let section = 'overview'; // which part of the Studio is open
 const SECTIONS = [['overview', 'Dashboard', 'dashboard'], ['content', 'Content', 'clips'], ['boosts', 'Clip Boosts', 'rocket'], ['analytics', 'Analytics', 'poll'], ['verify', 'Blue tick', 'verified'], ['tools', 'Tools', 'settings']];
+// (ReTidl, server/lockdown.js noWave: no Clip Boosts tab)
+const sectionsNow = () => SECTIONS.filter(([k]) => k !== 'boosts' || !S.me?.noWave);
 
 const num = (n) => new Intl.NumberFormat(LOCALE, { notation: n >= 10000 ? 'compact' : 'standard', maximumFractionDigits: 1 }).format(n || 0);
 const dayName = (d) => new Date(d + 'T12:00:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' });
@@ -22,7 +24,7 @@ const sum = (a) => a.reduce((x, y) => x + y, 0);
  * upload (Post a Clip), openClip (a clip, in the feed)
  */
 /** which part opens next time (#stüdyo, #ödüller links) */
-export const setStudioSection = (k) => { if (SECTIONS.some(([x]) => x === k)) section = k; };
+export const setStudioSection = (k) => { if (sectionsNow().some(([x]) => x === k)) section = k; };
 
 export async function drawStudio(body, api) {
   body.innerHTML = `<div class="studio"><div class="clips-note">${t('Loading…')}</div></div>`;
@@ -32,7 +34,7 @@ export async function drawStudio(body, api) {
   if (r.error) { root.innerHTML = `<div class="clips-note">${esc(t(r.error))}</div>`; return; }
   root.innerHTML = `<aside class="sd-nav">
       <div class="sd-me">${avatar(S.me, 72)}<b data-nt>${nameHTML(S.me)}</b><small>${t('Your UnTiddler channel')}</small></div>
-      ${SECTIONS.map(([k, label, ic]) => `<button type="button" class="sd-tab" data-st="${k}">${icon(ic, 20)}<span>${t(label)}</span>${k === 'verify' && r.verify.ready && !r.verify.verified && !r.verify.pending ? '<i class="sd-dot"></i>' : ''}</button>`).join('')}
+      ${sectionsNow().map(([k, label, ic]) => `<button type="button" class="sd-tab" data-st="${k}">${icon(ic, 20)}<span>${t(label)}</span>${k === 'verify' && r.verify.ready && !r.verify.verified && !r.verify.pending ? '<i class="sd-dot"></i>' : ''}</button>`).join('')}
     </aside>
     <div class="sd-main"></div>`;
   const main = $('.sd-main', root);
@@ -49,7 +51,7 @@ export async function drawStudio(body, api) {
     if (k === 'tools') tools(main, r, api);
   };
   $('.sd-nav', root).onclick = (e) => { const b = e.target.closest('[data-st]'); if (b) show(b.dataset.st); };
-  show(SECTIONS.some(([k]) => k === section) ? section : 'overview');
+  show(sectionsNow().some(([k]) => k === section) ? section : 'overview');
 }
 
 // ---------------------------------------------------------------- pieces

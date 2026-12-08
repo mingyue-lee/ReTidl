@@ -54,6 +54,10 @@ const TR = {
   // live translate (translate.js)
   "Translate": "Çevir",
   // "Continue with UnTidl" (untidl.js)
+  // no Wave: boosts and commissions off (clips.js, art.js)
+  "Show off your art here.": "Sanatını burada göster.",
+  "Boosting clips is turned off.": "Klip öne çıkarma kapalı.",
+  "Commissions are turned off.": "Sipariş çizimler kapalı.",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "{n} klip, beğenileri ve yorumlarıyla",
   "People you follow who are on ReTidl: {n}": "Takip ettiğin ve ReTidl'da olan kişiler: {n}",

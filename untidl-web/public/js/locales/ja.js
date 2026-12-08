@@ -4,6 +4,10 @@ export default {
   // live translate (translate.js)
   "Translate": "翻訳",
   // "Continue with UnTidl" (untidl.js)
+  // no Wave: boosts and commissions off (clips.js, art.js)
+  "Show off your art here.": "ここでアートを見せよう。",
+  "Boosting clips is turned off.": "クリップのブーストはオフです。",
+  "Commissions are turned off.": "コミッションはオフです。",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "クリップ {n} 本（いいねとコメントも）",
   "People you follow who are on ReTidl: {n}": "フォロー中で ReTidl にいる人: {n}",

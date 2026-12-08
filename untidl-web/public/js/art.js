@@ -60,13 +60,15 @@ export async function renderArtSection(host, uid) {
   host.replaceChildren(el);
   const me = uid === S.me.id;
   const state = { uid, pieces: [], offers: [], count: 0 };
+  const noWave = !!S.me?.noWave; // (ReTidl, server/lockdown.js: no Wave, so no commissions sold for it)
   const redraw = () => {
+    if (noWave) state.offers = [];
     if (!state.count && !state.offers.length && !me) { el.innerHTML = ''; return; }
     el.innerHTML = `<div class="art-sec">
       <div class="art-sec-head"><h3>${icon('palette', 18)} ${t(me ? 'Your Art' : 'Art')}</h3>${state.count ? `<button type="button" class="btn-link" data-art="all">${t('Open art page')} (${state.count})</button>` : ''}</div>
-      ${state.pieces.length ? gridHTML(state.pieces) : me ? `<p class="field-hint">${t('Show off your art here, and sell commissions for Dalga.')}</p>` : ''}
+      ${state.pieces.length ? gridHTML(state.pieces) : me ? `<p class="field-hint">${t(noWave ? 'Show off your art here.' : 'Show off your art here, and sell commissions for Dalga.')}</p>` : ''}
       ${state.offers.length ? `<div class="art-offers">${state.offers.map((o) => offerHTML(o, me)).join('')}</div>` : ''}
-      ${me ? `<div class="art-sec-acts"><button type="button" class="btn btn-grey btn-sm" data-art="post">${icon('image', 16)} ${t('Post art')}</button><button type="button" class="btn btn-grey btn-sm" data-art="offer">${icon('wave', 16)} ${t('Offer a commission')}</button><button type="button" class="btn btn-grey btn-sm" data-art="orders">${icon('palette', 16)} ${t('My commissions')}</button></div>` : ''}
+      ${me ? `<div class="art-sec-acts"><button type="button" class="btn btn-grey btn-sm" data-art="post">${icon('image', 16)} ${t('Post art')}</button>${noWave ? '' : `<button type="button" class="btn btn-grey btn-sm" data-art="offer">${icon('wave', 16)} ${t('Offer a commission')}</button><button type="button" class="btn btn-grey btn-sm" data-art="orders">${icon('palette', 16)} ${t('My commissions')}</button>`}</div>` : ''}
     </div>`;
   };
   redraw.reload = async () => {

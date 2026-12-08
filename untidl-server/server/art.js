@@ -255,6 +255,7 @@ module.exports = function art({ D, store, fail, str, pub, rels, clips, dalga, no
       if (Object.values(A.orders).filter((x) => x.buyer === uid && x.artist === o.uid && ['paid', 'delivered', 'disputed'].includes(x.status)).length >= 3) fail('You already have 3 commissions waiting with this artist.');
       const units = o.price * dalga.UNIT;
       const before = D.users[uid].dalgaEarned || 0;
+      if (require('./lockdown').noWave) fail('Commissions are turned off.'); // (ReTidl: no Wave)
       dalga.spend(uid, units, 'art_order', o.uid);
       const earned = Math.max(0, before - (D.users[uid].dalgaEarned || 0)); // (clip-earned Dalga that went into it: given back the same way)
       const x = { id: newId(), offerId: o.id, artist: o.uid, buyer: uid, title: o.title, price: o.price, units, earned, days: o.days, details, status: 'paid', at: Date.now() };
