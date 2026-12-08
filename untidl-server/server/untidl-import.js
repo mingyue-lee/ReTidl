@@ -29,14 +29,14 @@ const UNTIDL = 'https://untidl.com';
 const MAX_VIDEO = 300 * 1024 * 1024;
 const MAX_IMAGE = 8 * 1024 * 1024;
 
-module.exports = function untidlImport({ app, D, store, fail, newToken, safety, networkBlock, imageData, rels, setRel, follows, clips, socials, addProfile, config, siteUrl, emitTo }) {
+module.exports = function untidlImport({ app, D, store, fail, newToken, safety, networkBlock, imageData, rels, setRel, follows, clips, socials, addProfile, syncProfile, config, siteUrl, emitTo }) {
   const cfg = () => config()?.untidl || {};
   const ready = () => !!(cfg().clientId && cfg().clientSecret);
   const back = () => `${siteUrl()}/auth/untidl/callback`;
   const states = new Map(); // state -> { until, link } (link: pressed while logged in, from the popup or Settings)
   const pending = new Map(); // key -> { token, me, until }
   const choosing = new Map(); // uid -> { token, x: what UnTidl gave, until } (linked: waiting for "Select what switches over")
-  const ALL = { profile: 'wear', clips: true, friends: true, following: true, blocked: true, stickers: true, unreads: true, art: true };
+  const ALL = { profile: 'wear', clips: true, friends: true, following: true, blocked: true, stickers: true, unreads: true, art: true, irl: true };
   /** a person from UnTidl's lists (a link id) as ReTidl knows them: their account if they moved, else "Unclaimed UnTidl
    *  profile" ('ut_' + link id, index.js unclaimedPub) until they connect */
   const who = (link) => { if (!/^[a-f0-9]{32}$/.test(String(link || ''))) return null; const o = linkedTo(link); return o ? o.id : 'ut_' + link; };
@@ -47,6 +47,10 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
     let n = clips.claimUntidl(from, uid) || 0;
     for (const p of Object.values(D.unreads?.posts || {})) for (const k of ['likes', 'reposts']) {
       if (p[k]?.[from] !== undefined) { if (p.uid !== uid && p[k][uid] === undefined) p[k][uid] = p[k][from]; delete p[k][from]; n++; }
+    }
+    for (const p of Object.values(D.irl || {})) {
+      if (p.likes?.[from] !== undefined) { if (p.uid !== uid && p.likes[uid] === undefined) p.likes[uid] = p.likes[from]; delete p.likes[from]; n++; }
+      for (const m of p.comments || []) if (m.uid === from) { m.uid = uid; n++; }
     }
     if (n) { store.save(); console.log(`[untidl] ${uid}: ${n} likes, comments and reposts from before they moved are theirs now`); }
   }
@@ -98,7 +102,10 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
       try { safety.loginBlock(u); networkBlock(req, u); } catch (e) { return oops(res, e.message); }
       safety.reactivate?.(u);
       const t = newToken(u.id, req);
-      if (u.untidl.import && u.untidl.import.state !== 'done' && u.untidl.import.state !== 'running') run(u.id, token, null, u.untidl.what || ALL); // (an import that never finished: again)
+      // (each sign-in with UnTidl brings what was chosen again: what is new there since comes over, nothing here is undone.
+      // Accounts from before the choice window had everything)
+      const w = u.untidl.what || (u.untidl.import ? ALL : null);
+      if (w && u.untidl.import?.state !== 'running') run(u.id, token, null, w);
       return hand(res, `try{localStorage.setItem('accord.token',${JSON.stringify(JSON.stringify(t)).replace(/</g, '\\u003c')})}catch(e){}location.replace('/app');`);
     }
     sweep(pending);
@@ -138,7 +145,7 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
       const c = choosing.get(uid);
       if (!c) fail('Your UnTidl sign-in has expired. Press “Continue with UnTidl” again.');
       const w = d?.what || {};
-      const what = { profile: ['wear', 'save'].includes(w.profile) ? w.profile : false, clips: !!w.clips, friends: !!w.friends, following: !!w.following, blocked: !!w.blocked, stickers: !!w.stickers, unreads: !!w.unreads, art: !!w.art };
+      const what = { profile: ['wear', 'save'].includes(w.profile) ? w.profile : false, clips: !!w.clips, friends: !!w.friends, following: !!w.following, blocked: !!w.blocked, stickers: !!w.stickers, unreads: !!w.unreads, art: !!w.art, irl: !!w.irl };
       if (!Object.values(what).some(Boolean)) fail('Choose at least one thing to bring over.');
       choosing.delete(uid);
       D.users[uid].untidl.what = what;
@@ -181,21 +188,32 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
     choosing.set(uid, { token, x, until: Date.now() + 30 * 60e3 });
     return summary(uid, x);
   }
-  /** what the "Select what switches over" window shows */
+  /** what the "Select what switches over" window shows (counts of what is new; things brought before get their news anyway) */
   function summary(uid, x) {
-    const u = D.users[uid], p = x.profile || {};
+    const u = D.users[uid], p = x.profile || {}, ids = u.untidl?.ids || {};
     const here = new Set(Object.values(D.users).filter((o) => o.untidl?.link && !o.deleted && o.id !== uid).map((o) => o.untidl.link));
     const moved = (list) => (list || []).filter((l) => here.has(l)).length;
+    const fresh = (list, kind, done) => (list || []).filter((y) => !ids[kind + ':' + y.id] && !done?.includes(y.id)).length;
     return {
       profile: { name: p.display_name || x.user?.username || null, avatar: /^https:\/\//.test(p.avatar_url || '') ? p.avatar_url : null, more: Math.max(0, (x.profiles || []).length - 1) },
       profileDone: !!u.untidl?.profileDone,
-      clips: (x.clips || []).filter((c) => !u.untidl?.clipsDone?.includes(c.id)).length,
+      clips: fresh(x.clips, 'clip', u.untidl?.clipsDone),
       friends: moved(x.friends), friendsAll: (x.friends || []).length,
       following: moved(x.following), blocked: moved(x.blocked),
-      stickers: (x.stickers || []).filter((s) => !u.untidl?.stickersDone?.includes(s.url)).length,
-      unreads: (x.unreads?.posts || []).filter((p) => !u.untidl?.unreadsDone?.includes(p.id)).length,
-      art: (x.art || []).filter((a) => !u.untidl?.artDone?.includes(a.photo)).length,
+      stickers: (x.stickers || []).filter((y) => !u.untidl?.stickersDone?.includes(y.url)).length,
+      unreads: fresh(x.unreads?.posts, 'read', u.untidl?.unreadsDone),
+      art: (x.art || []).filter((y) => !u.untidl?.artDone?.includes(y.photo)).length,
+      irl: fresh(x.irl, 'irl'),
     };
+  }
+  /** a song from UnTidl (a clip's or an IRL post's), the shape ReTidl keeps (its cover comes from Deezer through /musicart) */
+  function songIn(m) {
+    const id = Math.round(Number(m?.id));
+    if (!m || !Number.isSafeInteger(id) || id <= 0) return null;
+    const md5 = /\/musicart\/([a-f0-9]{32})\.jpg/.exec(String(m.icon || ''))?.[1];
+    const num = (v, lo, hi, d) => (Number.isFinite(+v) ? Math.max(lo, Math.min(hi, +v)) : d);
+    return { id, name: String(m.name || '?').slice(0, 80), artist: String(m.artist || '').slice(0, 60), icon: md5 ? `/musicart/${md5}.jpg` : null,
+      start: Math.round(num(m.start, 0, 29, 0) * 10) / 10, volume: Math.round(num(m.volume, 0, 1, 0.8) * 100) / 100 };
   }
   /** one UnTidl profile as a ReTidl saved profile (its pictures copied here) */
   async function profileOf(p, token) {
@@ -212,33 +230,42 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
     if (p.tag_text) { s.tagText = String(p.tag_text).slice(0, 6); s.tagEmoji = String(p.tag_emoji || '').slice(0, 64); }
     // (a look that needs a tier or was bought is only shown while it is allowed here: index.js checks that where it shows)
     for (const [from, to] of [['name_style', 'nameStyle'], ['profile_effect', 'profileEffect']]) if (p[from] && JSON.stringify(p[from]).length < 2000) s[to] = JSON.parse(JSON.stringify(p[from]));
-    if (typeof p.frame === 'string' && /^[a-z0-9]{2,30}$/.test(p.frame)) s.frame = p.frame; // (not a picture of their own, not a shared one)
     if (typeof p.pride === 'boolean') s.pride = p.pride;
-    const a = await image(p.avatar_url, token); if (a) s.avatar = a;
+    // a frame: one of the built-in ones by name, or a picture (their own, or a shared one from UnTidl) as their own frame here
+    const fc = p.frame_custom ? await image(p.frame_custom, token) : null;
+    if (fc) { s.frame = 'custom'; s.frameCustom = fc; if (p.frame_fit && JSON.stringify(p.frame_fit).length < 500) s.frameFit = JSON.parse(JSON.stringify(p.frame_fit)); }
+    else if (typeof p.frame === 'string' && /^[a-z0-9]{2,30}$/.test(p.frame)) s.frame = p.frame;
+    const av = await image(p.avatar_url, token); if (av) s.avatar = av;
     const b = await image(p.banner_url, token); if (b) s.banner = b;
     return s;
   }
 
-  /** a clip's likes and comments, as ReTidl keeps them (people who haven't moved yet show as unclaimed until they do) */
+  /** a clip's (or post's) likes, comments and reposts, as ReTidl keeps them. People who haven't moved show as
+   *  unclaimed until they do. UnTidl's comment ids are remembered (u.untidl.ids), so bringing it again adds only new ones */
   async function social(c, uid) {
+    const ids = (D.users[uid].untidl.ids ||= {});
+    const when = (t) => Math.min(Number(t) || Date.now(), Date.now());
     const likes = {};
-    for (const l of c.liked_by || []) { const id = who(l.user); if (id && id !== uid && !likes[id]) likes[id] = Math.min(Number(l.at) || Date.now(), Date.now()); }
-    const ids = new Map(), comments = [];
+    for (const l of c.liked_by || []) { const id = who(l.user); if (id && id !== uid && !likes[id]) likes[id] = when(l.at); }
+    const reposts = {};
+    for (const r of c.reposted_by || []) { const id = who(r.user); if (id && id !== uid && !reposts[id]) reposts[id] = { at: when(r.at), text: String(r.text || '').slice(0, 150) }; }
+    const comments = [];
     for (const m of c.comments || []) {
       const userId = who(m.user);
       if (!userId) continue;
-      const id = store.id();
-      ids.set(m.id, id);
-      const pic = m.image ? await image(m.image, null) : null;
+      const known = ids['cm:' + m.id];
+      const id = known || store.id();
+      if (!known) ids['cm:' + m.id] = id;
+      const pic = !known && m.image ? await image(m.image, null) : null;
       const gif = m.gif && /^https:\/\//.test(m.gif.url || '') ? { url: m.gif.url, w: Number(m.gif.w) || 0, h: Number(m.gif.h) || 0 } : null;
       const text = String(m.text || '').slice(0, 500);
-      if (!text && !pic && !gif) continue;
-      comments.push({ id, userId, text, at: Math.min(Number(m.at) || Date.now(), Date.now()),
-        ...(m.reply_to && ids.has(m.reply_to) ? { replyTo: ids.get(m.reply_to) } : {}), ...(gif ? { gif } : {}), ...(pic ? { image: pic } : {}),
-        ...(m.liked_by?.length ? { likes: Object.fromEntries(m.liked_by.map(who).filter(Boolean).map((x) => [x, Date.now()])) } : {}),
+      if (!text && !pic && !gif && !known) continue;
+      comments.push({ id, userId, text, at: when(m.at),
+        ...(m.reply_to && ids['cm:' + m.reply_to] ? { replyTo: ids['cm:' + m.reply_to] } : {}), ...(gif ? { gif } : {}), ...(pic ? { image: pic } : {}),
+        ...(m.liked_by?.length ? { likes: Object.fromEntries(m.liked_by.map(who).filter(Boolean).map((y) => [y, Date.now()])) } : {}),
         ...(m.pinned ? { pinned: true } : {}) });
     }
-    return { likes, comments };
+    return { likes, comments, reposts };
   }
 
   async function run(uid, token, x = null, what = ALL) {
@@ -246,16 +273,23 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
     running.add(uid);
     const u = D.users[uid];
     const st = (u.untidl.import = { at: Date.now(), state: 'running', clips: 0, clipsDone: 0, friends: 0 });
+    const ids = (u.untidl.ids ||= {}); // UnTidl id -> ReTidl id: "clip:", "cm:" (comments), "read:", "irl:", "ic:" (IRL comments)
     store.save();
     try {
       x ||= await (await untidl('/api/oauth/export', token)).json();
       claim(uid, u.untidl.link);
-      // profile: UnTidl's (the one worn there, and its other saved profiles if it gives them) as ReTidl profiles.
-      // The one worn here until now is kept in another slot, so nothing is lost (index.js addProfile)
-      if (what.profile && !u.untidl.profileDone) {
-        addProfile(uid, await profileOf(x.profile || {}, token), { wear: what.profile === 'wear' });
-        for (const p of (x.profiles || []).filter((q) => !q.worn)) addProfile(uid, await profileOf(p, token));
-        u.untidl.profileDone = Date.now();
+      // profiles: every one UnTidl has (its saved slots and the one worn there). The first time, the one worn there is
+      // put on if they chose that, and what was worn here is kept in another slot (index.js addProfile). After that,
+      // each is updated from its UnTidl slot, unless it was changed here (index.js syncProfile): nothing is lost
+      if (what.profile) {
+        const first = !u.untidl.profileDone;
+        const list = (x.profiles?.length ? x.profiles : [{ ...(x.profile || {}), worn: true, slot: 0 }]).slice().sort((p, q) => !!q.worn - !!p.worn);
+        const hashes = (u.untidl.profileHashes ||= {});
+        for (const p of list) {
+          const tag = Number.isInteger(p.slot) ? p.slot : 0;
+          hashes[tag] = syncProfile(uid, await profileOf(p, token), { tag, was: hashes[tag] || null, wear: first && what.profile === 'wear' && !!p.worn });
+        }
+        u.untidl.profileDone ||= Date.now();
       }
       store.save();
       emitTo(uid);
@@ -283,22 +317,28 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
       store.save();
       emitTo(uid);
 
-      // clips, oldest first, each through ReTidl's own pipeline
-      const list = (what.clips ? x.clips || [] : []).filter((c) => !u.untidl.clipsDone?.includes(c.id));
-      st.clips = list.length;
+      // clips, oldest first, each through ReTidl's own pipeline. One brought before gets only what is new on it
+      // (likes, comments, reposts); clipsDone is from before the ids were remembered
+      const list = what.clips ? x.clips || [] : [];
       for (const c of list) {
         try {
+          const mine = ids['clip:' + c.id];
+          if (mine && D.clips[mine]) { clips.mergeImported(mine, await social(c, uid)); continue; }
+          if (mine || u.untidl.clipsDone?.includes(c.id)) continue; // (deleted here since, or brought before ids were kept)
+          st.clips++;
+          const extra = { caption: c.caption, createdAt: c.created_at, music: songIn(c.music), videoVolume: c.video_volume, ...(await social(c, uid)) };
+          let id = null;
           if (c.photos?.length) {
             const photos = [];
             for (const ph of c.photos.slice(0, 20)) { const m = await image(ph, token); if (m) photos.push(m); }
-            if (photos.length) clips.importClip({ uid, photos, caption: c.caption, createdAt: c.created_at, ...(await social(c, uid)) });
+            if (photos.length) id = clips.importClip({ uid, photos, ...extra });
           } else if (c.video) {
             const buf = await download(c.video, token, MAX_VIDEO);
             const tmp = path.join(os.tmpdir(), `untidl-${crypto.randomBytes(8).toString('hex')}`);
             await fs.promises.writeFile(tmp, buf);
-            clips.importClip({ uid, file: tmp, caption: c.caption, createdAt: c.created_at, ...(await social(c, uid)) });
+            id = clips.importClip({ uid, file: tmp, ...extra });
           }
-          (u.untidl.clipsDone ||= []).push(c.id);
+          if (id) ids['clip:' + c.id] = id;
           st.clipsDone++;
           store.save();
         } catch (e) { console.error('[untidl] clip', c.id, e.message); }
@@ -323,12 +363,16 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
         for (const k of ['p', 'posts', 'follow', 'act', 'seen', 'views']) R[k] ||= {};
         if (!R.p[uid]) R.p[uid] = { bio: String(x.unreads.bio || '').slice(0, 160), link: String(x.unreads.link || '').slice(0, 200), at: Math.min(Number(x.unreads.joined_at) || Date.now(), Date.now()) };
         const done = (u.untidl.unreadsDone ||= []);
+        const ppl = (list) => Object.fromEntries((list || []).map(who).filter((id) => id && id !== uid).map((id) => [id, Date.now()]));
         for (const p of x.unreads.posts || []) {
-          if (done.includes(p.id)) continue;
+          // (brought before: only the new likes and reposts are added)
+          const had = R.posts[ids['read:' + p.id]];
+          if (had) { for (const k of ['likes', 'reposts']) for (const [id, at] of Object.entries(ppl(k === 'likes' ? p.liked_by : p.reposted_by))) if (!had[k]?.[id]) (had[k] ||= {})[id] = at; continue; }
+          if (ids['read:' + p.id] || done.includes(p.id)) continue;
           const images = [];
           for (const im of (p.images || []).slice(0, 4)) { const m = await image(im, token); if (m) images.push(m); }
-          const ppl = (list) => Object.fromEntries((list || []).map(who).filter((id) => id && id !== uid).map((id) => [id, Date.now()]));
           const id = store.id();
+          ids['read:' + p.id] = id;
           R.posts[id] = { id, uid, text: String(p.text || '').slice(0, 500), images, tag: p.tag ? String(p.tag).slice(0, 40) : null, parent: null, root: null, quote: null,
             at: Math.min(Number(p.at) || Date.now(), Date.now()), likes: ppl(p.liked_by), reposts: ppl(p.reposted_by), imported: 'untidl' };
           done.push(p.id);
@@ -346,6 +390,41 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
           const id = store.id();
           A.pieces[id] = { id, uid, photo, caption: String(a.caption || '').slice(0, 300), at: Math.min(Number(a.at) || Date.now(), Date.now()) };
           done.push(a.photo);
+          store.save();
+        }
+      }
+      // IRL posts: new ones with their photos, song, likes and comments; ones brought before get the new likes and comments
+      if (what.irl) {
+        const I = (D.irl ||= {});
+        const when = (t) => Math.min(Number(t) || Date.now(), Date.now());
+        for (const p of x.irl || []) {
+          const likes = {};
+          for (const l of p.liked_by || []) { const id = who(l.user); if (id && id !== uid && !likes[id]) likes[id] = when(l.at); }
+          const comments = [];
+          for (const m of p.comments || []) {
+            const by = who(m.user), text = String(m.text || '').slice(0, 300);
+            if (!by || !text) continue;
+            const known = ids['ic:' + m.id];
+            const id = known || store.id();
+            if (!known) ids['ic:' + m.id] = id;
+            comments.push({ id, uid: by, text, at: when(m.at) });
+          }
+          const had = I[ids['irl:' + p.id]];
+          if (had) {
+            for (const [k, v] of Object.entries(likes)) if (had.likes?.[k] === undefined) (had.likes ||= {})[k] = v;
+            const have = new Set((had.comments || []).map((m) => m.id));
+            had.comments = [...(had.comments || []), ...comments.filter((m) => !have.has(m.id))].sort((a, b) => a.at - b.at);
+            continue;
+          }
+          if (ids['irl:' + p.id]) continue; // (deleted here since)
+          const photos = [];
+          for (const ph of (p.photos || []).slice(0, 10)) { const m = await image(ph, token); if (m) photos.push(m); }
+          if (!photos.length) continue;
+          const id = store.id();
+          const song = songIn(p.music);
+          I[id] = { id, uid, photos, title: String(p.title || '').slice(0, 80), caption: String(p.caption || '').slice(0, 300), ...(song ? { music: song } : {}),
+            at: when(p.at), likes, comments, reports: {}, imported: 'untidl' };
+          ids['irl:' + p.id] = id;
           store.save();
         }
       }

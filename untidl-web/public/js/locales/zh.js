@@ -10,6 +10,8 @@ export default {
   "Show off your art here.": "在这里展示你的作品。",
   "Boosting clips is turned off.": "短视频推广已关闭。",
   "Commissions are turned off.": "约稿已关闭。",
+  "Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.": "之前已迁移。UnTidl 上的改动会更新；你在这里改过的资料会保留。",
+  "Your IRL posts, with their likes and comments: {n}": "你的 IRL 帖子（含点赞和评论）：{n}",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "{n} 个短视频，连同点赞和评论",
   "People you follow who are on ReTidl: {n}": "你关注且在 ReTidl 的人：{n}",

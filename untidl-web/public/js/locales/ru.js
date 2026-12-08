@@ -8,6 +8,9 @@ export default {
   "Show off your art here.": "Показывайте здесь своё искусство.",
   "Boosting clips is turned off.": "Продвижение клипов отключено.",
   "Commissions are turned off.": "Заказы отключены.",
+  "Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.": "Уже перенесено. Изменения в UnTidl обновятся; профили, изменённые здесь, останутся как есть.",
+  "IRL": "IRL",
+  "Your IRL posts, with their likes and comments: {n}": "Ваши IRL-посты с лайками и комментариями: {n}",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "{n} клипов, с лайками и комментариями",
   "People you follow who are on ReTidl: {n}": "Ваши подписки в ReTidl: {n}",

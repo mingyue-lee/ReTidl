@@ -58,6 +58,8 @@ const TR = {
   "Show off your art here.": "Sanatını burada göster.",
   "Boosting clips is turned off.": "Klip öne çıkarma kapalı.",
   "Commissions are turned off.": "Sipariş çizimler kapalı.",
+  "Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.": "Daha önce taşındı. UnTidl'da değişenler güncellenir; burada değiştirdiğin profiller korunur.",
+  "Your IRL posts, with their likes and comments: {n}": "IRL gönderilerin, beğenileri ve yorumlarıyla: {n}",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "{n} klip, beğenileri ve yorumlarıyla",
   "People you follow who are on ReTidl: {n}": "Takip ettiğin ve ReTidl'da olan kişiler: {n}",

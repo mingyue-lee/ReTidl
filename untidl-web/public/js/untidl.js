@@ -121,25 +121,26 @@ export async function chooseUntidl(c, username) {
   const row = (name, title, hint, { on = true, off = false, pic = '' } = {}) => `<label class="uc-row ${off ? 'off' : ''}">
       <input type="checkbox" name="${name}" ${on && !off ? 'checked' : ''} ${off ? 'disabled' : ''}>${pic}<span><b>${esc(title)}</b><small>${esc(hint)}</small></span></label>`;
   const pic = c.profile.avatar ? `<img class="uc-pic" src="${esc(c.profile.avatar)}" alt="" width="36" height="36">` : `<span class="uc-pic aut-ic">${LOGO(20)}</span>`;
-  const profHint = c.profileDone ? t('Already brought over.')
+  const profHint = c.profileDone ? t('Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.')
     : [c.profile.name || ('@' + (username || '')), c.profile.more ? t('and {n} more saved profiles', { n: c.profile.more }) : ''].filter(Boolean).join(' ');
   modal({
     title: t('Select what switches over'),
     cls: 'untidl-choose',
     desc: esc(t('From @{name} on UnTidl. Tick what you want here.', { name: username || '' })),
-    body: `${row('profile', t('Profile'), profHint, { off: c.profileDone, pic })}
+    body: `${row('profile', t('Profile'), profHint, { pic })}
       <div class="uc-sub" ${c.profileDone ? 'hidden' : ''}>
         <label class="check-row"><input type="radio" name="pmode" value="wear" checked><span>${esc(t('Wear it now'))}</span></label>
         <label class="check-row"><input type="radio" name="pmode" value="save"><span>${esc(t('Keep it as another profile'))}</span></label>
         <small class="field-hint">${esc(t('Your current profile is saved to another slot, so nothing gets deleted.'))}</small>
       </div>
-      ${row('clips', t('Clips'), t('{n} clips, with their likes and comments', { n: c.clips }), { off: !c.clips })}
+      ${row('clips', t('Clips'), t('{n} clips, with their likes and comments', { n: c.clips }), { off: !c.clips && !c.profileDone })}
       ${row('friends', t('Friends'), t('{n} of your {all} friends are on ReTidl', { n: c.friends, all: c.friendsAll }), { off: !c.friendsAll })}
       ${row('following', t('Following'), t('People you follow who are on ReTidl: {n}', { n: c.following }), { off: !c.following })}
       ${row('blocked', t('Blocked'), t('People you blocked who are on ReTidl: {n}', { n: c.blocked }), { off: !c.blocked })}
       ${row('stickers', t('Stickers'), t('Your stickers: {n}', { n: c.stickers || 0 }), { off: !c.stickers })}
-      ${row('unreads', t('UnReads'), t('Your reads: {n}', { n: c.unreads || 0 }), { off: !c.unreads })}
+      ${row('unreads', t('UnReads'), t('Your reads: {n}', { n: c.unreads || 0 }), { off: !c.unreads && !c.profileDone })}
       ${row('art', t('Art'), t('Your art: {n}', { n: c.art || 0 }), { off: !c.art })}
+      ${row('irl', t('IRL'), t('Your IRL posts, with their likes and comments: {n}', { n: c.irl || 0 }), { off: !c.irl && !c.profileDone })}
       <p class="field-hint">${esc(t('Friends, follows and blocks only come over for people who moved to ReTidl too. When more of them move, they are matched then.'))}</p>`,
     submit: t('Switch over'),
     cancel: t('Not now'),
@@ -149,7 +150,7 @@ export async function chooseUntidl(c, username) {
     onSubmit: async (f) => {
       const what = { profile: f.profile.checked ? f.querySelector('[name=pmode]:checked')?.value || 'wear' : false,
         clips: f.clips.checked, friends: f.friends.checked, following: f.following.checked, blocked: f.blocked.checked,
-        stickers: f.stickers.checked, unreads: f.unreads.checked, art: f.art.checked };
+        stickers: f.stickers.checked, unreads: f.unreads.checked, art: f.art.checked, irl: f.irl.checked };
       const r = await req('untidl:import', { what });
       if (r.error) return { error: t(r.error) };
       toast(t('Bringing your things over. We will tell you when it is done.'));

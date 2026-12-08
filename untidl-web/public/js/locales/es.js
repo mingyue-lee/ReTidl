@@ -8,6 +8,9 @@ export default {
   "Show off your art here.": "Muestra tu arte aquí.",
   "Boosting clips is turned off.": "Impulsar clips está desactivado.",
   "Commissions are turned off.": "Los encargos están desactivados.",
+  "Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.": "Ya se trajo antes. Lo que cambió en UnTidl se actualiza; los perfiles que cambiaste aquí se mantienen.",
+  "IRL": "IRL",
+  "Your IRL posts, with their likes and comments: {n}": "Tus publicaciones IRL, con sus me gusta y comentarios: {n}",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "{n} clips, con sus me gusta y comentarios",
   "People you follow who are on ReTidl: {n}": "Personas que sigues y están en ReTidl: {n}",

@@ -8,6 +8,9 @@ export default {
   "Show off your art here.": "여기서 작품을 보여 주세요.",
   "Boosting clips is turned off.": "클립 부스트가 꺼져 있어요.",
   "Commissions are turned off.": "커미션이 꺼져 있어요.",
+  "Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.": "전에 옮겼어요. UnTidl에서 바뀐 건 업데이트되고, 여기서 바꾼 프로필은 그대로 남아요.",
+  "IRL": "IRL",
+  "Your IRL posts, with their likes and comments: {n}": "내 IRL 게시물 (좋아요와 댓글 포함): {n}",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "클립 {n}개, 좋아요와 댓글 포함",
   "People you follow who are on ReTidl: {n}": "팔로우하고 ReTidl에 있는 사람: {n}",

@@ -665,11 +665,13 @@ module.exports = function clips(ctx) {
 
   /** a clip brought over from UnTidl (server/untidl-import.js): a video file (converted and reviewed like an upload)
    *  or photos already in /media. It keeps its first date; the daily limits don't count it. */
-  function importClip({ uid, file, photos, caption, createdAt, likes, comments }) {
+  function importClip({ uid, file, photos, caption, createdAt, likes, comments, music, videoVolume, reposts }) {
     const at = Math.min(Number(createdAt) || Date.now(), Date.now());
     const base = { id: store.id(), userId: uid, caption: strTok(String(caption || ''), 150).replace(/\s+/g, ' '), createdAt: at, imported: 'untidl',
       stats: { views: 0, watch: 0, done: 0, skips: 0 }, likes: likes && typeof likes === 'object' ? { ...likes } : {}, reports: {},
-      ...(Array.isArray(comments) && comments.length ? { comments: comments.slice(-COMMENTS_MAX) } : {}) };
+      ...(Array.isArray(comments) && comments.length ? { comments: comments.slice(-COMMENTS_MAX) } : {}),
+      ...(songOf(music) ? { music: songOf(music), videoVolume: Math.round(Math.max(0, Math.min(1, Number(videoVolume ?? 1) || 0)) * 100) / 100 } : {}),
+      ...(reposts && typeof reposts === 'object' && Object.keys(reposts).length ? { reposts: { ...reposts } } : {}) };
     if (base.comments?.some((m) => m.pinned)) { base.pinned = base.comments.find((m) => m.pinned).id; base.comments.forEach((m) => delete m.pinned); }
     if (photos?.length) {
       const trusted = isTrusted(uid);
@@ -1780,12 +1782,29 @@ module.exports = function clips(ctx) {
     store.save();
   }
 
+  /** a clip brought over before, brought again (server/untidl-import.js): the likes, comments and reposts it got on
+   *  UnTidl since are added (nothing already here is changed or removed). Returns how many were added. */
+  function mergeImported(id, { likes = {}, comments = [], reposts = {} } = {}) {
+    const c = D.clips[id];
+    if (!c || c.imported !== 'untidl') return 0;
+    let n = 0;
+    c.likes ||= {};
+    for (const [k, v] of Object.entries(likes)) if (c.likes[k] === undefined && k !== c.userId) { c.likes[k] = v; n++; }
+    for (const [k, v] of Object.entries(reposts)) if (!c.reposts?.[k] && k !== c.userId) { (c.reposts ||= {})[k] = v; n++; }
+    const have = new Set((c.comments || []).map((m) => m.id));
+    const add = comments.filter((m) => !have.has(m.id)).map(({ pinned, ...m }) => m);
+    if (add.length) { c.comments = [...(c.comments || []), ...add].sort((a, b) => a.at - b.at).slice(-COMMENTS_MAX); n += add.length; }
+    if (n) store.save();
+    return n;
+  }
+
   /** someone connected their UnTidl account: the likes and comments that waited as "unclaimed" (from) become theirs (to) */
   function claimUntidl(from, to) {
     if (!UNCLAIMED.test(from) || !D.users[to]) return 0;
     let n = 0;
     for (const c of Object.values(D.clips)) {
       if (c.likes?.[from] !== undefined) { if (c.userId !== to && c.likes[to] === undefined) c.likes[to] = c.likes[from]; delete c.likes[from]; n++; }
+      if (c.reposts?.[from] !== undefined) { if (c.userId !== to && c.reposts[to] === undefined) c.reposts[to] = c.reposts[from]; delete c.reposts[from]; n++; }
       for (const m of c.comments || []) {
         if (m.userId === from) { m.userId = to; n++; }
         if (m.likes?.[from] !== undefined) { if (m.likes[to] === undefined) m.likes[to] = m.likes[from]; delete m.likes[from]; n++; }
@@ -1795,5 +1814,5 @@ module.exports = function clips(ctx) {
     return n;
   }
 
-  return { importClip, claimUntidl, ownsPhoto: (u, uid) => photoUploads.get(u)?.uid === uid, takePhoto: (u) => photoUploads.delete(u), onAct: (fn) => { act = fn; }, settleBoosts, attach, routes, dropComments, queueSize, shutdown, brief, canShare, storyVideo, removeStoryVideo, tmpDir: TMP, maxBytes: LIMITS.bytes, removeUser: (uid) => { for (const c of mine(uid)) remove(c); for (const c of Object.values(D.clips)) { if (c.comments) { releaseMedia?.(...c.comments.filter((m) => m.userId === uid).map((m) => m.image)); c.comments = c.comments.filter((m) => m.userId !== uid); } if (c.reposts) delete c.reposts[uid]; delete c.likes[uid]; if (c.pinned && !c.comments?.some((m) => m.id === c.pinned)) delete c.pinned; } delete D.clipSeen[uid]; delete D.clipSeenN[uid]; delete D.clipSkip[uid]; } };
+  return { importClip, mergeImported, claimUntidl, ownsPhoto: (u, uid) => photoUploads.get(u)?.uid === uid, takePhoto: (u) => photoUploads.delete(u), onAct: (fn) => { act = fn; }, settleBoosts, attach, routes, dropComments, queueSize, shutdown, brief, canShare, storyVideo, removeStoryVideo, tmpDir: TMP, maxBytes: LIMITS.bytes, removeUser: (uid) => { for (const c of mine(uid)) remove(c); for (const c of Object.values(D.clips)) { if (c.comments) { releaseMedia?.(...c.comments.filter((m) => m.userId === uid).map((m) => m.image)); c.comments = c.comments.filter((m) => m.userId !== uid); } if (c.reposts) delete c.reposts[uid]; delete c.likes[uid]; if (c.pinned && !c.comments?.some((m) => m.id === c.pinned)) delete c.pinned; } delete D.clipSeen[uid]; delete D.clipSeenN[uid]; delete D.clipSkip[uid]; } };
 };

@@ -8,6 +8,9 @@ export default {
   "Show off your art here.": "ここでアートを見せよう。",
   "Boosting clips is turned off.": "クリップのブーストはオフです。",
   "Commissions are turned off.": "コミッションはオフです。",
+  "Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.": "以前に移行済み。UnTidl で変わった点は更新され、ここで変更したプロフィールはそのまま残ります。",
+  "IRL": "IRL",
+  "Your IRL posts, with their likes and comments: {n}": "あなたの IRL 投稿（いいねとコメント付き）: {n}",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "クリップ {n} 本（いいねとコメントも）",
   "People you follow who are on ReTidl: {n}": "フォロー中で ReTidl にいる人: {n}",

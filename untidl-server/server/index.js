@@ -1681,7 +1681,8 @@ function pub(u) {
 // (an empty slot starts as a copy of the current profile). Pictures in slots are kept on disk (releaseMedia
 // only deletes a file nothing in the data mentions).
 const PROFILE_KEYS = ['displayName', 'pronouns', 'about', 'aboutMentions', 'avatar', 'banner', 'bannerColor', 'avatarColor', 'themeColors', 'tagText', 'tagEmoji',
-  'games', 'movies', 'music', 'socials', 'frame', 'customStatus', 'statusEmoji', 'nameStyle', 'profileEffect', 'pride', 'frameCustom', 'frameFit'];
+  'games', 'movies', 'music', 'socials', 'frame', 'customStatus', 'statusEmoji', 'nameStyle', 'profileEffect', 'pride', 'frameCustom', 'frameFit',
+  'untidlSlot']; // (untidlSlot: which UnTidl profile slot it came from, so bringing it again updates it: syncProfile)
 const SLOTS = 10, FREE_SLOTS = 5; // (slots 6-10 come with any Tide tier)
 const slotsAllowed = (uid) => (subs.perks(uid).key !== 'free' ? SLOTS : FREE_SLOTS);
 const snapProfile = (u) => JSON.parse(JSON.stringify(Object.fromEntries(PROFILE_KEYS.filter((k) => u[k] !== undefined).map((k) => [k, u[k]]))));
@@ -1723,6 +1724,28 @@ function addProfile(uid, snap, { wear = false } = {}) {
   store.save();
   broadcastUser(uid);
   serverProfilesChanged(u);
+}
+// UnTidl profiles brought over again (server/untidl-import.js): the one that came from the same UnTidl slot is updated,
+// unless it was changed here since (then it is left as it is: what you made here is never overwritten). One not here
+// yet is added like addProfile. Returns what it now looks like (its hash), for next time.
+const profileHash = (p) => require('crypto').createHash('sha1').update(JSON.stringify(PROFILE_KEYS.filter((k) => k !== 'untidlSlot' && p[k] !== undefined).map((k) => [k, p[k]]))).digest('hex');
+function syncProfile(uid, snap, { tag, was = null, wear = false } = {}) {
+  const u = D.users[uid];
+  if (!u) return null;
+  const cur = Math.min(SLOTS - 1, Math.max(0, u.profileSlot | 0));
+  u.profileSlots = Array.from({ length: SLOTS }, (_, i) => u.profileSlots?.[i] || null);
+  const p = { ...JSON.parse(JSON.stringify(snap)), untidlSlot: tag };
+  const places = [['worn', u.untidlSlot === tag ? u : null], ...u.profileSlots.map((x, i) => ['slot', i !== cur && x?.untidlSlot === tag ? x : null, i]), ...(u.profileArchive || []).map((x, i) => ['arch', x?.untidlSlot === tag ? x : null, i])];
+  const hit = places.find(([, x]) => x);
+  if (!hit) { addProfile(uid, p, { wear }); return profileHash(p); }
+  const [where, now, i] = hit;
+  if (was && profileHash(now) !== was) return was; // (changed here: kept)
+  if (profileHash(now) === profileHash(p)) return profileHash(p);
+  if (where === 'worn') { applyProfile(u, p); u.profileSlots[cur] = snapProfile(u); } else if (where === 'slot') u.profileSlots[i] = p; else u.profileArchive[i] = p;
+  store.save();
+  broadcastUser(uid);
+  serverProfilesChanged(u);
+  return profileHash(p);
 }
 const archiveOf = (u) => (u.profileArchive || []).map((p) => ({ name: p.displayName || null, avatar: p.avatar || null, avatarColor: p.avatarColor || u.avatarColor, frame: p.frame || null }));
 /** is this person's `kind` ('messages' / 'calls') of this chat muted right now */
@@ -2487,7 +2510,7 @@ linkPreview.routes(app);
 // "Continue with ReTidl" for UnReads (unreads.${SITE_HOST}): server/sso.js
 const sso = require('./sso')({ app, D, store, route, fail, newToken, safety, networkBlock, pub });
 // "Continue with UnTidl": moving an UnTidl account here (profile, clips, friends): server/untidl-import.js
-const untidlIn = require('./untidl-import')({ app, D, store, fail, newToken, safety, networkBlock, imageData, rels, setRel, follows, clips, socials: require('./socials'), addProfile,
+const untidlIn = require('./untidl-import')({ app, D, store, fail, newToken, safety, networkBlock, imageData, rels, setRel, follows, clips, socials: require('./socials'), addProfile, syncProfile,
   config: () => fileConfig, siteUrl: () => SITE_URL, emitTo: (id, x) => { broadcastUser(id); if (x?.untidlImport) io.to('user:' + id).emit('untidl:import', x.untidlImport); } });
 const qrlogin = require('./qrlogin')({ app, D, route, fail, newToken, safety, networkBlock, pub, clientInfo, clientIp }); // (logging in with a QR from the phone app)
 const googlePlay = require('./googleplay')({ D, store, fail, str, safety, dalga, subs, changed: (id) => broadcastUser(id) });
