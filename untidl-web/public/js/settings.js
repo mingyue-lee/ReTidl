@@ -300,6 +300,7 @@ function profile(page) {
   page.innerHTML = `<h2>Profiles</h2>
     <div class="pe-slots">${slotsBarHTML()}<p class="field-hint">${t('Fast-Change: 10 profiles of your own. What you change is saved on the profile you are on; pick another to put it on at once (an empty one starts as a copy).')}</p></div>
     ${serverProfilesHTML()}
+    <div class="e2-card untidl-card" data-untidl-card hidden></div>
     <div class="profile-editor">
       <div class="pe-form">
         <label class="field-label">Display Name</label>
@@ -378,6 +379,7 @@ function profile(page) {
     </div>
     <div class="save-bar" hidden><span>Careful — you have unsaved changes!</span><button class="btn-link" data-act="reset">Reset</button><button class="btn btn-green btn-sm" data-act="save">Save Changes</button></div>`;
 
+  import('./untidl.js').then((m) => m.mountUntidlCard($('[data-untidl-card]', page))); // (connect your UnTidl account)
   // Server profiles: which saved profile is worn in each server (saved at once)
   page.querySelector('.sp-card')?.addEventListener('change', async (e) => {
     const sel = e.target.closest('[data-sp-server]');

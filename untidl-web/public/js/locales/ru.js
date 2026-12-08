@@ -4,6 +4,21 @@ export default {
   // live translate (translate.js)
   "Translate": "Перевести",
   // "Continue with UnTidl" (untidl.js)
+  // connect from the popup or Settings, Profiles (untidl.js)
+  "Coming from UnTidl?": "Вы из UnTidl?",
+  "Connect your UnTidl account to get your old things back: your profile, your clips and your friends who moved here too.": "Подключите аккаунт UnTidl, чтобы вернуть свои старые вещи: профиль, клипы и друзей, которые тоже переехали сюда.",
+  "You can also do this later in Settings, Profiles.": "Это можно сделать и позже в Настройках, Профили.",
+  "Connect UnTidl": "Подключить UnTidl",
+  "Not now": "Не сейчас",
+  "UnTidl account": "Аккаунт UnTidl",
+  "Bringing your things over… {done} of {all} clips so far.": "Переносим ваши вещи… пока {done} из {all} клипов.",
+  "Done: {clips} clips and {friends} friends brought over. Clips show up once they are ready.": "Готово: перенесено {clips} клипов и {friends} друзей. Клипы появятся, когда будут готовы.",
+  "We couldn't bring everything over from UnTidl.": "Не удалось перенести всё из UnTidl.",
+  "Connected to @{name} on UnTidl.": "Подключён к @{name} в UnTidl.",
+  "Bring over again": "Перенести снова",
+  "This UnTidl sign-in has expired. Press “Continue with UnTidl” again.": "Вход через UnTidl истёк. Нажмите «Продолжить с UnTidl» ещё раз.",
+  "That UnTidl account is already linked to another ReTidl account.": "Этот аккаунт UnTidl уже привязан к другому аккаунту ReTidl.",
+  "This ReTidl account is already linked to another UnTidl account.": "Этот аккаунт ReTidl уже привязан к другому аккаунту UnTidl.",
   "Continue with UnTidl": "Продолжить с UnTidl",
   "Signed in with UnTidl as {name}": "Вход через UnTidl как {name}",
   "Log in or create your ReTidl account to bring your profile, clips and friends.": "Войдите или создайте аккаунт ReTidl, чтобы перенести профиль, клипы и друзей.",

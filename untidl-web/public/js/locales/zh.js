@@ -6,6 +6,20 @@ export default {
   // live translate (translate.js)
   "Translate": "翻译",
   // "Continue with UnTidl" (untidl.js)
+  // connect from the popup or Settings, Profiles (untidl.js)
+  "Coming from UnTidl?": "从 UnTidl 来的吗？",
+  "Connect your UnTidl account to get your old things back: your profile, your clips and your friends who moved here too.": "关联你的 UnTidl 账号，找回你的旧东西：你的资料、短视频，以及也搬过来的好友。",
+  "You can also do this later in Settings, Profiles.": "你也可以稍后在“设置 > 个人资料”中完成。",
+  "Connect UnTidl": "关联 UnTidl",
+  "UnTidl account": "UnTidl 账号",
+  "Bringing your things over… {done} of {all} clips so far.": "正在迁移……目前已完成 {done}/{all} 个短视频。",
+  "Done: {clips} clips and {friends} friends brought over. Clips show up once they are ready.": "完成：已迁移 {clips} 个短视频和 {friends} 位好友。短视频处理好后就会显示。",
+  "We couldn't bring everything over from UnTidl.": "没能从 UnTidl 迁移全部内容。",
+  "Connected to @{name} on UnTidl.": "已关联 UnTidl 上的 @{name}。",
+  "Bring over again": "再次迁移",
+  "This UnTidl sign-in has expired. Press “Continue with UnTidl” again.": "这次 UnTidl 登录已过期。请再次点击“使用 UnTidl 继续”。",
+  "That UnTidl account is already linked to another ReTidl account.": "这个 UnTidl 账号已关联到另一个 ReTidl 账号。",
+  "This ReTidl account is already linked to another UnTidl account.": "这个 ReTidl 账号已关联到另一个 UnTidl 账号。",
   "Continue with UnTidl": "使用 UnTidl 继续",
   "Signed in with UnTidl as {name}": "已用 UnTidl 登录为 {name}",
   "Log in or create your ReTidl account to bring your profile, clips and friends.": "登录或创建你的 ReTidl 账号，把你的资料、短视频和好友一起带过来。",

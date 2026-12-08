@@ -54,6 +54,21 @@ const TR = {
   // live translate (translate.js)
   "Translate": "Çevir",
   // "Continue with UnTidl" (untidl.js)
+  // connect from the popup or Settings, Profiles (untidl.js)
+  "Coming from UnTidl?": "UnTidl'dan mı geliyorsun?",
+  "Connect your UnTidl account to get your old things back: your profile, your clips and your friends who moved here too.": "Eski şeylerini geri almak için UnTidl hesabını bağla: profilin, kliplerin ve buraya taşınan arkadaşların.",
+  "You can also do this later in Settings, Profiles.": "Bunu sonra Ayarlar, Profiller'den de yapabilirsin.",
+  "Connect UnTidl": "UnTidl'ı bağla",
+  "Not now": "Şimdi değil",
+  "UnTidl account": "UnTidl hesabı",
+  "Bringing your things over… {done} of {all} clips so far.": "Eşyaların taşınıyor… şimdiye kadar {all} klipten {done} tanesi.",
+  "Done: {clips} clips and {friends} friends brought over. Clips show up once they are ready.": "Tamam: {clips} klip ve {friends} arkadaş taşındı. Klipler hazır olunca görünür.",
+  "We couldn't bring everything over from UnTidl.": "UnTidl'dan her şeyi taşıyamadık.",
+  "Connected to @{name} on UnTidl.": "UnTidl'daki @{name} hesabına bağlı.",
+  "Bring over again": "Tekrar taşı",
+  "This UnTidl sign-in has expired. Press “Continue with UnTidl” again.": "UnTidl girişinin süresi doldu. “UnTidl ile devam et”e tekrar bas.",
+  "That UnTidl account is already linked to another ReTidl account.": "Bu UnTidl hesabı zaten başka bir ReTidl hesabına bağlı.",
+  "This ReTidl account is already linked to another UnTidl account.": "Bu ReTidl hesabı zaten başka bir UnTidl hesabına bağlı.",
   "Continue with UnTidl": "UnTidl ile devam et",
   "Signed in with UnTidl as {name}": "UnTidl ile {name} olarak giriş yapıldı",
   "Log in or create your ReTidl account to bring your profile, clips and friends.": "Profilin, kliplerin ve arkadaşların gelsin diye giriş yap ya da ReTidl hesabını oluştur.",

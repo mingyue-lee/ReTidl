@@ -4,6 +4,21 @@ export default {
   // live translate (translate.js)
   "Translate": "翻訳",
   // "Continue with UnTidl" (untidl.js)
+  // connect from the popup or Settings, Profiles (untidl.js)
+  "Coming from UnTidl?": "UnTidl から来ましたか？",
+  "Connect your UnTidl account to get your old things back: your profile, your clips and your friends who moved here too.": "UnTidl アカウントを接続して、以前のものを取り戻しましょう：プロフィール、クリップ、そしてこちらに移った友達。",
+  "You can also do this later in Settings, Profiles.": "あとで「設定 > プロフィール」からもできます。",
+  "Connect UnTidl": "UnTidl を接続",
+  "Not now": "今はしない",
+  "UnTidl account": "UnTidl アカウント",
+  "Bringing your things over… {done} of {all} clips so far.": "移行中… これまでに {all} 本中 {done} 本のクリップ。",
+  "Done: {clips} clips and {friends} friends brought over. Clips show up once they are ready.": "完了：クリップ {clips} 本と友達 {friends} 人を移行しました。クリップは準備ができ次第表示されます。",
+  "We couldn't bring everything over from UnTidl.": "UnTidl からすべてを移行できませんでした。",
+  "Connected to @{name} on UnTidl.": "UnTidl の @{name} に接続済み。",
+  "Bring over again": "もう一度移行",
+  "This UnTidl sign-in has expired. Press “Continue with UnTidl” again.": "この UnTidl サインインは期限切れです。もう一度「UnTidl で続ける」を押してください。",
+  "That UnTidl account is already linked to another ReTidl account.": "その UnTidl アカウントはすでに別の ReTidl アカウントに接続されています。",
+  "This ReTidl account is already linked to another UnTidl account.": "この ReTidl アカウントはすでに別の UnTidl アカウントに接続されています。",
   "Continue with UnTidl": "UnTidl で続ける",
   "Signed in with UnTidl as {name}": "UnTidl で {name} としてサインインしました",
   "Log in or create your ReTidl account to bring your profile, clips and friends.": "ログインするか ReTidl アカウントを作成すると、プロフィール、クリップ、フレンドを引き継げます。",

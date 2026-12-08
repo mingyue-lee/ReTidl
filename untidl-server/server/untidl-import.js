@@ -33,7 +33,7 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
   const cfg = () => config()?.untidl || {};
   const ready = () => !!(cfg().clientId && cfg().clientSecret);
   const back = () => `${siteUrl()}/auth/untidl/callback`;
-  const states = new Map(); // state -> until
+  const states = new Map(); // state -> { until, link } (link: pressed while logged in, from the popup or Settings)
   const pending = new Map(); // key -> { token, me, until }
   const sweep = (m) => { for (const [k, v] of m) if ((v.until ?? v) < Date.now()) m.delete(k); };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -54,7 +54,7 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
     if (!ready()) return oops(res, 'Moving from UnTidl is not set up on this server yet.');
     sweep(states);
     const state = crypto.randomBytes(18).toString('hex');
-    states.set(state, Date.now() + 15 * 60e3);
+    states.set(state, { until: Date.now() + 15 * 60e3, link: req.query.link === '1' });
     const q = new URLSearchParams({ client_id: cfg().clientId, redirect_uri: back(), scope: 'identify migrate', state });
     if (req.query.lang === 'tr' || req.query.lang === 'en') q.set('lang', req.query.lang);
     res.redirect(`${UNTIDL}/connect?${q}`);
@@ -66,7 +66,7 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
     const ok = states.get(state);
     states.delete(state);
     if (req.query.error) return res.redirect('/app');
-    if (!ok || ok < Date.now() || !req.query.code) return oops(res, 'This link has expired. Try again.');
+    if (!ok || ok.until < Date.now() || !req.query.code) return oops(res, 'This link has expired. Try again.');
     let token, me;
     try {
       const r = await (await untidl('/api/oauth/token', null, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client_id: cfg().clientId, client_secret: cfg().clientSecret, code: String(req.query.code), redirect_uri: back() }) })).json();
@@ -79,7 +79,7 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
       return oops(res, "We couldn't reach UnTidl. Try again in a moment.");
     }
     const u = linkedTo(me.link_id);
-    if (u) {
+    if (u && !ok.link) {
       try { safety.loginBlock(u); networkBlock(req, u); } catch (e) { return oops(res, e.message); }
       safety.reactivate?.(u);
       const t = newToken(u.id, req);
@@ -105,12 +105,12 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
       if (other && other.id !== uid) fail('That UnTidl account is already linked to another ReTidl account.');
       if (u.untidl?.link && u.untidl.link !== p.me.link_id) fail('This ReTidl account is already linked to another UnTidl account.');
       pending.delete(String(d.key));
-      u.untidl = { link: p.me.link_id, username: p.me.username, at: Date.now() };
+      u.untidl = { ...(u.untidl || {}), link: p.me.link_id, username: p.me.username, at: Date.now() }; // (clips already brought over are kept, not brought twice)
       store.save();
       run(uid, p.token);
       return { ok: true, username: p.me.username };
     });
-    on('untidl:status', () => ({ untidl: D.users[uid].untidl ? { username: D.users[uid].untidl.username, import: D.users[uid].untidl.import || null } : null }));
+    on('untidl:status', () => ({ ready: ready(), untidl: D.users[uid].untidl ? { username: D.users[uid].untidl.username, import: D.users[uid].untidl.import || null } : null }));
   }
 
   // ---------------------------------------------------------------- the import

@@ -3,6 +3,8 @@
 // server left in localStorage ('retidl.untidl') links the two once they're in. Then the profile, clips and friends
 // come over in the background, and 'untidl:import' says when it's done.
 import { req } from './net.js';
+import { S } from './state.js';
+import { waitForTour } from './tourgate.js';
 import { esc, lsGet, lsSet, toast } from './util.js';
 import { t, LANG } from './i18n.js';
 
@@ -32,16 +34,72 @@ export function untidlAuthHTML() {
 /** logged in: link the account waiting from UnTidl, if there is one */
 export async function linkUntidl() {
   const p = lsGet('retidl.untidl', null);
-  if (!p?.key) return;
+  if (!p?.key) return void setTimeout(askUntidl, 4000);
   lsSet('retidl.untidl', null);
   if (!(p.until > Date.now())) return toast(t('Your UnTidl sign-in expired. Press “Continue with UnTidl” again.'), 'error');
   const r = await req('untidl:link', { key: p.key });
-  if (r.error) return toast(r.error, 'error');
+  if (r.error) return toast(t(r.error), 'error');
+  refreshCard();
   toast(t('Linked to @{name} on UnTidl. Your profile, clips and friends are coming over.', { name: r.username }));
 }
 
 /** the import finished (or stopped) */
 export function untidlDone(st) {
+  refreshCard();
   if (st?.state === 'done') toast(t('Moved from UnTidl: {clips} clips and {friends} friends. Clips show up once they are ready.', { clips: st.clipsDone || 0, friends: st.friends || 0 }));
   else if (st?.state === 'failed') toast(st.error || t('Something went wrong.'), 'error');
 }
+
+// ---------------------------------------------------------------- already logged in: connect from the popup or Settings
+// (the same UnTidl sign-in; ?link=1 makes the server link it to the account that is open here: server/untidl-import.js)
+const connectUrl = () => `/auth/untidl?link=1&lang=${LANG === 'tr' ? 'tr' : 'en'}`;
+const status = () => req('untidl:status');
+
+/** once per account on this device: a popup asking if they want their old UnTidl things here */
+async function askUntidl(tries = 0) {
+  const id = S.me?.id;
+  const k = 'retidl.untidl.asked.' + id;
+  if (!id || lsGet(k, false) || waitForTour('untidl', () => askUntidl())) return; // (after the welcome setup and tour: tourgate.js)
+  // (something else is open, like settings or another popup: ask once it is closed)
+  if (document.querySelector('.layer, #tour')) { if (tries < 120) setTimeout(() => askUntidl(tries + 1), 5000); return; }
+  const r = await status();
+  if (r.error || !r.ready || r.untidl) return;
+  lsSet(k, true);
+  const { modal } = await import('./ui.js');
+  modal({
+    title: t('Coming from UnTidl?'),
+    cls: 'untidl-ask',
+    body: `<div class="untidl-ask-top"><span class="aut-ic">${LOGO(34)}</span></div>
+      <p>${esc(t('Connect your UnTidl account to get your old things back: your profile, your clips and your friends who moved here too.'))}</p>
+      <p class="field-hint">${esc(t('You can also do this later in Settings, Profiles.'))}</p>`,
+    submit: t('Connect UnTidl'),
+    cancel: t('Not now'),
+    onSubmit: () => { location.assign(connectUrl()); return false; },
+  });
+}
+
+function cardHTML(r) {
+  const u = r.untidl, im = u?.import;
+  const head = (text) => `<div class="e2-card-ic untidl-ic">${LOGO(26)}</div><div class="grow"><h3>${esc(t('UnTidl account'))}</h3><p class="field-hint">${text}</p>`;
+  if (!u) return `${head(esc(t('Connect your UnTidl account to get your old things back: your profile, your clips and your friends who moved here too.')))}
+    <div class="row-gap"><a class="btn btn-sm auth-untidl-btn untidl-card-btn" href="${connectUrl()}">${esc(t('Connect UnTidl'))}</a></div></div>`;
+  const line = !im ? ''
+    : im.state === 'running' ? t('Bringing your things over… {done} of {all} clips so far.', { done: im.clipsDone || 0, all: im.clips || 0 })
+    : im.state === 'done' ? t('Done: {clips} clips and {friends} friends brought over. Clips show up once they are ready.', { clips: im.clipsDone || 0, friends: im.friends || 0 })
+    : t("We couldn't bring everything over from UnTidl.");
+  return `${head(esc(t('Connected to @{name} on UnTidl.', { name: u.username })))}
+    ${line ? `<div class="e2-state">${esc(line)}</div>` : ''}
+    ${im?.state === 'failed' || (im?.state !== 'running' && r.ready) ? `<div class="row-gap"><a class="btn btn-grey btn-sm" href="${connectUrl()}">${esc(t(im?.state === 'failed' ? 'Try again' : 'Bring over again'))}</a></div>` : ''}</div>`;
+}
+
+/** Settings, Profiles: the UnTidl card (hidden when this server can't move UnTidl accounts and none is linked) */
+export async function mountUntidlCard(el) {
+  if (!el) return;
+  const r = await status();
+  if (!el.isConnected) return;
+  if (r.error || (!r.ready && !r.untidl)) { el.hidden = true; return; }
+  el.hidden = false;
+  el.classList.toggle('on', !!r.untidl);
+  el.innerHTML = cardHTML(r);
+}
+const refreshCard = () => mountUntidlCard(document.querySelector('[data-untidl-card]'));

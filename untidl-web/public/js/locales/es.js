@@ -4,6 +4,21 @@ export default {
   // live translate (translate.js)
   "Translate": "Traducir",
   // "Continue with UnTidl" (untidl.js)
+  // connect from the popup or Settings, Profiles (untidl.js)
+  "Coming from UnTidl?": "¿Vienes de UnTidl?",
+  "Connect your UnTidl account to get your old things back: your profile, your clips and your friends who moved here too.": "Conecta tu cuenta de UnTidl para recuperar tus cosas: tu perfil, tus clips y tus amigos que también se mudaron aquí.",
+  "You can also do this later in Settings, Profiles.": "También puedes hacerlo luego en Ajustes, Perfiles.",
+  "Connect UnTidl": "Conectar UnTidl",
+  "Not now": "Ahora no",
+  "UnTidl account": "Cuenta de UnTidl",
+  "Bringing your things over… {done} of {all} clips so far.": "Trayendo tus cosas… {done} de {all} clips por ahora.",
+  "Done: {clips} clips and {friends} friends brought over. Clips show up once they are ready.": "Listo: se trajeron {clips} clips y {friends} amigos. Los clips aparecen cuando estén listos.",
+  "We couldn't bring everything over from UnTidl.": "No pudimos traer todo desde UnTidl.",
+  "Connected to @{name} on UnTidl.": "Conectado a @{name} en UnTidl.",
+  "Bring over again": "Traer de nuevo",
+  "This UnTidl sign-in has expired. Press “Continue with UnTidl” again.": "Este inicio de sesión de UnTidl caducó. Vuelve a pulsar “Continuar con UnTidl”.",
+  "That UnTidl account is already linked to another ReTidl account.": "Esa cuenta de UnTidl ya está vinculada a otra cuenta de ReTidl.",
+  "This ReTidl account is already linked to another UnTidl account.": "Esta cuenta de ReTidl ya está vinculada a otra cuenta de UnTidl.",
   "Continue with UnTidl": "Continuar con UnTidl",
   "Signed in with UnTidl as {name}": "Sesión iniciada con UnTidl como {name}",
   "Log in or create your ReTidl account to bring your profile, clips and friends.": "Inicia sesión o crea tu cuenta de ReTidl para traer tu perfil, tus clips y tus amigos.",

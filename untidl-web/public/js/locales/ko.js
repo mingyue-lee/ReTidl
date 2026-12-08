@@ -4,6 +4,21 @@ export default {
   // live translate (translate.js)
   "Translate": "번역",
   // "Continue with UnTidl" (untidl.js)
+  // connect from the popup or Settings, Profiles (untidl.js)
+  "Coming from UnTidl?": "UnTidl에서 오셨나요?",
+  "Connect your UnTidl account to get your old things back: your profile, your clips and your friends who moved here too.": "UnTidl 계정을 연결하고 예전 것들을 되찾으세요: 프로필, 클립, 그리고 이곳으로 옮겨온 친구들.",
+  "You can also do this later in Settings, Profiles.": "나중에 설정 > 프로필에서도 할 수 있어요.",
+  "Connect UnTidl": "UnTidl 연결",
+  "Not now": "나중에",
+  "UnTidl account": "UnTidl 계정",
+  "Bringing your things over… {done} of {all} clips so far.": "옮기는 중… 지금까지 클립 {all}개 중 {done}개.",
+  "Done: {clips} clips and {friends} friends brought over. Clips show up once they are ready.": "완료: 클립 {clips}개와 친구 {friends}명을 옮겼어요. 클립은 준비되면 보여요.",
+  "We couldn't bring everything over from UnTidl.": "UnTidl에서 전부 옮기지 못했어요.",
+  "Connected to @{name} on UnTidl.": "UnTidl의 @{name}에 연결됨.",
+  "Bring over again": "다시 옮기기",
+  "This UnTidl sign-in has expired. Press “Continue with UnTidl” again.": "이 UnTidl 로그인은 만료됐어요. “UnTidl로 계속하기”를 다시 눌러 주세요.",
+  "That UnTidl account is already linked to another ReTidl account.": "그 UnTidl 계정은 이미 다른 ReTidl 계정에 연결돼 있어요.",
+  "This ReTidl account is already linked to another UnTidl account.": "이 ReTidl 계정은 이미 다른 UnTidl 계정에 연결돼 있어요.",
   "Continue with UnTidl": "UnTidl로 계속하기",
   "Signed in with UnTidl as {name}": "UnTidl에서 {name}(으)로 로그인했어요",
   "Log in or create your ReTidl account to bring your profile, clips and friends.": "로그인하거나 ReTidl 계정을 만들면 프로필, 클립, 친구를 가져올 수 있어요.",
