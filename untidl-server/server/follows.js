@@ -54,6 +54,8 @@ module.exports = function follows({ D, store, fail, pub, rels, notify, safety, p
 
   return {
     attach, isFollowing, followingOf, info,
+    /** a follow brought over from UnTidl (server/untidl-import.js): no notification, their privacy setting still counts */
+    follow(a, b) { if (a !== b && alive(b) && !isFollowing(a, b) && mayFollow(a, b)) set(a, b, true); },
     /** blocking someone: no follows left between the two */
     endBetween(a, b) { if (isFollowing(a, b)) set(a, b, false); if (isFollowing(b, a)) set(b, a, false); },
     removeUser(id) { for (const b of followingOf(id)) followers.get(b)?.delete(id); delete D.follows[id]; for (const a of followers.get(id) || []) if (D.follows[a]) delete D.follows[a][id]; followers.delete(id); store.save(); },

@@ -3,6 +3,13 @@
 export default {
   // live translate (translate.js)
   "Translate": "Перевести",
+  // "Continue with UnTidl" (untidl.js)
+  "Continue with UnTidl": "Продолжить с UnTidl",
+  "Signed in with UnTidl as {name}": "Вход через UnTidl как {name}",
+  "Log in or create your ReTidl account to bring your profile, clips and friends.": "Войдите или создайте аккаунт ReTidl, чтобы перенести профиль, клипы и друзей.",
+  "Your UnTidl sign-in expired. Press “Continue with UnTidl” again.": "Вход через UnTidl истёк. Нажмите «Продолжить с UnTidl» ещё раз.",
+  "Linked to @{name} on UnTidl. Your profile, clips and friends are coming over.": "Связано с @{name} в UnTidl. Профиль, клипы и друзья переносятся.",
+  "Moved from UnTidl: {clips} clips and {friends} friends. Clips show up once they are ready.": "Перенесено из UnTidl: клипов — {clips}, друзей — {friends}. Клипы появятся, когда будут готовы.",
   "Translating…": "Перевод…",
   "Translated from {lang}": "Переведено с языка: {lang}",
   "Show original": "Показать оригинал",

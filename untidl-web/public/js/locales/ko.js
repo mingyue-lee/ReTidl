@@ -3,6 +3,13 @@
 export default {
   // live translate (translate.js)
   "Translate": "번역",
+  // "Continue with UnTidl" (untidl.js)
+  "Continue with UnTidl": "UnTidl로 계속하기",
+  "Signed in with UnTidl as {name}": "UnTidl에서 {name}(으)로 로그인했어요",
+  "Log in or create your ReTidl account to bring your profile, clips and friends.": "로그인하거나 ReTidl 계정을 만들면 프로필, 클립, 친구를 가져올 수 있어요.",
+  "Your UnTidl sign-in expired. Press “Continue with UnTidl” again.": "UnTidl 로그인이 만료됐어요. “UnTidl로 계속하기”를 다시 눌러 주세요.",
+  "Linked to @{name} on UnTidl. Your profile, clips and friends are coming over.": "UnTidl의 @{name} 계정과 연결됐어요. 프로필, 클립, 친구를 가져오는 중이에요.",
+  "Moved from UnTidl: {clips} clips and {friends} friends. Clips show up once they are ready.": "UnTidl에서 옮겨 왔어요: 클립 {clips}개, 친구 {friends}명. 클립은 준비되면 보여요.",
   "Translating…": "번역 중…",
   "Translated from {lang}": "{lang}에서 번역됨",
   "Show original": "원문 보기",

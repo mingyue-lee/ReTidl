@@ -3,6 +3,13 @@
 export default {
   // live translate (translate.js)
   "Translate": "Traducir",
+  // "Continue with UnTidl" (untidl.js)
+  "Continue with UnTidl": "Continuar con UnTidl",
+  "Signed in with UnTidl as {name}": "Sesión iniciada con UnTidl como {name}",
+  "Log in or create your ReTidl account to bring your profile, clips and friends.": "Inicia sesión o crea tu cuenta de ReTidl para traer tu perfil, tus clips y tus amigos.",
+  "Your UnTidl sign-in expired. Press “Continue with UnTidl” again.": "Tu inicio de sesión de UnTidl caducó. Vuelve a pulsar “Continuar con UnTidl”.",
+  "Linked to @{name} on UnTidl. Your profile, clips and friends are coming over.": "Vinculado a @{name} en UnTidl. Tu perfil, tus clips y tus amigos están llegando.",
+  "Moved from UnTidl: {clips} clips and {friends} friends. Clips show up once they are ready.": "Traído de UnTidl: {clips} clips y {friends} amigos. Los clips aparecen cuando estén listos.",
   "Translating…": "Traduciendo…",
   "Translated from {lang}": "Traducido del {lang}",
   "Show original": "Ver original",

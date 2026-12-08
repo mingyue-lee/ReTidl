@@ -4,6 +4,7 @@ import { icon } from './icons.js';
 import { api } from './net.js';
 import { t, LANG, LOCALE } from './i18n.js';
 import { mountCaptcha } from './captcha.js';
+import { untidlAuthHTML, pendingUntidl } from './untidl.js';
 
 // unreads.untidl.com: the same login, as UnReads' own (its logo and words, its plain look: .standalone-unreads in app.css)
 const ALONE = document.documentElement.classList.contains('standalone-unreads') || !!document.querySelector('meta[name="accord-standalone"][content="unreads"]');
@@ -47,7 +48,8 @@ export function renderAuth(onToken, mode = (urlCode || urlRef) && !renderAuth.us
         ${reg ? '' : `<a class="btn btn-block ur-sso" href="${esc(ssoUrl())}">${icon('logo', 20)}<span>${t('Continue with ReTidl')}</span></a>
         <div class="ur-or"><span>${t('or log in with your username and password')}</span></div>`}` : `
         <h1>${t(reg ? 'Create an account' : 'Welcome back!')}</h1>
-        ${reg ? '' : `<p class="auth-sub">${t("We're so excited to see you again!")}</p>`}`}
+        ${reg ? '' : `<p class="auth-sub">${t("We're so excited to see you again!")}</p>`}
+        ${login || reg ? untidlAuthHTML() : ''}`}
         ${banNotice ? `<div class="auth-ban">${banHTML(banNotice)}</div>` : ''}
         ${saved ? `<div class="auth-accounts"><div class="field-label">${t('Saved accounts')}</div>${savedAccounts().map((a) => `<div class="auth-acc" data-acc="${esc(a.id)}">${avatar(a, 32)}<div data-nt><b>${esc(a.displayName || a.username)}</b><small>${esc(a.username)}</small></div><button type="button" class="btn btn-brand btn-sm" data-login="${esc(a.id)}">${t('Log In')}</button><button type="button" class="auth-acc-x" data-forget="${esc(a.id)}" title="${t('Remove')}">✕</button></div>`).join('')}<div class="auth-or"><span>${t('or log in with another account')}</span></div></div>` : ''}
         ${reg ? `
@@ -94,6 +96,10 @@ export function renderAuth(onToken, mode = (urlCode || urlRef) && !renderAuth.us
       </form>
     </div>`;
   const form = $('.auth-card', root);
+  // coming from UnTidl: its name to start with, and ✕ to not link after all (js/untidl.js)
+  const fromUntidl = reg && !ALONE && pendingUntidl();
+  if (fromUntidl) { if (!form.username.value) form.username.value = String(fromUntidl.username || '').slice(0, 32); if (!form.displayName.value && fromUntidl.displayName) form.displayName.value = String(fromUntidl.displayName).slice(0, 32); }
+  $('[data-untidl-x]', form)?.addEventListener('click', () => { lsSet('retidl.untidl', null); renderAuth(onToken, mode); });
   const capEl = $('[data-captcha]', form);
   let cap = reg ? mountCaptcha(capEl, 'signup') : mode === 'code' ? mountCaptcha(capEl, 'login_code') : null;
   const qrBox = $('[data-qr]', form);

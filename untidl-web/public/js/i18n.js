@@ -53,6 +53,13 @@ const EXTRA_PATTERNS = (EXTRA_MOD && EXTRA_MOD.PATTERNS) || [];
 const TR = {
   // live translate (translate.js)
   "Translate": "Çevir",
+  // "Continue with UnTidl" (untidl.js)
+  "Continue with UnTidl": "UnTidl ile devam et",
+  "Signed in with UnTidl as {name}": "UnTidl ile {name} olarak giriş yapıldı",
+  "Log in or create your ReTidl account to bring your profile, clips and friends.": "Profilin, kliplerin ve arkadaşların gelsin diye giriş yap ya da ReTidl hesabını oluştur.",
+  "Your UnTidl sign-in expired. Press “Continue with UnTidl” again.": "UnTidl girişinin süresi doldu. “UnTidl ile devam et”e tekrar bas.",
+  "Linked to @{name} on UnTidl. Your profile, clips and friends are coming over.": "UnTidl'daki @{name} hesabına bağlandı. Profilin, kliplerin ve arkadaşların geliyor.",
+  "Moved from UnTidl: {clips} clips and {friends} friends. Clips show up once they are ready.": "UnTidl'dan taşındı: {clips} klip ve {friends} arkadaş. Klipler hazır olunca görünür.",
   "Translating…": "Çevriliyor…",
   "Translated from {lang}": "{lang} dilinden çevrildi",
   "Show original": "Aslını göster",

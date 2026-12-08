@@ -16,6 +16,7 @@ import { renderForum, onForum } from './forum.js';
 import { unreadAnnouncements, announcementsPopup } from './announcements.js';
 import { syncEmailLock } from './emaillock.js';
 import { syncAgeLock } from './agelock.js';
+import { linkUntidl, untidlDone } from './untidl.js';
 import { connect, req, socket, api, serverMoving, serverBack, isMoving, openIncoming } from './net.js';
 import { rtc, bindRtcSocket } from './rtc.js';
 import { $, $$, h, esc, avatar, initials, lsGet, lsSet, prefs, savePrefs, sfx, toast, STATUS_LABEL, sized, setHTML, shortTime, sameDay, haptic } from './util.js';
@@ -193,6 +194,7 @@ export function startSession(token) {
     if (reason === 'io server disconnect') setTimeout(() => { if (!sock.connected) sock.connect(); }, 1500);
   });
   sock.on('ready', onReady);
+  sock.on('untidl:import', untidlDone); // (moving from UnTidl finished: js/untidl.js)
   sock.on('season', (x) => setXmas(!!x?.christmas));
   // something costs more Dalga than you have: straight to where you get more (the phone app: its native Dalga screen)
   if (!startSession.noDalga) {
@@ -470,6 +472,7 @@ async function onReady(d) {
   }
   syncEmailLock();
   syncAgeLock();
+  if (!reconnect) linkUntidl(); // (signed in with UnTidl before logging in here: link the two now)
   // (logged in to go on to ${location.host}/connect: there now)
   if (!reconnect && lsGet('accord.next', null)) { const n = lsGet('accord.next', null); lsSet('accord.next', null); if (/^\/(connect\?|developers(\/|$))/.test(n)) return void location.assign(n); }
   if (!reconnect && STANDALONE === 'unreads') import('./unreads.js').then((m) => (/^#unreads/.test(location.hash) ? m.maybeOpenFromStart() : m.openUnreads()));

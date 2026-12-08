@@ -8445,3 +8445,14 @@ html.hide-frames :is(.frame-pick, .st-page, .st-art, .st-mock, .dalga-page) .av-
 .tr-meta svg { opacity: .8; flex: none; }
 .tr-meta a { color: var(--text-link, var(--brand)); cursor: pointer; }
 .tr-meta a:hover { text-decoration: underline; }
+
+/* "Continue with UnTidl" on the login and sign-up screens (js/untidl.js): in UnTidl's own green */
+.auth-untidl-btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 46px; margin: 14px 0 2px; border-radius: 8px; background: #87a330; color: #10130a; font-weight: 800; text-decoration: none; }
+.auth-untidl-btn:hover { filter: brightness(1.07); text-decoration: none; }
+.auth-untidl-btn .aut-ic, .auth-untidl .aut-ic { display: grid; place-items: center; }
+.auth-untidl { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; padding: 10px 12px; border-radius: 10px; background: rgba(135, 163, 48, .14); border: 1px solid rgba(135, 163, 48, .5); text-align: left; }
+.auth-untidl img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; }
+.auth-untidl .aut-ic { width: 36px; height: 36px; border-radius: 50%; background: #87a330; color: #10130a; flex: none; }
+.auth-untidl > div { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.auth-untidl b { color: var(--text-strong); font-size: 14px; }
+.auth-untidl small { color: var(--muted); font-size: 12.5px; }

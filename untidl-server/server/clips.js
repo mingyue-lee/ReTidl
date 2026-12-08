@@ -662,6 +662,30 @@ module.exports = function clips(ctx) {
   const backfill = Object.values(D.clips).filter((c) => !c.mp4 && !['processing', 'failed'].includes(c.status) && fs.existsSync(fileOf(c, 'webm'))).map((c) => c.id);
   setTimeout(pump, 2000).unref();
 
+  /** a clip brought over from UnTidl (server/untidl-import.js): a video file (converted and reviewed like an upload)
+   *  or photos already in /media. It keeps its first date; the daily limits don't count it. */
+  function importClip({ uid, file, photos, caption, createdAt }) {
+    const at = Math.min(Number(createdAt) || Date.now(), Date.now());
+    const base = { id: store.id(), userId: uid, caption: strTok(String(caption || ''), 150).replace(/\s+/g, ' '), createdAt: at, imported: 'untidl',
+      stats: { views: 0, watch: 0, done: 0, skips: 0 }, likes: {}, reports: {} };
+    if (photos?.length) {
+      const trusted = isTrusted(uid);
+      const c = { ...base, photos: photos.slice(0, PHOTOS_MAX), status: trusted ? 'approved' : 'review', ...(trusted ? { approvedAt: Date.now() } : {}) };
+      D.clips[c.id] = c;
+      store.save();
+      if (c.status === 'review') tellStaff();
+      return c.id;
+    }
+    const c = { ...base, key: crypto.randomBytes(16).toString('hex'), status: 'processing' };
+    fs.copyFileSync(file, tmpOf(c));
+    fs.rmSync(file, { force: true });
+    D.clips[c.id] = c;
+    store.save();
+    queue.push(c.id);
+    pump();
+    return c.id;
+  }
+
   function remove(c) {
     delete D.clips[c.id];
     for (const seen of Object.values(D.clipSeen)) delete seen[c.id];
@@ -1752,5 +1776,5 @@ module.exports = function clips(ctx) {
     store.save();
   }
 
-  return { ownsPhoto: (u, uid) => photoUploads.get(u)?.uid === uid, takePhoto: (u) => photoUploads.delete(u), onAct: (fn) => { act = fn; }, settleBoosts, attach, routes, dropComments, queueSize, shutdown, brief, canShare, storyVideo, removeStoryVideo, tmpDir: TMP, maxBytes: LIMITS.bytes, removeUser: (uid) => { for (const c of mine(uid)) remove(c); for (const c of Object.values(D.clips)) { if (c.comments) { releaseMedia?.(...c.comments.filter((m) => m.userId === uid).map((m) => m.image)); c.comments = c.comments.filter((m) => m.userId !== uid); } if (c.reposts) delete c.reposts[uid]; delete c.likes[uid]; if (c.pinned && !c.comments?.some((m) => m.id === c.pinned)) delete c.pinned; } delete D.clipSeen[uid]; delete D.clipSeenN[uid]; delete D.clipSkip[uid]; } };
+  return { importClip, ownsPhoto: (u, uid) => photoUploads.get(u)?.uid === uid, takePhoto: (u) => photoUploads.delete(u), onAct: (fn) => { act = fn; }, settleBoosts, attach, routes, dropComments, queueSize, shutdown, brief, canShare, storyVideo, removeStoryVideo, tmpDir: TMP, maxBytes: LIMITS.bytes, removeUser: (uid) => { for (const c of mine(uid)) remove(c); for (const c of Object.values(D.clips)) { if (c.comments) { releaseMedia?.(...c.comments.filter((m) => m.userId === uid).map((m) => m.image)); c.comments = c.comments.filter((m) => m.userId !== uid); } if (c.reposts) delete c.reposts[uid]; delete c.likes[uid]; if (c.pinned && !c.comments?.some((m) => m.id === c.pinned)) delete c.pinned; } delete D.clipSeen[uid]; delete D.clipSeenN[uid]; delete D.clipSkip[uid]; } };
 };

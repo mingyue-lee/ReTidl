@@ -2449,6 +2449,9 @@ const linkPreview = require('./linkpreview')({ fail, str, baseUrl: process.env.A
 linkPreview.routes(app);
 // "Continue with ReTidl" for UnReads (unreads.${SITE_HOST}): server/sso.js
 const sso = require('./sso')({ app, D, store, route, fail, newToken, safety, networkBlock, pub });
+// "Continue with UnTidl": moving an UnTidl account here (profile, clips, friends): server/untidl-import.js
+const untidlIn = require('./untidl-import')({ app, D, store, fail, newToken, safety, networkBlock, imageData, rels, setRel, follows, clips, socials: require('./socials'),
+  config: () => fileConfig, siteUrl: () => SITE_URL, emitTo: (id, x) => { broadcastUser(id); if (x?.untidlImport) io.to('user:' + id).emit('untidl:import', x.untidlImport); } });
 const qrlogin = require('./qrlogin')({ app, D, route, fail, newToken, safety, networkBlock, pub, clientInfo, clientIp }); // (logging in with a QR from the phone app)
 const googlePlay = require('./googleplay')({ D, store, fail, str, safety, dalga, subs, changed: (id) => broadcastUser(id) });
 const sounds = require('./sounds')({ D, store, io, fail, str, dataDir: path.dirname(MEDIA), config: fileConfig.clips, perks: (id) => ({ ...subs.perks(id), sounds: subs.perks(id).sounds + dalga.extra(id, 'sounds') }), boostPerks: (s) => boosts.perks(s), banned: (u) => safety.bannedInfo(u), serverPerm, servers: (id) => userServers(id), voice, rels, R, safety }); // (the sound panel)
@@ -2667,6 +2670,7 @@ io.on('connection', (socket) => {
   ageLock.attach(on, uid);
   linkPreview.attach(socket, on, uid);
   sso.attach(socket, on, uid);
+  untidlIn.attach(socket, on, uid);
   qrlogin.attach(socket, on, uid);
   // the theme, saved to the account: the other devices take it at once (public/js/theme.js)
   on('theme:sync', (d) => {

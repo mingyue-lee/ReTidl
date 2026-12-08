@@ -1,6 +1,6 @@
 {
   "name": "untidl-server",
-  "version": "0.321.0",
+  "version": "0.322.0",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "ReTidl Server: the Node.js server behind the ReTidl web app, desktop app and mobile app.",
