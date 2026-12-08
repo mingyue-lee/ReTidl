@@ -5294,7 +5294,10 @@ if (process.env.UNTIDL_HANDOFF && process.send) {
       io.emit('server:stayed', {});
     } else if (m?.type === 'handoff') {
       console.log('[handoff] the new server has taken over: moving everyone, then leaving');
-      io.disconnectSockets(true);
+      // (the connections are cut, not ended with a goodbye: after a goodbye ('io server disconnect') Socket.IO never
+      // reconnects by itself, and apps that were open stopped getting messages until they were reloaded. A cut line
+      // reconnects at once, to the new server, in every app, old ones too)
+      try { io.engine.close(); } catch (e) { console.error('[handoff] closing connections', e.message); io.disconnectSockets(true); }
       server.close();
       setTimeout(() => process.exit(0), 8000).unref();
     }

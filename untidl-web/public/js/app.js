@@ -187,7 +187,9 @@ export function startSession(token) {
   sock.on('server:stayed', () => { serverBack(); restarting = 0; });
   sock.on('connect', () => { if (isMoving()) { serverBack(); restarting = 0; } });
   sock.on('disconnect', (reason) => {
-    if (isMoving()) return; // (moving to the new server: back in a moment, nothing to show)
+    // (moving to the new server: nothing to show. The old server ended this connection on purpose, and Socket.IO
+    // never reconnects by itself after that, so the app does it at once: to the new server, through the same door)
+    if (isMoving()) { if (reason === 'io server disconnect') setTimeout(() => { if (!sock.connected) sock.connect(); }, 150); return; }
     if (!plannedRestart()) showConnecting(true);
     // the server closed this connection on purpose (logged out, banned or deleted elsewhere). Socket.IO does not
     // retry on its own then, so try once: a refused login ("unauthorized" / "banned") logs out above.
