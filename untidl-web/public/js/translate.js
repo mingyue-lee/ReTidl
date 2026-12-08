@@ -35,6 +35,7 @@ const WORDS = {
   en: 'the and is are you i to it what this that my your have not was for with just do so at in on of a we me be can will ok okay haha lol lmao yes yeah thanks hi hello hey',
   tr: 've bir bu ne da de mi çok ben sen var yok için ama gibi neden nasıl evet hayır şey',
   es: 'el la que de y es no un una por hola como pero para los las muy qué sí yo tu',
+  de: 'der die das und ist nicht ich du ein eine zu mit auf für was wie aber ja nein danke hallo auch noch mal schon',
 };
 function guess(text) {
   const s = String(text).replace(/https?:\/\/\S+|<a?:\w+:\d+>|<[@#][!&]?\d+>|:[a-z0-9_+-]{2,32}:|`[^`]*`/gi, ' ');
@@ -42,10 +43,11 @@ function guess(text) {
   if (/[぀-ヿ]/.test(s)) return 'ja';
   if (/[一-鿿]/.test(s)) return 'zh';
   if (/[Ѐ-ӿ]/.test(s)) return 'ru';
-  const words = s.toLowerCase().match(/[a-zçğıöşüñáéíóú]+/g);
+  const words = s.toLowerCase().match(/[a-zçğıöşüñáéíóúäß]+/g);
   if (!words) return null; // (only emoji, numbers, links: nothing to translate)
   if (/[ğış]/.test(s)) return 'tr';
   if (/[ñ¿¡]/.test(s)) return 'es';
+  if (/[äß]/.test(s)) return 'de';
   let best = null, top = 0;
   for (const [l, list] of Object.entries(WORDS)) {
     const set = new Set(list.split(' '));
@@ -57,7 +59,7 @@ function guess(text) {
 // (Latin letters with no Turkish or Spanish sign and no common word of either: most likely English)
 // Auto-translate only translates from ReTidl's own languages. Anything else (other scripts, or Latin letters that
 // match none of English, Turkish or Spanish) is left as it is; the translate button still works on it by hand.
-const SUPPORTED = ['en', 'zh', 'tr', 'ja', 'ko', 'es', 'ru'];
+const SUPPORTED = ['en', 'zh', 'tr', 'ja', 'ko', 'es', 'ru', 'de'];
 const OTHER_SCRIPT = /[֐-ۿऀ-෿฀-໿Ͱ-ϿႠ-ჿ԰-֏]/; // Hebrew, Arabic, Indic, Thai, Lao, Greek, Georgian, Armenian
 const wantsAuto = (text) => { if (OTHER_SCRIPT.test(text)) return false; const g = guess(text); return SUPPORTED.includes(g) && g !== LANG; };
 const supported = (from) => !from || SUPPORTED.includes(String(from).slice(0, 2).toLowerCase());

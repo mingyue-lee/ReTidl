@@ -15,13 +15,14 @@ const LANGS = {
   ko: { name: '한국어', locale: 'ko-KR', og: 'ko_KR', flag: '🇰🇷' },
   es: { name: 'Español', locale: 'es-ES', og: 'es_ES', flag: '🇪🇸' },
   ru: { name: 'Русский', locale: 'ru-RU', og: 'ru_RU', flag: '🇷🇺' },
+  de: { name: 'Deutsch', locale: 'de-DE', og: 'de_DE', flag: '🇩🇪' },
 };
 const CODES = Object.keys(LANGS);
 // languages that come from a dictionary (not written by hand)
 const DICT_LANGS = CODES.filter((c) => c !== 'en' && c !== 'tr');
 
 const COUNTRY_LANG = {
-  TR: 'tr', CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', SG: 'zh', JP: 'ja', KR: 'ko', RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru',
+  DE: 'de', AT: 'de', CH: 'de', LI: 'de', TR: 'tr', CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', SG: 'zh', JP: 'ja', KR: 'ko', RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru',
   ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', GT: 'es', CU: 'es', BO: 'es', DO: 'es',
   HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es',
 };

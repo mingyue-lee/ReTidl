@@ -20,6 +20,7 @@
     ['ko', '한국어', 'Korean', '🇰🇷'],
     ['es', 'Español', 'Spanish', '🇪🇸'],
     ['ru', 'Русский', 'Russian', '🇷🇺'],
+    ['de', 'Deutsch', 'German', '🇩🇪'],
   ];
   var TEXT = {
     en: ['Choose your language', 'You can change it any time in Settings → Language.', 'Made in China'],
@@ -29,8 +30,9 @@
     ko: ['언어를 선택하세요', '설정 → 언어에서 언제든지 바꿀 수 있어요.', '중국에서 제작'],
     es: ['Elige tu idioma', 'Puedes cambiarlo cuando quieras en Ajustes → Idioma.', 'Hecho en China'],
     ru: ['Выберите язык', 'Его можно изменить в любое время: Настройки → Язык.', 'Сделано в Китае'],
+    de: ['Wähle deine Sprache', 'Du kannst sie jederzeit unter Einstellungen → Sprache ändern.', 'Hergestellt in China'],
   };
-  var COUNTRY_LANG = { TR: 'tr', CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', SG: 'zh', JP: 'ja', KR: 'ko', RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru', ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es' };
+  var COUNTRY_LANG = { DE: 'de', AT: 'de', CH: 'de', LI: 'de', TR: 'tr', CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', SG: 'zh', JP: 'ja', KR: 'ko', RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru', ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es' };
 
   // the best guess, shown first and used for the title: location (the app knows it), then the browser's language
   var guess = 'en';

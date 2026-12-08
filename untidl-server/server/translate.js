@@ -13,7 +13,7 @@
 //   - each person can ask for at most PER_USER messages in 10 minutes
 //   - DeepL Free stops at 500,000 characters a month (it answers 456): translation then pauses until the 1st,
 //     and there is never a bill
-const TO = { en: 'EN-US', zh: 'ZH-HANS', tr: 'TR', ja: 'JA', ko: 'KO', es: 'ES', ru: 'RU' };
+const TO = { en: 'EN-US', zh: 'ZH-HANS', tr: 'TR', ja: 'JA', ko: 'KO', es: 'ES', ru: 'RU', de: 'DE' };
 const CACHE_MAX = 20000;
 const PER_USER = 300; // messages in 10 minutes (auto-translate in a busy channel asks for a screenful at a time)
 const BATCH = 25;

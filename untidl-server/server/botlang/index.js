@@ -1,10 +1,10 @@
 // The languages the official bots speak (botkit.js): English and Turkish are written next to each other in the code
 // (T('English', 'Türkçe')); the other five come from rows1.js / rows2.js, looked up by the English text.
 // Something with no translation yet is said in English.
-const LANGS = ['tr', 'en', 'zh', 'ja', 'ko', 'es', 'ru'];
-const NAMES = { tr: 'Türkçe', en: 'English', zh: '中文', ja: '日本語', ko: '한국어', es: 'Español', ru: 'Русский' };
-const LOCALE = { tr: 'tr-TR', en: 'en-GB', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', es: 'es-ES', ru: 'ru-RU' };
-const COLS = ['zh', 'ja', 'ko', 'es', 'ru'];
+const LANGS = ['tr', 'en', 'zh', 'ja', 'ko', 'es', 'ru', 'de'];
+const NAMES = { tr: 'Türkçe', en: 'English', zh: '中文', ja: '日本語', ko: '한국어', es: 'Español', ru: 'Русский', de: 'Deutsch' };
+const LOCALE = { tr: 'tr-TR', en: 'en-GB', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', es: 'es-ES', ru: 'ru-RU', de: 'de-DE' };
+const COLS = ['zh', 'ja', 'ko', 'es', 'ru', 'de'];
 
 const TABLE = Object.fromEntries(COLS.map((l) => [l, new Map()]));
 for (const row of [...require('./rows1'), ...require('./rows2')]) {
@@ -29,6 +29,7 @@ const UNITS = {
   ko: { day: '일', hour: '시간', minute: '분', second: '초', sep: '' },
   es: { day: ['día', 'días'], hour: ['hora', 'horas'], minute: ['minuto', 'minutos'], second: ['segundo', 'segundos'], sep: ' ' },
   ru: { day: 'дн.', hour: 'ч', minute: 'мин', second: 'сек.', sep: ' ' },
+  de: { day: ['Tag', 'Tage'], hour: ['Stunde', 'Stunden'], minute: ['Minute', 'Minuten'], second: ['Sekunde', 'Sekunden'], sep: ' ' },
 };
 function unit(lang, name, n) {
   const u = UNITS[lang];
