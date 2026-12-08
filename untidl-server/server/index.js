@@ -1638,7 +1638,16 @@ function pubFor(viewer, id) {
     tag: null, games: [], movies: [], music: [], badges: [], status: 'offline', createdAt: D.users[id].createdAt,
   };
 }
+// Someone from UnTidl who liked or commented on a clip brought over (server/untidl-import.js) but hasn't connected
+// their UnTidl account here yet: "ut_" + their link id, with no account behind it. Shown as "Unclaimed UnTidl profile"
+// until they connect; then their likes and comments become theirs (clips.claimUntidl).
+const UNCLAIMED_RE = /^ut_[a-f0-9]{32}$/;
+const unclaimedPub = (id) => ({
+  id, username: 'unclaimed_untidl', displayName: 'Unclaimed UnTidl profile', unclaimed: true, avatar: null, avatarColor: '#87a330', bannerColor: null, banner: null,
+  about: '', customStatus: '', statusEmoji: '', pronouns: '', tag: null, games: [], movies: [], music: [], badges: [], status: 'offline', createdAt: 0,
+});
 function pub(u) {
+  if (typeof u === 'string' && UNCLAIMED_RE.test(u) && !D.users[u]) return unclaimedPub(u);
   if (typeof u === 'string') u = D.users[u];
   if (!u) return null;
   if (u.deleted || u.deactivated || isBanned(u)) {
@@ -1688,6 +1697,34 @@ function slotsOf(u) {
     return p ? { name: p.displayName || null, avatar: p.avatar || null, avatarColor: p.avatarColor || u.avatarColor, frame: p.frame || null, filled: true, ...locked } : { filled: false, ...locked };
   });
 }
+// A profile from somewhere else (UnTidl: server/untidl-import.js) kept as one more profile. Nothing is thrown away for
+// it: it goes in an empty Fast-Change slot (the unlocked ones first), and once all 10 are full, in "More saved profiles"
+// (users[id].profileArchive, Settings, Profiles). wear: put it on now; the profile worn until then is kept the same way.
+const applyProfile = (u, p) => { for (const k of PROFILE_KEYS) { if (p[k] === undefined) delete u[k]; else u[k] = JSON.parse(JSON.stringify(p[k])); } };
+const blankProfile = (p) => !['displayName', 'avatar', 'banner', 'about', 'pronouns', 'customStatus', 'frame', 'tagText'].some((k) => p[k]) && !['games', 'movies', 'music'].some((k) => p[k]?.length);
+function keepProfile(u, p) {
+  const cur = Math.min(SLOTS - 1, Math.max(0, u.profileSlot | 0)), allowed = slotsAllowed(u.id);
+  const order = [...Array(SLOTS).keys()].filter((i) => i !== cur).sort((a, b) => (a >= allowed) - (b >= allowed) || a - b);
+  const i = order.find((x) => !u.profileSlots[x]);
+  if (i !== undefined) u.profileSlots[i] = p; else (u.profileArchive ||= []).push(p);
+}
+function addProfile(uid, snap, { wear = false } = {}) {
+  const u = D.users[uid];
+  if (!u) return;
+  const cur = Math.min(SLOTS - 1, Math.max(0, u.profileSlot | 0));
+  u.profileSlots = Array.from({ length: SLOTS }, (_, i) => u.profileSlots?.[i] || null);
+  const p = JSON.parse(JSON.stringify(snap));
+  if (wear) {
+    const now = snapProfile(u);
+    if (!blankProfile(now)) keepProfile(u, now); // (an account with nothing set yet has nothing to keep)
+    applyProfile(u, p);
+    u.profileSlots[cur] = snapProfile(u);
+  } else keepProfile(u, p);
+  store.save();
+  broadcastUser(uid);
+  serverProfilesChanged(u);
+}
+const archiveOf = (u) => (u.profileArchive || []).map((p) => ({ name: p.displayName || null, avatar: p.avatar || null, avatarColor: p.avatarColor || u.avatarColor, frame: p.frame || null }));
 /** is this person's `kind` ('messages' / 'calls') of this chat muted right now */
 const chatMuted = (uid, cid, kind) => { const v = D.users[uid]?.chatMute?.[cid]?.[kind]; return v === -1 || v > Date.now(); };
 /** what they muted that still lasts, for their apps */
@@ -1701,7 +1738,7 @@ function me(uid) {
   const staff = safety.isStaff(uid);
   return {
     ...pub(u), ...detailsOf(u), privacy: privacyOf(u), frameCustom: u.frameCustom || null, customFit: fitOf(u.frameFit), // (your own custom frame; frameFit is the frame you wear)
-    dalga: u.dalga || 0, stickerRoom: dalga?.extra(uid, 'stickers') || 0, notifUnread: notifs.unread(uid), profileSlot: Math.min(SLOTS - 1, Math.max(0, u.profileSlot | 0)), profileSlots: slotsOf(u), status: u.status || 'online', email: u.email || null, usernameChangedAt: u.usernameChangedAt || 0, stickers: u.stickers || [], sub: subs.mine(uid), twoFactor: !!u.twoFactor, hideLikes: !!u.hideLikes, hasPassword: !!u.hash, salesPaused: !!LOCK.noSales, noWave: !!LOCK.noWave, englishOnly: !!LOCK.englishOnly, hideFrames: !!(u.hideFrames && subs.perks(u.id).hideFrames), // (Hide Frames: Tide Pro; off again when the tier ends) noClipDownloads: !!u.noClipDownloads,
+    dalga: u.dalga || 0, stickerRoom: dalga?.extra(uid, 'stickers') || 0, notifUnread: notifs.unread(uid), profileSlot: Math.min(SLOTS - 1, Math.max(0, u.profileSlot | 0)), profileSlots: slotsOf(u), profileArchive: archiveOf(u), status: u.status || 'online', email: u.email || null, usernameChangedAt: u.usernameChangedAt || 0, stickers: u.stickers || [], sub: subs.mine(uid), twoFactor: !!u.twoFactor, hideLikes: !!u.hideLikes, hasPassword: !!u.hash, salesPaused: !!LOCK.noSales, noWave: !!LOCK.noWave, englishOnly: !!LOCK.englishOnly, hideFrames: !!(u.hideFrames && subs.perks(u.id).hideFrames), // (Hide Frames: Tide Pro; off again when the tier ends) noClipDownloads: !!u.noClipDownloads,
     themeSync: u.themeSync || null, chatMute: chatMutes(uid), e2eeBackup: u.e2ee?.backup || null, translate: translator.on,
     totp: !!u.totp, backupCodesLeft: u.totp ? u.totp.backup.length : 0, videoLock: videoLock(uid) || undefined, videoMinDays: D.settings.videoMinDays ?? 7,
     staff, staffPerms: staff ? safety.staffPerms(uid) : undefined, adminTestPending: adminTest.pending(uid) ? true : undefined, adminTestApproved: staff && !safety.isFounder(uid) && adminTest.approved(uid) ? true : undefined, founder: safety.isFounder(uid), ambassador: !!u.ambassador, needsEmail: !!u.needsEmail, underage: u.underage ? true : undefined, ageGate: ageLock.gateMode(uid) || undefined, birthDate: u.birthDate || null, child: u.ageGroup === '10-12', annSeen: u.annSeen || 0, canClearLogs: safety.canClearLogs(uid), mute: safety.mutedInfo(u),
@@ -2450,7 +2487,7 @@ linkPreview.routes(app);
 // "Continue with ReTidl" for UnReads (unreads.${SITE_HOST}): server/sso.js
 const sso = require('./sso')({ app, D, store, route, fail, newToken, safety, networkBlock, pub });
 // "Continue with UnTidl": moving an UnTidl account here (profile, clips, friends): server/untidl-import.js
-const untidlIn = require('./untidl-import')({ app, D, store, fail, newToken, safety, networkBlock, imageData, rels, setRel, follows, clips, socials: require('./socials'),
+const untidlIn = require('./untidl-import')({ app, D, store, fail, newToken, safety, networkBlock, imageData, rels, setRel, follows, clips, socials: require('./socials'), addProfile,
   config: () => fileConfig, siteUrl: () => SITE_URL, emitTo: (id, x) => { broadcastUser(id); if (x?.untidlImport) io.to('user:' + id).emit('untidl:import', x.untidlImport); } });
 const qrlogin = require('./qrlogin')({ app, D, route, fail, newToken, safety, networkBlock, pub, clientInfo, clientIp }); // (logging in with a QR from the phone app)
 const googlePlay = require('./googleplay')({ D, store, fail, str, safety, dalga, subs, changed: (id) => broadcastUser(id) });
@@ -2512,7 +2549,7 @@ function clearStaffNames() {
     let changed = false;
     if (u.displayName && reservedName(u.displayName)) { u.displayName = null; changed = true; }
     if (u.tagText && reservedName(u.tagText)) { u.tagText = ''; u.tagEmoji = ''; changed = true; }
-    for (const slot of u.profileSlots || []) if (slot?.displayName && reservedName(slot.displayName)) slot.displayName = null;
+    for (const slot of [...(u.profileSlots || []), ...(u.profileArchive || [])]) if (slot?.displayName && reservedName(slot.displayName)) slot.displayName = null;
     if (reservedName(u.username)) {
       let name;
       do name = `kullanici${crypto.randomInt(100000, 999999)}`; while (findByName(name));
@@ -2944,6 +2981,23 @@ io.on('connection', (socket) => {
     broadcastUser(uid);
     serverProfilesChanged(u);
     return { slot: to };
+  });
+
+  // "More saved profiles" (profiles past the 10 slots, see addProfile): put one on; the one worn now takes its place there
+  on('profile:unarchive', (d) => {
+    const u = D.users[uid];
+    const i = Math.round(Number(d?.i));
+    const p = u.profileArchive?.[i];
+    if (!p) fail('That saved profile is gone.');
+    const cur = Math.min(SLOTS - 1, Math.max(0, u.profileSlot | 0));
+    u.profileSlots = Array.from({ length: SLOTS }, (_, x) => u.profileSlots?.[x] || null);
+    u.profileArchive[i] = snapProfile(u);
+    applyProfile(u, p);
+    u.profileSlots[cur] = snapProfile(u);
+    store.save();
+    broadcastUser(uid);
+    serverProfilesChanged(u);
+    return { ok: true };
   });
 
   // A moving profile picture or banner: a GIF from the GIF picker (d.url / d.thumb) or one uploaded from the

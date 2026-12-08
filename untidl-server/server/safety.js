@@ -255,7 +255,7 @@ module.exports = function safety(ctx) {
     delete u.profileVotes;
     for (const x of Object.values(D.users)) if (x.profileVotes?.[uid]) delete x.profileVotes[uid];
     if (u.frameCustom) files.push(u.frameCustom);
-    for (const k of ['nameStyle', 'profileEffect', 'themeColors', 'avatarColor', 'aboutMentions', 'movies', 'music', 'socials', 'frame', 'frameCustom', 'frameFit', 'profileSlots', 'profileSlot']) delete u[k];
+    for (const k of ['nameStyle', 'profileEffect', 'themeColors', 'avatarColor', 'aboutMentions', 'movies', 'music', 'socials', 'frame', 'frameCustom', 'frameFit', 'profileSlots', 'profileSlot', 'profileArchive']) delete u[k];
     Object.assign(u, {
       displayName: null, avatar: null, banner: null, about: '', pronouns: '', tagText: '', tagEmoji: '', games: [],
       customStatus: '', statusEmoji: '', bannerColor: null, stickers: [],
@@ -721,7 +721,7 @@ module.exports = function safety(ctx) {
       if (fields.includes('name')) { u.displayName = null; u.pronouns = ''; u.tagText = ''; u.tagEmoji = ''; }
       if (fields.includes('bio')) u.about = '';
       if (fields.includes('status')) { u.customStatus = ''; u.statusEmoji = ''; }
-      for (const p of u.profileSlots || []) {
+      for (const p of [...(u.profileSlots || []), ...(u.profileArchive || [])]) {
         if (!p) continue;
         if (fields.includes('avatar')) { if (p.avatar) oldPics.push(p.avatar); if (p.frameCustom) oldPics.push(p.frameCustom); delete p.avatar; delete p.frameCustom; if (p.frame === 'custom') delete p.frame; }
         if (fields.includes('banner')) { if (p.banner) oldPics.push(p.banner); delete p.banner; delete p.bannerColor; }

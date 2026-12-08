@@ -40,7 +40,7 @@ export async function linkUntidl() {
   const r = await req('untidl:link', { key: p.key });
   if (r.error) return toast(t(r.error), 'error');
   refreshCard();
-  toast(t('Linked to @{name} on UnTidl. Your profile, clips and friends are coming over.', { name: r.username }));
+  chooseUntidl(r.choose, r.username);
 }
 
 /** the import finished (or stopped) */
@@ -87,6 +87,8 @@ function cardHTML(r) {
     : im.state === 'running' ? t('Bringing your things over… {done} of {all} clips so far.', { done: im.clipsDone || 0, all: im.clips || 0 })
     : im.state === 'done' ? t('Done: {clips} clips and {friends} friends brought over. Clips show up once they are ready.', { clips: im.clipsDone || 0, friends: im.friends || 0 })
     : t("We couldn't bring everything over from UnTidl.");
+  if (r.choosing) return `${head(esc(t('Connected to @{name} on UnTidl.', { name: u.username })))}
+    <div class="row-gap"><button type="button" class="btn btn-sm auth-untidl-btn untidl-card-btn" data-untidl-choose>${esc(t('Select what switches over'))}</button></div></div>`;
   return `${head(esc(t('Connected to @{name} on UnTidl.', { name: u.username })))}
     ${line ? `<div class="e2-state">${esc(line)}</div>` : ''}
     ${im?.state === 'failed' || (im?.state !== 'running' && r.ready) ? `<div class="row-gap"><a class="btn btn-grey btn-sm" href="${connectUrl()}">${esc(t(im?.state === 'failed' ? 'Try again' : 'Bring over again'))}</a></div>` : ''}</div>`;
@@ -101,5 +103,58 @@ export async function mountUntidlCard(el) {
   el.hidden = false;
   el.classList.toggle('on', !!r.untidl);
   el.innerHTML = cardHTML(r);
+  el.onclick = async (e) => {
+    if (!e.target.closest('[data-untidl-choose]')) return;
+    const c = await req('untidl:choices');
+    if (c.error) { toast(t(c.error), 'error'); return refreshCard(); }
+    chooseUntidl(c.choose, r.untidl?.username);
+  };
 }
 const refreshCard = () => mountUntidlCard(document.querySelector('[data-untidl-card]'));
+
+// ---------------------------------------------------------------- "Select what switches over"
+// (right after connecting; or later from the card in Settings, Profiles, for 30 minutes). Your profile here is never
+// lost: wearing the UnTidl one keeps the current one in another slot, and past 10 slots in "More saved profiles".
+export async function chooseUntidl(c, username) {
+  if (!c) return;
+  const { modal } = await import('./ui.js');
+  const row = (name, title, hint, { on = true, off = false, pic = '' } = {}) => `<label class="uc-row ${off ? 'off' : ''}">
+      <input type="checkbox" name="${name}" ${on && !off ? 'checked' : ''} ${off ? 'disabled' : ''}>${pic}<span><b>${esc(title)}</b><small>${esc(hint)}</small></span></label>`;
+  const pic = c.profile.avatar ? `<img class="uc-pic" src="${esc(c.profile.avatar)}" alt="" width="36" height="36">` : `<span class="uc-pic aut-ic">${LOGO(20)}</span>`;
+  const profHint = c.profileDone ? t('Already brought over.')
+    : [c.profile.name || ('@' + (username || '')), c.profile.more ? t('and {n} more saved profiles', { n: c.profile.more }) : ''].filter(Boolean).join(' ');
+  modal({
+    title: t('Select what switches over'),
+    cls: 'untidl-choose',
+    desc: esc(t('From @{name} on UnTidl. Tick what you want here.', { name: username || '' })),
+    body: `${row('profile', t('Profile'), profHint, { off: c.profileDone, pic })}
+      <div class="uc-sub" ${c.profileDone ? 'hidden' : ''}>
+        <label class="check-row"><input type="radio" name="pmode" value="wear" checked><span>${esc(t('Wear it now'))}</span></label>
+        <label class="check-row"><input type="radio" name="pmode" value="save"><span>${esc(t('Keep it as another profile'))}</span></label>
+        <small class="field-hint">${esc(t('Your current profile is saved to another slot, so nothing gets deleted.'))}</small>
+      </div>
+      ${row('clips', t('Clips'), t('{n} clips, with their likes and comments', { n: c.clips }), { off: !c.clips })}
+      ${row('friends', t('Friends'), t('{n} of your {all} friends are on ReTidl', { n: c.friends, all: c.friendsAll }), { off: !c.friendsAll })}
+      ${row('following', t('Following'), t('People you follow who are on ReTidl: {n}', { n: c.following }), { off: !c.following })}
+      ${row('blocked', t('Blocked'), t('People you blocked who are on ReTidl: {n}', { n: c.blocked }), { off: !c.blocked })}
+      ${row('stickers', t('Stickers'), t('Your stickers: {n}', { n: c.stickers || 0 }), { off: !c.stickers })}
+      ${row('unreads', t('UnReads'), t('Your reads: {n}', { n: c.unreads || 0 }), { off: !c.unreads })}
+      ${row('art', t('Art'), t('Your art: {n}', { n: c.art || 0 }), { off: !c.art })}
+      <p class="field-hint">${esc(t('Friends, follows and blocks only come over for people who moved to ReTidl too. When more of them move, they are matched then.'))}</p>`,
+    submit: t('Switch over'),
+    cancel: t('Not now'),
+    onOpen: (f) => {
+      f.addEventListener('change', () => { const sub = f.querySelector('.uc-sub'); if (sub && !c.profileDone) sub.hidden = !f.profile.checked; });
+    },
+    onSubmit: async (f) => {
+      const what = { profile: f.profile.checked ? f.querySelector('[name=pmode]:checked')?.value || 'wear' : false,
+        clips: f.clips.checked, friends: f.friends.checked, following: f.following.checked, blocked: f.blocked.checked,
+        stickers: f.stickers.checked, unreads: f.unreads.checked, art: f.art.checked };
+      const r = await req('untidl:import', { what });
+      if (r.error) return { error: t(r.error) };
+      toast(t('Bringing your things over. We will tell you when it is done.'));
+      refreshCard();
+    },
+    onClose: refreshCard,
+  });
+}

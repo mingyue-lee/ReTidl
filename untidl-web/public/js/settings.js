@@ -256,6 +256,16 @@ function account(page) {
   };
 }
 
+/** profiles past the 10 Fast-Change slots (brought over from UnTidl when all 10 were full): none is ever thrown away */
+function archiveHTML() {
+  const list = S.me?.profileArchive || [];
+  if (!list.length) return '';
+  return `<div class="pf-card pf-arch" data-arch-list><div class="pf-slots-head">${icon('swap', 15)} <b>${t('More saved profiles')}</b><small>${list.length}</small></div>
+    <div class="pf-arch-list">${list.map((x, i) => `<div class="pf-arch-row">${avatar({ avatar: x.avatar, avatarColor: x.avatarColor, frame: null }, 32)}<span data-nt>${esc(x.name || t('Profile'))}</span>
+      <button type="button" class="btn btn-grey btn-sm" data-arch="${i}">${t('Put on')}</button></div>`).join('')}</div>
+    <p class="field-hint">${t('These did not fit in the 10 slots. Put one on to use it; the one you wear now takes its place here.')}</p></div>`;
+}
+
 function profile(page) {
   const me = S.me;
   const snapshot = () => ({
@@ -298,7 +308,7 @@ function profile(page) {
   };
 
   page.innerHTML = `<h2>Profiles</h2>
-    <div class="pe-slots">${slotsBarHTML()}<p class="field-hint">${t('Fast-Change: 10 profiles of your own. What you change is saved on the profile you are on; pick another to put it on at once (an empty one starts as a copy).')}</p></div>
+    <div class="pe-slots">${slotsBarHTML()}<p class="field-hint">${t('Fast-Change: 10 profiles of your own. What you change is saved on the profile you are on; pick another to put it on at once (an empty one starts as a copy).')}</p>${archiveHTML()}</div>
     ${serverProfilesHTML()}
     <div class="e2-card untidl-card" data-untidl-card hidden></div>
     <div class="profile-editor">
@@ -389,6 +399,16 @@ function profile(page) {
     toast(t('Server profile saved.'));
   });
   page.querySelector('[data-sp-upsell]')?.addEventListener('click', () => import('./app.js').then((m) => m.openSubTab?.()));
+  // "More saved profiles": put one on (the one worn now takes its place in the list)
+  $('[data-arch-list]', page)?.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-arch]');
+    if (!b) return;
+    if (dirty() && !(await confirmModal({ title: t('Unsaved changes'), body: t('Switching profiles throws away the changes you have not saved yet.'), submit: 'Switch', danger: true }))) return;
+    const r = await req('profile:unarchive', { i: +b.dataset.arch });
+    if (r.error) return toast(t(r.error), 'error');
+    toast(t('Profile put on. The one you wore is in More saved profiles now.'));
+    setTimeout(() => section === 'profile' && layer && render(), 250);
+  });
   // Fast-Change: put on another saved profile (asks first when there are unsaved changes here)
   $('.pe-slots', page)?.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-slot]');

@@ -8352,11 +8352,12 @@ html.hide-frames :is(.frame-pick, .st-page, .st-art, .st-mock, .dalga-page) .av-
 .fr-layer { display: grid; place-items: center; padding: 16px; background: var(--bg-3); overflow: hidden; }
 .fr-layer.closing { opacity: 0; transform: scale(1.02); transition: opacity .25s, transform .25s; }
 .fr-bg { position: absolute; inset: 0; pointer-events: none; }
-.fr-bg span { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: frFloat 14s ease-in-out infinite alternate; }
+.fr-bg span { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: frBlobDrift 14s ease-in-out infinite alternate; }
 .fr-bg span:nth-child(1) { width: 420px; height: 420px; background: var(--brand); left: -80px; top: -60px; }
 .fr-bg span:nth-child(2) { width: 360px; height: 360px; background: #22d3ee; right: -60px; bottom: -80px; opacity: .3; animation-delay: -5s; }
 .fr-bg span:nth-child(3) { width: 260px; height: 260px; background: #ec4899; left: 55%; top: 10%; opacity: .25; animation-delay: -9s; }
-@keyframes frFloat { to { transform: translate(40px, 30px) scale(1.12); } }
+/* (its own name: it once shared "frFloat" with the floating avatar frames, and the frames drifted off with it) */
+@keyframes frBlobDrift { to { transform: translate(40px, 30px) scale(1.12); } }
 .fr-card { position: relative; width: min(600px, 100%); min-height: min(560px, calc(100dvh - 32px)); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; background: rgba(28, 24, 48, .86); backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); animation: obPop .35s cubic-bezier(.2, .9, .3, 1.2); }
 .fr-dots { display: flex; justify-content: center; gap: 8px; padding: 20px 0 0; }
 .fr-dots span { width: 8px; height: 8px; border-radius: 8px; background: var(--hover-2); transition: all .3s; }
@@ -8466,3 +8467,21 @@ html.hide-frames :is(.frame-pick, .st-page, .st-art, .st-mock, .dalga-page) .av-
 .untidl-ask-top { display: flex; justify-content: center; margin: 4px 0 12px; }
 .untidl-ask-top .aut-ic { width: 64px; height: 64px; border-radius: 18px; background: #87a330; color: #10130a; display: grid; place-items: center; }
 .untidl-ask .modal-body p { text-align: center; }
+
+/* "Select what switches over" (js/untidl.js) and "More saved profiles" (Settings, Profiles) */
+.untidl-choose .uc-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin: 0 0 8px; border-radius: 10px; background: var(--hover); cursor: pointer; }
+.untidl-choose .uc-row input { width: 18px; height: 18px; accent-color: var(--brand); flex: none; margin: 0; }
+.untidl-choose .uc-row > span { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.untidl-choose .uc-row b { color: var(--text-strong); font-size: 14px; }
+.untidl-choose .uc-row small { color: var(--muted); font-size: 12.5px; }
+.untidl-choose .uc-row.off { opacity: .5; cursor: default; }
+.untidl-choose .uc-pic { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; }
+.untidl-choose span.uc-pic { display: grid; place-items: center; background: #87a330; color: #10130a; }
+.untidl-choose .uc-sub { margin: -4px 0 10px 42px; }
+.untidl-choose .uc-sub .check-row { padding: 3px 0; }
+.untidl-choose .uc-sub .field-hint { display: block; margin-top: 2px; }
+.pf-arch { margin-top: 12px; background: var(--bg-input-dark); border-radius: 12px; }
+.pf-arch-list { display: flex; flex-direction: column; gap: 6px; padding: 4px 12px 8px; }
+.pf-arch-row { display: flex; align-items: center; gap: 10px; }
+.pf-arch-row > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-strong); }
+.pf-arch > .field-hint { padding: 0 12px 10px; margin: 0; }
