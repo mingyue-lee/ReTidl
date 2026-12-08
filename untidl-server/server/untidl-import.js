@@ -203,7 +203,7 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
       stickers: (x.stickers || []).filter((y) => !u.untidl?.stickersDone?.includes(y.url)).length,
       unreads: fresh(x.unreads?.posts, 'read', u.untidl?.unreadsDone),
       art: (x.art || []).filter((y) => !u.untidl?.artDone?.includes(y.photo)).length,
-      irl: fresh(x.irl, 'irl'),
+      irl: fresh(x.irl, 'irl', u.untidl?.irlDone),
     };
   }
   /** a song from UnTidl (a clip's or an IRL post's), the shape ReTidl keeps (its cover comes from Deezer through /musicart) */
@@ -416,7 +416,7 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
             had.comments = [...(had.comments || []), ...comments.filter((m) => !have.has(m.id))].sort((a, b) => a.at - b.at);
             continue;
           }
-          if (ids['irl:' + p.id]) continue; // (deleted here since)
+          if (ids['irl:' + p.id] || u.untidl.irlDone?.includes(p.id)) continue; // (deleted here since)
           const photos = [];
           for (const ph of (p.photos || []).slice(0, 10)) { const m = await image(ph, token); if (m) photos.push(m); }
           if (!photos.length) continue;
@@ -425,6 +425,7 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
           I[id] = { id, uid, photos, title: String(p.title || '').slice(0, 80), caption: String(p.caption || '').slice(0, 300), ...(song ? { music: song } : {}),
             at: when(p.at), likes, comments, reports: {}, imported: 'untidl' };
           ids['irl:' + p.id] = id;
+          (u.untidl.irlDone ||= []).push(p.id); // (which UnTidl IRL posts came over; ids has where each one is here)
           store.save();
         }
       }
