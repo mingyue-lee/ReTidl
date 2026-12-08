@@ -10,6 +10,7 @@ const COMMENT_MAX = 300;
 const POSTS_PER_DAY = 10;
 const PAGE = 15;
 const REPORTS_TO_HIDE = 3;
+const UNCLAIMED = /^ut_[a-f0-9]{32}$/; // (people from UnTidl not connected yet: shown as "Unclaimed UnTidl profile", index.js unclaimedPub)
 
 module.exports = function irl({ D, store, fail, str, pub, rels, groupOf, ageOf, clips, notify, safety, imageData }) {
   D.irl ||= {};
@@ -81,7 +82,7 @@ module.exports = function irl({ D, store, fail, str, pub, rels, groupOf, ageOf, 
     on('irl:comments', (d) => {
       const p = get(d.id);
       if (!canSee(uid, p)) fail('This post is gone.');
-      return { comments: (p.comments || []).filter((c) => !blocked(uid, c.uid) && alive(D.users[c.uid])).map((c) => ({ ...c, user: pub(c.uid), mine: c.uid === uid })) };
+      return { comments: (p.comments || []).filter((c) => !blocked(uid, c.uid) && (UNCLAIMED.test(c.uid) || alive(D.users[c.uid]))).map((c) => ({ ...c, user: pub(c.uid), mine: c.uid === uid })) };
     });
     on('irl:comment', (d) => {
       const p = get(d.id);
