@@ -30,6 +30,7 @@ const I = {
   link: '<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   pin: '<svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 0-6 2.5-6 5.7 0 2.2 1.3 3.7 3 4.2l-1 4.6 4-3.2c3.6 0 6-2.6 6-6.6 0-2.4-2.4-4.7-6-4.7Z"/></svg>',
+  crown: '<svg viewBox="0 0 24 24"><path d="M4 17.5h16l1.2-10-5.2 4-4-6.5-4 6.5-5.2-4z"/><path d="M4.5 20.5h15"/></svg>',
   exit: '<svg viewBox="0 0 24 24"><path d="M14 4.5h4.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8 6 12l4 4M6 12h10"/></svg>',
 };
 
@@ -77,6 +78,7 @@ export async function openRespace(to = {}) {
         <button type="button" class="rs-nav" data-nav="search" data-a="search" data-tip="${esc(t('Search'))}">${I.search}</button>
         <button type="button" class="rs-nav" data-nav="create" data-a="create" data-tip="${esc(t('Create'))}">${I.plus}</button>
         <button type="button" class="rs-nav" data-nav="me" data-a="me" data-tip="${esc(t('Profile'))}"><span class="rs-me">${pic(S.me, 26)}</span></button>
+        <button type="button" class="rs-nav rs-kdnav" data-nav="kingdom" data-a="kingdom" data-tip="${esc(t('Kingdom of ReTidl'))}">${I.crown}</button>
         <span class="rs-gap"></span>
         <button type="button" class="rs-nav rs-exit" data-a="exit" data-tip="${esc(t('Back to ReTidl'))}">${I.exit}</button>
       </nav>
@@ -101,6 +103,7 @@ export async function openRespace(to = {}) {
   if (to.pin) openPin(to.pin);
   else if (to.user) show({ kind: 'user', id: to.user });
   else if (to.board) show({ kind: 'board', id: to.board });
+  else if (to.kingdom) show({ kind: 'kingdom', page: to.kingdom }, { rootTab: true });
 }
 
 function close() {
@@ -137,14 +140,16 @@ function show(s, { rootTab = false } = {}) {
   stack.append(s.el);
   screens.push(s);
   syncNav();
-  ({ home: drawHome, search: drawSearch, pin: drawPin, user: drawUser, board: drawBoard, create: drawCreate })[s.kind](s);
+  ({ home: drawHome, search: drawSearch, pin: drawPin, user: drawUser, board: drawBoard, create: drawCreate, kingdom: (x) => import('./kingdom.js').then((m) => m.drawKingdom(x, { openPin, page: x.page })) })[s.kind](s);
 }
 function syncNav() {
   const s = screens.at(-1);
-  const tab = !s ? 'home' : s.kind === 'user' && s.id === S.me.id ? 'me' : s.kind === 'create' ? 'create' : s.kind === 'search' || (s.kind === 'home' && s.q) ? 'search' : s.kind === 'home' ? 'home' : '';
+  const tab = !s ? 'home' : s.kind === 'user' && s.id === S.me.id ? 'me' : s.kind === 'create' ? 'create' : s.kind === 'kingdom' ? 'kingdom' : s.kind === 'search' || (s.kind === 'home' && s.q) ? 'search' : s.kind === 'home' ? 'home' : '';
   root?.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('on', b.dataset.nav === tab));
   root?.classList.toggle('rs-onpin', s?.kind === 'pin');
+  root?.classList.toggle('rs-onkd', s?.kind === 'kingdom');
   if (s?.kind === 'pin') history.replaceState(null, '', '#respace/pin/' + s.id);
+  else if (s?.kind === 'kingdom') history.replaceState(null, '', '#respace/kingdom' + (s.page && s.page !== 'home' ? '/' + s.page : ''));
   else if (/^#respace/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
 }
 
@@ -709,6 +714,7 @@ async function onClick(e) {
     case 'search': if (phone()) return show({ kind: 'search' }, { rootTab: true }); root.querySelector('.rs-top input').focus(); return screens.at(-1)?.kind === 'search' || show({ kind: 'search' }, { rootTab: true });
     case 'create': return createDrawer(btn);
     case 'me': return show({ kind: 'user', id: S.me.id }, { rootTab: true });
+    case 'kingdom': return show({ kind: 'kingdom' }, { rootTab: true });
     case 'exit': return close();
     case 'back': return back();
     case 'popclose': return popClose();
@@ -786,6 +792,8 @@ async function onClick(e) {
 
 /** a #respace/… link (opening ReTidl with one) */
 export function openFromHash(hash = location.hash) {
+  const k = /^#respace\/kingdom(?:\/(\w+))?/.exec(hash);
+  if (k) { openRespace({ kingdom: k[1] || 'home' }); return true; }
   const m = /^#respace(?:\/(pin|user|board)\/([\w-]+))?/.exec(hash);
   if (!m) return false;
   openRespace(m[1] ? { [m[1]]: m[2] } : {});
