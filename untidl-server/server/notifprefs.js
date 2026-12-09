@@ -2,8 +2,8 @@
 // and the pop-up) and on their phone (push). Everything is on until switched off.
 //   users[id].notifPrefs = { [cat]: { app: false?, push: false? } }   (only what was switched off is kept)
 const CATS = {
-  likes: { kinds: ['clip_like', 'comment_like', 'story_like', 'profile_like'], app: true },
-  comments: { kinds: ['clip_comment', 'comment_reply'], app: true },
+  likes: { kinds: ['rs_like', 'rs_save', 'clip_like', 'comment_like', 'story_like', 'profile_like'], app: true },
+  comments: { kinds: ['rs_comment', 'clip_comment', 'comment_reply'], app: true },
   reposts: { kinds: ['clip_repost'], app: true },
   mentions: { kinds: ['story_mention', 'clip_mention', 'bio_mention'], app: true },
   follows: { kinds: ['follow'], app: true },

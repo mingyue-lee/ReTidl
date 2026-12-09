@@ -478,6 +478,7 @@ async function onReady(d) {
   // (logged in to go on to ${location.host}/connect: there now)
   if (!reconnect && lsGet('accord.next', null)) { const n = lsGet('accord.next', null); lsSet('accord.next', null); if (/^\/(connect\?|developers(\/|$))/.test(n)) return void location.assign(n); }
   if (!reconnect && STANDALONE === 'unreads') import('./unreads.js').then((m) => (/^#unreads/.test(location.hash) ? m.maybeOpenFromStart() : m.openUnreads()));
+  else if (!reconnect && /^#respace/.test(location.hash)) import('./respace.js').then((m) => m.openFromHash());
   else if (!reconnect && (lsGet('accord.openUnreads', null) || /^#unreads/.test(location.hash))) import('./unreads.js').then((m) => m.maybeOpenFromStart());
   if (!reconnect && !STANDALONE) setTimeout(() => import('./firstrun.js').then((m) => m.maybeFirstRun()), 900); // (new accounts: the setup steps, then the welcome tour, before any other pop-up: firstrun.js, tourgate.js)
   // ReTidl needs donations: the red bar at the top, and the pop-up (subs.js)
@@ -884,6 +885,9 @@ export function renderRail() {
     <div class="rail-item rail-unreads" data-act="unreads" data-tip="UnReads" data-tip-pos="right">
       <span class="pill"></span><div class="rail-icon rail-clips"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><path d="M24 4C12.4 4 4 12.2 4 23.4c0 6 2.5 11 6.6 14.4L9 44l7.4-3.4c2.4.8 4.9 1.2 7.6 1.2 11.6 0 20-8.2 20-19.4S35.6 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/><path d="M15.5 17v8.2c0 3.6 2.4 5.8 5.6 5.8s5.6-2.2 5.6-5.8V17M31.5 31V22.5c0-3 1.7-4.9 4.6-4.9" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></div><span class="rail-new">${esc(tt('New'))}</span>
     </div>
+    <div class="rail-item rail-respace" data-act="respace" data-tip="ReSpace" data-tip-pos="right">
+      <span class="pill"></span><div class="rail-icon rail-clips"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3.4"/><path fill-rule="evenodd" d="M24 12.5c-6 0-10 4.2-10 9.4 0 3.7 2.1 6.2 5 7l-1.7 7.1 5.3-4.4h1.4c6 0 10-4.3 10-10.6 0-4.6-4-8.5-10-8.5Zm0 5.7a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 1 0 0-7.2Z" fill="currentColor"/></svg></div>
+    </div>
     ${NO_OM || OM_GONE ? '' : `<div class="rail-item ${home && !S.view.channel && S.view.friendsTab === 'omtidl' ? 'active' : ''}" data-act="omtidl" data-tip="OmTidl" data-tip-pos="right">
       <span class="pill"></span><div class="rail-icon rail-clips">${icon('shuffle', 24)}</div>
       ${rtc.channelId && S.channels[rtc.channelId]?.type === 'om' ? `<span class="rail-voice">${icon('speaker', 10)}</span>` : ''}
@@ -927,6 +931,7 @@ function bindRail() {
     if (it.dataset.act !== 'discover') $('.discover-page')?._close?.(); // (Discover sits beside the rail: going anywhere else leaves it)
     if (it.dataset.act === 'clips') return openClipsTab();
     if (it.dataset.act === 'unreads') return openUnreads();
+    if (it.dataset.act === 'respace') return openRespace();
     if (it.dataset.act === 'tutorials') return openTutorials();
     if (it.dataset.act === 'donate') return import('./subs.js').then((m) => m.openDonate());
     if (it.dataset.act === 'lives') return import('./livesoon.js').then((m) => m.openLivesTab()); // (lives: server/lives.js)
@@ -1097,7 +1102,7 @@ function appYouHTML() {
     </div>
     <div class="ap-group">${row('edit', 'Edit Profile', 'me-edit')}${row('friends', 'Friends', 'friends', num(incoming))}${row('settings', 'Settings', 'me-settings')}</div>
     <div class="ap-group">${S.me.sub?.visible ? row('heart', 'Tide', 'sub') : ''}${S.me.noWave ? '' : row('wave', 'Dalga', 'dalga')}${row('gift', 'Awards', 'awards', num(openAwardCount()))}${row('star', 'Competitions', 'contests')}${row('megaphone', 'Announcements', 'news', unreadAnnouncements() ? '<span class="at-dot"></span>' : '')}</div>
-    <div class="ap-group">${row('clips', 'Clips', 'me-clips')}${NO_OM || OM_GONE ? '' : row('shuffle', 'OmTidl', 'me-omtidl')}${row('book', 'Tutorials', 'me-tutorials')}</div>
+    <div class="ap-group">${row('clips', 'Clips', 'me-clips')}${row('pin', 'ReSpace', 'respace')}${NO_OM || OM_GONE ? '' : row('shuffle', 'OmTidl', 'me-omtidl')}${row('book', 'Tutorials', 'me-tutorials')}</div>
     <div class="ap-group">${row('personAdd', 'Invite Friends', 'invites')}${row('help', 'Help', 'help')}</div>
     <div class="ap-ver">ReTidl ${esc(S.version || '')}</div>
   </div>`;
@@ -1127,6 +1132,7 @@ function homeSidebar() {
       ${S.me.noWave ? '' : `<div class="sb-nav sb-sub sb-dalga ${home && S.view.friendsTab === 'dalga' ? 'active' : ''}" data-act="dalga">${icon('wave', 24)}<span>Dalga</span></div>`}
       <div class="sb-nav sb-store ${home && S.view.friendsTab === 'store' ? 'active' : ''}" data-act="store">${icon('store', 24)}<span>${tt('Store')}</span></div>
       <div class="sb-nav sb-unreads" data-act="unreads"><svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><path d="M24 4C12.4 4 4 12.2 4 23.4c0 6 2.5 11 6.6 14.4L9 44l7.4-3.4c2.4.8 4.9 1.2 7.6 1.2 11.6 0 20-8.2 20-19.4S35.6 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><path d="M15.5 17v8.2c0 3.6 2.4 5.8 5.6 5.8s5.6-2.2 5.6-5.8V17M31.5 31V22.5c0-3 1.7-4.9 4.6-4.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span>UnReads</span><span class="badge ur-new-badge">${tt('New')}</span></div>
+      <div class="sb-nav sb-respace" data-act="respace"><svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3.4"/><path fill-rule="evenodd" d="M24 12.5c-6 0-10 4.2-10 9.4 0 3.7 2.1 6.2 5 7l-1.7 7.1 5.3-4.4h1.4c6 0 10-4.3 10-10.6 0-4.6-4-8.5-10-8.5Zm0 5.7a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 1 0 0-7.2Z" fill="currentColor"/></svg><span>ReSpace</span><span class="badge ur-new-badge">${tt('New')}</span></div>
       <div class="sb-nav sb-wrapped" data-act="wrapped"><span class="sb-wrap-ic">✨</span><span>Wrapped 2026</span><span class="badge ur-new-badge">${tt('New')}</span></div>
       <div class="sb-nav ${awardsActive ? 'active' : ''}" data-act="awards">${icon('gift', 24)}<span>Awards</span>${awardsOpen ? `<span class="badge">${awardsOpen}</span>` : ''}</div>
       <div class="sb-nav ${downloadActive ? 'active' : ''}" data-act="download">${icon('computer', 24)}<span>Download</span></div>
@@ -1237,6 +1243,7 @@ function bindSidebar() {
     if (act === 'dalga') return openDalgaTab();
     if (act === 'store') return openHomeTab('store');
     if (act === 'unreads') return openUnreads();
+    if (act === 'respace') return openRespace();
     if (act === 'wrapped') return import('./wrapped.js').then((m) => m.openWrapped());
     if (act === 'download') { S.view.friendsTab = 'download'; return navigate('@me', null); }
     if (act === 'news') { S.view.friendsTab = 'news'; return navigate('@me', null); }
@@ -1511,6 +1518,11 @@ export function openSubTab() {
 }
 
 /** one of the pages of Home (Awards, Competitions, Tide, …): for the #links in chat (markdown.js) too */
+/** ReSpace: pins and boards, its own little app over everything (respace.js) */
+export function openRespace(to = {}) {
+  closeDrawer?.();
+  return import('./respace.js').then((m) => m.openRespace(to));
+}
 /** UnReads: short posts, its own little app over everything (unreads.js) */
 export function openUnreads(to = {}) {
   closeDrawer?.();

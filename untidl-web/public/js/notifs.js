@@ -26,6 +26,9 @@ const KIND = {
   friend_request: { ic: 'personAdd', cls: 'brand', one: 'sent you a friend request' },
   friend_accept: { ic: 'friends', cls: 'brand', one: 'accepted your friend request' },
   irl_like: { ic: 'heart', cls: 'red', one: 'liked your IRL photos' },
+  rs_like: { ic: 'heart', cls: 'red', one: 'liked your pin' },
+  rs_save: { ic: 'pin', cls: 'brand', one: 'saved your pin' },
+  rs_comment: { ic: 'comment', cls: 'blue', one: 'commented on your pin' },
   art_like: { ic: 'heart', cls: 'pink', one: 'liked your art' },
   art_comment: { ic: 'comment', cls: 'blue', one: 'commented on your art' },
   art_repost: { ic: 'repost', cls: 'green', one: 'reposted your art' },
@@ -158,6 +161,7 @@ async function onClick(e) {
   const app = await import('./app.js');
   if (r.kind === 'live' && r.live) return import('./lives.js').then((m) => m.openLive(r.live));
   if (r.kind === 'lives_open') return import('./livesoon.js').then((m) => m.openLivesTab());
+  if (r.kind?.startsWith('rs_')) return import('./respace.js').then((m) => m.openRespace(r.pin ? { pin: r.pin } : {}));
   if (['art_like', 'art_comment', 'art_repost'].includes(r.kind)) return import('./art.js').then((m) => m.openArtPage(S.me.id));
   if (r.kind?.startsWith('art_')) return import('./art.js').then((m) => m.openArtOrders());
   if (r.kind === 'unreads_activity') return import('./unreads.js').then((m) => m.openUnreads({ tab: 'activity' }));
@@ -202,7 +206,8 @@ function popNotif(n) {
     if (e.target.closest('[data-accept], [data-decline]')) return onClick.call(null, e);
     const app = await import('./app.js');
     if (r.kind === 'live' && r.live) return import('./lives.js').then((m) => m.openLive(r.live));
-    if (['art_like', 'art_comment', 'art_repost'].includes(r.kind)) return import('./art.js').then((m) => m.openArtPage(S.me.id));
+    if (r.kind?.startsWith('rs_')) return import('./respace.js').then((m) => m.openRespace(r.pin ? { pin: r.pin } : {}));
+  if (['art_like', 'art_comment', 'art_repost'].includes(r.kind)) return import('./art.js').then((m) => m.openArtPage(S.me.id));
   if (r.kind?.startsWith('art_')) return import('./art.js').then((m) => m.openArtOrders());
   if (r.kind === 'unreads_activity') return import('./unreads.js').then((m) => m.openUnreads({ tab: 'activity' }));
     if (r.kind?.startsWith('creator_')) return;

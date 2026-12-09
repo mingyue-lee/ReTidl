@@ -7,13 +7,13 @@
 const MAX = 150;
 const KEEP_MS = 30 * 86400e3;
 // the same person doing the same thing to the same thing again (like, unlike, like): one entry, moved to the top
-const ONCE = new Set(['unreads_activity', 'follow', 'clip_like', 'clip_repost', 'comment_like', 'friend_request', 'friend_accept', 'profile_like', 'story_like', 'bio_mention', 'clip_approved', 'clip_rejected']);
+const ONCE = new Set(['rs_like', 'rs_save', 'unreads_activity', 'follow', 'clip_like', 'clip_repost', 'comment_like', 'friend_request', 'friend_accept', 'profile_like', 'story_like', 'bio_mention', 'clip_approved', 'clip_rejected']);
 
 const prefs = require('./notifprefs'); // (Settings → Notifications: what each person wants, here and on their phone)
 
 module.exports = function notifs({ D, store, io, pub, rels, clipBrief, push }) {
   D.notifs ||= {};
-  const same = (n, kind, from, ref) => n.kind === kind && (n.from || null) === (from || null) && (n.clip || null) === (ref.clip || null) && (n.comment || null) === (ref.comment || null) && (n.story || null) === (ref.story || null);
+  const same = (n, kind, from, ref) => n.kind === kind && (n.from || null) === (from || null) && (n.clip || null) === (ref.clip || null) && (n.comment || null) === (ref.comment || null) && (n.story || null) === (ref.story || null) && (n.pin || null) === (ref.pin || null);
   const seenAt = (uid) => D.users[uid]?.notifSeen || 0;
   const unread = (uid) => (D.notifs[uid] || []).filter((n) => n.at > seenAt(uid)).length;
   const view = (uid, n) => {
@@ -22,7 +22,7 @@ module.exports = function notifs({ D, store, io, pub, rels, clipBrief, push }) {
     return {
       id: n.id, kind: n.kind, at: n.at, unread: n.at > seenAt(uid),
       ...(u ? { user: u } : {}), ...(n.clip ? { clip: clip ? { id: clip.id, thumb: clip.thumb, caption: clip.caption } : { id: n.clip, gone: true } } : {}),
-      ...(n.comment ? { comment: n.comment } : {}), ...(n.story ? { story: n.story } : {}), ...(n.live ? { live: n.live } : {}), ...(n.text ? { text: n.text } : {}),
+      ...(n.comment ? { comment: n.comment } : {}), ...(n.story ? { story: n.story } : {}), ...(n.live ? { live: n.live } : {}), ...(n.text ? { text: n.text } : {}), ...(n.pin ? { pin: n.pin } : {}),
     };
   };
 

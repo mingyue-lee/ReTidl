@@ -2498,6 +2498,8 @@ clips.routes(app, express);
 delete D.creators;
 // IRL (server/irl.js): photo dumps of yourself, seen by your own age group
 const irl = require('./irl')({ D, store, fail, str, pub, rels, groupOf: (id) => friendtidl.groupOf(id), ageOf: (b) => friendtidl.ageOf(b), clips, notify: notifs, safety, imageData });
+// ReSpace (server/respace.js): pictures to discover and save into boards
+const respace = require('./respace')({ D, store, fail, str, pub, rels, clips, notify: notifs, safety, follows });
 // Art (server/art.js): art on profiles and commissions paid in Dalga (held until delivered; ReTidl keeps 30%)
 const art = require('./art')({ D, store, fail, str, pub, rels, clips, dalga, notify: notifs, safety, toUser: (id, ev, p) => toUsers([id], ev, p), dmNote: (a, b, m) => dmNote(a, b, m), origin: process.env.ACCORD_PUBLIC_URL || '${SITE_URL}' });
 // ReTidl Wrapped (server/wrapped.js): your year on ReTidl
@@ -2724,6 +2726,7 @@ io.on('connection', (socket) => {
   friendtidl.attach(socket, on, uid);
   wrapped.attach(socket, on, uid);
   irl.attach(socket, on, uid);
+  respace.attach(socket, on, uid);
   art.attach(socket, on, uid);
   require('./notifprefs').attach(D, store, socket, on, uid);
   adminTest.attach(on, uid);
