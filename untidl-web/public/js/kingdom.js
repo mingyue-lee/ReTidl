@@ -186,7 +186,11 @@ export async function drawKingdom(s, { openPin, page = 'home' } = {}) {
   s.el.addEventListener('submit', (e) => { e.preventDefault(); e.stopPropagation(); onSubmit(s, e.target); });
   frame(s);
 }
-const FLAG = '<svg class="kd-flag" viewBox="0 0 30 20" width="20" height="13" aria-hidden="true"><rect width="30" height="20" fill="#3b1a6e"/><rect y="7.5" width="30" height="5" fill="#d4af37"/><circle cx="15" cy="10" r="4.2" fill="#3b1a6e" stroke="#d4af37" stroke-width="1.4"/></svg>';
+// the flag of the kingdom: the Golden Cross (a gold cross edged in lilac, with a small crown watching over it)
+const FLAG = '<svg class="kd-flag" viewBox="0 0 30 20" width="20" height="13" aria-hidden="true"><rect width="30" height="20" fill="#3b1a6e"/>'
+  + '<rect x="8.2" width="4" height="20" fill="#e9d5ff"/><rect y="8" width="30" height="4" fill="#e9d5ff"/><rect x="9" width="2.4" height="20" fill="#d4af37"/><rect y="8.8" width="30" height="2.4" fill="#d4af37"/>'
+  + '<g fill="#d4af37" transform="translate(1.8 2.2) scale(.12) translate(-12 -12)"><path d="M16 37h32l2.6-16-9.3 7.2L32 16l-9.3 12.2L13.4 21z"/><rect x="16" y="39" width="32" height="4.4" rx="1.6"/>'
+  + '<circle cx="32" cy="14.6" r="2.3"/><circle cx="13.2" cy="19.6" r="1.9"/><circle cx="50.8" cy="19.6" r="1.9"/></g></svg>';
 function whoHTML() {
   const st = status();
   return `<span class="kd-acct"><small>${esc(t('Your status'))}</small><b><i class="kd-dot-${st}"></i>${esc(t({ citizen: 'Citizen', visa: 'Visa holder', visitor: 'Visitor' }[st]))}</b></span>
