@@ -144,7 +144,17 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
   /** the parents of a ReTidl user who was adopted (or none) */
   const adoptionOf = (uid) => Object.values(K.children).find((c) => c.user === uid) || null;
   const parentsOf = (uid) => (adoptionOf(uid)?.parents || []).filter((p) => D.users[p]);
-  const ancestorOf = (a, b, depth = 0) => depth < 12 && parentsOf(b).some((p) => p === a || ancestorOf(a, p, depth + 1));
+  /** is a anywhere above b in the family, however many generations up */
+  const ancestorOf = (a, b) => {
+    const seen = new Set(), todo = [b];
+    while (todo.length) {
+      for (const p of parentsOf(todo.pop())) {
+        if (p === a) return true;
+        if (!seen.has(p)) { seen.add(p); todo.push(p); }
+      }
+    }
+    return false;
+  };
   const tell = (to, kind, from = null) => { try { notify?.add(to, kind, from); } catch { /* */ } };
   const lite = (id) => (D.users[id] ? { id, username: D.users[id].username, displayName: D.users[id].displayName || null } : null);
   const mine = (uid) => ({
@@ -308,20 +318,42 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
       changed?.(uid);
       return { me: mine(uid) };
     });
-    // the family tree of anyone (unless they keep it private): grandparents down to grandchildren
+    // the family tree of anyone (unless they keep it private): every generation up and down, as far as it goes
     on('kd:tree', (d) => {
       const id = d?.id && D.users[d.id] && !D.users[d.id].deleted ? d.id : uid;
       if (id !== uid && K.hidden[id]) fail('They keep their family private.');
-      const kid = (c) => ({ ...pubChild(c), spouse: c.user && spouse(c.user) ? pub(spouse(c.user)) : null, kids: c.user ? childrenOf(c.user).map(pubChild) : [] });
-      const ps = parentsOf(id);
+      // a family can't loop (adoption refuses it), but `seen` makes sure, and `room` keeps a huge tree from freezing the app
+      const seen = new Set([id]);
+      let room = 300, cut = false;
+      const take = (who) => { if (seen.has(who)) return false; if (room <= 0) { cut = true; return false; } seen.add(who); room--; return true; };
+      const up = (who) => ({ user: pub(who), parents: parentsOf(who).filter(take).map(up) });
+      const down = (c) => {
+        if (c.user && !take(c.user)) return null;
+        const sp = c.user ? spouse(c.user) : null;
+        const { parents, stampedBy, ...card } = pubChild(c);
+        return { ...card, spouse: sp ? pub(sp) : null, kids: c.user ? childrenOf(c.user).map(down).filter(Boolean) : [] };
+      };
+      const ps = parentsOf(id).filter(take);
       const sib = new Map();
       for (const p of ps) for (const c of childrenOf(p)) if (c.user !== id) sib.set(c.id, pubChild(c));
+      const sp = spouse(id);
+      if (sp) seen.add(sp);
       return { tree: {
-        me: pub(id), spouse: spouse(id) ? pub(spouse(id)) : null, citizen: !!K.citizens[id],
-        parents: ps.map((p) => ({ user: pub(p), parents: parentsOf(p).map((g) => pub(g)) })),
+        me: pub(id), spouse: sp ? pub(sp) : null, citizen: !!K.citizens[id],
+        parents: ps.map(up),
         siblings: [...sib.values()],
-        children: childrenOf(id).map(kid),
+        children: childrenOf(id).map(down).filter(Boolean),
+        cut,
       } };
+    });
+    // the marriage register: every married couple, newest first (not people who keep their Kingdom status private)
+    on('kd:married', () => {
+      const ok = (id) => D.users[id] && !D.users[id].deleted && !K.hidden[id];
+      const shared = (m) => Object.values(K.children).filter((c) => c.parents.includes(m.a) && c.parents.includes(m.b) && (!c.user || D.users[c.user])).length;
+      const all = Object.values(K.marriages).filter((m) => m.status === 'married' && ok(m.a) && ok(m.b));
+      return { couples: all.sort((x, y) => (y.marriedAt || 0) - (x.marriedAt || 0)).slice(0, 500)
+        .map((m) => ({ id: m.id, a: pub(m.a), b: pub(m.b), marriedAt: m.marriedAt || m.at, number: m.number || '', city: m.city || 'RTC', kids: shared(m) })),
+        total: all.length };
     });
     on('kd:withdraw', (d) => {
       const a = K.apps[String(d?.id || '')];

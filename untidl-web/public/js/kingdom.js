@@ -101,7 +101,7 @@ function barcode(text, w = 240, h = 48) {
 let root = null, unlayer = null;
 /** open the Kingdom over everything (page: home, visa, …) */
 export function openKingdom(page = 'home', opts = {}) {
-  const known = page === 'tree' || PAGES.some(([p]) => p === page);
+  const known = page === 'tree' || page === 'married' || PAGES.some(([p]) => p === page);
   if (root) { root._s.treeUser = opts.user || null; go(root._s, known ? page : 'home'); return; }
   root = document.createElement('div');
   root.className = 'kd-layer layer';
@@ -208,7 +208,7 @@ function navBar(s) {
 }
 function go(s, p) {
   s.page = p;
-  s.el.querySelectorAll('.kd-nav button').forEach((b) => b.classList.toggle('on', b.dataset.p === (p === 'tree' ? 'family' : p)));
+  s.el.querySelectorAll('.kd-nav button').forEach((b) => b.classList.toggle('on', b.dataset.p === (p === 'tree' || p === 'married' ? 'family' : p)));
   navBar(s);
   history.replaceState(null, '', '#kingdom' + (p === 'home' ? '' : '/' + p));
   page(s);
@@ -219,7 +219,7 @@ function refreshHead(s) {
   if (!who) return;
   who.innerHTML = whoHTML();
 }
-const CRUMB = { visa: 'Visa', citizen: 'Citizenship', reid: 'ReID', family: 'Family', tree: 'Family tree', gov: 'Government', map: 'Map', flights: 'Flights', beauties: 'Beauties' };
+const CRUMB = { visa: 'Visa', citizen: 'Citizenship', reid: 'ReID', family: 'Family', tree: 'Family tree', married: 'Married couples', gov: 'Government', map: 'Map', flights: 'Flights', beauties: 'Beauties' };
 function page(s) {
   const main = s.el.querySelector('.kd-main');
   const key = s.page + '/' + (s.page === 'flights' ? s.fl.step : s.page === 'tree' ? s.treeUser || '' : '') + (s.renew ? '/r' : '');
@@ -228,7 +228,7 @@ function page(s) {
   main.innerHTML = `${s.page === 'home' ? '' : `<div class="kd-pagehead"><div class="kd-wrap"><nav class="kd-crumb"><button type="button" data-k="go" data-p="home">${esc(t('Home'))}</button><span>›</span><b>${esc(t(CRUMB[s.page]))}</b></nav></div></div>`}
     <div class="kd-wrap kd-page kd-p-${s.page}"></div>`;
   const host = main.querySelector('.kd-page');
-  ({ home, visa, citizen, reid, family, tree, gov, map, flights, beauties })[s.page](s, host);
+  ({ home, visa, citizen, reid, family, tree, married, gov, map, flights, beauties })[s.page](s, host);
   const head = main.querySelector('.kd-pagehead .kd-wrap');
   if (head) for (const sel of ['.kd-h1', '.kd-lead']) { const x = host.querySelector(':scope > ' + sel); if (x) head.append(x); }
   if (fresh) { host.classList.add('kd-enter'); main.querySelector('.kd-pagehead')?.classList.add('kd-enter'); }
@@ -527,6 +527,7 @@ const who = (u) => (u ? u.displayName || u.username : '?');
 function family(s, host) {
   host.innerHTML = `<h1 class="kd-h1">${esc(t('Marriage and family'))}</h1>
     <p class="kd-lead">${esc(t('Marry another citizen and adopt children. The Royal Registry stamps every marriage and adoption and gives you an official certificate.'))}</p>`;
+  host.innerHTML += `<button type="button" class="kd-btn ghost kd-married-btn" data-k="go" data-p="married">${ICON.favorite}${esc(t('See who is married'))}</button>`;
   host.innerHTML += adoptAsksBox() + parentsBox();
   const treeBox = `<h2 class="kd-h2 kd-h2ic">${ICON.tree}${esc(t('Family tree'))}</h2><div class="kd-tree" data-tree-of="${esc(S.me.id)}"><p class="kd-hint">${esc(t('Loading…'))}</p></div>`;
   if (!K.me.citizen) {
@@ -551,9 +552,33 @@ function parentsBox() {
     <span>${esc(t('Adopted {d}', { d: date(c.at) }))} · ${esc(t('Certificate no. {n}', { n: c.number }))}</span>
     <div class="kd-row"><button type="button" class="kd-btn small" data-k="cert" data-cert="a">${ICON.cert}${esc(t('Adoption certificate'))}</button><button type="button" class="kd-btn small ghost" data-k="leave">${esc(t('Leave this family'))}</button></div></div></div>`;
 }
+// ------------------------------------------------------------------ Married couples (the marriage register)
+function married(s, host) {
+  host.innerHTML = `<h1 class="kd-h1">${esc(t('Married couples'))}</h1><p class="kd-lead">${esc(t('Everyone who is married in the Kingdom of ReTidl, newest first. Tap someone to see their family tree.'))}</p>
+    <input class="kd-in kd-msearch" type="search" placeholder="${esc(t('Search by name'))}" aria-label="${esc(t('Search by name'))}">
+    <div class="kd-married"><p class="kd-hint">${esc(t('Loading…'))}</p></div>
+    <p class="kd-hint kd-small">${esc(t('People who keep their Kingdom status private are not listed.'))}</p>`;
+  const box = host.querySelector('.kd-married'), q = host.querySelector('.kd-msearch');
+  req('kd:married').then((r) => {
+    if (!box.isConnected) return;
+    if (r.error) { box.innerHTML = `<p class="kd-hint">${esc(t(r.error))}</p>`; return; }
+    const person = (u) => `<button type="button" class="kd-mperson" data-k="tree" data-id="${esc(u.id)}">${avatar(u, 44, { frame: false })}<b data-nt>${esc(who(u))}</b><small>@${esc(u.username || '')}</small></button>`;
+    const card = (c) => `<div class="kd-mcouple" data-names="${esc([c.a, c.b].map((u) => (who(u) + ' ' + (u.username || '')).toLowerCase()).join(' '))}">
+      <div class="kd-mpair">${person(c.a)}<span class="kd-theart">${ICON.favorite}</span>${person(c.b)}</div>
+      <span class="kd-mmeta">${esc(t('Since {d} · {city} · certificate {n}', { d: date(c.marriedAt), city: cityName(c.city), n: c.number }))}${c.kids ? ' · ' + esc(c.kids === 1 ? t('1 child') : t('{n} children', { n: c.kids })) : ''}</span></div>`;
+    box.innerHTML = r.couples.length ? `<p class="kd-hint">${esc(t('{n} married couples', { n: r.total }))}</p>${r.couples.map(card).join('')}<p class="kd-hint kd-mnone" hidden>${esc(t('Nobody by that name is married.'))}</p>`
+      : `<p class="kd-hint">${esc(t('Nobody is married yet.'))}</p>`;
+    q.oninput = () => {
+      const v = q.value.trim().toLowerCase().replace(/^@/, '');
+      let shown = 0;
+      box.querySelectorAll('.kd-mcouple').forEach((el) => { const on = !v || el.dataset.names.includes(v); el.hidden = !on; shown += on; });
+      const none = box.querySelector('.kd-mnone'); if (none) none.hidden = shown > 0;
+    };
+  });
+}
 // ------------------------------------------------------------------ Family tree
 function tree(s, host) {
-  host.innerHTML = `<h1 class="kd-h1">${esc(t('Family tree'))}</h1><p class="kd-lead">${esc(t('Every family of the Kingdom of ReTidl, from grandparents to grandchildren. Tap someone to see their family.'))}</p>
+  host.innerHTML = `<h1 class="kd-h1">${esc(t('Family tree'))}</h1><p class="kd-lead">${esc(t('Every generation of the family, as far up and as far down as it goes. Tap someone to see their family.'))}</p>
     <div class="kd-tree"><p class="kd-hint">${esc(t('Loading…'))}</p></div>`;
   drawTree(s, host.querySelector('.kd-tree'), s.treeUser || S.me.id);
 }
@@ -567,13 +592,34 @@ async function drawTree(s, el, id) {
   const group = (inner, cls = '') => (inner ? `<div class="kd-tgroup ${cls}">${inner}</div>` : '');
   const row = (label, groups) => (groups.replace(/\s/g, '') ? `<div class="kd-trow"><span class="kd-trow-l">${esc(t(label))}</span><div class="kd-trow-in">${groups}</div></div>` : '');
   const heart = `<span class="kd-theart">${ICON.favorite}</span>`;
+  // names for each generation: 1 parents, 2 grandparents, 3 great-grandparents, then 2× great-, 3× great-… forever
+  const gen = (n, up, many) => {
+    const w = up ? (many ? ['Parents', 'Grandparents', 'Great-grandparents', '{n}× great-grandparents'] : ['Parent', 'Grandparent', 'Great-grandparent', '{n}× great-grandparent'])
+      : (many ? ['Children', 'Grandchildren', 'Great-grandchildren', '{n}× great-grandchildren'] : ['Child', 'Grandchild', 'Great-grandchild', '{n}× great-grandchild']);
+    return n <= 3 ? t(w[n - 1]) : t(w[3], { n: n - 2 });
+  };
+  const rowT = (label, groups) => (groups.replace(/\s/g, '') ? `<div class="kd-trow"><span class="kd-trow-l">${esc(label)}</span><div class="kd-trow-in">${groups}</div></div>` : '');
+  // going up: each row holds the parents of everyone in the row below it
+  const above = [];
+  for (let n = 1, groups = [tr.parents]; groups.some((g) => g.length); n++) {
+    above.unshift(rowT(gen(n, true, true), groups.map((g) => group(g.map((p) => person(p.user, gen(n, true))).join(''), g.length > 1 ? 'couple' : '')).join('')));
+    groups = groups.flat().map((p) => p.parents);
+  }
+  // going down: each row holds the children of every couple in the row above, each with their husband or wife
+  const couple = (c, n) => group(kid(c, gen(n, false)) + (c.spouse ? heart + person(c.spouse, 'Spouse') : ''), 'couple');
+  const below = [];
+  for (let n = 1, groups = [tr.children]; groups.some((g) => g.length); n++) {
+    below.push(rowT(gen(n, false, true), groups.map((g) => group(g.map((c) => couple(c, n)).join(''), 'fam')).join('')));
+    groups = groups.flat().map((c) => c.kids);
+  }
   el.innerHTML = `<div class="kd-tree-in">
-    ${row('Grandparents', tr.parents.map((p) => group(p.parents.map((g) => person(g, 'Grandparent')).join(''))).join(''))}
-    ${row('Parents', group(tr.parents.map((p) => person(p.user, 'Parent')).join('')))}
+    ${above.join('')}
     ${row(self ? 'You' : 'This family', group(tr.siblings.map((c) => kid(c, 'Sibling')).join(''), 'sibs') + group(person(tr.me, self ? 'You' : (tr.citizen ? 'Citizen' : 'ReTidl user'), 'me') + (tr.spouse ? heart + person(tr.spouse, 'Spouse') : ''), 'couple'))}
-    ${row('Children', tr.children.map((c) => group(kid(c, 'Child') + (c.spouse ? heart + person(c.spouse, 'Spouse') : ''), 'couple')).join(''))}
-    ${row('Grandchildren', tr.children.map((c) => group(c.kids.map((g) => kid(g, 'Grandchild')).join(''))).join(''))}
-  </div>${!tr.parents.length && !tr.spouse && !tr.children.length ? `<p class="kd-hint">${esc(self ? t('Your family tree grows when you marry or adopt someone.') : t('No family yet.'))}</p>` : ''}`;
+    ${below.join('')}
+  </div>${tr.cut ? `<p class="kd-hint">${esc(t('This family is so big that only part of it fits here. Tap someone to see more around them.'))}</p>` : ''}${!tr.parents.length && !tr.spouse && !tr.children.length ? `<p class="kd-hint">${esc(self ? t('Your family tree grows when you marry or adopt someone.') : t('No family yet.'))}</p>` : ''}`;
+  // a wide tree scrolls sideways: start with this person in the middle
+  const me = el.querySelector('.kd-person.me');
+  if (me) { const a = el.getBoundingClientRect(), b = me.getBoundingClientRect(); el.scrollLeft += b.left + b.width / 2 - (a.left + a.width / 2); }
 }
 function marriageBox() {
   const m = K.me.marriage;
