@@ -9096,6 +9096,39 @@ select.kd-in { appearance: auto; }
 .kd-off-text .kd-row { margin-top: auto; padding-top: 10px; }
 .kd-ministries { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 .kd-ministries div { background: #fff; border: 1px solid var(--kd-line); border-left: 4px solid var(--kd-royal); border-radius: 0 6px 6px 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+/* visa types that need a letter, a contract or an invitation */
+.kd-choice.locked { opacity: .78; cursor: default; background: #faf9fc; }
+.kd-choice.locked b svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 4px; color: var(--kd-soft); }
+.kd-choice > span { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.kd-need { font-style: normal; font-size: 12.5px; font-weight: 600; margin-top: 4px; }
+.kd-need.ok { color: var(--kd-ok); } .kd-need.lock { color: #b45309; }
+.kd-choice .kd-btn.small { margin-top: 6px; }
+.kd-visa-body dl div.wide { grid-column: 1 / -1; }
+/* colleges and companies */
+.kd-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 0 0 28px; }
+.kd-place { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--kd-line); border-top: 4px solid var(--kd-royal); border-radius: 6px; padding: 18px; }
+.kd-place.mine { border-top-color: var(--kd-gold); box-shadow: 0 0 0 2px var(--kd-gold); }
+.kd-place { overflow: hidden; }
+.kd-place-photo { display: block; width: calc(100% + 36px); margin: -18px -18px 4px; aspect-ratio: 16 / 9; object-fit: cover; background: var(--kd-royal-l); }
+.kd-letter-photo { display: block; width: calc(100% + 52px); margin: -24px -26px 18px; height: 150px; object-fit: cover; }
+.kd-place-top { display: flex; align-items: center; gap: 12px; }
+.kd-place-top b { display: block; font: 700 17px/1.25 var(--kd-serif); color: var(--kd-ink); } .kd-place-top small { color: var(--kd-soft); font-size: 13px; }
+.kd-place-ic { flex: none; width: 42px; height: 42px; border-radius: 10px; background: var(--kd-royal-l); color: var(--kd-royal); display: grid; place-items: center; } .kd-place-ic svg { width: 24px; height: 24px; }
+.kd-place > p { margin: 0; font-style: italic; color: var(--kd-soft); font-size: 14.5px; }
+.kd-place-l { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--kd-soft); }
+.kd-place ul { margin: 0; padding-left: 18px; font-size: 14.5px; } .kd-place .kd-btn { margin-top: auto; align-self: flex-start; }
+.kd-letter { position: relative; background: #fffdf6; border: 1px solid #e8dcb5; border-top: 6px solid var(--kd-gold); border-radius: 6px; padding: 24px 26px; margin: 0 0 16px; max-width: 640px; overflow: hidden; }
+.kd-letter-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; } .kd-letter-head small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--kd-soft); } .kd-letter-head b { font: 700 24px var(--kd-serif); color: var(--kd-royal); }
+.kd-letter > p { font: italic 18px/1.5 var(--kd-serif); margin: 0 0 14px; max-width: 440px; }
+.kd-letter dl { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; } .kd-letter dt { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--kd-soft); } .kd-letter dd { margin: 2px 0 0; font-weight: 600; }
+.kd-letter-stamp { position: absolute; right: 18px; bottom: 14px; width: 112px; height: 112px; transform: rotate(-12deg); opacity: .88; mix-blend-mode: multiply; } .kd-letter-stamp svg { width: 100%; height: 100%; }
+@media (max-width: 560px) { .kd-letter { padding-bottom: 130px; } }
+/* the Queen's royal invitations */
+.kd-invites { background: #fffdf6; border: 1px solid #e8dcb5; border-radius: 8px; padding: 20px 22px; margin: 0 0 32px; }
+.kd-invites .kd-h2 { margin-top: 0; }
+.kd-inviteform { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; } .kd-inviteform .kd-in { flex: 1; min-width: 180px; }
+.kd-invited { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.kd-invited li { display: flex; align-items: center; gap: 10px; } .kd-invited small { color: var(--kd-soft); flex: 1; }
 /* the flag, big, on the Government page */
 .kd-symbol { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 36px; align-items: center; background: #fff; border: 1px solid var(--kd-line); border-top: 6px solid var(--kd-gold); border-radius: 8px; padding: 36px 36px 36px 28px; margin: 0 0 40px; }
 .kd-pole { position: relative; padding-left: 16px; }

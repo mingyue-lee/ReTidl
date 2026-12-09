@@ -2503,7 +2503,49 @@ const irl = require('./irl')({ D, store, fail, str, pub, rels, groupOf: (id) => 
 // ReSpace (server/respace.js): pictures to discover and save into boards
 const respace = require('./respace')({ D, store, fail, str, pub, rels, clips, notify: notifs, safety, follows });
 // The Queen MingYue's Official Kingdom of ReTidl (server/kingdom.js): a make-believe country's website inside ReSpace
-const kingdom = require('./kingdom')({ D, store, fail, str, clips, safety, pub, toUser: (id, ev, p) => io.to('user:' + id).emit(ev, p), changed: (id) => broadcastUser(id), notify: notifs });
+// the college servers of the kingdom: made by the kingdom (owned by the Queen's account); joining a college puts you in its server
+const schoolServers = {
+  exists: (sid) => !!D.servers[sid],
+  make({ name, icon, description, ownerId, welcome }) {
+    const sv = { id: store.id(), name, icon, description, ownerId, members: [ownerId], joinedAt: { [ownerId]: Date.now() },
+      categories: [{ id: store.id(), name: 'Campus' }, { id: store.id(), name: 'Voice Channels' }], channels: [], createdAt: Date.now(), mentionPerm: true, kingdomSchool: true };
+    R.ensure(sv);
+    const add = (type, chName, cat, topic = '') => {
+      const c = type === 'text' ? { id: store.id(), type, serverId: sv.id, name: chName, topic, categoryId: sv.categories[cat].id, createdAt: Date.now(), lastMessageId: null }
+        : { id: store.id(), type, serverId: sv.id, name: chName, categoryId: sv.categories[cat].id, createdAt: Date.now() };
+      D.channels[c.id] = c;
+      sv.channels.push(c.id);
+      return c;
+    };
+    const hello = add('text', 'welcome', 0, 'Welcome, new students!');
+    add('text', 'general', 0, 'Talk with your classmates.');
+    add('text', 'homework', 0, 'Help each other with homework.');
+    add('voice', 'Study Hall', 1);
+    D.servers[sv.id] = sv;
+    store.save();
+    if (welcome) addMessage(hello.id, { authorId: ownerId, content: welcome });
+    emitServer(sv);
+    return sv.id;
+  },
+  join(sid, uid) {
+    const sv = D.servers[sid];
+    if (!sv || sv.members.includes(uid) || D.users[uid]?.bot) return;
+    const ban = sv.bans?.[uid];
+    if (ban && !(ban.until && ban.until <= Date.now())) return; // (banned from the college server: they still study, but stay out)
+    sv.members.push(uid);
+    (sv.joinedAt ||= {})[uid] = Date.now();
+    store.save();
+    emitServer(sv, [uid]);
+    const sys = sysChannel(sv, 'join');
+    if (sys) addMessage(sys.id, { authorId: uid, type: 'join' });
+    bots?.onJoin(sv, uid);
+  },
+  leave(sid, uid) {
+    const sv = D.servers[sid];
+    if (sv && sv.members.includes(uid) && sv.ownerId !== uid) removeMember(sv, uid);
+  },
+};
+const kingdom = require('./kingdom')({ D, store, fail, str, clips, safety, pub, toUser: (id, ev, p) => io.to('user:' + id).emit(ev, p), changed: (id) => broadcastUser(id), notify: notifs, schoolServers });
 kdProfile = kingdom.profile;
 // Art (server/art.js): art on profiles and commissions paid in Dalga (held until delivered; ReTidl keeps 30%)
 const art = require('./art')({ D, store, fail, str, pub, rels, clips, dalga, notify: notifs, safety, toUser: (id, ev, p) => toUsers([id], ev, p), dmNote: (a, b, m) => dmNote(a, b, m), origin: process.env.ACCORD_PUBLIC_URL || '${SITE_URL}' });

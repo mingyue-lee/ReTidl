@@ -1375,7 +1375,7 @@ async function kingdomAppsPage(page) {
     : a.kind === 'adoption'
     ? `<div><span>${t('Child')}</span>${a.child ? `<b>${at(a.child)}</b> · ${t('ReTidl user, who said yes')}` : `<b data-nt>${esc(a.data.name)}</b> · ${t('{n} years old', { n: a.data.age })}`}</div><div><span>${t('Parents')}</span><b>${(a.parents || []).map(at).join(' & ')}</b></div>`
     : a.kind === 'visa'
-    ? `<div><span>${t('Visa type')}</span><b>${esc(t(VT[a.data.type] || a.data.type))}</b> · ${t('{n} days', { n: a.data.stay })} · ${esc(r.cities[a.data.city] || a.data.city)}</div><div><span>${t('Why they visit')}</span><i data-nt>${esc(a.data.purpose)}</i></div>`
+    ? `<div><span>${t('Visa type')}</span><b>${esc(t(VT[a.data.type] || a.data.type))}</b> · ${t('{n} days', { n: a.data.stay })} · ${esc(r.cities[a.data.city] || a.data.city)}</div>${a.data.place ? `<div><span>${t(a.data.type === 'work' ? 'Employer' : 'College')}</span><b>${esc(t(a.data.place))}</b> · ${esc(t(a.data.role))}</div>` : ''}${a.data.type === 'royal' ? `<div><span>${t('Royal guest visa')}</span><b>${t('Invited by the Queen')}</b></div>` : ''}<div><span>${t('Why they visit')}</span><i data-nt>${esc(a.data.purpose)}</i></div>`
     : `<div><span>${t('Home city')}</span><b>${esc(r.cities[a.data.city] || a.data.city)}</b> · ${t('Visa')} ${esc(a.visa || '—')} · ${t('Test passed')}</div>`;
   const pending = r.apps.filter((a) => a.status === 'pending'), done = r.apps.filter((a) => a.status !== 'pending');
   page.innerHTML = `<h2>${title}</h2>

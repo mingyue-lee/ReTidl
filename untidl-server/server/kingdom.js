@@ -17,10 +17,15 @@
 //     homes:    { uid: city id }   (where they live in the kingdom: shown on their ReTidl profile)
 //     hidden:   { uid: true }      (they chose not to show their Kingdom status on their profile)
 //     photos:   { official key: picture url }  (the Queen's account sets each one once; then it is locked for everyone)
+//     school:   { uid: { college, program, number, at } }   (their admission letter: needed for a student visa)
+//     jobs:     { uid: { company, job, number, at } }        (their work contract: needed for a work visa)
+//     invites:  { uid: { by, at } }   (the Queen invited them: needed for a Royal guest visa)
+//     schoolServers: { college id: server id }   (each college's own server, made the first time someone joins it)
+//   A tourist visa never leads to citizenship: they need a student, work or royal guest visa for that.
 //   }
-module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toUser, changed, notify }) {
+module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toUser, changed, notify, schoolServers }) {
   const K = (D.kingdom ||= {});
-  for (const k of ['visas', 'citizens', 'wallet', 'bookings', 'photos', 'apps', 'homes', 'hidden', 'marriages', 'children']) K[k] ||= {};
+  for (const k of ['visas', 'citizens', 'wallet', 'bookings', 'photos', 'apps', 'homes', 'hidden', 'marriages', 'children', 'school', 'jobs', 'invites', 'schoolServers']) K[k] ||= {};
 
   const CITIES = [
     { id: 'RTC', name: 'ReTidl City', x: 492, y: 330, capital: true, region: 'Crown Province', pop: 2400000, emoji: '👑', desc: 'The capital. Home of the Moonlight Palace, the Royal Parliament and the Ministry of Pins.' },
@@ -45,6 +50,39 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
     { key: 'state', name: 'Shannon Debussy', title: 'Secretary of State', bio: 'Handles visas, embassies and the kingdom’s friendships with other (also imaginary) countries.' },
   ];
   const VISA_TYPES = ['tourist', 'student', 'work', 'royal'];
+  // the colleges and companies of the kingdom (all make-believe): a student visa needs an admission letter, a work visa a contract
+  const COLLEGES = [
+    { id: 'RUR', photo: '1772418028359-823f2eb333d4', name: 'Royal University of ReTidl', city: 'RTC', motto: 'Knowledge serves the Crown.', programs: ['Royal Law', 'Kingdom History', 'Pinning Arts'] },
+    { id: 'KVU', photo: '1783644581553-eb95ffe8742b', name: 'Kindness Valley University', city: 'ELV', motto: 'Be kind to one another.', programs: ['Kindness Studies', 'Teaching', 'Psychology'] },
+    { id: 'JIT', photo: '1763615834709-cd4b196980db', name: 'JiaFei Institute of Technology', city: 'JFS', motto: 'Every product, perfected.', programs: ['Computer Science', 'Product Design', 'Spa Engineering'] },
+    { id: 'SCM', photo: '1509782642997-4befdc4b21c9', name: 'Sugar Coast Conservatory of Music', city: 'CKB', motto: 'Loud, sweet and on key.', programs: ['Singing', 'Music Production', 'Dance'] },
+    { id: 'CFA', photo: '1612544409025-e1f6a56c1152', name: 'Clipton Film Academy', city: 'CLP', motto: 'Lights, camera, clip.', programs: ['Film Making', 'Acting', 'Video Editing'] },
+    { id: 'LSF', photo: '1699570048476-bc4bc0e959f0', name: 'Lilac School of Fashion', city: 'LLK', motto: 'Serve looks, serve the Queen.', programs: ['Fashion Design', 'Makeup Artistry', 'Diva Studies'] },
+  ];
+  const COMPANIES = [
+    { id: 'JFP', photo: '1496247749665-49cf5b1022e9', name: 'JiaFei Products', city: 'JFS', about: 'The kingdom’s most famous products, approved by the President herself.', jobs: ['Product Tester', 'Marketing Manager', 'Factory Worker'] },
+    { id: 'RMA', photo: '1436491865332-7a61a109cc05', name: 'Royal Moon Airlines', city: 'RTC', about: 'The official airline of the Kingdom of ReTidl.', jobs: ['Pilot', 'Flight Attendant', 'Airport Agent'] },
+    { id: 'RTB', photo: '1764983255241-3768b4df0c57', name: 'Royal Treasury Bank', city: 'RTC', about: 'Keeps every ReCoin of the kingdom safe.', jobs: ['Bank Teller', 'Accountant', 'ReCoin Counter'] },
+    { id: 'SCR', photo: '1598488035139-bdbb2231ce04', name: 'Sugar Coast Records', city: 'CKB', about: 'The record label behind every festival hit.', jobs: ['Singer', 'Sound Engineer', 'Music Producer'] },
+    { id: 'CLS', photo: '1782889187454-a568fe1f20e2', name: 'Clipton Studios', city: 'CLP', about: 'Films, series and the Clips Walk of Fame.', jobs: ['Video Editor', 'Actor', 'Camera Operator'] },
+    { id: 'PWC', photo: '1761864293839-95dcd7d2a6b3', name: 'Pinwood Pin Company', city: 'PNW', about: 'Every beautiful pin of the kingdom starts here.', jobs: ['Pin Curator', 'Board Designer', 'Delivery Driver'] },
+  ];
+  // (photo: a real photo on Unsplash, free to use: https://images.unsplash.com/photo-<photo>)
+  const photoUrl = (p, w, h) => `https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&auto=format&q=70`;
+  /** the college's server: made the first time someone joins the college, owned by the Queen's account */
+  const queenId = () => Object.keys(D.users).find((id) => safety.isFounder?.(id));
+  function schoolServer(c) {
+    if (!schoolServers) return null;
+    const have = K.schoolServers[c.id];
+    if (have && schoolServers.exists(have)) return have;
+    const owner = queenId();
+    if (!owner) return null;
+    K.schoolServers[c.id] = schoolServers.make({ name: c.name, icon: photoUrl(c.photo, 256, 256), description: c.motto, ownerId: owner,
+      welcome: `Welcome to ${c.name}! 🎓 This is the server for every student of the college. Say hi in #general, ask for help in #homework and study together in the Study Hall. ${c.motto}` });
+    store.save();
+    return K.schoolServers[c.id];
+  }
+  const COLLEGE = Object.fromEntries(COLLEGES.map((c) => [c.id, c])), COMPANY = Object.fromEntries(COMPANIES.map((c) => [c.id, c]));
   const STAYS = [7, 30, 90, 365];
   const QUIZ = [
     { q: 'Who is the Queen of the Motherland?', a: ['JiaFei', 'MingYue Li', 'Ellen Degeneres'], right: 1 },
@@ -171,6 +209,7 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
     adoptAsks: Object.values(K.apps).filter((a) => a.kind === 'adoption' && a.status === 'asked' && a.data.user === uid).map((a) => ({ ...pubApp(a), from: pub(a.uid), parents: a.data.parents.map((p) => pub(p)) })),
     parents: parentsOf(uid).map((p) => pub(p)), adoptedAs: adoptionOf(uid) ? pubChild(adoptionOf(uid)) : null,
     visa: K.visas[uid] || null,
+    school: K.school[uid] ? { ...K.school[uid], serverId: K.schoolServers[K.school[uid].college] || null } : null, job: K.jobs[uid] || null, invite: K.invites[uid] ? { by: pub(K.invites[uid].by), at: K.invites[uid].at } : null,
     citizen: citizen(uid),
     apps: { visa: pubApp(lastApp(uid, 'visa')), citizen: pubApp(lastApp(uid, 'citizen')) },
     home: K.homes[uid] || K.citizens[uid]?.city || K.visas[uid]?.city || null, showOnProfile: !K.hidden[uid],
@@ -184,6 +223,8 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
       cities: CITIES, quiz: QUIZ.map(({ q, a }) => ({ q, a })), visaTypes: VISA_TYPES, stays: STAYS,
       officials: OFFICIALS.map((o) => ({ ...o, photo: K.photos[o.key] || null })),
       stats: { citizens: Object.keys(K.citizens).length, visas: Object.keys(K.visas).length, flights: Object.values(K.bookings).filter((b) => !b.cancelled).length },
+      colleges: COLLEGES, companies: COMPANIES,
+      invited: safety.isFounder?.(uid) ? Object.entries(K.invites).filter(([id]) => D.users[id]).map(([id, x]) => ({ user: pub(id), at: x.at })) : [],
       canEdit: !!safety.isFounder?.(uid), me: mine(uid),
     }));
     on('kd:visa', (d) => {
@@ -194,12 +235,18 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
       const purpose = str(d.purpose, 300);
       if (purpose.length < 5) fail('Tell us why you are visiting (at least a few words).');
       if (!d.honest) fail('Please confirm that your answers are true.');
-      newApp(uid, 'visa', { type, purpose, stay, city }, noteOf(d));
+      // a student visa needs an admission letter, a work visa a contract, a royal guest visa the Queen's invitation
+      const extra = {};
+      if (type === 'student') { const x = K.school[uid] || fail('Apply to a college first. A student visa needs an admission letter.'); Object.assign(extra, { place: COLLEGE[x.college]?.name || '', role: x.program }); }
+      if (type === 'work') { const x = K.jobs[uid] || fail('Get a job at a company first. A work visa needs a work contract.'); Object.assign(extra, { place: COMPANY[x.company]?.name || '', role: x.job }); }
+      if (type === 'royal' && !K.invites[uid]) fail('The Royal guest visa is given only by invitation of the Queen.');
+      newApp(uid, 'visa', { type, purpose, stay, city, ...extra }, noteOf(d));
       return { me: mine(uid) };
     });
     on('kd:citizen', (d) => {
       if (K.citizens[uid]) fail('You are already a citizen of the Kingdom of ReTidl.');
       if (!K.visas[uid]) fail('You need a visa before you can apply for citizenship.');
+      if (K.visas[uid].type === 'tourist') fail('A tourist visa can’t lead to citizenship. Get a student, work or royal guest visa first.');
       const note = noteOf(d);
       const city = CITY[d?.city] ? d.city : fail('Choose your home city.');
       if (!d.oath) fail('You have to take the Oath of Loyalty.');
@@ -208,6 +255,63 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
       if (wrong) fail(wrong === 1 ? 'One answer in the citizenship test is wrong. Read the Government page and try again.' : 'Some answers in the citizenship test are wrong. Read the Government page and try again.');
       newApp(uid, 'citizen', { city }, note);
       return { me: mine(uid) };
+    });
+    // colleges: apply with a letter, and the admissions office answers with an admission letter
+    on('kd:enroll', (d) => {
+      if (K.school[uid]) fail('You already study at a college. Leave it first.');
+      const c = COLLEGE[d?.college] || fail('Choose a college.');
+      const program = c.programs.includes(d.program) ? d.program : fail('Choose what you want to study.');
+      if (str(d.letter, 1000).trim().length < NOTE_MIN) fail('Write your letter (at least {n} characters).'.replace('{n}', NOTE_MIN));
+      K.school[uid] = { college: c.id, program, number: 'ST-' + c.id + '-' + pad(Object.keys(K.school).length + 1, 5), at: Date.now() };
+      store.save();
+      const sid = schoolServer(c);
+      if (sid) schoolServers.join(sid, uid);
+      return { me: mine(uid), serverId: sid };
+    });
+    on('kd:leaveSchool', () => {
+      if (!K.school[uid]) fail('You don’t study at a college.');
+      if (!K.citizens[uid] && (K.visas[uid]?.type === 'student' || (lastApp(uid, 'visa')?.status === 'pending' && lastApp(uid, 'visa').data.type === 'student'))) fail('Your student visa depends on this college. You can leave it once you are a citizen or have another visa.');
+      const sid = K.schoolServers[K.school[uid].college];
+      delete K.school[uid];
+      store.save();
+      if (sid) schoolServers?.leave(sid, uid);
+      return { me: mine(uid) };
+    });
+    // companies: apply with a cover letter, and the company answers with a work contract
+    on('kd:hire', (d) => {
+      if (K.jobs[uid]) fail('You already work at a company. Quit first.');
+      const c = COMPANY[d?.company] || fail('Choose a company.');
+      const job = c.jobs.includes(d.job) ? d.job : fail('Choose a job.');
+      if (str(d.letter, 1000).trim().length < NOTE_MIN) fail('Write your letter (at least {n} characters).'.replace('{n}', NOTE_MIN));
+      K.jobs[uid] = { company: c.id, job, number: 'WC-' + c.id + '-' + pad(Object.keys(K.jobs).length + 1, 5), at: Date.now() };
+      store.save();
+      return { me: mine(uid) };
+    });
+    on('kd:quitJob', () => {
+      if (!K.jobs[uid]) fail('You don’t work at a company.');
+      if (!K.citizens[uid] && (K.visas[uid]?.type === 'work' || (lastApp(uid, 'visa')?.status === 'pending' && lastApp(uid, 'visa').data.type === 'work'))) fail('Your work visa depends on this job. You can quit once you are a citizen or have another visa.');
+      delete K.jobs[uid];
+      store.save();
+      return { me: mine(uid) };
+    });
+    // only the Queen's account invites someone for a Royal guest visa
+    on('kd:invite', (d) => {
+      if (!safety.isFounder?.(uid)) fail('Only the Queen can give royal invitations.');
+      const u = byName(d?.username) || fail('Nobody has that username.');
+      if (u.bot) fail('Bots can’t be invited.');
+      if (K.citizens[u.id]) fail('They are already a citizen.');
+      if (K.invites[u.id]) fail('They are already invited.');
+      K.invites[u.id] = { by: uid, at: Date.now() };
+      store.save();
+      if (u.id !== uid) tell(u.id, 'kd_invite', uid);
+      changed?.(u.id);
+      return { invited: Object.entries(K.invites).filter(([id]) => D.users[id]).map(([id, x]) => ({ user: pub(id), at: x.at })) };
+    });
+    on('kd:uninvite', (d) => {
+      if (!safety.isFounder?.(uid)) fail('Only the Queen can give royal invitations.');
+      delete K.invites[String(d?.id || '')];
+      store.save();
+      return { invited: Object.entries(K.invites).filter(([id]) => D.users[id]).map(([id, x]) => ({ user: pub(id), at: x.at })) };
     });
     on('kd:home', (d) => {
       const c = K.citizens[uid], v = K.visas[uid];
@@ -398,7 +502,8 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
       const who = a.uid;
       if (d.ok && a.kind === 'visa') {
         const old = K.visas[who], x = a.data;
-        K.visas[who] = { number: old?.number || 'KRV-' + pad(Object.keys(K.visas).length + 1, 6), type: x.type, purpose: x.purpose, stay: x.stay, city: x.city, at: Date.now(), until: Date.now() + x.stay * 864e5, stampedBy: D.users[uid]?.username || '' };
+        K.visas[who] = { number: old?.number || 'KRV-' + pad(Object.keys(K.visas).length + 1, 6), type: x.type, purpose: x.purpose, stay: x.stay, city: x.city, at: Date.now(), until: Date.now() + x.stay * 864e5, stampedBy: D.users[uid]?.username || '', ...(x.place ? { place: x.place, role: x.role } : {}) };
+        if (x.type === 'royal') delete K.invites[who];
       }
       if (d.ok && a.kind === 'citizen') {
         if (K.citizens[who]) fail('They are already a citizen.');

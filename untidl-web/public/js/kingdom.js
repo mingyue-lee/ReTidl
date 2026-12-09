@@ -49,6 +49,9 @@ const MI = {
   citizen: 'M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z',
   family: 'M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63C19.68 7.55 18.92 7 18.06 7h-.12c-.86 0-1.63.55-1.9 1.37l-.86 2.58c1.08.6 1.82 1.73 1.82 3.05v8h3zm-7.5-10.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5S11 9.17 11 10s.67 1.5 1.5 1.5zM5.5 6c1.11 0 2-.89 2-2s-.89-2-2-2-2 .89-2 2 .89 2 2 2zm2 16v-7H9V9c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6h1.5v7h4zm6.5 0v-4h1v-4c0-.82-.68-1.5-1.5-1.5h-2c-.82 0-1.5.68-1.5 1.5v4h1v4h3z',
   music: 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
+  colleges: 'M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z',
+  companies: 'M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z',
+  lock: 'M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z',
   tree: 'M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z',
   favorite: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
   face: 'M9 11.75c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zm6 0c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.29.02-.58.05-.86 2.36-1.05 4.23-2.98 5.21-5.37C11.07 8.33 14.05 10 17.42 10c.78 0 1.53-.09 2.25-.26.21.71.33 1.47.33 2.26 0 4.41-3.59 8-8 8z',
@@ -98,8 +101,11 @@ const today = () => isoDay(new Date());
 const status = () => (K.me.citizen ? 'citizen' : K.me.visa ? 'visa' : 'visitor');
 const sel = (list, v) => list.map(([k, label]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(label)}</option>`).join('');
 const cityOpts = (v, ph) => `${ph ? `<option value="">${esc(ph)}</option>` : ''}${sel(K.cities.map((c) => [c.id, `${t(c.name)} (${c.id})`]), v)}`;
-const VISA = { tourist: ['Tourist visa', 'Sightseeing, pinning and visiting friends.'], student: ['Student visa', 'Study at the universities of Kindness Valley.'],
-  work: ['Work visa', 'Work for a company or the Royal Government.'], royal: ['Royal guest visa', 'Invited by the Queen herself.'] };
+const VISA = { tourist: ['Tourist visa', 'Sightseeing, pinning and visiting friends. It can’t lead to citizenship.'], student: ['Student visa', 'Study at a college of the kingdom.'],
+  work: ['Work visa', 'Work for a company of the kingdom.'], royal: ['Royal guest visa', 'Invited by the Queen herself.'] };
+/** a real photo of the place (Unsplash, free to use) */
+const photo = (p, w, h) => (p ? `https://images.unsplash.com/photo-${p}?w=${w}&h=${h}&fit=crop&auto=format&q=70` : '');
+const collegeOf = (id) => K.colleges.find((c) => c.id === id), companyOf = (id) => K.companies.find((c) => c.id === id);
 const FARES = { basic: ['Basic', ['Seat in Economy', 'Hand luggage', '50% refund if you cancel']], classic: ['Classic', ['Seat in Economy', 'Hand luggage', 'Free cancellation', 'Royal snack box']],
   royal: ['Royal', ['Seat in Royal Class', 'Priority boarding', 'Free cancellation', 'Palace lounge', 'Champagne & lilac cake']] };
 function processing(host, text, steps = [], ms = 1500) {
@@ -123,9 +129,11 @@ function barcode(text, w = 240, h = 48) {
 
 // ------------------------------------------------------------------ the window (its own icon in the app's rail, under ReSpace)
 let root = null, unlayer = null;
+/** pages that can be opened (the menu ones, and the ones under Family and Visa) */
+const knownPage = (p) => ['tree', 'married', 'colleges', 'companies'].includes(p) || PAGES.some(([x]) => x === p);
 /** open the Kingdom over everything (page: home, visa, …) */
 export function openKingdom(page = 'home', opts = {}) {
-  const known = page === 'tree' || page === 'married' || PAGES.some(([p]) => p === page);
+  const known = knownPage(page);
   if (root) { root._s.treeUser = opts.user || null; go(root._s, known ? page : 'home'); return; }
   root = document.createElement('div');
   root.className = 'kd-layer layer';
@@ -175,7 +183,7 @@ export function openFromHash(hash = location.hash) {
 // ------------------------------------------------------------------ the site
 /** draw the Kingdom into s.el. openPin opens a ReSpace pin */
 export async function drawKingdom(s, { openPin, page = 'home' } = {}) {
-  s.page = PAGES.some(([p]) => p === page) ? page : 'home';
+  s.page = knownPage(page) ? page : 'home';
   s.openPin = openPin;
   s.el.innerHTML = `<div class="kd"><div class="kd-boot">${CREST(72)}<div class="kd-bar"><i></i></div></div></div>`;
   const [r] = await Promise.all([req('kd:state'), wait(700)]);
@@ -236,7 +244,7 @@ function navBar(s) {
 }
 function go(s, p) {
   s.page = p;
-  s.el.querySelectorAll('.kd-nav button').forEach((b) => b.classList.toggle('on', b.dataset.p === (p === 'tree' || p === 'married' ? 'family' : p)));
+  s.el.querySelectorAll('.kd-nav button').forEach((b) => b.classList.toggle('on', b.dataset.p === (p === 'tree' || p === 'married' ? 'family' : p === 'colleges' || p === 'companies' ? 'visa' : p)));
   navBar(s);
   history.replaceState(null, '', '#kingdom' + (p === 'home' ? '' : '/' + p));
   page(s);
@@ -247,7 +255,7 @@ function refreshHead(s) {
   if (!who) return;
   who.innerHTML = whoHTML();
 }
-const CRUMB = { visa: 'Visa', citizen: 'Citizenship', reid: 'ReID', family: 'Family', tree: 'Family tree', married: 'Married couples', gov: 'Government', map: 'Map', flights: 'Flights', beauties: 'Beauties' };
+const CRUMB = { visa: 'Visa', citizen: 'Citizenship', reid: 'ReID', family: 'Family', tree: 'Family tree', married: 'Married couples', colleges: 'Colleges', companies: 'Companies', gov: 'Government', map: 'Map', flights: 'Flights', beauties: 'Beauties' };
 function page(s) {
   const main = s.el.querySelector('.kd-main');
   const key = s.page + '/' + (s.page === 'flights' ? s.fl.step : s.page === 'tree' ? s.treeUser || '' : '') + (s.renew ? '/r' : '');
@@ -256,7 +264,7 @@ function page(s) {
   main.innerHTML = `${s.page === 'home' ? '' : `<div class="kd-pagehead"><div class="kd-wrap"><nav class="kd-crumb"><button type="button" data-k="go" data-p="home">${esc(t('Home'))}</button><span>›</span><b>${esc(t(CRUMB[s.page]))}</b></nav></div></div>`}
     <div class="kd-wrap kd-page kd-p-${s.page}"></div>`;
   const host = main.querySelector('.kd-page');
-  ({ home, visa, citizen, reid, family, tree, married, gov, map, flights, beauties })[s.page](s, host);
+  ({ home, visa, citizen, reid, family, tree, married, colleges, companies, gov, map, flights, beauties })[s.page](s, host);
   const head = main.querySelector('.kd-pagehead .kd-wrap');
   if (head) for (const sel of ['.kd-h1', '.kd-lead']) { const x = host.querySelector(':scope > ' + sel); if (x) head.append(x); }
   if (fresh) { host.classList.add('kd-enter'); main.querySelector('.kd-pagehead')?.classList.add('kd-enter'); }
@@ -265,7 +273,7 @@ function page(s) {
 // ------------------------------------------------------------------ Home
 function home(s, host) {
   const st = status();
-  const tiles = [['visa', 'Apply for a visa', 'Visit the kingdom for a week or a year.'], ['citizen', 'Apply for citizenship', 'Become a citizen and get your ReID.'],
+  const tiles = [['visa', 'Apply for a visa', 'Visit the kingdom for a week or a year.'], ['colleges', 'Study in the kingdom', 'Apply to a college and get a student visa.'], ['companies', 'Work in the kingdom', 'Get a job at a company and a work visa.'], ['citizen', 'Apply for citizenship', 'Become a citizen and get your ReID.'],
     ['reid', 'ReID', 'Your official ID card as a citizen.'], ['family', 'Marriage and family', 'Marry another citizen and adopt children.'], ['flights', 'Book a flight', 'Fly between every city with Royal Moon Airlines.'],
     ['map', 'Map of the kingdom', 'Every city, region and island.'], ['gov', 'Government', 'Meet the Queen and her officials.'], ['beauties', 'See the beauties', 'The most beautiful pins of the kingdom.']];
   const next = st === 'visitor' ? ['visa', 'Apply for a visa'] : st === 'visa' ? ['citizen', 'Apply for citizenship'] : ['reid', 'Show my ReID'];
@@ -324,6 +332,7 @@ function visaSticker(v) {
         <div><dt>${esc(t('Visa type'))}</dt><dd>${esc(t(VISA[v.type][0]))}</dd></div>
         <div><dt>${esc(t('Visa number'))}</dt><dd>${esc(v.number)}</dd></div>
         <div><dt>${esc(t('Port of entry'))}</dt><dd>${esc(cityName(v.city))}</dd></div>
+        ${v.place ? `<div class="wide"><dt>${esc(t(v.type === 'work' ? 'Employer' : 'College'))}</dt><dd>${esc(t(v.place))} · ${esc(t(v.role))}</dd></div>` : ''}
         <div><dt>${esc(t('Issued'))}</dt><dd>${esc(date(v.at))}</dd></div>
         <div><dt>${esc(t('Valid until'))}</dt><dd>${esc(date(v.until))}</dd></div>
       </dl>
@@ -344,6 +353,23 @@ const noteField = (n) => `<fieldset><legend>${esc(t(n))}</legend>
   <p class="kd-hint">${esc(t('Your application is only complete with a personal note. Tell the Royal Government who you are and why they should say yes. Staff read it before they stamp your application.'))}</p>
   <label class="kd-field"><span>${esc(t('Your note (at least 30 characters)'))}</span><textarea class="kd-in" name="note" rows="4" minlength="30" maxlength="1000" required></textarea></label>
 </fieldset>`;
+/** the four visa types: student, work and royal are locked until they have an admission letter, a contract or an invitation */
+function visaChoices(v, wish) {
+  const sc = K.me.school, jb = K.me.job, inv = K.me.invite;
+  const need = {
+    tourist: null,
+    student: sc ? ['ok', t('Admission letter: {p} at {c}', { p: t(sc.program), c: t(collegeOf(sc.college)?.name || '') })] : ['lock', t('Apply to a college first.'), 'colleges', t('See the colleges')],
+    work: jb ? ['ok', t('Work contract: {j} at {c}', { j: t(jb.job), c: t(companyOf(jb.company)?.name || '') })] : ['lock', t('Get a job at a company first.'), 'companies', t('See the companies')],
+    royal: inv ? ['ok', t('Invited by the Queen')] : ['lock', t('Only by invitation of the Queen.')],
+  };
+  const ok = (k) => k && VISA[k] && (!need[k] || need[k][0] === 'ok');
+  const want = ok(wish) ? wish : ok(v?.type) ? v.type : 'tourist';
+  return Object.entries(VISA).map(([k, [a, b]]) => {
+    const n = need[k], locked = n && n[0] === 'lock';
+    return `<label class="kd-choice ${locked ? 'locked' : ''}"><input type="radio" name="type" value="${k}" ${want === k ? 'checked' : ''} ${locked ? 'disabled' : ''}><span><b>${locked ? ICON.lock : ''}${esc(t(a))}</b><small>${esc(t(b))}</small>
+      ${n ? `<em class="kd-need ${n[0]}">${esc(n[1])}</em>${n[2] ? `<button type="button" class="kd-btn small ghost" data-k="go" data-p="${n[2]}">${esc(n[3])}</button>` : ''}` : ''}</span></label>`;
+  }).join('');
+}
 function visa(s, host) {
   const v = K.me.visa;
   if (K.me.citizen) {
@@ -369,7 +395,7 @@ function visa(s, host) {
     ${appBox(app)}
     <form class="kd-form" data-kf="visa">
       <fieldset><legend>${esc(t('1. Type of visa'))}</legend>
-        <div class="kd-choices">${Object.entries(VISA).map(([k, [a, b]], i) => `<label class="kd-choice"><input type="radio" name="type" value="${k}" ${(v?.type || 'tourist') === k ? 'checked' : i === 0 && !v ? 'checked' : ''}><span><b>${esc(t(a))}</b><small>${esc(t(b))}</small></span></label>`).join('')}</div>
+        <div class="kd-choices">${visaChoices(v, s.wantType)}</div>
       </fieldset>
       <fieldset><legend>${esc(t('2. Your trip'))}</legend>
         <div class="kd-grid2">
@@ -387,6 +413,41 @@ function visa(s, host) {
       <div class="kd-row"><button class="kd-btn">${esc(t('Submit application'))}</button>${v ? `<button type="button" class="kd-btn ghost" data-k="unrenew">${esc(t('Cancel'))}</button>` : ''}</div>
     </form>`;
 }
+
+// ------------------------------------------------------------------ Colleges and companies
+/** one page for both: the places, the letter or contract they have, and the form to apply */
+function placesPage(s, host, kind) {
+  const col = kind === 'colleges', list = col ? K.colleges : K.companies, mine = col ? K.me.school : K.me.job;
+  const items = (p) => (col ? p.programs : p.jobs);
+  const T = col
+    ? { h: 'Colleges of the Kingdom', lead: 'Study at a college of the Kingdom of ReTidl. Apply with a letter: the admissions office answers right away. You join the college’s own server, and with your admission letter you can apply for a student visa.', items: 'Programs', apply: 'Apply to this college', form: 'Apply to a college', pick: 'What do you want to study?', letter: 'Your letter to the admissions office (at least 30 characters)', ph: 'Tell them who you are and why you want to study there.', send: 'Send my application', doc: 'Admission letter', docText: '{name} is accepted at {place} to study {role}.', num: 'Student number', leave: 'Leave this college', next: 'Apply for a student visa', vt: 'student' }
+    : { h: 'Companies of the Kingdom', lead: 'Work at a company of the Kingdom of ReTidl. Apply with a cover letter: the company answers right away. With your work contract you can apply for a work visa.', items: 'Jobs', apply: 'Apply to this company', form: 'Apply for a job', pick: 'Which job do you want?', letter: 'Your cover letter (at least 30 characters)', ph: 'Tell them who you are and why you would be great at this job.', send: 'Send my application', doc: 'Work contract', docText: '{name} is hired by {place} as {role}.', num: 'Contract number', leave: 'Quit this job', next: 'Apply for a work visa', vt: 'work' };
+  const card = (p) => `<article class="kd-place ${mine && (mine.college || mine.company) === p.id ? 'mine' : ''}">
+    ${p.photo ? `<img class="kd-place-photo" src="${photo(p.photo, 640, 360)}" alt="" loading="lazy">` : ''}
+    <div class="kd-place-top"><span class="kd-place-ic">${ICON[kind]}</span><div><b>${esc(t(p.name))}</b><small>${esc(cityName(p.city))}</small></div></div>
+    <p>${esc(t(col ? p.motto : p.about))}</p>
+    <small class="kd-place-l">${esc(t(T.items))}</small><ul>${items(p).map((x) => `<li>${esc(t(x))}</li>`).join('')}</ul>
+    ${mine ? '' : `<button type="button" class="kd-btn small ghost" data-k="pick" data-id="${esc(p.id)}">${esc(t(T.apply))}</button>`}</article>`;
+  let top = '';
+  if (mine) {
+    const p = list.find((x) => x.id === (mine.college || mine.company)), role = mine.program || mine.job;
+    const hasVisa = K.me.visa?.type === T.vt || (K.me.apps?.visa?.status === 'pending' && K.me.apps.visa.data?.type === T.vt);
+    top = `<div class="kd-letter">${p?.photo ? `<img class="kd-letter-photo" src="${photo(p.photo, 1200, 360)}" alt="">` : ''}
+      <div class="kd-letter-head">${CREST(46)}<div><small>${esc(t(p?.name || ''))}</small><b>${esc(t(T.doc))}</b></div></div>
+      <p>${esc(t(T.docText, { name: name(), place: t(p?.name || ''), role: t(role) }))}</p>
+      <dl><div><dt>${esc(t(T.num))}</dt><dd>${esc(mine.number)}</dd></div><div><dt>${esc(t('Since'))}</dt><dd>${esc(date(mine.at))}</dd></div><div><dt>${esc(t('City'))}</dt><dd>${esc(cityName(p?.city))}</dd></div></dl>
+      <span class="kd-letter-stamp">${STAMP({ at: mine.at, word: 'ACCEPTED' })}</span></div>
+      <div class="kd-row">${col && mine.serverId ? `<button type="button" class="kd-btn" data-k="schoolServer" data-id="${esc(mine.serverId)}">${ICON.colleges}${esc(t('Open the college server'))}</button>` : ''}${!K.me.citizen && !hasVisa ? `<button type="button" class="kd-btn" data-k="renewVisa" data-type="${T.vt}">${esc(t(T.next))}</button>` : ''}<button type="button" class="kd-btn ghost" data-k="${col ? 'leaveSchool' : 'quitJob'}">${esc(t(T.leave))}</button></div>`;
+  }
+  host.innerHTML = `<h1 class="kd-h1">${esc(t(T.h))}</h1><p class="kd-lead">${esc(t(T.lead))}</p>${top}
+    <div class="kd-places">${list.map(card).join('')}</div>
+    ${mine ? '' : `<form class="kd-form" data-kf="${col ? 'enroll' : 'hire'}" id="kd-placeform"><fieldset><legend>${esc(t(T.form))}</legend>
+      <label class="kd-field"><span>${esc(t(T.pick))}</span><select class="kd-in" name="what">${list.map((p) => `<optgroup label="${esc(t(p.name))}">${items(p).map((x) => `<option value="${esc(p.id + '|' + x)}"${s.pick === p.id && x === items(p)[0] ? ' selected' : ''}>${esc(t(x))}</option>`).join('')}</optgroup>`).join('')}</select></label>
+      <label class="kd-field"><span>${esc(t(T.letter))}</span><textarea class="kd-in" name="letter" rows="4" minlength="30" maxlength="1000" placeholder="${esc(t(T.ph))}" required></textarea></label>
+      <div class="kd-row"><button class="kd-btn">${esc(t(T.send))}</button></div></fieldset></form>`}`;
+}
+const colleges = (s, host) => placesPage(s, host, 'colleges');
+const companies = (s, host) => placesPage(s, host, 'companies');
 
 // ------------------------------------------------------------------ Citizenship
 function citizen(s, host) {
@@ -406,6 +467,12 @@ function citizen(s, host) {
     host.innerHTML = `<h1 class="kd-h1">${esc(t('Apply for citizenship'))}</h1>
       <div class="kd-note">${ICON.warn}<div><b>${esc(t('You need a visa first'))}</b><span>${esc(t('Only people with a visa can apply for citizenship. It takes less than a minute.'))}</span></div></div>
       <button type="button" class="kd-btn" data-k="go" data-p="visa">${esc(t('Apply for a visa'))}</button>`;
+    return;
+  }
+  if (K.me.visa.type === 'tourist') {
+    host.innerHTML = `<h1 class="kd-h1">${esc(t('Apply for citizenship'))}</h1>
+      <div class="kd-note">${ICON.warn}<div><b>${esc(t('A tourist visa can’t lead to citizenship'))}</b><span>${esc(t('To become a citizen you need a student visa (study at a college), a work visa (work at a company) or a royal guest visa (by invitation of the Queen).'))}</span></div></div>
+      <div class="kd-row"><button type="button" class="kd-btn" data-k="go" data-p="colleges">${ICON.colleges}${esc(t('Study in the kingdom'))}</button><button type="button" class="kd-btn" data-k="go" data-p="companies">${ICON.companies}${esc(t('Work in the kingdom'))}</button></div>`;
     return;
   }
   host.innerHTML = `<h1 class="kd-h1">${esc(t('Apply for citizenship'))}</h1>
@@ -814,6 +881,13 @@ function singAlong(btn) {
   step();
   box._sing = setInterval(step, 2600);
 }
+/** only on the Queen's account: invite someone for a Royal guest visa */
+function inviteBox() {
+  return `<section class="kd-invites"><h2 class="kd-h2 kd-h2ic">${CREST(30)}${esc(t('Royal invitations'))}</h2>
+    <p class="kd-hint">${esc(t('Only you, the Queen, can see this. Invite someone, and they can apply for a Royal guest visa.'))}</p>
+    <form class="kd-form kd-inviteform" data-kf="invite"><input class="kd-in" name="username" placeholder="${esc(t('Username'))}" autocomplete="off" required><button class="kd-btn">${esc(t('Invite'))}</button></form>
+    <ul class="kd-invited">${(K.invited || []).map((x) => `<li>${avatar(x.user, 32, { frame: false })}<b data-nt>${esc(who(x.user))}</b><small>@${esc(x.user.username || '')} · ${esc(date(x.at))}</small><button type="button" class="kd-btn small ghost" data-k="uninvite" data-id="${esc(x.user.id)}">${esc(t('Take back'))}</button></li>`).join('') || `<li class="kd-hint">${esc(t('Nobody is invited right now.'))}</li>`}</ul></section>`;
+}
 function gov(s, host) {
   host.innerHTML = `<h1 class="kd-h1">${esc(t('Government'))}</h1>
     <p class="kd-lead">${esc(t('The Royal Government of the Kingdom of ReTidl, led by Her Majesty Queen MingYue.'))}</p>
@@ -825,6 +899,7 @@ function gov(s, host) {
       <div class="kd-off-text"><small>${esc(t(o.title))}</small><b>${esc(o.name)}</b><p>${esc(t(o.bio))}</p>
       ${K.canEdit && !o.photo ? `<div class="kd-row"><button type="button" class="kd-btn small ghost" data-k="photo">${esc(t('Add the official photo (final)'))}</button></div>` : ''}</div>
     </article>`).join('')}</div>
+    ${K.canEdit ? inviteBox() : ''}
     <h2 class="kd-h2">${esc(t('Ministries'))}</h2>
     <div class="kd-ministries">${[['Ministry of State', 'Visas, embassies and friendships with other countries.'], ['Ministry of Education', 'Schools and the universities of Kindness Valley.'], ['Ministry of Pins', 'Keeps the kingdom beautiful, one pin at a time.'], ['Ministry of Transport', 'Royal Moon Airlines and every airport.'], ['Royal Treasury', 'ReCoins, the currency of the kingdom.']].map(([a, b]) => `<div><b>${esc(t(a))}</b><span>${esc(t(b))}</span></div>`).join('')}</div>`;
 }
@@ -1064,6 +1139,7 @@ async function onClick(s, e) {
     case 'exit': return closeKingdom();
     case 'how': { const box = s.el.querySelector('.kd-howbox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); return; }
     case 'renew': s.renew = true; return page(s);
+    case 'renewVisa': s.renew = !!K.me.visa; s.wantType = b.dataset.type; return go(s, 'visa');
     case 'answer': {
       const r = await req('kd:answer', { id: b.dataset.id, yes: !!b.dataset.yes });
       if (r.error) return toast(t(r.error), 'error');
@@ -1086,6 +1162,20 @@ async function onClick(s, e) {
     }
     case 'cert': return showCert(s, b.dataset.cert, b.dataset.id);
     case 'sing': return singAlong(b);
+    case 'pick': { s.pick = b.dataset.id; page(s); const f = s.el.querySelector('#kd-placeform'); f?.scrollIntoView({ behavior: 'smooth', block: 'start' }); f?.querySelector('textarea')?.focus({ preventScroll: true }); return; }
+    case 'leaveSchool': case 'quitJob': {
+      const ls = b.dataset.k === 'leaveSchool';
+      if (!(await confirmModal({ title: t(ls ? 'Leave this college?' : 'Quit this job?'), body: esc(t(ls ? 'You will also leave the college server.' : 'Your work contract ends.')), submit: t(ls ? 'Leave this college' : 'Quit this job'), danger: true }))) return;
+      const r = await req('kd:' + b.dataset.k);
+      if (r.error) return toast(t(r.error), 'error');
+      K.me = r.me; return page(s);
+    }
+    case 'schoolServer': { const id = b.dataset.id; closeKingdom(); return (await import('./app.js')).navigate(id, null); }
+    case 'uninvite': {
+      const r = await req('kd:uninvite', { id: b.dataset.id });
+      if (r.error) return toast(t(r.error), 'error');
+      K.invited = r.invited; return page(s);
+    }
     case 'tree': { s.treeUser = b.dataset.id; return go(s, 'tree'); }
     case 'adoptans': {
       const r = await req('kd:adoptAnswer', { id: b.dataset.id, yes: !!b.dataset.yes });
@@ -1214,6 +1304,30 @@ async function onSubmit(s, form) {
     refreshHead(s);
     toast(t('Application sent. It now waits for the royal stamp.'));
     s.el.querySelector('.kd').scrollTop = 0;
+    return page(s);
+  }
+  if (kind === 'enroll' || kind === 'hire') {
+    const [id, what] = form.what.value.split('|');
+    if (form.letter.value.trim().length < 30) return toast(t('Write your letter (at least {n} characters).', { n: 30 }), 'error');
+    btn.disabled = true;
+    const col = kind === 'enroll';
+    const done = processing(s.el.querySelector('.kd'), t(col ? 'The admissions office is reading your letter…' : 'The company is reading your cover letter…'), col ? ['Reading your letter', 'Checking the program', 'Writing your admission letter'] : ['Reading your cover letter', 'Checking the job', 'Writing your contract'], 2400);
+    const [r] = await Promise.all([req(col ? 'kd:enroll' : 'kd:hire', col ? { college: id, program: what, letter: form.letter.value } : { company: id, job: what, letter: form.letter.value }), wait(2400)]);
+    done();
+    btn.disabled = false;
+    if (r.error) return toast(t(r.error), 'error');
+    K.me = r.me; s.pick = null;
+    toast(t(col ? (r.serverId ? 'You were accepted at {place}! You joined its server.' : 'You were accepted at {place}!') : 'You got the job at {place}!', { place: t((col ? collegeOf(id) : companyOf(id))?.name || '') }));
+    s.el.querySelector('.kd').scrollTop = 0;
+    return page(s);
+  }
+  if (kind === 'invite') {
+    btn.disabled = true;
+    const r = await req('kd:invite', { username: form.username.value });
+    btn.disabled = false;
+    if (r.error) return toast(t(r.error), 'error');
+    K.invited = r.invited;
+    toast(t('Invitation sent.'));
     return page(s);
   }
   if (kind === 'citizen') {

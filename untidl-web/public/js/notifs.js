@@ -65,6 +65,7 @@ const KIND = {
   kd_adoption_ok: { ic: 'friends', cls: 'gold', one: 'Your adoption was stamped. Welcome to the family!', kd: 'family' },
   kd_adoption_no: { ic: 'crown', cls: 'red', one: 'Your adoption application was not accepted.', kd: 'family' },
   kd_marriage_no: { ic: 'crown', cls: 'red', one: 'Your marriage was not accepted.', kd: 'family' },
+  kd_invite: { ic: 'crown', cls: 'gold', one: 'invited you to the Kingdom of ReTidl! You can now apply for a Royal guest visa.', kd: 'visa' },
   kd_visa_ok: { ic: 'crown', cls: 'gold', one: 'Your visa was approved and stamped!', kd: 'visa' },
   kd_visa_no: { ic: 'crown', cls: 'red', one: 'Your visa application was not accepted.', kd: 'visa' },
   kd_citizen_ok: { ic: 'crown', cls: 'gold', one: 'Welcome, citizen! Your citizenship was approved and stamped.', kd: 'citizen' },
