@@ -4,6 +4,18 @@
 //           Dalga/Wave (the coin) 浪花 · Role 身份组 · Frame 头像框 · Tier 等级 · Tip 打赏 · Ticket 工单
 export default {
   // The Queen MingYue's Official Kingdom of ReTidl (kingdom.js)
+  "The flag of the kingdom": "王国的旗帜",
+  "The Golden Cross": "金色十字",
+  "A gold cross edged in lilac on royal purple, with a small crown watching over it. It flies over the Moonlight Palace and every city of the kingdom.": "皇家紫底上一枚镶淡紫边的金色十字，一顶小王冠守护着它。它飘扬在月光宫和王国的每一座城市上空。",
+  "Royal purple": "皇家紫",
+  "The Crown and every person of the kingdom.": "王冠与王国的每一个人。",
+  "The glory of the kingdom, and the cross that joins every city.": "王国的荣耀，以及连接每座城市的十字。",
+  "Lilac": "淡紫",
+  "Kindness, and the land of divas.": "善良，以及天后之国。",
+  "The crown": "王冠",
+  "Her Majesty Queen MingYue, watching over us all.": "守护着我们所有人的 MingYue 女王陛下。",
+  "The national anthem": "国歌",
+  "The Royal Government": "皇家政府",
   "In the Royal March, whom do our voices shake?": "在皇家进行曲中，我们的声音震撼了谁？",
   "The mountains": "群山",
   "The homophobes": "恐同者",

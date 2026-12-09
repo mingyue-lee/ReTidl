@@ -772,13 +772,26 @@ const MARCH = [
   ['Verse 3', ['Ming Yue may bless you if you serve correctly,', 'And grant you royal favour most respectfully.', 'But cross the crown and break the rule,', 'And face the shit of the royal jail!']],
   ['Finale', ['No crown shall fall, no flag shall fade,', 'Our glorious kingdom shall never degrade.', "Long live the Queen MingYue's Official Kingdom Of ReTidl"]],
 ];
+/** the flag of the kingdom, big, on a pole, with what each part means */
+function flagHTML() {
+  const big = FLAG.replace('class="kd-flag"', 'class="kd-bigflag-svg"').replace(' width="20" height="13"', '');
+  const parts = [['#3b1a6e', 'Royal purple', 'The Crown and every person of the kingdom.'], ['#d4af37', 'Gold', 'The glory of the kingdom, and the cross that joins every city.'],
+    ['#e9d5ff', 'Lilac', 'Kindness, and the land of divas.'], ['crown', 'The crown', 'Her Majesty Queen MingYue, watching over us all.']];
+  return `<section class="kd-symbol kd-flagsec" id="kd-flag">
+    <div class="kd-pole"><span class="kd-pole-top"></span><div class="kd-bigflag">${big}<span class="kd-flag-shine"></span></div></div>
+    <div class="kd-symbol-text">
+      <small>${esc(t('The flag of the kingdom'))}</small><h2>${esc(t('The Golden Cross'))}</h2>
+      <p>${esc(t('A gold cross edged in lilac on royal purple, with a small crown watching over it. It flies over the Moonlight Palace and every city of the kingdom.'))}</p>
+      <ul class="kd-flagparts">${parts.map(([c, a, b]) => `<li>${c === 'crown' ? `<span class="kd-swatch crown">${CREST(26)}</span>` : `<span class="kd-swatch" style="background:${c}"></span>`}<div><b>${esc(t(a))}</b><span>${esc(t(b))}</span></div></li>`).join('')}</ul>
+    </div></section>`;
+}
 function marchHTML() {
   let n = 0;
   const facts = [['Official name', 'The Royal March of ReTidl'], ['When it is sung', 'At every Parliament session, every royal wedding and every citizenship ceremony.'],
     ['How to sing it', 'Standing up, with your hand on your heart. Never sitting down: the Queen is watching.'], ['Language', 'Always sung in English, in every city of the kingdom.']];
-  return `<h2 class="kd-h2 kd-h2ic" id="kd-march">${ICON.music}${esc(t('The Royal March'))}</h2>
-    <p class="kd-hint">${esc(t('The national anthem of the Kingdom of ReTidl. Every citizen should know it by heart: the citizenship test asks about it.'))}</p>
-    <div class="kd-march">
+  return `<section class="kd-symbol-head" id="kd-march"><small>${esc(t('The national anthem'))}</small><h2>${ICON.music}${esc(t('The Royal March'))}</h2>
+    <p>${esc(t('The national anthem of the Kingdom of ReTidl. Every citizen should know it by heart: the citizenship test asks about it.'))}</p></section>
+    <div class="kd-march big">
       <div class="kd-march-words" lang="en">${MARCH.map(([part, lines]) => `<section class="${part === 'Chorus' ? 'chorus' : ''}"><small>${esc(t(part))}</small>${lines.map((l) => `<p data-line="${n++}">${esc(l)}</p>`).join('')}</section>`).join('')}</div>
       <aside class="kd-march-side">
         <button type="button" class="kd-btn start" data-k="sing">${ICON.music}<span>${esc(t('Sing along'))}</span></button>
@@ -804,14 +817,16 @@ function singAlong(btn) {
 function gov(s, host) {
   host.innerHTML = `<h1 class="kd-h1">${esc(t('Government'))}</h1>
     <p class="kd-lead">${esc(t('The Royal Government of the Kingdom of ReTidl, led by Her Majesty Queen MingYue.'))}</p>
+    ${flagHTML()}
+    ${marchHTML()}
+    <h2 class="kd-h2">${esc(t('The Royal Government'))}</h2>
     <div class="kd-officials">${K.officials.map((o, i) => `<article class="kd-official ${i === 0 ? 'queen' : ''}" data-key="${esc(o.key)}" style="--i:${i}">
       <div class="kd-off-photo">${o.photo ? `<img src="${esc(o.photo)}" alt="${esc(o.name)}">` : `<span>${esc(initials(o.name))}</span>`}${i === 0 ? '<svg class="kd-off-crown" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 17.5h18l1.3-11-5.8 4.5L12 4 7.5 11 1.7 6.5z" fill="#f7d774" stroke="#8a5d00" stroke-width="1.2" stroke-linejoin="round"/><rect x="3" y="18.5" width="18" height="2.5" rx="1" fill="#f7d774" stroke="#8a5d00" stroke-width="1"/></svg>' : ''}</div>
       <div class="kd-off-text"><small>${esc(t(o.title))}</small><b>${esc(o.name)}</b><p>${esc(t(o.bio))}</p>
       ${K.canEdit && !o.photo ? `<div class="kd-row"><button type="button" class="kd-btn small ghost" data-k="photo">${esc(t('Add the official photo (final)'))}</button></div>` : ''}</div>
     </article>`).join('')}</div>
     <h2 class="kd-h2">${esc(t('Ministries'))}</h2>
-    <div class="kd-ministries">${[['Ministry of State', 'Visas, embassies and friendships with other countries.'], ['Ministry of Education', 'Schools and the universities of Kindness Valley.'], ['Ministry of Pins', 'Keeps the kingdom beautiful, one pin at a time.'], ['Ministry of Transport', 'Royal Moon Airlines and every airport.'], ['Royal Treasury', 'ReCoins, the currency of the kingdom.']].map(([a, b]) => `<div><b>${esc(t(a))}</b><span>${esc(t(b))}</span></div>`).join('')}</div>
-    ${marchHTML()}`;
+    <div class="kd-ministries">${[['Ministry of State', 'Visas, embassies and friendships with other countries.'], ['Ministry of Education', 'Schools and the universities of Kindness Valley.'], ['Ministry of Pins', 'Keeps the kingdom beautiful, one pin at a time.'], ['Ministry of Transport', 'Royal Moon Airlines and every airport.'], ['Royal Treasury', 'ReCoins, the currency of the kingdom.']].map(([a, b]) => `<div><b>${esc(t(a))}</b><span>${esc(t(b))}</span></div>`).join('')}</div>`;
 }
 
 // ------------------------------------------------------------------ Map

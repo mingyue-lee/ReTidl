@@ -2,6 +2,19 @@
 // Anything not listed here shows in English. Add strings freely: the key must match the English text exactly.
 export default {
   // The Queen MingYue's Official Kingdom of ReTidl (kingdom.js)
+  "The flag of the kingdom": "왕국의 깃발",
+  "The Golden Cross": "황금 십자",
+  "A gold cross edged in lilac on royal purple, with a small crown watching over it. It flies over the Moonlight Palace and every city of the kingdom.": "로열 퍼플 바탕에 라일락색 테두리의 금색 십자, 그리고 그것을 지켜보는 작은 왕관. 달빛 궁전과 왕국의 모든 도시 위에 휘날려요.",
+  "Royal purple": "로열 퍼플",
+  "The Crown and every person of the kingdom.": "왕관과 왕국의 모든 사람.",
+  "Gold": "금색",
+  "The glory of the kingdom, and the cross that joins every city.": "왕국의 영광, 그리고 모든 도시를 잇는 십자.",
+  "Lilac": "라일락",
+  "Kindness, and the land of divas.": "친절함, 그리고 디바의 나라.",
+  "The crown": "왕관",
+  "Her Majesty Queen MingYue, watching over us all.": "우리 모두를 지켜보시는 MingYue 여왕 폐하.",
+  "The national anthem": "국가",
+  "The Royal Government": "왕실 정부",
   "In the Royal March, whom do our voices shake?": "왕실 행진곡에서 우리의 목소리는 누구를 뒤흔드나요?",
   "The mountains": "산들",
   "The homophobes": "호모포브들",

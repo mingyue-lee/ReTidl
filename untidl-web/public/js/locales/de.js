@@ -2,6 +2,18 @@
 // Anything not listed here shows in English. Add strings freely: the key must match the English text exactly.
 export default {
   // The Queen MingYue's Official Kingdom of ReTidl (kingdom.js)
+  "The flag of the kingdom": "Die Flagge des Königreichs",
+  "The Golden Cross": "Das Goldene Kreuz",
+  "A gold cross edged in lilac on royal purple, with a small crown watching over it. It flies over the Moonlight Palace and every city of the kingdom.": "Ein goldenes Kreuz mit lila Rand auf königlichem Purpur, über das eine kleine Krone wacht. Es weht über dem Mondlichtpalast und jeder Stadt des Königreichs.",
+  "Royal purple": "Königliches Purpur",
+  "The Crown and every person of the kingdom.": "Die Krone und jeder Mensch im Königreich.",
+  "The glory of the kingdom, and the cross that joins every city.": "Der Ruhm des Königreichs und das Kreuz, das jede Stadt verbindet.",
+  "Lilac": "Lila",
+  "Kindness, and the land of divas.": "Freundlichkeit und das Land der Divas.",
+  "The crown": "Die Krone",
+  "Her Majesty Queen MingYue, watching over us all.": "Ihre Majestät Königin MingYue, die über uns alle wacht.",
+  "The national anthem": "Die Nationalhymne",
+  "The Royal Government": "Die Königliche Regierung",
   "In the Royal March, whom do our voices shake?": "Wen erschüttern unsere Stimmen im Königlichen Marsch?",
   "The mountains": "Die Berge",
   "The homophobes": "Die Homophoben",
