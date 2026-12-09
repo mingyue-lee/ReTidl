@@ -2513,7 +2513,7 @@ linkPreview.routes(app);
 const sso = require('./sso')({ app, D, store, route, fail, newToken, safety, networkBlock, pub });
 // "Continue with UnTidl": moving an UnTidl account here (profile, clips, friends): server/untidl-import.js
 const untidlIn = require('./untidl-import')({ app, D, store, fail, newToken, safety, networkBlock, imageData, rels, setRel, follows, clips, socials: require('./socials'), addProfile, syncProfile,
-  config: () => fileConfig, siteUrl: () => SITE_URL, emitTo: (id, x) => { broadcastUser(id); if (x?.untidlImport) io.to('user:' + id).emit('untidl:import', x.untidlImport); } });
+  bots: () => bots, config: () => fileConfig, siteUrl: () => SITE_URL, emitTo: (id, x) => { broadcastUser(id); if (x?.untidlImport) io.to('user:' + id).emit('untidl:import', x.untidlImport); } });
 const qrlogin = require('./qrlogin')({ app, D, route, fail, newToken, safety, networkBlock, pub, clientInfo, clientIp }); // (logging in with a QR from the phone app)
 const googlePlay = require('./googleplay')({ D, store, fail, str, safety, dalga, subs, changed: (id) => broadcastUser(id) });
 const sounds = require('./sounds')({ D, store, io, fail, str, dataDir: path.dirname(MEDIA), config: fileConfig.clips, perks: (id) => ({ ...subs.perks(id), sounds: subs.perks(id).sounds + dalga.extra(id, 'sounds') }), boostPerks: (s) => boosts.perks(s), banned: (u) => safety.bannedInfo(u), serverPerm, servers: (id) => userServers(id), voice, rels, R, safety }); // (the sound panel)

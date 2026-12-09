@@ -7,6 +7,8 @@ export default {
   "Commissions are turned off.": "Aufträge sind ausgeschaltet.",
   "Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.": "Schon übernommen. Was sich auf UnTidl geändert hat, wird aktualisiert; hier geänderte Profile bleiben erhalten.",
   "Your IRL posts, with their likes and comments: {n}": "Deine IRL-Beiträge mit Likes und Kommentaren: {n}",
+  "Bots you made in the Developer Portal: {n}": "Bots, die du im Entwicklerportal erstellt hast: {n}",
+  "Bots come over without their tokens: make a new token for each one in the Developer Portal.": "Bots kommen ohne ihre Tokens: Erstelle im Entwicklerportal für jeden einen neuen Token.",
   "{n} clips, with their likes and comments": "{n} Clips mit Likes und Kommentaren",
   "People you follow who are on ReTidl: {n}": "Leute, denen du folgst und die auf ReTidl sind: {n}",
   "People you blocked who are on ReTidl: {n}": "Leute, die du blockiert hast und die auf ReTidl sind: {n}",

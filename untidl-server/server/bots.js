@@ -586,8 +586,59 @@ module.exports = function bots(api) {
     return out;
   }
 
+  // ---------------------------------------------------------------- bots brought over from UnTidl (untidl-import.js)
+  /** what a bot is set to (to tell later whether its owner changed it here) */
+  const stateOf = (u) => hash(JSON.stringify([u.displayName, u.about || '', u.bot.description || '', u.avatar || null, u.banner || null, u.avatarColor || null,
+    u.bannerColor || null, !!u.bot.public, u.bot.commands || [], u.bot.hosted || null]));
+  /** a bot someone made in UnTidl's Developer Portal, as their own bot here (made like dev:create does). It has no token
+   *  (tokenHash null): the owner makes a new one in the Developer Portal. botId: the one brought over before, to update.
+   *  pics: { avatar, banner } already saved here (undefined: keep what it has). A Bot Builder setup is kept as it is: it
+   *  only runs while the owner has Tide Pro (botbuilder.js live), so without it the bot waits, paused.
+   *  Returns { id, state }, or null when it isn't made (deleted here since, the 10-bot limit, a name only staff may use) */
+  function importBot(owner, x, botId, pics = {}) {
+    let u = botId ? D.users[botId] : null;
+    if (u && (u.deleted || !u.bot || u.bot.owner !== owner)) return null;
+    const displayName = str(String(x.display_name || x.username || ''), 32) || 'Bot';
+    if (!u) {
+      if (Object.values(D.users).filter((o) => o.bot && !o.deleted && o.bot.owner === owner).length >= 10) return null;
+      let base = String(x.username || displayName).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9_.]/g, '').slice(0, 26) || 'bot';
+      if (base.length < 2) base += 'bot';
+      let name = base;
+      for (let n = 2; findByName(name); n++) name = `${base}_${n}`;
+      try { api.checkName?.(owner, name, displayName); } catch { return null; }
+      u = makeBot({ name, displayName, owner, description: '', color: '#5865f2' });
+      const at = Number(x.created_at);
+      if (at > 0 && at < u.createdAt) u.createdAt = at;
+    } else {
+      try { api.checkName?.(owner, displayName); } catch { return null; }
+    }
+    u.displayName = displayName;
+    const about = str(String(x.about || ''), 190), description = str(String(x.description || x.about || ''), 400);
+    u.about = about || description;
+    u.bot.description = description;
+    u.bot.public = !!x.public;
+    if (/^#[0-9a-f]{6}$/i.test(x.avatar_color || '')) u.avatarColor = x.avatar_color;
+    if (/^#[0-9a-f]{6}$/i.test(x.banner_color || '')) u.bannerColor = x.banner_color;
+    if (pics.avatar !== undefined) u.avatar = pics.avatar;
+    if (pics.banner !== undefined) u.banner = pics.banner;
+    u.bot.commands = cleanCommands((Array.isArray(x.commands) ? x.commands : []).map((c) => ({ ...c, options: (Array.isArray(c?.options) ? c.options : []).map((o) => ({ ...o, description: o?.description ?? o?.desc })) })));
+    let hosted = null;
+    if (x.builder && typeof x.builder === 'object') {
+      try { hosted = builder.clean(x.builder, (m) => { throw new Error(m); }); } catch (e) { console.error('[untidl] bot builder', u.id, e.message); }
+    }
+    if (hosted) { u.bot.hosted = hosted; u.customStatus = hosted.status; }
+    else if (u.bot.hosted) { delete u.bot.hosted; u.customStatus = ''; }
+    u.bot.tokenHash ??= null;
+    kit.setHosted(u);
+    store.save();
+    api.broadcastUser(u.id);
+    return { id: u.id, state: stateOf(u) };
+  }
+
   return {
-    kit, authToken, isBot, botExtras, attach, BOT_EVENTS,
+    kit, authToken, isBot, botExtras, attach, BOT_EVENTS, importBot,
+    /** what a bot is set to now (null: gone), for untidl-import.js */
+    stateNow: (id) => { const u = D.users[id]; return u?.bot && !u.deleted ? stateOf(u) : null; },
     // index.js tells the built-in bots what happens
     onMessage: (c, m) => { if (c?.type === 'group') builder.onMessage(placeOf(c), c, m); else if (!isDMish(c)) { kit.onMessage(D.servers[c.serverId], c, m); builder.onMessage(D.servers[c.serverId], c, m); } },
     onJoin: (s, uid) => { kit.onJoin(s, uid); builder.onJoin(s, uid); },

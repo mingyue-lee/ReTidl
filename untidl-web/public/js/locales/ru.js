@@ -11,6 +11,8 @@ export default {
   "Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.": "Уже перенесено. Изменения в UnTidl обновятся; профили, изменённые здесь, останутся как есть.",
   "IRL": "IRL",
   "Your IRL posts, with their likes and comments: {n}": "Ваши IRL-посты с лайками и комментариями: {n}",
+  "Bots you made in the Developer Portal: {n}": "Боты, которых вы создали на портале разработчиков: {n}",
+  "Bots come over without their tokens: make a new token for each one in the Developer Portal.": "Боты переносятся без токенов: создайте новый токен для каждого на портале разработчиков.",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "{n} клипов, с лайками и комментариями",
   "People you follow who are on ReTidl: {n}": "Ваши подписки в ReTidl: {n}",

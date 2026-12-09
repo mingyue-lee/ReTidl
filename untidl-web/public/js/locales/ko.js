@@ -11,6 +11,8 @@ export default {
   "Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.": "전에 옮겼어요. UnTidl에서 바뀐 건 업데이트되고, 여기서 바꾼 프로필은 그대로 남아요.",
   "IRL": "IRL",
   "Your IRL posts, with their likes and comments: {n}": "내 IRL 게시물 (좋아요와 댓글 포함): {n}",
+  "Bots you made in the Developer Portal: {n}": "개발자 포털에서 만든 봇: {n}",
+  "Bots come over without their tokens: make a new token for each one in the Developer Portal.": "봇은 토큰 없이 옮겨집니다. 개발자 포털에서 각 봇의 새 토큰을 만드세요.",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "클립 {n}개, 좋아요와 댓글 포함",
   "People you follow who are on ReTidl: {n}": "팔로우하고 ReTidl에 있는 사람: {n}",

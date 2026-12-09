@@ -141,7 +141,9 @@ export async function chooseUntidl(c, username) {
       ${row('unreads', t('UnReads'), t('Your reads: {n}', { n: c.unreads || 0 }), { off: !c.unreads && !c.profileDone })}
       ${row('art', t('Art'), t('Your art: {n}', { n: c.art || 0 }), { off: !c.art })}
       ${row('irl', t('IRL'), t('Your IRL posts, with their likes and comments: {n}', { n: c.irl || 0 }), { off: !c.irl && !c.profileDone })}
-      <p class="field-hint">${esc(t('Friends, follows and blocks only come over for people who moved to ReTidl too. When more of them move, they are matched then.'))}</p>`,
+      ${row('bots', t('Bots'), t('Bots you made in the Developer Portal: {n}', { n: c.bots || 0 }), { off: !c.bots })}
+      <p class="field-hint">${esc(t('Friends, follows and blocks only come over for people who moved to ReTidl too. When more of them move, they are matched then.'))}</p>
+      ${c.bots ? `<p class="field-hint">${esc(t('Bots come over without their tokens: make a new token for each one in the Developer Portal.'))}</p>` : ''}`,
     submit: t('Switch over'),
     cancel: t('Not now'),
     onOpen: (f) => {
@@ -150,7 +152,7 @@ export async function chooseUntidl(c, username) {
     onSubmit: async (f) => {
       const what = { profile: f.profile.checked ? f.querySelector('[name=pmode]:checked')?.value || 'wear' : false,
         clips: f.clips.checked, friends: f.friends.checked, following: f.following.checked, blocked: f.blocked.checked,
-        stickers: f.stickers.checked, unreads: f.unreads.checked, art: f.art.checked, irl: f.irl.checked };
+        stickers: f.stickers.checked, unreads: f.unreads.checked, art: f.art.checked, irl: f.irl.checked, bots: !!f.bots?.checked };
       const r = await req('untidl:import', { what });
       if (r.error) return { error: t(r.error) };
       toast(t('Bringing your things over. We will tell you when it is done.'));

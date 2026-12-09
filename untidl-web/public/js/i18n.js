@@ -61,6 +61,8 @@ const TR = {
   "Commissions are turned off.": "Sipariş çizimler kapalı.",
   "Brought over before. What changed on UnTidl is updated; profiles you changed here are kept.": "Daha önce taşındı. UnTidl'da değişenler güncellenir; burada değiştirdiğin profiller korunur.",
   "Your IRL posts, with their likes and comments: {n}": "IRL gönderilerin, beğenileri ve yorumlarıyla: {n}",
+  "Bots you made in the Developer Portal: {n}": "Geliştirici Portalı'nda yaptığın botlar: {n}",
+  "Bots come over without their tokens: make a new token for each one in the Developer Portal.": "Botlar token'ları olmadan gelir: her biri için Geliştirici Portalı'nda yeni bir token oluştur.",
   // "Select what switches over", More saved profiles (untidl.js, settings.js)
   "{n} clips, with their likes and comments": "{n} klip, beğenileri ve yorumlarıyla",
   "People you follow who are on ReTidl: {n}": "Takip ettiğin ve ReTidl'da olan kişiler: {n}",

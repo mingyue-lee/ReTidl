@@ -13,13 +13,15 @@
 //        only where the ReTidl account has none yet (nothing already there is replaced)
 //      - clips: each video goes through ReTidl's own upload path (converted, then review unless trusted); photo clips too
 //      - friends who moved too become friends here; follows and blocks of people who moved are kept
+//      - bots they made in UnTidl's Developer Portal: their own bots here (bots.js importBot), with their commands and
+//        Bot Builder setup, but no token (they make a new one here). Brought again: updated unless changed here since
 //      People who move later are matched then: their list has your link id, so it works from either side.
 //
 // accord.config.json (on the server only, never in git):  "untidl": { "clientId": "…", "clientSecret": "uts_…" }
 // The app is made in UnTidl's Developer Portal by its founder (only those apps may ask for "migrate"), with the return
 // address https://retidl.tech/auth/untidl/callback.
 //   users[id].untidl = { link, username, at, import?: { at, state: 'running' | 'done' | 'failed', clips, clipsDone,
-//                        friends, error? } }
+//                        friends, bots, error? }, bots?: { UnTidl bot link id: { src, state, avatar, banner } } }
 const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
@@ -29,14 +31,14 @@ const UNTIDL = 'https://untidl.com';
 const MAX_VIDEO = 300 * 1024 * 1024;
 const MAX_IMAGE = 8 * 1024 * 1024;
 
-module.exports = function untidlImport({ app, D, store, fail, newToken, safety, networkBlock, imageData, rels, setRel, follows, clips, socials, addProfile, syncProfile, config, siteUrl, emitTo }) {
+module.exports = function untidlImport({ app, D, store, fail, newToken, safety, networkBlock, imageData, rels, setRel, follows, clips, socials, addProfile, syncProfile, config, siteUrl, emitTo, bots }) {
   const cfg = () => config()?.untidl || {};
   const ready = () => !!(cfg().clientId && cfg().clientSecret);
   const back = () => `${siteUrl()}/auth/untidl/callback`;
   const states = new Map(); // state -> { until, link } (link: pressed while logged in, from the popup or Settings)
   const pending = new Map(); // key -> { token, me, until }
   const choosing = new Map(); // uid -> { token, x: what UnTidl gave, until } (linked: waiting for "Select what switches over")
-  const ALL = { profile: 'wear', clips: true, friends: true, following: true, blocked: true, stickers: true, unreads: true, art: true, irl: true };
+  const ALL = { profile: 'wear', clips: true, friends: true, following: true, blocked: true, stickers: true, unreads: true, art: true, irl: true, bots: true };
   /** a person from UnTidl's lists (a link id) as ReTidl knows them: their account if they moved, else "Unclaimed UnTidl
    *  profile" ('ut_' + link id, index.js unclaimedPub) until they connect */
   const who = (link) => { if (!/^[a-f0-9]{32}$/.test(String(link || ''))) return null; const o = linkedTo(link); return o ? o.id : 'ut_' + link; };
@@ -145,7 +147,7 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
       const c = choosing.get(uid);
       if (!c) fail('Your UnTidl sign-in has expired. Press “Continue with UnTidl” again.');
       const w = d?.what || {};
-      const what = { profile: ['wear', 'save'].includes(w.profile) ? w.profile : false, clips: !!w.clips, friends: !!w.friends, following: !!w.following, blocked: !!w.blocked, stickers: !!w.stickers, unreads: !!w.unreads, art: !!w.art, irl: !!w.irl };
+      const what = { profile: ['wear', 'save'].includes(w.profile) ? w.profile : false, clips: !!w.clips, friends: !!w.friends, following: !!w.following, blocked: !!w.blocked, stickers: !!w.stickers, unreads: !!w.unreads, art: !!w.art, irl: !!w.irl, bots: !!w.bots };
       if (!Object.values(what).some(Boolean)) fail('Choose at least one thing to bring over.');
       choosing.delete(uid);
       D.users[uid].untidl.what = what;
@@ -204,8 +206,21 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
       unreads: fresh(x.unreads?.posts, 'read', u.untidl?.unreadsDone),
       art: (x.art || []).filter((y) => !u.untidl?.artDone?.includes(y.photo)).length,
       irl: fresh(x.irl, 'irl', u.untidl?.irlDone),
+      bots: (x.bots || []).filter((b) => botTodo(u, b)).length,
     };
   }
+  // bots: what UnTidl gave for each one is remembered (src), and what it was set to here (state)
+  const srcOf = (b) => crypto.createHash('sha256').update(JSON.stringify(b)).digest('hex');
+  /** 'new', 'update' or null (nothing new on UnTidl, deleted here, or changed here since: then it's left as it is) */
+  function botTodo(u, b) {
+    if (!b || !/^[A-Za-z0-9_-]{1,64}$/.test(String(b.id || ''))) return null;
+    const mine = u.untidl?.ids?.['bot:' + b.id], rec = u.untidl?.bots?.[b.id];
+    if (!mine) return 'new';
+    if (!rec || rec.src === srcOf(b)) return null;
+    const now = bots()?.stateNow(mine);
+    return now && now === rec.state ? 'update' : null;
+  }
+
   /** a song from UnTidl (a clip's or an IRL post's), the shape ReTidl keeps (its cover comes from Deezer through /musicart) */
   function songIn(m) {
     const id = Math.round(Number(m?.id));
@@ -427,6 +442,24 @@ module.exports = function untidlImport({ app, D, store, fail, newToken, safety, 
           ids['irl:' + p.id] = id;
           (u.untidl.irlDone ||= []).push(p.id); // (which UnTidl IRL posts came over; ids has where each one is here)
           store.save();
+        }
+      }
+      // bots they made on UnTidl (no tokens come over; a Bot Builder bot waits, paused, while they don't have Tide Pro)
+      if (what.bots && bots()) {
+        const recs = (u.untidl.bots ||= {});
+        for (const b of x.bots || []) {
+          try {
+            const todo = botTodo(u, b);
+            if (!todo) continue;
+            const rec = recs[b.id] || {};
+            const pic = async (k) => (todo === 'update' && rec[k] === (b[k + '_url'] || null) ? undefined : await image(b[k + '_url'], token));
+            const r = bots().importBot(uid, b, ids['bot:' + b.id] || null, { avatar: await pic('avatar'), banner: await pic('banner') });
+            if (!r) continue;
+            ids['bot:' + b.id] = r.id;
+            recs[b.id] = { src: srcOf(b), state: r.state, avatar: b.avatar_url || null, banner: b.banner_url || null };
+            st.bots = (st.bots || 0) + 1;
+            store.save();
+          } catch (e) { console.error('[untidl] bot', b?.id, e.message); }
         }
       }
       st.state = 'done';
