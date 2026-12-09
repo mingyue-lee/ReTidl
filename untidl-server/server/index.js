@@ -2503,7 +2503,7 @@ const irl = require('./irl')({ D, store, fail, str, pub, rels, groupOf: (id) => 
 // ReSpace (server/respace.js): pictures to discover and save into boards
 const respace = require('./respace')({ D, store, fail, str, pub, rels, clips, notify: notifs, safety, follows });
 // The Queen MingYue's Official Kingdom of ReTidl (server/kingdom.js): a make-believe country's website inside ReSpace
-const kingdom = require('./kingdom')({ D, store, fail, str, clips, safety, pub, toUser: (id, ev, p) => io.to('user:' + id).emit(ev, p), changed: (id) => broadcastUser(id) });
+const kingdom = require('./kingdom')({ D, store, fail, str, clips, safety, pub, toUser: (id, ev, p) => io.to('user:' + id).emit(ev, p), changed: (id) => broadcastUser(id), notify: notifs });
 kdProfile = kingdom.profile;
 // Art (server/art.js): art on profiles and commissions paid in Dalga (held until delivered; ReTidl keeps 30%)
 const art = require('./art')({ D, store, fail, str, pub, rels, clips, dalga, notify: notifs, safety, toUser: (id, ev, p) => toUsers([id], ev, p), dmNote: (a, b, m) => dmNote(a, b, m), origin: process.env.ACCORD_PUBLIC_URL || '${SITE_URL}' });

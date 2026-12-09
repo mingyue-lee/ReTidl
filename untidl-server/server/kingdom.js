@@ -11,12 +11,14 @@
 //     bookings: { pnr: { pnr, uid, flight, from, to, date, dep, arr, fare, seats, names, total, at, cancelled? } },
 //     marriages: { id: { id, a, b, note, at, status: 'proposed'|'pending'|'married'|'ended', number?, marriedAt?, stampedBy?, endedAt? } }
 //               (a proposes to b; b says yes; staff stamp it in Kingdom Applications; either one can end it)
-//     children: { id: { id, name, age, parents: [uid, uid?], number, at, stampedBy } }   (make-believe children, adopted with a stamp)
+//     children: { id: { id, name?, age?, user?, parents: [uid, uid?], number, at, stampedBy } }
+//               a make-believe child (name, age) or a ReTidl user (user: their id), adopted with a stamp.
+//               A ReTidl user is asked first (apps status 'asked'), says yes, then staff stamp it. They can leave later.
 //     homes:    { uid: city id }   (where they live in the kingdom: shown on their ReTidl profile)
 //     hidden:   { uid: true }      (they chose not to show their Kingdom status on their profile)
 //     photos:   { official key: picture url }  (the Queen's account sets each one once; then it is locked for everyone)
 //   }
-module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toUser, changed }) {
+module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toUser, changed, notify }) {
   const K = (D.kingdom ||= {});
   for (const k of ['visas', 'citizens', 'wallet', 'bookings', 'photos', 'apps', 'homes', 'hidden', 'marriages', 'children']) K[k] ||= {};
 
@@ -136,13 +138,23 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
   const spouse = (uid) => { const m = marriageOf(uid); return m?.status === 'married' ? (m.a === uid ? m.b : m.a) : null; };
   const pubMarriage = (m, uid) => m && { id: m.id, status: m.status, note: m.note, at: m.at, number: m.number || null, marriedAt: m.marriedAt || null, stampedBy: m.stampedBy || '',
     mine: m.a === uid, partner: pub(m.a === uid ? m.b : m.a), a: pub(m.a), b: pub(m.b), city: m.city || 'RTC' };
-  const pubChild = (c) => ({ id: c.id, name: c.name, age: c.age, number: c.number, at: c.at, stampedBy: c.stampedBy || '', parents: c.parents.map((p) => pub(p)) });
-  const childrenOf = (uid) => Object.values(K.children).filter((c) => c.parents.includes(uid)).sort((a, b) => a.at - b.at);
+  const pubChild = (c) => ({ id: c.id, name: c.user ? (D.users[c.user]?.displayName || D.users[c.user]?.username || '?') : c.name, age: c.age ?? null, number: c.number, at: c.at, stampedBy: c.stampedBy || '',
+    user: c.user ? pub(c.user) : null, parents: c.parents.map((p) => pub(p)) });
+  const childrenOf = (uid) => Object.values(K.children).filter((c) => c.parents.includes(uid) && (!c.user || D.users[c.user])).sort((a, b) => a.at - b.at);
+  /** the parents of a ReTidl user who was adopted (or none) */
+  const adoptionOf = (uid) => Object.values(K.children).find((c) => c.user === uid) || null;
+  const parentsOf = (uid) => (adoptionOf(uid)?.parents || []).filter((p) => D.users[p]);
+  const ancestorOf = (a, b, depth = 0) => depth < 12 && parentsOf(b).some((p) => p === a || ancestorOf(a, p, depth + 1));
+  const tell = (to, kind, from = null) => { try { notify?.add(to, kind, from); } catch { /* */ } };
+  const lite = (id) => (D.users[id] ? { id, username: D.users[id].username, displayName: D.users[id].displayName || null } : null);
   const mine = (uid) => ({
     marriage: pubMarriage(marriageOf(uid), uid),
     proposals: Object.values(K.marriages).filter((m) => m.b === uid && m.status === 'proposed').map((m) => pubMarriage(m, uid)),
     children: childrenOf(uid).map(pubChild),
-    adoption: pubApp(lastApp(uid, 'adoption')),
+    adoption: pubApp(appsOf(uid).find((a) => a.kind === 'adoption' && a.status !== 'asked' && a.status !== 'declined') || null),
+    asking: pubApp(appsOf(uid).find((a) => a.kind === 'adoption' && a.status === 'asked') || null),
+    adoptAsks: Object.values(K.apps).filter((a) => a.kind === 'adoption' && a.status === 'asked' && a.data.user === uid).map((a) => ({ ...pubApp(a), from: pub(a.uid), parents: a.data.parents.map((p) => pub(p)) })),
+    parents: parentsOf(uid).map((p) => pub(p)), adoptedAs: adoptionOf(uid) ? pubChild(adoptionOf(uid)) : null,
     visa: K.visas[uid] || null,
     citizen: citizen(uid),
     apps: { visa: pubApp(lastApp(uid, 'visa')), citizen: pubApp(lastApp(uid, 'citizen')) },
@@ -207,12 +219,13 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
       K.marriages[id] = { id, a: uid, b: u.id, note, city, at: Date.now(), status: 'proposed' };
       store.save();
       toUser?.(u.id, 'kd:update', { kind: 'proposal', status: 'proposed', from: D.users[uid]?.username || '' });
+      tell(u.id, 'kd_propose', uid);
       return { me: mine(uid) };
     });
     on('kd:answer', (d) => {
       const m = K.marriages[String(d?.id || '')];
       if (!m || m.b !== uid || m.status !== 'proposed') fail('That proposal was not found.');
-      if (!d.yes) { m.status = 'refused'; store.save(); toUser?.(m.a, 'kd:update', { kind: 'proposal', status: 'declined' }); return { me: mine(uid) }; }
+      if (!d.yes) { m.status = 'refused'; store.save(); toUser?.(m.a, 'kd:update', { kind: 'proposal', status: 'declined' }); tell(m.a, 'kd_no', uid); return { me: mine(uid) }; }
       if (Object.values(K.marriages).some((x) => x !== m && (x.a === uid || x.b === uid) && ['pending', 'married'].includes(x.status))) fail('You are already engaged or married.');
       for (const x of Object.values(K.marriages)) if (x !== m && x.status === 'proposed' && [x.a, x.b].some((p) => p === m.a || p === m.b)) x.status = 'refused';
       m.status = 'pending';
@@ -220,6 +233,7 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
       K.apps[app] = { id: app, uid: m.a, kind: 'marriage', data: { marriage: m.id, with: m.b, city: m.city }, note: m.note, at: Date.now(), status: 'pending' };
       store.save();
       toUser?.(m.a, 'kd:update', { kind: 'proposal', status: 'accepted' });
+      tell(m.a, 'kd_yes', uid);
       return { me: mine(uid) };
     });
     on('kd:unpropose', () => {
@@ -238,12 +252,30 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
       const other = m.a === uid ? m.b : m.a;
       changed?.(uid); changed?.(other);
       toUser?.(other, 'kd:update', { kind: 'marriage', status: 'ended' });
+      tell(other, 'kd_divorce', uid);
       return { me: mine(uid) };
     });
     // ---- adoption: a make-believe child, with a note, for the royal stamp
     on('kd:adopt', (d) => {
       if (!K.citizens[uid]) fail('Only citizens can adopt in the Kingdom of ReTidl.');
-      if (lastApp(uid, 'adoption')?.status === 'pending') fail('Your application is already waiting for the royal stamp.');
+      if (appsOf(uid).some((a) => a.kind === 'adoption' && (a.status === 'pending' || a.status === 'asked'))) fail('Your application is already waiting for the royal stamp.');
+      if (d?.username != null) {
+        const u = byName(d.username) || fail('Nobody on ReTidl has that username.');
+        if (u.id === uid) fail('You cannot adopt yourself.');
+        if (u.bot) fail('You cannot adopt a bot.');
+        const sp = spouse(uid);
+        if (u.id === sp) fail('You cannot adopt the person you are married to.');
+        if (adoptionOf(u.id)) fail('They already have parents in the Kingdom of ReTidl.');
+        if (ancestorOf(u.id, uid) || (sp && ancestorOf(u.id, sp))) fail('They are already in your family, above you.');
+        if (childrenOf(uid).length >= MAX_CHILDREN) fail('A family can adopt up to 8 children.');
+        const note = noteOf(d);
+        const a = newApp(uid, 'adoption', { user: u.id, username: u.username, parents: sp ? [uid, sp] : [uid] }, note);
+        a.status = 'asked';
+        store.save();
+        toUser?.(u.id, 'kd:update', { kind: 'adoptask', status: 'asked', from: D.users[uid]?.username || '' });
+        tell(u.id, 'kd_adopt_ask', uid);
+        return { me: mine(uid) };
+      }
       const name = str(d?.name, 40).trim().replace(/\s+/g, ' ');
       if (name.length < 2) fail('Write the child’s name.');
       const age = Math.round(Number(d?.age));
@@ -254,9 +286,46 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
       newApp(uid, 'adoption', { name, age, parents: sp ? [uid, sp] : [uid] }, note);
       return { me: mine(uid) };
     });
+    on('kd:adoptAnswer', (d) => {
+      const a = K.apps[String(d?.id || '')];
+      if (!a || a.kind !== 'adoption' || a.status !== 'asked' || a.data.user !== uid) fail('That request was not found.');
+      if (!d.yes) { a.status = 'declined'; store.save(); tell(a.uid, 'kd_adopt_no', uid); return { me: mine(uid) }; }
+      if (adoptionOf(uid)) fail('You already have parents in the Kingdom of ReTidl.');
+      a.status = 'pending';
+      a.at = Date.now();
+      for (const x of Object.values(K.apps)) if (x !== a && x.kind === 'adoption' && x.status === 'asked' && x.data.user === uid) x.status = 'declined';
+      store.save();
+      toUser?.(a.uid, 'kd:update', { kind: 'adoptask', status: 'accepted' });
+      tell(a.uid, 'kd_adopt_yes', uid);
+      return { me: mine(uid) };
+    });
+    // an adopted ReTidl user can always leave their family
+    on('kd:leaveFamily', () => {
+      const c = adoptionOf(uid) || fail('You were not adopted.');
+      delete K.children[c.id];
+      store.save();
+      for (const p of c.parents) { tell(p, 'kd_left', uid); changed?.(p); }
+      changed?.(uid);
+      return { me: mine(uid) };
+    });
+    // the family tree of anyone (unless they keep it private): grandparents down to grandchildren
+    on('kd:tree', (d) => {
+      const id = d?.id && D.users[d.id] && !D.users[d.id].deleted ? d.id : uid;
+      if (id !== uid && K.hidden[id]) fail('They keep their family private.');
+      const kid = (c) => ({ ...pubChild(c), spouse: c.user && spouse(c.user) ? pub(spouse(c.user)) : null, kids: c.user ? childrenOf(c.user).map(pubChild) : [] });
+      const ps = parentsOf(id);
+      const sib = new Map();
+      for (const p of ps) for (const c of childrenOf(p)) if (c.user !== id) sib.set(c.id, pubChild(c));
+      return { tree: {
+        me: pub(id), spouse: spouse(id) ? pub(spouse(id)) : null, citizen: !!K.citizens[id],
+        parents: ps.map((p) => ({ user: pub(p), parents: parentsOf(p).map((g) => pub(g)) })),
+        siblings: [...sib.values()],
+        children: childrenOf(id).map(kid),
+      } };
+    });
     on('kd:withdraw', (d) => {
       const a = K.apps[String(d?.id || '')];
-      if (!a || a.uid !== uid || a.status !== 'pending') fail('That application was not found.');
+      if (!a || a.uid !== uid || (a.status !== 'pending' && a.status !== 'asked')) fail('That application was not found.');
       if (a.kind === 'marriage') { const m = K.marriages[a.data.marriage]; if (m) m.status = 'refused'; }
       delete K.apps[a.id];
       store.save();
@@ -277,8 +346,8 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
     // the Admin Panel: staff read the notes and stamp (or refuse) each application
     on('kd:apps', () => {
       if (!staff(uid)) fail("You don't have permission to do that.");
-      const rows = Object.values(K.apps).sort((a, b) => b.at - a.at).slice(0, 200).map((a) => ({ ...pubApp(a), user: pub(a.uid), visa: K.visas[a.uid] ? K.visas[a.uid].number : null,
-        ...(a.kind === 'marriage' ? { partner: pub(a.data.with) } : {}), ...(a.kind === 'adoption' ? { parents: a.data.parents.map((p) => pub(p)) } : {}) }));
+      const rows = Object.values(K.apps).filter((a) => a.status !== 'asked' && a.status !== 'declined').sort((a, b) => b.at - a.at).slice(0, 200).map((a) => ({ ...pubApp(a), user: pub(a.uid), visa: K.visas[a.uid] ? K.visas[a.uid].number : null,
+        ...(a.kind === 'marriage' ? { partner: pub(a.data.with) } : {}), ...(a.kind === 'adoption' ? { parents: a.data.parents.map((p) => pub(p)), child: a.data.user ? pub(a.data.user) : null } : {}) }));
       return { apps: rows, cities: Object.fromEntries(CITIES.map((c) => [c.id, c.name])) };
     });
     on('kd:decide', (d) => {
@@ -306,12 +375,21 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
         if (m) { changed?.(m.b); toUser?.(m.b, 'kd:update', { kind: 'marriage', status: a.status }); }
       }
       if (a.kind === 'adoption' && d.ok) {
-        if (childrenOf(who).length >= MAX_CHILDREN) fail('A family can adopt up to 8 children.');
+        if (childrenOf(who).length >= MAX_CHILDREN) { a.status = 'pending'; fail('A family can adopt up to 8 children.'); }
+        if (a.data.user && (adoptionOf(a.data.user) || !D.users[a.data.user])) { a.status = 'pending'; fail('They already have parents in the Kingdom of ReTidl.'); }
         const id = 'RA-' + pad(Object.keys(K.children).length + 1, 6);
         const parents = a.data.parents.filter((p) => K.citizens[p]);
-        K.children[id] = { id, name: a.data.name, age: a.data.age, parents: parents.length ? parents : [who], number: id, at: Date.now(), stampedBy: D.users[uid]?.username || '' };
+        K.children[id] = { id, ...(a.data.user ? { user: a.data.user } : { name: a.data.name, age: a.data.age }), parents: parents.length ? parents : [who], number: id, at: Date.now(), stampedBy: D.users[uid]?.username || '' };
         for (const p of K.children[id].parents) if (p !== who) { changed?.(p); toUser?.(p, 'kd:update', { kind: 'adoption', status: 'approved' }); }
+        if (a.data.user) {
+          changed?.(a.data.user);
+          toUser?.(a.data.user, 'kd:update', { kind: 'adopted', status: 'approved' });
+          for (const p of K.children[id].parents) { tell(a.data.user, 'kd_parent', p); tell(p, 'kd_child', a.data.user); }
+        } else for (const p of K.children[id].parents) tell(p, 'kd_adoption_ok');
       }
+      if (!d.ok) tell(who, 'kd_' + a.kind + '_no');
+      if (d.ok && (a.kind === 'visa' || a.kind === 'citizen')) tell(who, 'kd_' + a.kind + '_ok');
+      if (d.ok && a.kind === 'marriage') { const m = K.marriages[a.data.marriage]; if (m) { tell(m.a, 'kd_married', m.b); tell(m.b, 'kd_married', m.a); } }
       store.save();
       safety.log?.(uid, d.ok ? 'kingdom_approve' : 'kingdom_reject', 'user', who, a.id + (a.reason ? ' · ' + a.reason : ''));
       changed?.(who);
@@ -378,11 +456,11 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
   function profile(id) {
     if (K.hidden[id]) return null;
     const c = K.citizens[id], v = K.visas[id];
-    const sp = spouse(id), kids = childrenOf(id).length;
-    const fam = { ...(sp && D.users[sp] ? { spouse: D.users[sp].username } : {}), ...(kids ? { children: kids } : {}) };
+    const sp = spouse(id), kids = childrenOf(id), ps = parentsOf(id);
+    const fam = { ...(sp && D.users[sp] ? { spouse: lite(sp) } : {}), ...(kids.length ? { children: kids.map((k) => (k.user ? lite(k.user) : { name: k.name })).filter(Boolean) } : {}), ...(ps.length ? { parents: ps.map(lite) } : {}) };
     if (c) return { status: 'citizen', city: CITY[K.homes[id] || c.city]?.name || '', ...fam };
-    if (v && v.until > Date.now()) return { status: 'visa', city: CITY[K.homes[id] || v.city]?.name || '' };
-    return null;
+    if (v && v.until > Date.now()) return { status: 'visa', city: CITY[K.homes[id] || v.city]?.name || '', ...fam };
+    return Object.keys(fam).length ? { status: null, ...fam } : null;
   }
   return { attach, profile, pending: () => Object.values(K.apps).filter((a) => a.status === 'pending').length };
 };

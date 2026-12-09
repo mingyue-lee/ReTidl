@@ -50,6 +50,25 @@ const KIND = {
   lives_open: { ic: 'video', cls: 'red', one: 'LIVE is here! You got {n} Dalga for waiting.' },
   unreads_activity: { ic: 'chat', cls: 'brand', one: 'You have {n} new UnReads notifications' },
   bio_mention: { ic: 'at', cls: 'blue', one: 'tagged you in their bio' },
+  // the Kingdom of ReTidl (server/kingdom.js)
+  kd_propose: { ic: 'ring', cls: 'pink', one: 'proposed to you in the Kingdom of ReTidl', kd: 'family' },
+  kd_yes: { ic: 'ring', cls: 'pink', one: 'said yes to your proposal! It now waits for the royal stamp.', kd: 'family' },
+  kd_no: { ic: 'ring', cls: 'red', one: 'declined your proposal', kd: 'family' },
+  kd_married: { ic: 'heart', cls: 'pink', one: 'is now married to you. Your marriage certificate is ready.', kd: 'family' },
+  kd_divorce: { ic: 'heart', cls: 'red', one: 'ended your marriage', kd: 'family' },
+  kd_adopt_ask: { ic: 'friends', cls: 'gold', one: 'wants to adopt you in the Kingdom of ReTidl', kd: 'family' },
+  kd_adopt_yes: { ic: 'friends', cls: 'gold', one: 'said yes to being adopted! It now waits for the royal stamp.', kd: 'family' },
+  kd_adopt_no: { ic: 'friends', cls: 'red', one: 'declined your adoption request', kd: 'family' },
+  kd_parent: { ic: 'friends', cls: 'gold', one: 'is now your parent in the Kingdom of ReTidl', kd: 'family' },
+  kd_child: { ic: 'friends', cls: 'gold', one: 'is now your child in the Kingdom of ReTidl', kd: 'family' },
+  kd_left: { ic: 'friends', cls: 'red', one: 'left your family', kd: 'family' },
+  kd_adoption_ok: { ic: 'friends', cls: 'gold', one: 'Your adoption was stamped. Welcome to the family!', kd: 'family' },
+  kd_adoption_no: { ic: 'crown', cls: 'red', one: 'Your adoption application was not accepted.', kd: 'family' },
+  kd_marriage_no: { ic: 'crown', cls: 'red', one: 'Your marriage was not accepted.', kd: 'family' },
+  kd_visa_ok: { ic: 'crown', cls: 'gold', one: 'Your visa was approved and stamped!', kd: 'visa' },
+  kd_visa_no: { ic: 'crown', cls: 'red', one: 'Your visa application was not accepted.', kd: 'visa' },
+  kd_citizen_ok: { ic: 'crown', cls: 'gold', one: 'Welcome, citizen! Your citizenship was approved and stamped.', kd: 'citizen' },
+  kd_citizen_no: { ic: 'crown', cls: 'red', one: 'Your citizenship application was not accepted.', kd: 'citizen' },
 };
 const FILTERS = [['all', 'All'], ['clips', 'Clips'], ['friends', 'Friends'], ['mentions', 'Mentions']];
 const inFilter = (n) => filter === 'all'
@@ -113,7 +132,7 @@ function rowHTML(r) {
   const k = KIND[r.kind] || { ic: 'bell', cls: 'brand', one: '' };
   const pics = r.users.length
     ? `<div class="nt-avs ${r.users.length > 1 ? 'many' : ''}">${r.users.slice(0, 3).map((u) => avatar(u, 40, { frame: false })).join('')}</div>`
-    : `<div class="nt-avs"><span class="nt-sys">${icon('clips', 22)}</span></div>`;
+    : `<div class="nt-avs"><span class="nt-sys">${icon(r.kind?.startsWith('kd_') ? 'crown' : 'clips', 22)}</span></div>`;
   const what = r.users.length ? `${who(r.users)} ${esc(t(r.users.length > 1 && k.many ? k.many : k.one))}` : `<b>${esc(t(k.one, { n: r.text || '' }))}</b>`;
   const quote = r.text && !['clip_approved', 'unreads_activity', 'lives_open'].includes(r.kind) ? `<div class="nt-quote" data-nt>${emo(esc(r.text))}</div>` : '';
   const thumb = r.clip ? (r.clip.gone ? `<span class="nt-thumb gone">${icon('clips', 18)}</span>` : `<img class="nt-thumb" src="${esc(r.clip.thumb)}" alt="" loading="lazy">`) : '';
@@ -159,6 +178,7 @@ async function onClick(e) {
   const r = $('.nt-list', page)?._rows?.find((x) => x.id === row.dataset.open);
   if (!r) return;
   const app = await import('./app.js');
+  if (KIND[r.kind]?.kd) return app.openKingdom(KIND[r.kind].kd);
   if (r.kind === 'live' && r.live) return import('./lives.js').then((m) => m.openLive(r.live));
   if (r.kind === 'lives_open') return import('./livesoon.js').then((m) => m.openLivesTab());
   if (r.kind?.startsWith('rs_')) return import('./respace.js').then((m) => m.openRespace(r.pin ? { pin: r.pin } : {}));

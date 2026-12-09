@@ -1373,7 +1373,7 @@ async function kingdomAppsPage(page) {
   const details = (a) => a.kind === 'marriage'
     ? `<div><span>${t('Wants to marry')}</span><b>${at(a.partner)}</b> · ${t('who said yes')} · ${esc(r.cities[a.data.city] || '')}</div>`
     : a.kind === 'adoption'
-    ? `<div><span>${t('Child')}</span><b data-nt>${esc(a.data.name)}</b> · ${t('{n} years old', { n: a.data.age })}</div><div><span>${t('Parents')}</span><b>${(a.parents || []).map(at).join(' & ')}</b></div>`
+    ? `<div><span>${t('Child')}</span>${a.child ? `<b>${at(a.child)}</b> · ${t('ReTidl user, who said yes')}` : `<b data-nt>${esc(a.data.name)}</b> · ${t('{n} years old', { n: a.data.age })}`}</div><div><span>${t('Parents')}</span><b>${(a.parents || []).map(at).join(' & ')}</b></div>`
     : a.kind === 'visa'
     ? `<div><span>${t('Visa type')}</span><b>${esc(t(VT[a.data.type] || a.data.type))}</b> · ${t('{n} days', { n: a.data.stay })} · ${esc(r.cities[a.data.city] || a.data.city)}</div><div><span>${t('Why they visit')}</span><i data-nt>${esc(a.data.purpose)}</i></div>`
     : `<div><span>${t('Home city')}</span><b>${esc(r.cities[a.data.city] || a.data.city)}</b> · ${t('Visa')} ${esc(a.visa || '—')} · ${t('Test passed')}</div>`;

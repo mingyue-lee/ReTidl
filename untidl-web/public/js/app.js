@@ -1532,9 +1532,9 @@ export function openRespace(to = {}) {
   return import('./respace.js').then((m) => m.openRespace(to));
 }
 /** The Queen MingYue's Official Kingdom of ReTidl: a make-believe government site over everything (kingdom.js) */
-export function openKingdom(page = 'home') {
+export function openKingdom(page = 'home', opts = {}) {
   closeDrawer?.();
-  return import('./kingdom.js').then((m) => m.openKingdom(page));
+  return import('./kingdom.js').then((m) => m.openKingdom(page, opts));
 }
 /** UnReads: short posts, its own little app over everything (unreads.js) */
 export function openUnreads(to = {}) {

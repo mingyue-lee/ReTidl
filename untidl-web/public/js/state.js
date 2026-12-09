@@ -62,7 +62,14 @@ const escName = (v) => String(v).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<
 /** the blue tick of verified accounts, after their name wherever it shows (it grows with the text around it) */
 /** the shield of ReTidl's moderators, wherever the blue tick shows */
 export const modMark = (u) => (u?.badges?.includes('mod') ? `<span class="verified-mark vt mod-mark" data-tip="ReTidl Moderator">${icon('shield', 16)}</span>` : '');
-export const tickHTML = (u) => (u?.badges?.includes('verified') ? `<span class="verified-mark vt" data-tip="Verified">${icon('verified', 16)}</span>` : '') + modMark(u) + botTag(u);
+export const tickHTML = (u) => (u?.badges?.includes('verified') ? `<span class="verified-mark vt" data-tip="Verified">${icon('verified', 16)}</span>` : '') + modMark(u) + kingdomMark(u) + botTag(u);
+/** a small crown for citizens of the Kingdom of ReTidl (a passport for visa holders), wherever the blue tick shows (server/kingdom.js) */
+export const kingdomMark = (u) => {
+  const k = u?.kingdom?.status;
+  if (k === 'citizen') return `<span class="kd-mark citizen" data-tip="Citizen of the Kingdom of ReTidl">${icon('crown', 14)}</span>`;
+  if (k === 'visa') return `<span class="kd-mark visa" data-tip="Visa holder">${icon('id', 14)}</span>`;
+  return '';
+};
 /** the BOT tag after a bot's name (with a tick for ReTidl's own bots) */
 export const botTag = (u) => (u?.bot ? `<span class="bot-tag" ${u.botVerified ? 'data-tip="Verified bot"' : ''}>${u.botVerified ? icon('check', 12) : ''}BOT</span>` : '');
 export const nameHTML = (u, plain = false) => (u ? `<span class="nm" data-nt${nameAttrs(u, plain)}>${escName(uname(u))}</span>${tickHTML(u)}` : '');

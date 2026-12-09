@@ -1,5 +1,5 @@
 // Text chat view: header, message list, composer, member list / DM profile panel.
-import { S, user, uname, channelTitle, isDMish, markRead, voiceMembers, dmOther, previewOf, emit, nameAttrs, nameHTML, tickHTML, botTag } from './state.js';
+import { S, user, uname, channelTitle, isDMish, markRead, voiceMembers, dmOther, previewOf, emit, nameAttrs, nameHTML, tickHTML, botTag, kingdomMark } from './state.js';
 import { memberBadgesHTML } from './boosts.js';
 import { botBitsHTML, interactionHTML, ephemeralHTML, onBotClick, commandsFor, asCommand, pickCommand, commandRowHTML, openGroupBots, loadCommands } from './bots.js';
 import { req } from './net.js';
@@ -682,7 +682,7 @@ function msgHTML(m, grouped, c) {
   const isReplyTarget = S.reply?.messageId === m.id;
   const head = grouped
     ? `<span class="msg-hover-time">${shortTime(m.ts)}</span>`
-    : `<div class="msg-avatar" data-user="${u.id}">${avatar(u, 40)}</div><h3 class="msg-header"><span class="msg-author" data-user="${u.id}" ${!u.nameStyle?.colors && c.serverId && roleColor(S.servers[c.serverId], u.id) ? `style="color:${roleColor(S.servers[c.serverId], u.id)}"` : ''}${nameAttrs(u)}>${esc(uname(u))}</span>${verifiedMark(u, 16)}${botTag(u)}${c.serverId ? memberBadgesHTML(S.servers[c.serverId], u.id) : ''}<time data-tip="${esc(new Date(+m.ts).toLocaleString(LOCALE))}">${time}</time></h3>`;
+    : `<div class="msg-avatar" data-user="${u.id}">${avatar(u, 40)}</div><h3 class="msg-header"><span class="msg-author" data-user="${u.id}" ${!u.nameStyle?.colors && c.serverId && roleColor(S.servers[c.serverId], u.id) ? `style="color:${roleColor(S.servers[c.serverId], u.id)}"` : ''}${nameAttrs(u)}>${esc(uname(u))}</span>${verifiedMark(u, 16)}${kingdomMark(u)}${botTag(u)}${c.serverId ? memberBadgesHTML(S.servers[c.serverId], u.id) : ''}<time data-tip="${esc(new Date(+m.ts).toLocaleString(LOCALE))}">${time}</time></h3>`;
   const selecting = S.reportSel?.channelId === c.id;
   const selCls = selecting ? ` selecting ${isSelectable(m) ? 'selectable' : ''} ${S.reportSel.ids.has(m.id) ? 'selected' : ''}` : '';
   const check = selecting && isSelectable(m) ? `<span class="msg-check">${S.reportSel.ids.has(m.id) ? icon('check', 14) : ''}</span>` : '';

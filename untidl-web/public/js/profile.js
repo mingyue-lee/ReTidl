@@ -787,9 +787,16 @@ function addAccount() {
 function kingdomHTML(u) {
   const k = u?.kingdom;
   if (!k) return '';
-  const crown = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>';
-  return `<h4>${esc(t('Kingdom of ReTidl'))}</h4><div class="pf-kingdom" data-pf-kingdom role="button" tabindex="0">${crown}<span><b>${esc(t(k.status === 'citizen' ? 'Citizen' : 'Visa holder'))}</b>${k.city ? ` · ${esc(t(k.status === 'citizen' ? 'lives in {city}' : 'staying in {city}', { city: t(k.city) }))}` : ''}</span></div>${k.spouse ? `<div class="pf-kingdom" data-pf-kingdom role="button" tabindex="0"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>${esc(t('Married to @{name}', { name: k.spouse }))}${k.children ? ` · ${esc(t(k.children === 1 ? '1 child' : '{n} children', { n: k.children }))}` : ''}</span></div>` : k.children ? `<div class="pf-kingdom"><span>${esc(t(k.children === 1 ? '1 child' : '{n} children', { n: k.children }))}</span></div>` : ''}`;
+  const nm = (p) => (p.id ? `<a class="pf-kd-who" data-pf-user="${esc(p.id)}" data-nt>${esc(p.displayName || p.username)}</a>` : `<span data-nt>${esc(p.name)}</span>`);
+  const line = (label, people) => (people?.length ? `<div class="pf-kd-line"><small>${esc(t(label))}</small><span>${people.map(nm).join(', ')}</span></div>` : '');
+  const fam = line('Parents', k.parents) + line('Married to', k.spouse ? [k.spouse] : null) + line('Children', k.children);
+  return `<h4>${esc(t('Kingdom of ReTidl'))}</h4>${k.status ? `<div class="pf-kingdom" data-pf-kingdom role="button" tabindex="0">${icon('crown', 16)}<span><b>${esc(t(k.status === 'citizen' ? 'Citizen' : 'Visa holder'))}</b>${k.city ? ` · ${esc(t(k.status === 'citizen' ? 'lives in {city}' : 'staying in {city}', { city: t(k.city) }))}` : ''}</span></div>` : ''}
+    ${fam ? `<div class="pf-kd-family">${fam}</div>` : ''}<button type="button" class="pf-kd-tree" data-pf-tree="${esc(u.id)}">${icon('friends', 16)}<span>${esc(t('Family tree'))}</span></button>`;
 }
 document.addEventListener('click', (e) => {
   if (e.target.closest?.('[data-pf-kingdom]')) import('./app.js').then((m) => m.openKingdom('home'));
+  const tr = e.target.closest?.('[data-pf-tree]');
+  if (tr) import('./app.js').then((m) => m.openKingdom('tree', { user: tr.dataset.pfTree }));
+  const who = e.target.closest?.('[data-pf-user]');
+  if (who) showProfile(who.dataset.pfUser, who);
 });

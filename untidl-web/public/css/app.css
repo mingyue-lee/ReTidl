@@ -9355,3 +9355,40 @@ select.kd-in { appearance: auto; }
 .kd-certview-in { display: flex; flex-direction: column; gap: 14px; align-items: center; max-width: min(1000px, 100%); }
 .kd-certview img { width: 100%; height: auto; max-height: calc(100vh - 120px); object-fit: contain; border-radius: 4px; box-shadow: 0 20px 50px rgba(0, 0, 0, .4); background: #fbf8f1; }
 .kd-certview a.kd-btn { text-decoration: none; }
+/* Kingdom of ReTidl everywhere: the mark after names, profile family, notifications */
+.kd-mark { display: inline-flex; align-items: center; justify-content: center; margin-left: 4px; vertical-align: -2px; width: 18px; height: 18px; border-radius: 50%; flex: none; }
+.kd-mark svg { width: 13px; height: 13px; }
+.kd-mark.citizen { background: #3b1a6e; color: #f7d774; }
+.kd-mark.visa { background: #e6e0f3; color: #3b1a6e; }
+.nt-badge.gold { background: #b8922a; color: #fff; }
+.pf-kd-family { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; }
+.pf-kd-line { display: flex; gap: 8px; align-items: baseline; font-size: 14px; line-height: 1.35; }
+.pf-kd-line small { flex: none; min-width: 74px; color: var(--text-muted); font-size: 12px; font-weight: 600; }
+.pf-kd-who { color: var(--text-link, #00a8fc); cursor: pointer; }
+.pf-kd-who:hover { text-decoration: underline; }
+.pf-kd-tree { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 10px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--bg-mod-strong, rgba(255,255,255,.12)); background: transparent; color: var(--text-normal); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.pf-kd-tree:hover { background: var(--bg-mod-hover, rgba(255,255,255,.06)); }
+/* the adopt form: a ReTidl user or a new child */
+.kd-choice { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+.kd-choice label { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--kd-line); border-radius: 6px; background: #fff; cursor: pointer; font-weight: 600; }
+.kd-choice label:has(input:checked) { border-color: var(--kd-royal); box-shadow: inset 0 0 0 1px var(--kd-royal); }
+.kd-adopt:has(input[value=user]:checked) .kd-who-child, .kd-adopt:has(input[value=child]:checked) .kd-who-user { display: none; }
+.kd-family-card > .avatar, .kd-family-card > div > .avatar { flex: none; }
+/* the family tree */
+.kd-tree { background: #fff; border: 1px solid var(--kd-line); border-radius: 8px; padding: 22px 16px; overflow-x: auto; margin: 0 0 24px; }
+.kd-tree-in { display: flex; flex-direction: column; align-items: center; min-width: max-content; margin: 0 auto; }
+.kd-trow { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 30px; }
+.kd-trow:first-child { padding-top: 0; }
+.kd-trow + .kd-trow::before { content: ''; position: absolute; top: 4px; left: 50%; height: 22px; border-left: 2px solid #c9bde3; }
+.kd-trow-l { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--kd-soft); margin-bottom: 8px; }
+.kd-trow-in { display: flex; gap: 18px; justify-content: center; flex-wrap: nowrap; }
+.kd-tgroup { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px dashed #d8cfec; border-radius: 10px; }
+.kd-tgroup.couple { border-style: solid; border-color: #e5dcf5; background: #faf7ff; }
+.kd-person { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 108px; padding: 10px 6px; border: 1px solid var(--kd-line); border-radius: 8px; background: #fff; color: var(--kd-ink); font: inherit; cursor: pointer; text-align: center; transition: border-color .3s, box-shadow .3s; }
+.kd-person:hover { border-color: var(--kd-royal); box-shadow: 0 2px 8px rgba(59, 26, 110, .12); }
+.kd-person.made { cursor: default; } .kd-person.made:hover { border-color: var(--kd-line); box-shadow: none; }
+.kd-person.made > svg { width: 48px; height: 48px; color: var(--kd-royal); }
+.kd-person.me { border: 2px solid var(--kd-gold); }
+.kd-person b { font-size: 13.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kd-person small { font-size: 11.5px; color: var(--kd-soft); }
+.kd-theart { color: #b42318; display: flex; } .kd-theart svg { width: 18px; height: 18px; }
