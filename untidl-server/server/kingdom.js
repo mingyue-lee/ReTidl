@@ -4,14 +4,18 @@
 // currency every visitor gets for free.
 //   D.kingdom = {
 //     visas:    { uid: { number, type, purpose, stay, city, at, until } },
-//     citizens: { uid: { number, city, at } },
+//     citizens: { uid: { number, cid, city, at, by, allowanceAt? } }   (cid: the Citizenship ID, typed in to use citizen services)
+//     apps:     { id: { id, uid, kind: 'visa'|'citizen', data, note, at, status: 'pending'|'approved'|'rejected', by?, decidedAt?, reason? } }
+//               (every visa and citizenship is an application: staff stamp it in the Admin Panel → Kingdom Applications)
 //     wallet:   { uid: ReCoins },
 //     bookings: { pnr: { pnr, uid, flight, from, to, date, dep, arr, fare, seats, names, total, at, cancelled? } },
-//     photos:   { official key: picture url }  (the Queen or staff put them)
+//     homes:    { uid: city id }   (where they live in the kingdom: shown on their ReTidl profile)
+//     hidden:   { uid: true }      (they chose not to show their Kingdom status on their profile)
+//     photos:   { official key: picture url }  (the Queen's account sets each one once; then it is locked for everyone)
 //   }
-module.exports = function kingdom({ D, store, fail, str, clips, safety }) {
+module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toUser, changed }) {
   const K = (D.kingdom ||= {});
-  for (const k of ['visas', 'citizens', 'wallet', 'bookings', 'photos']) K[k] ||= {};
+  for (const k of ['visas', 'citizens', 'wallet', 'bookings', 'photos', 'apps', 'homes', 'hidden']) K[k] ||= {};
 
   const CITIES = [
     { id: 'RTC', name: 'ReTidl City', x: 492, y: 330, capital: true, region: 'Crown Province', pop: 2400000, emoji: '👑', desc: 'The capital. Home of the Moonlight Palace, the Royal Parliament and the Ministry of Pins.' },
@@ -42,7 +46,7 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety }) {
     { q: 'What is the capital of the kingdom?', a: ['Clipton', 'Tide Port', 'ReTidl City'], right: 2 },
     { q: 'Who is the President of the Kingdom of ReTidl?', a: ['JiaFei', 'Shannon Debussy', 'CupcaKKe'], right: 0 },
   ];
-  const START_COINS = 2500, CITIZEN_GRANT = 2500;
+  const START_COINS = 2500, CITIZEN_GRANT = 2500, ALLOWANCE = 300, ALLOWANCE_EVERY = 7 * 864e5, CITIZEN_OFF = 0.2, NOTE_MIN = 30;
 
   const staff = (uid) => !!(safety.isFounder?.(uid) || safety.can?.(uid, 'ban'));
   const wallet = (uid) => (K.wallet[uid] ??= START_COINS);
@@ -103,9 +107,31 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety }) {
   }
   const newPnr = () => { let p; do p = Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join(''); while (K.bookings[p]); return p; };
 
+  const newCid = () => { let c; do c = 'RC-' + pad(Math.floor(Math.random() * 1e4), 4) + '-' + pad(Math.floor(Math.random() * 1e4), 4); while (Object.values(K.citizens).some((x) => x.cid === c)); return c; };
+  const citizen = (uid) => { const c = K.citizens[uid]; if (c && !c.cid) { c.cid = newCid(); store.save(); } return c || null; };
+  /** citizen services need the Citizenship ID typed in, the way a real government site asks for your ID number */
+  const cidOk = (uid, typed) => { const c = citizen(uid); return !!c && String(typed || '').trim().toUpperCase().replace(/\s+/g, '') === c.cid; };
+  const appsOf = (uid) => Object.values(K.apps).filter((a) => a.uid === uid).sort((a, b) => b.at - a.at);
+  const lastApp = (uid, kind) => appsOf(uid).find((a) => a.kind === kind) || null;
+  const pubApp = (a) => a && { id: a.id, kind: a.kind, status: a.status, at: a.at, note: a.note, data: a.data, reason: a.reason || '', decidedAt: a.decidedAt || null, by: a.by ? (D.users[a.by]?.username || '') : '' };
+  const newApp = (uid, kind, data, note) => {
+    if (lastApp(uid, kind)?.status === 'pending') fail('Your application is already waiting for the royal stamp.');
+    const id = (kind === 'visa' ? 'VA-' : 'CA-') + pad(Object.keys(K.apps).length + 1, 6);
+    K.apps[id] = { id, uid, kind, data, note, at: Date.now(), status: 'pending' };
+    store.save();
+    return K.apps[id];
+  };
+  const noteOf = (d) => {
+    const note = str(d?.note, 1000).trim();
+    if (note.length < NOTE_MIN) fail('Write your note to the Crown (at least {n} characters).'.replace('{n}', NOTE_MIN));
+    return note;
+  };
   const mine = (uid) => ({
     visa: K.visas[uid] || null,
-    citizen: K.citizens[uid] || null,
+    citizen: citizen(uid),
+    apps: { visa: pubApp(lastApp(uid, 'visa')), citizen: pubApp(lastApp(uid, 'citizen')) },
+    home: K.homes[uid] || K.citizens[uid]?.city || K.visas[uid]?.city || null, showOnProfile: !K.hidden[uid],
+    allowance: { amount: ALLOWANCE, next: K.citizens[uid]?.allowanceAt ? K.citizens[uid].allowanceAt + ALLOWANCE_EVERY : 0 },
     coins: wallet(uid),
     trips: Object.values(K.bookings).filter((b) => b.uid === uid).sort((a, b) => (a.date + pad(a.dep, 4)).localeCompare(b.date + pad(b.dep, 4))),
   });
@@ -115,7 +141,7 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety }) {
       cities: CITIES, quiz: QUIZ.map(({ q, a }) => ({ q, a })), visaTypes: VISA_TYPES, stays: STAYS,
       officials: OFFICIALS.map((o) => ({ ...o, photo: K.photos[o.key] || null })),
       stats: { citizens: Object.keys(K.citizens).length, visas: Object.keys(K.visas).length, flights: Object.values(K.bookings).filter((b) => !b.cancelled).length },
-      canEdit: staff(uid), me: mine(uid),
+      canEdit: !!safety.isFounder?.(uid), me: mine(uid),
     }));
     on('kd:visa', (d) => {
       if (K.citizens[uid]) fail('You are already a citizen. Citizens don’t need a visa.');
@@ -125,34 +151,90 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety }) {
       const purpose = str(d.purpose, 300);
       if (purpose.length < 5) fail('Tell us why you are visiting (at least a few words).');
       if (!d.honest) fail('Please confirm that your answers are true.');
-      const old = K.visas[uid];
-      K.visas[uid] = { number: old?.number || 'KRV-' + pad(Object.keys(K.visas).length + 1, 6), type, purpose, stay, city, at: Date.now(), until: Date.now() + stay * 864e5 };
-      store.save();
+      newApp(uid, 'visa', { type, purpose, stay, city }, noteOf(d));
       return { me: mine(uid) };
     });
     on('kd:citizen', (d) => {
       if (K.citizens[uid]) fail('You are already a citizen of the Kingdom of ReTidl.');
       if (!K.visas[uid]) fail('You need a visa before you can apply for citizenship.');
+      const note = noteOf(d);
       const city = CITY[d?.city] ? d.city : fail('Choose your home city.');
       if (!d.oath) fail('You have to take the Oath of Loyalty.');
       const answers = Array.isArray(d.answers) ? d.answers : [];
       const wrong = QUIZ.filter((q, i) => Number(answers[i]) !== q.right).length;
       if (wrong) fail(wrong === 1 ? 'One answer in the citizenship test is wrong. Read the Government page and try again.' : 'Some answers in the citizenship test are wrong. Read the Government page and try again.');
-      K.citizens[uid] = { number: 'RT' + pad(100000000 + Object.keys(K.citizens).length * 7919 + Math.floor(Math.random() * 7000), 9), city, at: Date.now() };
-      K.wallet[uid] = wallet(uid) + CITIZEN_GRANT;
+      newApp(uid, 'citizen', { city }, note);
+      return { me: mine(uid) };
+    });
+    on('kd:home', (d) => {
+      const c = K.citizens[uid], v = K.visas[uid];
+      if (!c && !v) fail('Only citizens and visa holders live in the kingdom.');
+      const city = CITY[d?.city] ? d.city : fail('Choose a city.');
+      K.homes[uid] = city;
+      if (c) c.city = city; // (the address on the ReID moves too)
+      if (d.show === false) K.hidden[uid] = true; else delete K.hidden[uid];
       store.save();
-      return { me: mine(uid), grant: CITIZEN_GRANT };
+      changed?.(uid);
+      return { me: mine(uid) };
+    });
+    on('kd:withdraw', (d) => {
+      const a = K.apps[String(d?.id || '')];
+      if (!a || a.uid !== uid || a.status !== 'pending') fail('That application was not found.');
+      delete K.apps[a.id];
+      store.save();
+      return { me: mine(uid) };
+    });
+    // citizen services: each one asks for the Citizenship ID
+    on('kd:allowance', (d) => {
+      if (!K.citizens[uid]) fail('Only citizens can do this.');
+      if (!cidOk(uid, d?.cid)) fail('That Citizenship ID is not yours. It is on the back of your ReID.');
+      const c = K.citizens[uid];
+      if (c.allowanceAt && Date.now() < c.allowanceAt + ALLOWANCE_EVERY) fail('You already collected this week’s Royal Allowance.');
+      c.allowanceAt = Date.now();
+      K.wallet[uid] = wallet(uid) + ALLOWANCE;
+      store.save();
+      return { amount: ALLOWANCE, me: mine(uid) };
+    });
+    on('kd:cidcheck', (d) => ({ ok: cidOk(uid, d?.cid) }));
+    // the Admin Panel: staff read the notes and stamp (or refuse) each application
+    on('kd:apps', () => {
+      if (!staff(uid)) fail("You don't have permission to do that.");
+      const rows = Object.values(K.apps).sort((a, b) => b.at - a.at).slice(0, 200).map((a) => ({ ...pubApp(a), user: pub(a.uid), quiz: a.kind === 'citizen' ? 'passed' : undefined, visa: K.visas[a.uid] ? K.visas[a.uid].number : null }));
+      return { apps: rows, cities: Object.fromEntries(CITIES.map((c) => [c.id, c.name])) };
+    });
+    on('kd:decide', (d) => {
+      if (!staff(uid)) fail("You don't have permission to do that.");
+      const a = K.apps[String(d?.id || '')];
+      if (!a || a.status !== 'pending') fail('That application was already answered.');
+      a.status = d.ok ? 'approved' : 'rejected';
+      a.by = uid;
+      a.decidedAt = Date.now();
+      if (!d.ok) a.reason = str(d.reason, 300).trim() || 'Your application was not accepted.';
+      const who = a.uid;
+      if (d.ok && a.kind === 'visa') {
+        const old = K.visas[who], x = a.data;
+        K.visas[who] = { number: old?.number || 'KRV-' + pad(Object.keys(K.visas).length + 1, 6), type: x.type, purpose: x.purpose, stay: x.stay, city: x.city, at: Date.now(), until: Date.now() + x.stay * 864e5, stampedBy: D.users[uid]?.username || '' };
+      }
+      if (d.ok && a.kind === 'citizen') {
+        if (K.citizens[who]) fail('They are already a citizen.');
+        K.citizens[who] = { number: 'RT' + pad(100000000 + Object.keys(K.citizens).length * 7919 + Math.floor(Math.random() * 7000), 9), cid: newCid(), city: a.data.city, at: Date.now(), stampedBy: D.users[uid]?.username || '' };
+        K.wallet[who] = wallet(who) + CITIZEN_GRANT;
+      }
+      store.save();
+      safety.log?.(uid, d.ok ? 'kingdom_approve' : 'kingdom_reject', 'user', who, a.id + (a.reason ? ' · ' + a.reason : ''));
+      changed?.(who);
+      toUser?.(who, 'kd:update', { kind: a.kind, status: a.status, grant: d.ok && a.kind === 'citizen' ? CITIZEN_GRANT : 0 });
+      return { ok: true };
     });
     on('kd:official', (d) => {
-      if (!staff(uid)) fail('Only the Queen and her staff can change the official photos.');
+      // only the Queen's account (the founder) sets an official's photo, once: after that it is saved for everyone and locked
+      if (!safety.isFounder?.(uid)) fail('Only the Queen can add the official photos.');
       const o = OFFICIALS.find((x) => x.key === d?.key) || fail('Official not found.');
-      if (d.photo === null) delete K.photos[o.key];
-      else {
-        const url = String(d.photo || '');
-        if (!clips.ownsPhoto(url, uid)) fail('Choose a picture first.');
-        clips.takePhoto(url);
-        K.photos[o.key] = url;
-      }
+      if (K.photos[o.key]) fail('This official photo is final and cannot be changed.');
+      const url = String(d.photo || '');
+      if (!clips.ownsPhoto(url, uid)) fail('Choose a picture first.');
+      clips.takePhoto(url);
+      K.photos[o.key] = url;
       store.save();
       return { photo: K.photos[o.key] || null };
     });
@@ -179,12 +261,13 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety }) {
       const busy = taken(f);
       if (seats.some((s) => busy.has(s))) fail('One of those seats was just taken. Choose another one.');
       const bags = Math.max(0, Math.min(names.length * 2, Math.round(Number(d.bags) || 0)));
-      const total = f.fares[fare] * names.length + bags * 25 + names.length * 9; // (+ Ʀ25 a checked bag, + Ʀ9 royal airport tax each)
+      let total = f.fares[fare] * names.length + bags * 25 + names.length * 9; // (+ Ʀ25 a checked bag, + Ʀ9 royal airport tax each)
+      if (d.cid) { if (!cidOk(uid, d.cid)) fail('That Citizenship ID is not yours. It is on the back of your ReID.'); total = Math.round(total * (1 - CITIZEN_OFF)); }
       if (wallet(uid) < total) fail('Not enough ReCoins in your Royal Treasury account.');
       K.wallet[uid] -= total;
       const pnr = newPnr();
       K.bookings[pnr] = { pnr, uid, flight: f.id, code: f.code, from: f.from, to: f.to, date: f.date, dep: f.dep, arr: f.arr, plane: f.plane, fare, seats, names, bags, total, at: Date.now(),
-        gate: String.fromCharCode(65 + Math.floor(seeded('gate' + f.id)() * 4)) + (1 + Math.floor(seeded('g2' + f.id)() * 24)) };
+        citizenFare: !!d.cid, gate: String.fromCharCode(65 + Math.floor(seeded('gate' + f.id)() * 4)) + (1 + Math.floor(seeded('g2' + f.id)() * 24)) };
       store.save();
       return { booking: K.bookings[pnr], me: mine(uid) };
     });
@@ -199,5 +282,13 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety }) {
       return { refund: back, me: mine(uid) };
     });
   }
-  return { attach };
+  /** what their ReTidl profile shows: citizen or visa holder, and where they live */
+  function profile(id) {
+    if (K.hidden[id]) return null;
+    const c = K.citizens[id], v = K.visas[id];
+    if (c) return { status: 'citizen', city: CITY[K.homes[id] || c.city]?.name || '' };
+    if (v && v.until > Date.now()) return { status: 'visa', city: CITY[K.homes[id] || v.city]?.name || '' };
+    return null;
+  }
+  return { attach, profile, pending: () => Object.values(K.apps).filter((a) => a.status === 'pending').length };
 };

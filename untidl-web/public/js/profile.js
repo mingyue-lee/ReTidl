@@ -379,7 +379,7 @@ function showProfileNow(uid, anchor, side = 'right') {
       <div class="pf-likes" data-likes="${uid}"></div>
       ${bioHTML(u)}
       ${rolesHTML(uid)}
-      <div class="pf-meta"><h4>Member Since</h4><div>${monthDay(u.createdAt || Date.now())}</div></div>
+      <div class="pf-meta">${kingdomHTML(u)}<h4>Member Since</h4><div>${monthDay(u.createdAt || Date.now())}</div></div>
       ${gamesRowHTML(u)}${moviesRowHTML(u)}${musicRowHTML(u)}${socialsHTML(u)}
       <input class="pf-message" placeholder="Message @${esc(u.username)}">
     </div>
@@ -643,7 +643,7 @@ export async function openFullProfile(uid, { tab: openTab = null } = {}) {
           ${lockedHTML(u)}
           ${u.about ? `<h4>Biography</h4>${bioHTML(u)}` : unreadsChip(u)}
           ${rolesHTML(uid)}
-          <h4>Member Since</h4><div class="pf-since">${monthDay(u.createdAt || Date.now())}</div>
+          ${kingdomHTML(u)}<h4>Member Since</h4><div class="pf-since">${monthDay(u.createdAt || Date.now())}</div>
           ${socialsHTML(u) ? `<h4>${t('Social Profiles')}</h4>${socialsHTML(u, { title: false })}` : ''}
           ${u.games?.length ? `<h4>Game Collection — ${u.games.length}</h4><div class="pf-cover-grid">${u.games.map((g) => {
             const hue = [...g.name].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 360;
@@ -719,7 +719,7 @@ export function profilePanelHTML(uid) {
     <div class="pf-body">
       ${namesHTML(u)}
       <div class="pf-likes" data-likes="${uid}"></div>
-      ${u.about || true ? `<div class="pf-card pf-section">${u.about ? `<h4>About Me</h4>${bioHTML(u)}` : ''}<h4>Member Since</h4><div class="pf-since">${monthDay(u.createdAt || Date.now())}</div></div>` : ''}
+      ${u.about || true ? `<div class="pf-card pf-section">${u.about ? `<h4>About Me</h4>${bioHTML(u)}` : ''}${kingdomHTML(u)}<h4>Member Since</h4><div class="pf-since">${monthDay(u.createdAt || Date.now())}</div></div>` : ''}
       ${gamesWallHTML(u)}${moviesWallHTML(u)}${musicWallHTML(u)}${socialsHTML(u)}
       ${mutual.length ? `<div class="pf-card pf-section"><h4>Mutual Servers — ${mutual.length}</h4>${mutual.map((s) => `<div class="pf-list-row" data-guild="${s.id}"><span class="pf-srv">${s.icon ? `<img src="${esc(s.icon)}">` : esc(s.name.slice(0, 2))}</span>${esc(s.name)}</div>`).join('')}</div>` : ''}
       <button class="pf-card pf-full-link" data-act="full">View Full Profile</button>
@@ -782,3 +782,14 @@ function addAccount() {
   lsSet('accord.token', null);
   location.reload();
 }
+
+/** the Kingdom of ReTidl (server/kingdom.js): citizen or visa holder, and where they live; opens the Kingdom */
+function kingdomHTML(u) {
+  const k = u?.kingdom;
+  if (!k) return '';
+  const crown = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>';
+  return `<h4>${esc(t('Kingdom of ReTidl'))}</h4><div class="pf-kingdom" data-pf-kingdom role="button" tabindex="0">${crown}<span><b>${esc(t(k.status === 'citizen' ? 'Citizen' : 'Visa holder'))}</b>${k.city ? ` · ${esc(t(k.status === 'citizen' ? 'lives in {city}' : 'staying in {city}', { city: t(k.city) }))}` : ''}</span></div>`;
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest?.('[data-pf-kingdom]')) import('./app.js').then((m) => m.openKingdom('home'));
+});

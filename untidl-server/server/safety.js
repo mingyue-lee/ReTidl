@@ -493,6 +493,7 @@ module.exports = function safety(ctx) {
         unreadTickets: Object.values(D.tickets).filter((t) => t.status === 'open' && t.staffUnread).length,
         ageChecks: (D.ageChecks || []).filter((c) => c.status === 'pending').length, // (server/agelock.js: forms waiting)
         ftNames: ctx.ftPending?.() || 0, // (server/friendtidl.js: first names waiting for staff)
+        kdApps: ctx.kdPending?.() || 0, // (server/kingdom.js: visa and citizenship applications waiting for the royal stamp)
       } : {}),
     }));
     admin('admin:tickets', 'tickets', (d) => {

@@ -1646,6 +1646,7 @@ const unclaimedPub = (id) => ({
   id, username: 'unclaimed_untidl', displayName: 'Unclaimed UnTidl profile', unclaimed: true, avatar: null, avatarColor: '#87a330', bannerColor: null, banner: null,
   about: '', customStatus: '', statusEmoji: '', pronouns: '', tag: null, games: [], movies: [], music: [], badges: [], status: 'offline', createdAt: 0,
 });
+let kdProfile = () => null; // (server/kingdom.js, once it is made: Kingdom of ReTidl status on the profile)
 function pub(u) {
   if (typeof u === 'string' && UNCLAIMED_RE.test(u) && !D.users[u]) return unclaimedPub(u);
   if (typeof u === 'string') u = D.users[u];
@@ -1670,6 +1671,7 @@ function pub(u) {
     games: u.games || [], movies: u.movies || [], music: u.music || [], ...(u.socials ? { socials: u.socials } : {}), ...frameOf(u), badges: badges(u), ...(u.donated > 0 ? { donated: u.donated } : {}), ...((earlyOrder.get(u.id) ?? Infinity) < EARLY_SPOTS ? { earlyNo: earlyOrder.get(u.id) + 1 } : {}), ...(u.ambassadorCode ? { invitedBy: inviterName(u) } : {}),
     status: presence(u.id), createdAt: u.createdAt, activity: presence(u.id) === 'offline' ? null : games.activityOf(u.id),
     ...(u.bot ? { bot: true, ...(u.bot.builtin ? { botVerified: true } : {}) } : {}),
+    ...(kdProfile(u.id) ? { kingdom: kdProfile(u.id) } : {}), // (the Kingdom of ReTidl: citizen or visa holder, and their city)
     ...(u.e2ee?.pub && !u.bot ? { e2ee: u.e2ee.pub } : {}), // (end-to-end encryption: their public key, server/e2ee.js)
     // a private profile: its details are not sent to everyone (the people allowed ask for them: profile:get)
     ...(privacyOf(u).profile !== 'everyone' ? { about: '', banner: null, pronouns: '', games: [], movies: [], music: [], socials: undefined, aboutUsers: undefined, privateProfile: privacyOf(u).profile } : {}),
@@ -2351,7 +2353,7 @@ const hooks = {}; // set further down by modules that need to know (hooks.userDe
 const ticketFiles = require('./ticketfiles')({ D, dataDir: path.dirname(MEDIA), banned: (u) => safety.bannedInfo(u) }); // (screenshots and videos sent to support)
 const safety = require('./safety')({
   ticketFiles, hooks, ipBans, guard: { linksOf: (id) => guard.linksOf(id) }, releaseMedia, voiceMuteChanged: (id) => { const v = voice.get(id); if (v) broadcastVoice(id, v.channelId, stateOf(silenceIfMuted(id, v))); },
-  D, store, io, fail, str, pub, broadcastUser, toUsers, endSession, checkPassword, leaveVoice, removeMember, ftInfo: (id) => friendtidl.adminInfo(id), ftPending: () => friendtidl.pendingNames(),
+  D, store, io, fail, str, pub, broadcastUser, toUsers, endSession, checkPassword, leaveVoice, removeMember, ftInfo: (id) => friendtidl.adminInfo(id), ftPending: () => friendtidl.pendingNames(), kdPending: () => kingdom.pending(),
   deleteServerData, deleteMessages, hideBanned, findMessage, canAccess, isDMish, joinOrder, setRel, rels, R, voice, online, earlyChanged, mail,
   e2eOpen: (m, key) => e2e.openReported(m, key),
 });
@@ -2501,7 +2503,8 @@ const irl = require('./irl')({ D, store, fail, str, pub, rels, groupOf: (id) => 
 // ReSpace (server/respace.js): pictures to discover and save into boards
 const respace = require('./respace')({ D, store, fail, str, pub, rels, clips, notify: notifs, safety, follows });
 // The Queen MingYue's Official Kingdom of ReTidl (server/kingdom.js): a make-believe country's website inside ReSpace
-const kingdom = require('./kingdom')({ D, store, fail, str, clips, safety });
+const kingdom = require('./kingdom')({ D, store, fail, str, clips, safety, pub, toUser: (id, ev, p) => io.to('user:' + id).emit(ev, p), changed: (id) => broadcastUser(id) });
+kdProfile = kingdom.profile;
 // Art (server/art.js): art on profiles and commissions paid in Dalga (held until delivered; ReTidl keeps 30%)
 const art = require('./art')({ D, store, fail, str, pub, rels, clips, dalga, notify: notifs, safety, toUser: (id, ev, p) => toUsers([id], ev, p), dmNote: (a, b, m) => dmNote(a, b, m), origin: process.env.ACCORD_PUBLIC_URL || '${SITE_URL}' });
 // ReTidl Wrapped (server/wrapped.js): your year on ReTidl

@@ -87,6 +87,7 @@ export async function openAdmin(section, sub) {
       staffCan('ban') && ['raid', 'Raid'],
       staffCan('ban') && ['agechecks', 'Age Checks', { badge: stats?.ageChecks || 0 }],
       staffCan('ban') && ['ftnames', 'FriendTidl Names', { badge: stats?.ftNames || 0 }],
+      staffCan('ban') && ['kingdom', 'Kingdom Applications', { badge: stats?.kdApps || 0 }],
       staffCan('mute') && ['live', 'Live Reports', { badge: S.me.liveOpen || 0 }],
       S.me.founder && ['modmonth', 'Best Mod of the Month'],
       S.me.founder && ['alts', 'Alt Accounts'],
@@ -94,7 +95,7 @@ export async function openAdmin(section, sub) {
       (S.me.founder || S.me.adminTestApproved) && ['admintests', 'Admin Test'], // (admins who passed: the results, to look at)
       staffCan('log') && ['log', 'Audit Log'],
     ].filter(Boolean)]]),
-    pages: { dashboard, tickets, users, gone, banned: bannedUsers, servers, messages, log, awards: (page, api) => adminAwardsPage(page, api, view.awards), announcements: adminAnnouncementsPage, codes: (page) => adminCodesPage(page), /* (not the panel's api as "mine": that showed only your own codes) */ supporters, admins, networks, evasion, live, raid, modmonth: modMonth, alts: altAccounts, botlogin: botLogin, admintest: adminTestWaitingPage, admintests: adminTestPage, agechecks: ageChecksPage, ftnames: ftNamesPage },
+    pages: { dashboard, tickets, users, gone, banned: bannedUsers, servers, messages, log, awards: (page, api) => adminAwardsPage(page, api, view.awards), announcements: adminAnnouncementsPage, codes: (page) => adminCodesPage(page), /* (not the panel's api as "mine": that showed only your own codes) */ supporters, admins, networks, evasion, live, raid, modmonth: modMonth, alts: altAccounts, botlogin: botLogin, admintest: adminTestWaitingPage, admintests: adminTestPage, agechecks: ageChecksPage, ftnames: ftNamesPage, kingdom: kingdomAppsPage },
   });
 }
 
@@ -1353,5 +1354,45 @@ async function ageChecksPage(page) {
     if (x.error) return toast(t(x.error), 'error');
     toast(t(ok ? 'Account opened again' : 'They were told why'));
     ageChecksPage(page);
+  };
+}
+
+// ---------------------------------------------------------------- Kingdom Applications (server/kingdom.js)
+/** visa and citizenship applications of the Kingdom of ReTidl: staff read the note and stamp (approve) or refuse each one */
+async function kingdomAppsPage(page) {
+  const title = t('Kingdom Applications');
+  page.innerHTML = `<h2>${title}</h2><div class="field-hint">${t('Loading…')}</div>`;
+  const r = await req('kd:apps');
+  if (!page.isConnected) return;
+  if (r.error) return (page.innerHTML = `<h2>${title}</h2>${esc(t(r.error))}`);
+  const when = (ts) => new Date(ts).toLocaleString(LOCALE, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const who = (u) => `${avatar(u, 28)}<b data-nt>${u ? nameHTML(u) : '?'}</b>`;
+  const kind = (a) => t(a.kind === 'visa' ? 'Visa' : 'Citizenship');
+  const VT = { tourist: 'Tourist visa', student: 'Student visa', work: 'Work visa', royal: 'Royal guest visa' };
+  const details = (a) => a.kind === 'visa'
+    ? `<div><span>${t('Visa type')}</span><b>${esc(t(VT[a.data.type] || a.data.type))}</b> · ${t('{n} days', { n: a.data.stay })} · ${esc(r.cities[a.data.city] || a.data.city)}</div><div><span>${t('Why they visit')}</span><i data-nt>${esc(a.data.purpose)}</i></div>`
+    : `<div><span>${t('Home city')}</span><b>${esc(r.cities[a.data.city] || a.data.city)}</b> · ${t('Visa')} ${esc(a.visa || '—')} · ${t('Test passed')}</div>`;
+  const pending = r.apps.filter((a) => a.status === 'pending'), done = r.apps.filter((a) => a.status !== 'pending');
+  page.innerHTML = `<h2>${title}</h2>
+    <p class="field-hint" style="margin:-8px 0 12px">${t('Every visa and citizenship of the Kingdom of ReTidl needs your stamp. Read their note to the Crown, then stamp it (approve) or refuse it. A refused person sees your reason and can apply again.')}</p>
+    <h3>${t('Waiting')} (${pending.length})</h3>
+    ${pending.map((a) => `<div class="ag-check" data-kdapp="${esc(a.id)}">
+      <div class="ag-head">${who(a.user)}<small>${esc(a.id)} · ${kind(a)} · ${when(a.at)}</small></div>
+      <div class="ag-body"><div class="ag-info">${details(a)}
+        <div><span>${t('Note to the Crown')}</span><i data-nt style="white-space:pre-wrap">${esc(a.note)}</i></div>
+        <input class="input" data-reason maxlength="300" placeholder="${esc(t('Why not (they see this)'))}">
+        <div class="row-gap"><button class="btn btn-brand btn-sm" data-ok>${icon('check', 16)} ${t('Stamp: approved')}</button><button class="btn btn-red-outline btn-sm" data-no>${t('Refuse')}</button></div></div></div>
+    </div>`).join('') || `<div class="field-hint">${t('Nothing to check.')}</div>`}
+    <h3>${t('Answered')}</h3>
+    ${done.map((a) => `<div class="ag-done">${who(a.user)}<span class="at-pill ${a.status === 'approved' ? 'pass' : 'fail'}">${t(a.status === 'approved' ? 'Approved' : 'Refused')}</span><small>${esc(a.id)} · ${kind(a)} · ${when(a.decidedAt || a.at)}${a.by ? ` · @${esc(a.by)}` : ''}${a.reason ? ` · ${esc(a.reason)}` : ''}</small></div>`).join('') || `<div class="field-hint">${t('None yet.')}</div>`}`;
+  page.onclick = async (e) => {
+    const box = e.target.closest('[data-kdapp]');
+    if (!box) return;
+    const ok = !!e.target.closest('[data-ok]'), no = !!e.target.closest('[data-no]');
+    if (!ok && !no) return;
+    const x = await req('kd:decide', { id: box.dataset.kdapp, ok, reason: box.querySelector('[data-reason]').value });
+    if (x.error) return toast(t(x.error), 'error');
+    toast(t(ok ? 'Stamped and approved' : 'They were told why'));
+    kingdomAppsPage(page);
   };
 }

@@ -7,7 +7,7 @@ import { S } from './state.js';
 import { req } from './net.js';
 import { esc, toast, readImage, avatarUrl } from './util.js';
 import { confirmModal, registerLayer } from './ui.js';
-import { t } from './i18n.js';
+import { t, LOCALE } from './i18n.js';
 
 const DISCLAIMER = "The Queen MingYue's Official Kingdom Of ReTidl is not a physical and real country";
 const PAGES = [['home', 'Home'], ['visa', 'Visa'], ['citizen', 'Citizenship'], ['reid', 'ReID'], ['gov', 'Government'], ['map', 'Map'], ['flights', 'Flights'], ['beauties', 'Beauties']];
@@ -19,19 +19,40 @@ const CREST = (size = 44) => `<svg class="kd-crest" width="${size}" height="${si
   <path d="M18 36h28l2-14-8 6-8-11-8 11-8-6z" fill="#d4af37"/><rect x="18" y="38" width="28" height="4" rx="1.5" fill="#d4af37"/>
   <circle cx="32" cy="17" r="2.2" fill="#fff"/><circle cx="16" cy="21" r="1.8" fill="#fff"/><circle cx="48" cy="21" r="1.8" fill="#fff"/>
   <path d="M27 48a6 6 0 1 0 8-6 7 7 0 1 1-8 6z" fill="#e9d5ff"/></svg>`;
-const ICON = {
-  visa: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg>',
-  citizen: '<svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>',
-  reid: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M6 15.5c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8M14 10h4M14 13h3"/></svg>',
-  gov: '<svg viewBox="0 0 24 24"><path d="M3 9h18L12 4zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18"/></svg>',
-  map: '<svg viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>',
-  flights: '<svg viewBox="0 0 24 24"><path d="M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5v2l7.5-2.2V19L8 20.5V22l4-1 4 1v-1.5L13.5 19v-3.7l7.5 2.2z"/></svg>',
-  beauties: '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8.3a4.3 4.3 0 0 1 7.5 2.5C19.5 16.4 12 21 12 21Z"/><path d="M12 3v2M6 5l1 1.5M18 5l-1 1.5"/></svg>',
-  home: '<svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.8l8.5 6.7V20h-5.5v-6h-6v6H3.5z"/></svg>',
-  swap: '<svg viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>',
-  plane: '<svg viewBox="0 0 24 24"><path d="M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5v2l7.5-2.2V19L8 20.5V22l4-1 4 1v-1.5L13.5 19v-3.7l7.5 2.2z" fill="currentColor" stroke="none"/></svg>',
-  warn: '<svg viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></svg>',
+// Material icons (Google, Apache 2.0): the filled 24px shapes
+const MI = {
+  home: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+  visa: 'M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
+  citizen: 'M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z',
+  reid: 'M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z',
+  gov: 'M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z',
+  map: 'M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z',
+  flights: 'M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z',
+  beauties: 'M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4 2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z',
+  swap: 'M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z',
+  warn: 'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z',
+  close: 'M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
+  arrow: 'M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z',
+  more: 'M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z',
+  done: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-8 9z',
+  add: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
+  remove: 'M19 13H5v-2h14v2z',
+  // the cities
+  RTC: 'M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z',
+  MYH: 'M10 2c-1.82 0-3.53.5-5 1.35C7.99 5.08 10 8.3 10 12s-2.01 6.92-5 8.65C6.47 21.5 8.18 22 10 22c5.52 0 10-4.48 10-10S15.52 2 10 2z',
+  JFS: 'M15.49 9.63c-.18-2.79-1.31-5.51-3.43-7.63-2.14 2.14-3.32 4.86-3.55 7.63 1.28.68 2.46 1.56 3.49 2.63 1.03-1.06 2.21-1.94 3.49-2.63zM12 15.45C9.85 12.17 6.18 10 2 10c0 5.32 3.36 9.82 8.03 11.49.63.23 1.29.4 1.97.51.68-.12 1.33-.29 1.97-.51C18.64 19.82 22 15.32 22 10c-4.18 0-7.85 2.17-10 5.45z',
+  CKB: 'M12 6c1.11 0 2-.9 2-2 0-.38-.1-.73-.29-1.03L12 0l-1.71 2.97c-.19.3-.29.65-.29 1.03 0 1.1.9 2 2 2zm4.6 9.99-1.07-1.07-1.08 1.07c-1.3 1.3-3.58 1.31-4.89 0l-1.07-1.07-1.09 1.07C6.75 16.64 5.88 17 4.96 17c-.73 0-1.4-.23-1.96-.61V21c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-4.61c-.56.38-1.23.61-1.96.61-.92 0-1.79-.36-2.44-1.01zM18 9h-5V7h-2v2H6c-1.66 0-3 1.34-3 3v1.54c0 1.08.88 1.96 1.96 1.96.52 0 1.02-.2 1.38-.57l2.14-2.13 2.13 2.13c.74.74 2.03.74 2.77 0l2.14-2.13 2.13 2.13c.37.37.86.57 1.38.57 1.08 0 1.96-.88 1.96-1.96V12C21 10.34 19.66 9 18 9z',
+  VLP: 'M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z',
+  TDP: 'M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z',
+  PNW: 'M17 12h2L12 2 5.05 12H7l-3.9 6h6.92v4h3.95v-4H21z',
+  CLP: 'M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z',
+  ELV: 'M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z',
+  DBC: 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
+  LLK: 'M17 16.99c-1.35 0-2.2.42-2.95.8-.65.33-1.18.6-2.05.6-.9 0-1.4-.25-2.05-.6-.75-.38-1.57-.8-2.95-.8s-2.2.42-2.95.8c-.65.33-1.17.6-2.05.6v1.95c1.35 0 2.2-.42 2.95-.8.65-.33 1.17-.6 2.05-.6s1.4.25 2.05.6c.75.38 1.57.8 2.95.8s2.2-.42 2.95-.8c.65-.33 1.18-.6 2.05-.6.9 0 1.4.25 2.05.6.75.38 1.58.8 2.95.8v-1.95c-.9 0-1.4-.25-2.05-.6-.75-.38-1.6-.8-2.95-.8zm0-4.45c-1.35 0-2.2.43-2.95.8-.65.32-1.18.6-2.05.6-.9 0-1.4-.25-2.05-.6-.75-.38-1.57-.8-2.95-.8s-2.2.43-2.95.8c-.65.32-1.17.6-2.05.6v1.95c1.35 0 2.2-.43 2.95-.8.65-.35 1.15-.6 2.05-.6s1.4.25 2.05.6c.75.38 1.57.8 2.95.8s2.2-.43 2.95-.8c.65-.35 1.15-.6 2.05-.6s1.4.25 2.05.6c.75.38 1.58.8 2.95.8v-1.95c-.9 0-1.4-.25-2.05-.6-.75-.38-1.6-.8-2.95-.8zm2.95-8.08c-.75-.38-1.58-.8-2.95-.8s-2.2.42-2.95.8c-.65.32-1.18.6-2.05.6-.9 0-1.4-.25-2.05-.6-.75-.37-1.57-.8-2.95-.8s-2.2.42-2.95.8c-.65.33-1.17.6-2.05.6v1.93c1.35 0 2.2-.43 2.95-.8.65-.33 1.17-.6 2.05-.6s1.4.25 2.05.6c.75.38 1.57.8 2.95.8s2.2-.43 2.95-.8c.65-.32 1.18-.6 2.05-.6.9 0 1.4.25 2.05.6.75.38 1.58.8 2.95.8V5.04c-.9 0-1.4-.25-2.05-.58zM17 8.09c-1.35 0-2.2.43-2.95.8-.65.35-1.15.6-2.05.6s-1.4-.25-2.05-.6c-.75-.38-1.57-.8-2.95-.8s-2.2.43-2.95.8c-.65.35-1.15.6-2.05.6v1.95c1.35 0 2.2-.43 2.95-.8.65-.32 1.18-.6 2.05-.6s1.4.25 2.05.6c.75.38 1.57.8 2.95.8s2.2-.43 2.95-.8c.65-.32 1.18-.6 2.05-.6.9 0 1.4.25 2.05.6.75.38 1.58.8 2.95.8V9.49c-.9 0-1.4-.25-2.05-.6-.75-.38-1.6-.8-2.95-.8z',
+  URI: 'M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z',
 };
+const mi = (k, size = 24, cls = '') => `<svg class="kd-mi ${cls}" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="${MI[k] || MI.map}"/></svg>`;
+const ICON = new Proxy({}, { get: (_, k) => mi(k === 'plane' ? 'flights' : k) });
 
 // ------------------------------------------------------------------ helpers
 const name = () => S.me?.displayName || S.me?.username || '';
@@ -40,8 +61,8 @@ const cityName = (id) => t(city(id)?.name || id);
 const coins = (n) => `Ʀ ${Number(n || 0).toLocaleString('en-US')}`;
 const hm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 const dur = (m) => t('{h}h {m}m', { h: Math.floor(m / 60), m: m % 60 });
-const day = (iso, opts = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(iso + 'T12:00:00').toLocaleDateString(undefined, opts);
-const date = (ts) => new Date(ts).toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' });
+const day = (iso, opts = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(iso + 'T12:00:00').toLocaleDateString(LOCALE, opts);
+const date = (ts) => new Date(ts).toLocaleDateString(LOCALE, { day: '2-digit', month: 'short', year: 'numeric' });
 const isoDay = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const addDays = (iso, n) => isoDay(new Date(Date.parse(iso + 'T12:00:00') + n * 864e5));
 const today = () => isoDay(new Date());
@@ -84,6 +105,18 @@ export function openKingdom(page = 'home') {
   root._s = s;
   drawKingdom(s, { page, openPin: (id) => import('./respace.js').then((m) => m.openRespace({ pin: id })) });
 }
+/** socket: staff answered one of my applications (server/kingdom.js kd:decide) */
+export async function kingdomUpdate(x) {
+  const ok = x.status === 'approved';
+  toast(t(x.kind === 'visa' ? (ok ? 'Your visa was approved and stamped!' : 'Your visa application was not accepted.')
+    : ok ? 'Welcome, citizen! Your citizenship was approved and stamped.' : 'Your citizenship application was not accepted.'), ok ? undefined : 'error');
+  if (!root || !K) return;
+  const r = await req('kd:state');
+  if (r.error || !root) return;
+  K = r;
+  refreshHead(root._s);
+  page(root._s);
+}
 export function closeKingdom() {
   unlayer?.();
   unlayer = null;
@@ -108,7 +141,7 @@ export async function drawKingdom(s, { openPin, page = 'home' } = {}) {
   s.page = PAGES.some(([p]) => p === page) ? page : 'home';
   s.openPin = openPin;
   s.el.innerHTML = `<div class="kd"><div class="kd-boot">${CREST(72)}<div class="kd-bar"><i></i></div></div></div>`;
-  const [r] = await Promise.all([req('kd:state'), wait(450)]);
+  const [r] = await Promise.all([req('kd:state'), wait(700)]);
   if (r.error) { s.el.querySelector('.kd').innerHTML = `<div class="kd-empty">${esc(t(r.error))}</div>`; return; }
   K = r;
   s.fl ||= { step: 'search', q: { from: 'RTC', to: 'MYH', date: addDays(today(), 7), pax: 1 } };
@@ -127,7 +160,7 @@ function frame(s) {
   s.el.querySelector('.kd').innerHTML = `
     <div class="kd-gov">
       <div class="kd-wrap">${FLAG}<span>${esc(t('An official website of the Kingdom of ReTidl'))}</span>
-        <button type="button" class="kd-how" data-k="how" aria-expanded="false">${esc(t('Here’s how you know'))}<svg viewBox="0 0 12 12" width="10" height="10"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <button type="button" class="kd-how" data-k="how" aria-expanded="false">${esc(t('Here’s how you know'))}${mi('more', 18)}</button></div>
       <div class="kd-howbox" hidden><div class="kd-wrap">
         <div><b>${esc(t('Official websites use the royal crest'))}</b><span>${esc(t('Every page of the Royal Government shows the crest of Her Majesty Queen MingYue at the top.'))}</span></div>
         <div><b>${esc(t('This is a make-believe country'))}</b><span>${esc(t(DISCLAIMER))}. ${esc(t('Visas, ReIDs, flights and ReCoins are only for fun inside ReTidl.'))}</span></div>
@@ -137,7 +170,7 @@ function frame(s) {
     <header class="kd-head"><div class="kd-wrap">
       <button type="button" class="kd-brand" data-k="go" data-p="home">${CREST(52)}<span><small>${esc(t("The Queen MingYue's Official"))}</small><b>${esc(t('Kingdom of ReTidl'))}</b></span></button>
       <span class="kd-who">${whoHTML()}</span>
-      <button type="button" class="kd-exit" data-k="exit" aria-label="${esc(t('Back to ReTidl'))}" title="${esc(t('Back to ReTidl'))}"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="kd-exit" data-k="exit" aria-label="${esc(t('Back to ReTidl'))}" title="${esc(t('Back to ReTidl'))}">${mi('close', 22)}</button>
     </div></header>
     <nav class="kd-nav"><div class="kd-wrap">${PAGES.map(([p, label]) => `<button type="button" data-k="go" data-p="${p}" class="${p === s.page ? 'on' : ''}">${esc(t(label))}</button>`).join('')}<span class="kd-navbar"></span></div></nav>
     <main class="kd-main"></main>
@@ -171,23 +204,7 @@ function go(s, p) {
 function refreshHead(s) {
   const who = s.el.querySelector('.kd-who');
   if (!who) return;
-  const old = Number(who.querySelector('[data-count]')?.dataset.count || 0);
   who.innerHTML = whoHTML();
-  countUp(who, old);
-}
-/** numbers that count up to their value as they appear */
-function countUp(box, from = 0) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  box.querySelectorAll('[data-count]').forEach((el) => {
-    const to = Number(el.dataset.count), money = el.textContent.includes('Ʀ'), t0 = performance.now(), ms = 900;
-    if (to === from) return;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / ms), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
-      el.textContent = money ? coins(v) : v.toLocaleString();
-      if (k < 1 && el.isConnected) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  });
 }
 const CRUMB = { visa: 'Visa', citizen: 'Citizenship', reid: 'ReID', gov: 'Government', map: 'Map', flights: 'Flights', beauties: 'Beauties' };
 function page(s) {
@@ -202,7 +219,6 @@ function page(s) {
   const head = main.querySelector('.kd-pagehead .kd-wrap');
   if (head) for (const sel of ['.kd-h1', '.kd-lead']) { const x = host.querySelector(':scope > ' + sel); if (x) head.append(x); }
   if (fresh) { host.classList.add('kd-enter'); main.querySelector('.kd-pagehead')?.classList.add('kd-enter'); }
-  countUp(main);
 }
 
 // ------------------------------------------------------------------ Home
@@ -212,7 +228,7 @@ function home(s, host) {
     ['reid', 'ReID', 'Your official ID card as a citizen.'], ['flights', 'Book a flight', 'Fly between every city with Royal Moon Airlines.'],
     ['map', 'Map of the kingdom', 'Every city, region and island.'], ['gov', 'Government', 'Meet the Queen and her officials.'], ['beauties', 'See the beauties', 'The most beautiful pins of the kingdom.']];
   const next = st === 'visitor' ? ['visa', 'Apply for a visa'] : st === 'visa' ? ['citizen', 'Apply for citizenship'] : ['reid', 'Show my ReID'];
-  const arrow = '<svg class="kd-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const arrow = mi('arrow', 18, 'kd-arrow');
   const news = [['Royal decree', 'Lilac is now the official colour of every Monday', 'By order of Her Majesty Queen MingYue, everyone is asked to wear or pin something lilac on Mondays.', 2],
     ['Ministry of Transport', 'Royal Moon Airlines now flies to the UnRead Isles', 'New daily flights from ReTidl City. Royal Class passengers get a free book.', 6],
     ['Ministry of Education', 'Secretary Degeneres opens a new university in Kindness Valley', 'Its first lesson: be kind to one another.', 11]];
@@ -258,7 +274,7 @@ function visaSticker(v) {
   const mrz = `V<RTD${(S.me.username || '').toUpperCase().replace(/[^A-Z0-9]/g, '<').padEnd(20, '<').slice(0, 20)}<<<<<<<<<<<<<<<<<<<`.slice(0, 44);
   const mrz2 = `${v.number.replace(/-/g, '')}<RTD${new Date(v.until).toISOString().slice(2, 10).replace(/-/g, '')}<${v.type.toUpperCase()}`.padEnd(44, '<').slice(0, 44);
   return `<div class="kd-visa-card">
-    <div class="kd-visa-top">${CREST(34)}<b>${esc(t('KINGDOM OF RETIDL · VISA'))}</b><span class="kd-stamp">${esc(t('APPROVED'))}</span></div>
+    <div class="kd-visa-top">${CREST(34)}<b>${esc(t('KINGDOM OF RETIDL · VISA'))}</b><span class="kd-stamp">${esc(t('APPROVED'))}${v.stampedBy ? `<small>@${esc(v.stampedBy)}</small>` : ''}</span></div>
     <div class="kd-visa-body">
       <img class="kd-photo" src="${esc(avatarUrl(S.me))}" alt="">
       <dl>
@@ -273,6 +289,19 @@ function visaSticker(v) {
     <div class="kd-mrz">${esc(mrz)}<br>${esc(mrz2)}</div>
   </div>`;
 }
+/** an application that waits for the royal stamp, or one that was refused */
+function appBox(a) {
+  if (!a || a.status === 'approved') return '';
+  if (a.status === 'pending') return `<div class="kd-note wait">${ICON.gov}<div><b>${esc(t('Application {id} is waiting for the royal stamp', { id: a.id }))}</b>
+    <span>${esc(t('Sent on {d}. A member of the Royal Government reads every application and stamps it by hand. You will be told here when it is answered.', { d: date(a.at) }))}</span>
+    <blockquote class="kd-appnote">${esc(a.note)}</blockquote>
+    <div class="kd-row"><button type="button" class="kd-btn small ghost" data-k="withdraw" data-id="${esc(a.id)}">${esc(t('Withdraw application'))}</button></div></div></div>`;
+  return `<div class="kd-note bad">${ICON.warn}<div><b>${esc(t('Application {id} was not accepted', { id: a.id }))}</b><span>${esc(a.reason)}</span><span>${esc(t('You can change your answers and apply again.'))}</span></div></div>`;
+}
+const noteField = (n) => `<fieldset><legend>${esc(t(n))}</legend>
+  <p class="kd-hint">${esc(t('Your application is only complete with a personal note. Tell the Royal Government who you are and why they should say yes. Staff read it before they stamp your application.'))}</p>
+  <label class="kd-field"><span>${esc(t('Your note (at least 30 characters)'))}</span><textarea class="kd-in" name="note" rows="4" minlength="30" maxlength="1000" required></textarea></label>
+</fieldset>`;
 function visa(s, host) {
   const v = K.me.visa;
   if (K.me.citizen) {
@@ -280,15 +309,22 @@ function visa(s, host) {
       <button type="button" class="kd-btn" data-k="go" data-p="reid">${esc(t('Show my ReID'))}</button>`;
     return;
   }
+  const app = K.me.apps?.visa;
+  if (app?.status === 'pending') {
+    host.innerHTML = `<h1 class="kd-h1">${esc(t('Your visa application'))}</h1>${appBox(app)}${v ? visaSticker(v) : ''}`;
+    return;
+  }
   if (v && !s.renew) {
     host.innerHTML = `<h1 class="kd-h1">${esc(t('Your visa'))}</h1>
-      <p class="kd-lead">${esc(t('Your visa has been approved by the Ministry of State. Show it at the airport when you fly.'))}</p>
+      <p class="kd-lead">${esc(t('Your visa has been approved by the Ministry of State. Show it at the airport when you fly.'))}</p>${app?.status === 'rejected' ? appBox(app) : ''}
       ${visaSticker(v)}
-      <div class="kd-row"><button type="button" class="kd-btn" data-k="go" data-p="citizen">${esc(t('Apply for citizenship'))}</button><button type="button" class="kd-btn ghost" data-k="renew">${esc(t('Apply for a new visa'))}</button></div>`;
+      <div class="kd-row"><button type="button" class="kd-btn" data-k="go" data-p="citizen">${esc(t('Apply for citizenship'))}</button><button type="button" class="kd-btn ghost" data-k="renew">${esc(t('Apply for a new visa'))}</button></div>
+      <div class="kd-services" style="margin-top:20px">${homeBox()}</div>`;
     return;
   }
   host.innerHTML = `<h1 class="kd-h1">${esc(t('Apply for a visa'))}</h1>
-    <p class="kd-lead">${esc(t('Fill in the form below. The Ministry of State answers in a few seconds.'))}</p>
+    <p class="kd-lead">${esc(t('Fill in the form below. A member of the Royal Government reads every application and stamps it by hand.'))}</p>
+    ${appBox(app)}
     <form class="kd-form" data-kf="visa">
       <fieldset><legend>${esc(t('1. Type of visa'))}</legend>
         <div class="kd-choices">${Object.entries(VISA).map(([k, [a, b]], i) => `<label class="kd-choice"><input type="radio" name="type" value="${k}" ${(v?.type || 'tourist') === k ? 'checked' : i === 0 && !v ? 'checked' : ''}><span><b>${esc(t(a))}</b><small>${esc(t(b))}</small></span></label>`).join('')}</div>
@@ -301,7 +337,8 @@ function visa(s, host) {
         </div>
         <label class="kd-field"><span>${esc(t('Why are you visiting the kingdom?'))}</span><textarea class="kd-in" name="purpose" rows="3" maxlength="300" placeholder="${esc(t('For example: to see the lilac fields and meet JiaFei.'))}"></textarea></label>
       </fieldset>
-      <fieldset><legend>${esc(t('3. Declaration'))}</legend>
+      ${noteField('3. Note to the Crown')}
+      <fieldset><legend>${esc(t('4. Declaration'))}</legend>
         <label class="kd-check"><input type="checkbox" name="pin"><span>${esc(t('I promise to pin at least one beautiful thing during my stay.'))}</span></label>
         <label class="kd-check"><input type="checkbox" name="honest"><span>${esc(t('I confirm that my answers are true.'))}</span></label>
       </fieldset>
@@ -314,7 +351,13 @@ function citizen(s, host) {
   if (K.me.citizen) {
     host.innerHTML = `<h1 class="kd-h1">${esc(t('Citizenship'))}</h1>
       <div class="kd-note ok">${ICON.citizen}<div><b>${esc(t('You are a citizen of the Kingdom of ReTidl'))}</b><span>${esc(t('Citizen number {n} · since {d}', { n: K.me.citizen.number, d: date(K.me.citizen.at) }))}</span></div></div>
-      <button type="button" class="kd-btn" data-k="go" data-p="reid">${esc(t('Show my ReID'))}</button>`;
+      <button type="button" class="kd-btn" data-k="go" data-p="reid">${esc(t('Show my ReID'))}</button>
+      ${services()}`;
+    return;
+  }
+  const app = K.me.apps?.citizen;
+  if (app?.status === 'pending') {
+    host.innerHTML = `<h1 class="kd-h1">${esc(t('Your citizenship application'))}</h1>${appBox(app)}`;
     return;
   }
   if (!K.me.visa) {
@@ -324,7 +367,8 @@ function citizen(s, host) {
     return;
   }
   host.innerHTML = `<h1 class="kd-h1">${esc(t('Apply for citizenship'))}</h1>
-    <p class="kd-lead">${esc(t('Citizens get a ReID card and a gift of {c} from the Royal Treasury.', { c: coins(2500) }))}</p>
+    <p class="kd-lead">${esc(t('Citizens get a ReID card, a Citizenship ID and a gift of {c} from the Royal Treasury.', { c: coins(2500) }))}</p>
+    ${appBox(app)}
     <form class="kd-form" data-kf="citizen">
       <fieldset><legend>${esc(t('1. Your home city'))}</legend>
         <label class="kd-field"><span>${esc(t('Where will you live?'))}</span><select class="kd-in" name="city">${cityOpts(K.me.visa.city)}</select></label>
@@ -337,8 +381,36 @@ function citizen(s, host) {
         <blockquote class="kd-oath">${esc(t('I swear to be loyal to Her Majesty Queen MingYue, to respect the laws of the Kingdom of ReTidl, to be kind to my fellow citizens and to pin beautiful things.'))}</blockquote>
         <label class="kd-check"><input type="checkbox" name="oath"><span>${esc(t('I take the Oath of Loyalty.'))}</span></label>
       </fieldset>
-      <button class="kd-btn gold">${esc(t('Become a citizen'))}</button>
+      ${noteField('4. Note to the Crown')}
+      <button class="kd-btn gold">${esc(t('Send my application'))}</button>
     </form>`;
+}
+
+/** where they live in the kingdom, and whether their ReTidl profile shows it */
+function homeBox() {
+  if (!K.me.citizen && !K.me.visa) return '';
+  return `<form class="kd-form kd-service kd-home" data-kf="home"><h3>${ICON.home}${esc(t('Where I live'))}</h3>
+    <p>${esc(t('Your ReTidl profile shows your Kingdom status and the city you live in.'))}</p>
+    <label class="kd-field"><span>${esc(t('City'))}</span><select class="kd-in" name="city">${cityOpts(K.me.home || 'RTC')}</select></label>
+    <label class="kd-check"><input type="checkbox" name="show" ${K.me.showOnProfile !== false ? 'checked' : ''}><span>${esc(t('Show it on my ReTidl profile'))}</span></label>
+    <button class="kd-btn">${esc(t('Save'))}</button></form>`;
+}
+/** what a citizen can do with their Citizenship ID */
+function services() {
+  const c = K.me.citizen, a = K.me.allowance || {}, ready = !a.next || Date.now() >= a.next;
+  return `<h2 class="kd-h2">${esc(t('Citizen services'))}</h2>
+    <div class="kd-cidcard"><small>${esc(t('Your Citizenship ID'))}</small><b>${esc(c.cid || '')}</b><span>${esc(t('Keep it to yourself. Citizen services ask for it, the same way a real government website asks for your ID number.'))}</span></div>
+    <div class="kd-services">
+      <form class="kd-form kd-service" data-kf="allowance"><h3>${ICON.reid}${esc(t('Royal Allowance'))}</h3>
+        <p>${esc(t('Every citizen can collect {c} from the Royal Treasury once a week.', { c: coins(a.amount || 300) }))}</p>
+        ${ready ? `<label class="kd-field"><span>${esc(t('Citizenship ID'))}</span><input class="kd-in" name="cid" placeholder="RC-0000-0000" autocomplete="off" required></label>
+          <button class="kd-btn">${esc(t('Collect {c}', { c: coins(a.amount || 300) }))}</button>`
+          : `<p class="kd-hint">${esc(t('Collected. The next one is ready on {d}.', { d: date(a.next) }))}</p>`}
+      </form>
+      ${homeBox()}
+      <div class="kd-service"><h3>${ICON.flights}${esc(t('Citizen fares'))}</h3><p>${esc(t('Type your Citizenship ID when you pay for a flight and get 20% off.'))}</p>
+        <button type="button" class="kd-btn ghost" data-k="go" data-p="flights">${esc(t('Book a flight'))}</button></div>
+    </div>`;
 }
 
 // ------------------------------------------------------------------ ReID
@@ -386,7 +458,7 @@ function reidFront(c, sample = false) {
 }
 function reidBack(c) {
   return `<div class="kd-id-face kd-id-backface">
-    <div class="kd-id-back-top"><span>${esc(t('Address'))}</span><b>${esc(cityName(c.city))}, ${esc(t(city(c.city)?.region || ''))}</b></div>
+    <div class="kd-id-back-top"><span>${esc(t('Address'))}</span><b>${esc(cityName(c.city))}, ${esc(t(city(c.city)?.region || ''))}</b><span>${esc(t('Citizenship ID'))}</span><b>${esc(c.cid || '')}</b></div>
     <div class="kd-id-back-mid">${barcode(c.number, 220, 44)}<div class="kd-seal">${CREST(46)}<small>${esc(t('Seal of the Queen'))}</small></div></div>
     <p>${esc(t('This card belongs to the Royal Government of the Kingdom of ReTidl. If found, please return it to any Royal Moon Airlines desk.'))}</p>
     <div class="kd-mrz">${MRZ(c).map(esc).join('<br>')}</div>
@@ -444,7 +516,7 @@ function gov(s, host) {
     <div class="kd-officials">${K.officials.map((o, i) => `<article class="kd-official ${i === 0 ? 'queen' : ''}" data-key="${esc(o.key)}" style="--i:${i}">
       <div class="kd-off-photo">${o.photo ? `<img src="${esc(o.photo)}" alt="${esc(o.name)}">` : `<span>${esc(initials(o.name))}</span>`}${i === 0 ? '<svg class="kd-off-crown" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 17.5h18l1.3-11-5.8 4.5L12 4 7.5 11 1.7 6.5z" fill="#f7d774" stroke="#8a5d00" stroke-width="1.2" stroke-linejoin="round"/><rect x="3" y="18.5" width="18" height="2.5" rx="1" fill="#f7d774" stroke="#8a5d00" stroke-width="1"/></svg>' : ''}</div>
       <div class="kd-off-text"><small>${esc(t(o.title))}</small><b>${esc(o.name)}</b><p>${esc(t(o.bio))}</p>
-      ${K.canEdit ? `<div class="kd-row"><button type="button" class="kd-btn small ghost" data-k="photo">${esc(t(o.photo ? 'Change photo' : 'Add photo'))}</button>${o.photo ? `<button type="button" class="kd-btn small ghost" data-k="nophoto">${esc(t('Remove'))}</button>` : ''}</div>` : ''}</div>
+      ${K.canEdit && !o.photo ? `<div class="kd-row"><button type="button" class="kd-btn small ghost" data-k="photo">${esc(t('Add the official photo (final)'))}</button></div>` : ''}</div>
     </article>`).join('')}</div>
     <h2 class="kd-h2">${esc(t('Ministries'))}</h2>
     <div class="kd-ministries">${[['Ministry of State', 'Visas, embassies and friendships with other countries.'], ['Ministry of Education', 'Schools and the universities of Kindness Valley.'], ['Ministry of Pins', 'Keeps the kingdom beautiful, one pin at a time.'], ['Ministry of Transport', 'Royal Moon Airlines and every airport.'], ['Royal Treasury', 'ReCoins, the currency of the kingdom.']].map(([a, b]) => `<div><b>${esc(t(a))}</b><span>${esc(t(b))}</span></div>`).join('')}</div>`;
@@ -483,7 +555,7 @@ function map(s, host) {
     <div class="kd-mapwrap">
       <div class="kd-mapbox">${mapSVG(c.id)}</div>
       <aside class="kd-cityinfo">
-        <div class="kd-city-em">${c.emoji}</div>
+        <div class="kd-city-em">${mi(c.id, 28)}</div>
         <small>${esc(t(c.region))}${c.capital ? ' · ' + esc(t('Capital')) : ''}</small>
         <h2>${esc(t(c.name))} <span class="kd-code">${c.id}</span></h2>
         <p>${esc(t(c.desc))}</p>
@@ -492,7 +564,7 @@ function map(s, host) {
       </aside>
     </div>
     <h2 class="kd-h2">${esc(t('Every city'))}</h2>
-    <div class="kd-citylist">${K.cities.map((x) => `<button type="button" class="${x.id === c.id ? 'on' : ''}" data-k="city" data-city="${x.id}"><span>${x.emoji}</span><b>${esc(t(x.name))}</b><small>${esc(t(x.region))}</small></button>`).join('')}</div>`;
+    <div class="kd-citylist">${K.cities.map((x) => `<button type="button" class="${x.id === c.id ? 'on' : ''}" data-k="city" data-city="${x.id}"><span>${mi(x.id, 22)}</span><b>${esc(t(x.name))}</b><small>${esc(t(x.region))}</small></button>`).join('')}</div>`;
 }
 
 // ------------------------------------------------------------------ Flights (Royal Moon Airlines)
@@ -518,7 +590,7 @@ function fSearch(s, box) {
     <button class="kd-btn gold big">${esc(t('Search flights'))}</button>
   </form>
   <h2 class="kd-h2">${esc(t('Popular routes'))}</h2>
-  <div class="kd-routes">${[['RTC', 'MYH'], ['RTC', 'CKB'], ['JFS', 'URI'], ['CLP', 'DBC'], ['TDP', 'VLP'], ['RTC', 'LLK']].map(([a, b]) => `<button type="button" data-k="route" data-from="${a}" data-to="${b}"><span>${city(b).emoji}</span><b>${esc(cityName(a))} → ${esc(cityName(b))}</b><small>${esc(t('Daily nonstop flights'))}</small></button>`).join('')}</div>`;
+  <div class="kd-routes">${[['RTC', 'MYH'], ['RTC', 'CKB'], ['JFS', 'URI'], ['CLP', 'DBC'], ['TDP', 'VLP'], ['RTC', 'LLK']].map(([a, b]) => `<button type="button" data-k="route" data-from="${a}" data-to="${b}"><span>${mi(b, 24)}</span><b>${esc(cityName(a))} → ${esc(cityName(b))}</b><small>${esc(t('Daily nonstop flights'))}</small></button>`).join('')}</div>`;
 }
 async function fResults(s, box) {
   const q = s.fl.q;
@@ -587,7 +659,7 @@ function fPax(s, box) {
     ${Array.from({ length: f.q.pax }, (_, i) => `<fieldset><legend>${esc(t('Passenger {n}', { n: i + 1 }))} · ${esc(t('Seat {s}', { s: f.seats[i] }))}</legend>
       <label class="kd-field"><span>${esc(t('Full name'))}</span><input class="kd-in" name="n${i}" maxlength="60" value="${esc(f.names[i] || '')}" required></label></fieldset>`).join('')}
     <fieldset><legend>${esc(t('Checked bags'))}</legend>
-      <div class="kd-bags"><button type="button" class="kd-round" data-k="bags" data-d="-1">−</button><b>${f.bags || 0}</b><button type="button" class="kd-round" data-k="bags" data-d="1">+</button><span>${esc(t('{c} each, up to 2 per passenger', { c: coins(25) }))}</span></div>
+      <div class="kd-bags"><button type="button" class="kd-round" data-k="bags" data-d="-1" aria-label="−">${mi('remove', 20)}</button><b>${f.bags || 0}</b><button type="button" class="kd-round" data-k="bags" data-d="1" aria-label="+">${mi('add', 20)}</button><span>${esc(t('{c} each, up to 2 per passenger', { c: coins(25) }))}</span></div>
     </fieldset>
     <div class="kd-row"><button type="button" class="kd-btn ghost" data-k="fstep" data-step="seats">${esc(t('Back'))}</button><button class="kd-btn">${esc(t('Continue'))}</button></div>
   </form>`;
@@ -611,6 +683,7 @@ function fPay(s, box) {
       ${bags ? `<div><span>${esc(t('{n} checked bags', { n: f.bags }))}</span><b>${coins(bags)}</b></div>` : ''}
       <div><span>${esc(t('Royal airport tax'))}</span><b>${coins(tax)}</b></div>
       <div class="sum"><span>${esc(t('Total'))}</span><b>${coins(total)}</b></div>
+      ${K.me.citizen ? `<label class="kd-field kd-cidpay"><span>${esc(t('Citizenship ID (20% off for citizens)'))}</span><input class="kd-in" id="kd-cid" placeholder="RC-0000-0000" autocomplete="off"></label>` : ''}
       <div class="kd-treasury"><span>${esc(t('Pay with'))}</span><b>${esc(t('Royal Treasury account'))}</b><small>${esc(t('Balance: {c}', { c: coins(K.me.coins) }))}</small></div>
       ${!ok ? `<div class="kd-note">${ICON.warn}<div><b>${esc(t('You need a visa or citizenship to fly'))}</b><span>${esc(t('Apply for a visa first. It only takes a minute.'))}</span></div></div><button type="button" class="kd-btn" data-k="go" data-p="visa">${esc(t('Apply for a visa'))}</button>`
         : K.me.coins < total ? `<div class="kd-note">${ICON.warn}<div><b>${esc(t('Not enough ReCoins'))}</b><span>${esc(t('Choose a cheaper fare, or become a citizen to get {c} from the Royal Treasury.', { c: coins(2500) }))}</span></div></div>`
@@ -640,7 +713,7 @@ function boardingPass(b, i) {
 }
 function fDone(s, box) {
   const b = s.fl.booking;
-  box.innerHTML = `<div class="kd-done"><svg class="kd-done-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg><h2>${esc(t('Your flight is booked!'))}</h2><p>${esc(t('Booking code {pnr}. Have a royal flight!', { pnr: b.pnr }))}</p></div>
+  box.innerHTML = `<div class="kd-done">${mi('done', 72, 'kd-done-ic')}<h2>${esc(t('Your flight is booked!'))}</h2><p>${esc(t('Booking code {pnr}. Have a royal flight!', { pnr: b.pnr }))}</p></div>
     <div class="kd-bps-done">${b.names.map((_, i) => boardingPass(b, i)).join('')}</div>
     <div class="kd-row"><button type="button" class="kd-btn" data-k="fstep" data-step="trips">${esc(t('My trips'))}</button><button type="button" class="kd-btn ghost" data-k="fstep" data-step="search">${esc(t('Book another flight'))}</button></div>`;
 }
@@ -684,6 +757,13 @@ async function onClick(s, e) {
     case 'exit': return closeKingdom();
     case 'how': { const box = s.el.querySelector('.kd-howbox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); return; }
     case 'renew': s.renew = true; return page(s);
+    case 'withdraw': {
+      if (!(await confirmModal({ title: t('Withdraw application?'), body: esc(t('Your application and your note will be deleted. You can apply again later.')), submit: t('Withdraw'), danger: true }))) return;
+      const r = await req('kd:withdraw', { id: b.dataset.id });
+      if (r.error) return toast(t(r.error), 'error');
+      K.me = r.me;
+      return page(s);
+    }
     case 'unrenew': s.renew = false; return page(s);
     case 'flip': return s.el.querySelector('.kd-reid')?.classList.toggle('flipped');
     case 'download': return downloadReid();
@@ -716,8 +796,8 @@ async function onClick(s, e) {
     }
     case 'pay': {
       b.disabled = true;
-      const done = processing(s.el.querySelector('.kd'), t('Paying with the Royal Treasury…'), ['Contacting the Royal Treasury', 'Holding your seats', 'Printing your boarding passes'], 1500);
-      const [r] = await Promise.all([req('kd:book', { flight: f.flight.id, fare: f.fare, seats: f.seats, names: f.names, bags: f.bags || 0 }), wait(1500)]);
+      const done = processing(s.el.querySelector('.kd'), t('Paying with the Royal Treasury…'), ['Contacting the Royal Treasury', 'Holding your seats', 'Printing your boarding passes'], 2600);
+      const [r] = await Promise.all([req('kd:book', { flight: f.flight.id, fare: f.fare, seats: f.seats, names: f.names, bags: f.bags || 0, cid: s.el.querySelector('#kd-cid')?.value.trim() || undefined }), wait(2600)]);
       done();
       if (r.error) { b.disabled = false; return toast(t(r.error), 'error'); }
       K.me = r.me; f.booking = r.booking; f.step = 'done'; f.seats = []; f.names = []; f.bags = 0;
@@ -751,6 +831,7 @@ async function onClick(s, e) {
         if (!img) return toast(t('That picture could not be read.'), 'error');
         const up = await req('clips:photo', { image: img.url });
         if (up.error) return toast(t(up.error), 'error');
+        if (!(await confirmModal({ title: t('Add the official photo'), body: esc(t('This photo is final: everyone will see it, and nobody can change or remove it later.')), submit: t('Add photo') }))) return;
         const r = await req('kd:official', { key, photo: up.url });
         if (r.error) return toast(t(r.error), 'error');
         K.officials.find((o) => o.key === key).photo = r.photo;
@@ -758,13 +839,6 @@ async function onClick(s, e) {
       };
       inp.click();
       return;
-    }
-    case 'nophoto': {
-      const key = b.closest('[data-key]').dataset.key;
-      const r = await req('kd:official', { key, photo: null });
-      if (r.error) return toast(t(r.error), 'error');
-      K.officials.find((o) => o.key === key).photo = null;
-      return page(s);
     }
   }
 }
@@ -787,26 +861,47 @@ async function onSubmit(s, form) {
   if (kind === 'visa') {
     if (!form.pin.checked) return toast(t('Please promise to pin at least one beautiful thing.'), 'error');
     btn.disabled = true;
-    const done = processing(s.el.querySelector('.kd'), t('The Ministry of State is checking your application…'), ['Checking your details', 'Checking the list of visas', 'Stamping your visa'], 1600);
-    const [r] = await Promise.all([req('kd:visa', { type: form.type.value, stay: Number(form.stay.value), city: form.city.value, purpose: form.purpose.value, honest: form.honest.checked }), wait(1600)]);
+    const done = processing(s.el.querySelector('.kd'), t('Sending your application to the Ministry of State…'), ['Checking your details', 'Attaching your note', 'Sending it for the royal stamp'], 2600);
+    const [r] = await Promise.all([req('kd:visa', { type: form.type.value, stay: Number(form.stay.value), city: form.city.value, purpose: form.purpose.value, note: form.note.value, honest: form.honest.checked }), wait(2600)]);
     done();
     btn.disabled = false;
     if (r.error) return toast(t(r.error), 'error');
     K.me = r.me; s.renew = false;
     refreshHead(s);
-    toast(t('Your visa has been approved!'));
+    toast(t('Application sent. It now waits for the royal stamp.'));
+    s.el.querySelector('.kd').scrollTop = 0;
     return page(s);
   }
   if (kind === 'citizen') {
     btn.disabled = true;
-    const done = processing(s.el.querySelector('.kd'), t('Preparing your citizenship ceremony…'), ['Marking your test', 'Recording your oath', 'Printing your ReID'], 2000);
-    const [r] = await Promise.all([req('kd:citizen', { city: form.city.value, oath: form.oath.checked, answers: K.quiz.map((_, i) => form.querySelector(`[name=q${i}]:checked`)?.value ?? -1) }), wait(1800)]);
+    const done = processing(s.el.querySelector('.kd'), t('Sending your citizenship application…'), ['Marking your test', 'Recording your oath', 'Sending it for the royal stamp'], 3000);
+    const [r] = await Promise.all([req('kd:citizen', { city: form.city.value, oath: form.oath.checked, note: form.note.value, answers: K.quiz.map((_, i) => form.querySelector(`[name=q${i}]:checked`)?.value ?? -1) }), wait(3000)]);
     done();
     btn.disabled = false;
     if (r.error) return toast(t(r.error), 'error');
     K.me = r.me;
     refreshHead(s);
-    toast(t('Welcome, citizen! {c} from the Royal Treasury are yours.', { c: coins(r.grant) }));
-    return go(s, 'reid');
+    toast(t('Application sent. It now waits for the royal stamp.'));
+    s.el.querySelector('.kd').scrollTop = 0;
+    return page(s);
+  }
+  if (kind === 'home') {
+    btn.disabled = true;
+    const r = await req('kd:home', { city: form.city.value, show: form.show.checked });
+    btn.disabled = false;
+    if (r.error) return toast(t(r.error), 'error');
+    K.me = r.me;
+    toast(t('Saved'));
+    return page(s);
+  }
+  if (kind === 'allowance') {
+    btn.disabled = true;
+    const r = await req('kd:allowance', { cid: form.cid.value });
+    btn.disabled = false;
+    if (r.error) return toast(t(r.error), 'error');
+    K.me = r.me;
+    refreshHead(s);
+    toast(t('{c} from the Royal Treasury are yours.', { c: coins(r.amount) }));
+    return page(s);
   }
 }

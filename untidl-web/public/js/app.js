@@ -511,6 +511,7 @@ async function onReady(d) {
 
 function bindSocket(sock) {
   import('./lives.js').then((m) => m.bindLives(sock)); // (lives: server/lives.js)
+  sock.on('kd:update', (x) => import('./kingdom.js').then((m) => m.kingdomUpdate(x))); // (staff stamped or refused a Kingdom application)
   sock.on('me', (u) => {
     if (S.me && S.me.e2ee !== u.e2ee) setTimeout(() => import('./e2ee.js').then((m) => m.refreshState()).then(refresh)); // (encryption turned on, or a new key)
     const composerChanged = !!S.me && (S.me.mute?.until || 0) !== (u.mute?.until || 0);
@@ -890,7 +891,7 @@ export function renderRail() {
       <span class="pill"></span><div class="rail-icon rail-clips"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3.4"/><path fill-rule="evenodd" d="M24 12.5c-6 0-10 4.2-10 9.4 0 3.7 2.1 6.2 5 7l-1.7 7.1 5.3-4.4h1.4c6 0 10-4.3 10-10.6 0-4.6-4-8.5-10-8.5Zm0 5.7a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 1 0 0-7.2Z" fill="currentColor"/></svg></div>
     </div>
     <div class="rail-item rail-kingdom" data-act="kingdom" data-tip="${esc(tt('Kingdom of ReTidl'))}" data-tip-pos="right">
-      <span class="pill"></span><div class="rail-icon rail-clips"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M3.5 17.5h17l1.2-10.5-5.4 4.2L12 4.5l-4.3 6.7L2.3 7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M4 20.5h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+      <span class="pill"></span><div class="rail-icon rail-clips"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path fill="currentColor" d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg></div>
     </div>
     ${NO_OM || OM_GONE ? '' : `<div class="rail-item ${home && !S.view.channel && S.view.friendsTab === 'omtidl' ? 'active' : ''}" data-act="omtidl" data-tip="OmTidl" data-tip-pos="right">
       <span class="pill"></span><div class="rail-icon rail-clips">${icon('shuffle', 24)}</div>
@@ -1138,7 +1139,7 @@ function homeSidebar() {
       <div class="sb-nav sb-store ${home && S.view.friendsTab === 'store' ? 'active' : ''}" data-act="store">${icon('store', 24)}<span>${tt('Store')}</span></div>
       <div class="sb-nav sb-unreads" data-act="unreads"><svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><path d="M24 4C12.4 4 4 12.2 4 23.4c0 6 2.5 11 6.6 14.4L9 44l7.4-3.4c2.4.8 4.9 1.2 7.6 1.2 11.6 0 20-8.2 20-19.4S35.6 4 24 4Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><path d="M15.5 17v8.2c0 3.6 2.4 5.8 5.6 5.8s5.6-2.2 5.6-5.8V17M31.5 31V22.5c0-3 1.7-4.9 4.6-4.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span>UnReads</span><span class="badge ur-new-badge">${tt('New')}</span></div>
       <div class="sb-nav sb-respace" data-act="respace"><svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3.4"/><path fill-rule="evenodd" d="M24 12.5c-6 0-10 4.2-10 9.4 0 3.7 2.1 6.2 5 7l-1.7 7.1 5.3-4.4h1.4c6 0 10-4.3 10-10.6 0-4.6-4-8.5-10-8.5Zm0 5.7a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 1 0 0-7.2Z" fill="currentColor"/></svg><span>ReSpace</span><span class="badge ur-new-badge">${tt('New')}</span></div>
-      <div class="sb-nav sb-kingdom" data-act="kingdom"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3.5 17.5h17l1.2-10.5-5.4 4.2L12 4.5l-4.3 6.7L2.3 7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M4 20.5h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>${tt('Kingdom of ReTidl')}</span></div>
+      <div class="sb-nav sb-kingdom" data-act="kingdom"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg><span>${tt('Kingdom of ReTidl')}</span></div>
       <div class="sb-nav sb-wrapped" data-act="wrapped"><span class="sb-wrap-ic">✨</span><span>Wrapped 2026</span><span class="badge ur-new-badge">${tt('New')}</span></div>
       <div class="sb-nav ${awardsActive ? 'active' : ''}" data-act="awards">${icon('gift', 24)}<span>Awards</span>${awardsOpen ? `<span class="badge">${awardsOpen}</span>` : ''}</div>
       <div class="sb-nav ${downloadActive ? 'active' : ''}" data-act="download">${icon('computer', 24)}<span>Download</span></div>
