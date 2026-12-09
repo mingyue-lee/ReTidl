@@ -841,17 +841,6 @@ async function drawFeed(body, { following = false } = {}) {
       <div class="cm-replying" hidden><span></span><button type="button" data-cm-noreply aria-label="${t('Cancel')}">${icon('close', 16)}</button></div>
       <form class="cm-form" data-custom-emoji><input class="input" name="text" maxlength="300" autocomplete="off" placeholder="${esc(t('Add a comment…'))}"><button type="button" class="cm-gif-btn" data-cm-image data-tip="${t('Send a photo')}">${icon('image', 18)}</button><button type="button" class="cm-gif-btn" data-cm-sticker data-keep-popout data-tip="${t('Send a sticker')}">${icon('sticker', 18)}</button><button type="button" class="cm-gif-btn" data-cm-gif data-keep-popout data-tip="${t('Send a GIF')}">GIF</button><button class="btn btn-brand btn-sm" aria-label="${t('Send')}">${icon('send', 18)}</button></form>`;
     const listEl = $('.cm-list', panel);
-    // (Phone web on a phone, the old look of the phone app: clip comments aren't there any more, as it's ending on
-    // 1 January 2027. Not on a tablet: tablets have no new look of their own yet, so their comments keep working)
-    // (also a phone's browser, and app versions that don't say they're Phone web: any phone showing the website)
-    const tablet = Math.min(screen.width, screen.height) >= 600;
-    const phone = !tablet && (!!window.accordMobile || matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPod/i.test(navigator.userAgent));
-    if (phone && !['page', 'native'].includes(window.accordMobile?.shell)) {
-      $('.cm-form', panel).hidden = true;
-      listEl.innerHTML = `<div class="cm-empty cm-gone">${icon('warning', 30)}<b>${t('Could not reach comments')}</b><code>Error: 410 outdated API version</code><button type="button" class="btn btn-brand btn-sm" data-pw-learn>${t('Learn more')}</button></div>`;
-      $('[data-pw-learn]', listEl).onclick = phoneWebHelp;
-      return;
-    }
     const bar = $('.cm-replying', panel);
     const input = $('.cm-form input', panel);
     const all = new Map(); // every comment and answer on screen, by id
