@@ -16,15 +16,39 @@ let K = null; // what the server sent (kd:state)
 const CREST = (size = 44) => `<svg class="kd-crest" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
   <path d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="#3b1a6e" stroke="#d4af37" stroke-width="3"/>
   <path d="M32 9 51 16v14c0 12-8 21-19 25C21 51 13 42 13 30V16z" fill="none" stroke="#d4af37" stroke-width="1" opacity=".6"/>
-  <path d="M18 36h28l2-14-8 6-8-11-8 11-8-6z" fill="#d4af37"/><rect x="18" y="38" width="28" height="4" rx="1.5" fill="#d4af37"/>
-  <circle cx="32" cy="17" r="2.2" fill="#fff"/><circle cx="16" cy="21" r="1.8" fill="#fff"/><circle cx="48" cy="21" r="1.8" fill="#fff"/>
-  <path d="M27 48a6 6 0 1 0 8-6 7 7 0 1 1-8 6z" fill="#e9d5ff"/></svg>`;
+  <path d="M16 37h32l2.6-16-9.3 7.2L32 16l-9.3 12.2L13.4 21z" fill="#d4af37" stroke="#b8922a" stroke-width=".8" stroke-linejoin="round"/>
+  <rect x="16" y="39" width="32" height="4.4" rx="1.6" fill="#d4af37"/><circle cx="24" cy="41.2" r="1" fill="#3b1a6e"/><circle cx="32" cy="41.2" r="1.1" fill="#e9d5ff"/><circle cx="40" cy="41.2" r="1" fill="#3b1a6e"/>
+  <circle cx="32" cy="14.6" r="2.3" fill="#fff"/><circle cx="13.2" cy="19.6" r="1.9" fill="#fff"/><circle cx="50.8" cy="19.6" r="1.9" fill="#fff"/>
+  <path d="M32 45.2l1.3 3.1 3.4.2-2.6 2.2.8 3.3-2.9-1.8-2.9 1.8.8-3.3-2.6-2.2 3.4-.2z" fill="#e9d5ff"/></svg>`;
+/** the royal rubber stamp: a round seal with the crown, APPROVED across it, the date and who stamped it */
+let stampN = 0;
+const STAMP = ({ by = '', at = 0, word = 'APPROVED', ink = '#4b2390' } = {}) => {
+  const id = 'kdst' + (++stampN);
+  const top = t('KINGDOM OF RETIDL').toUpperCase(), bottom = t('Royal Registry').toUpperCase();
+  // text on an arc: squeezed only when it is too long for it
+  const arc = (text, path, max) => `<text fill="${ink}" stroke="none" font-family="system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="1.5" text-anchor="middle"><textPath href="#${id}${path}" startOffset="50%"${[...text].length * 10.3 > max ? ` textLength="${max}" lengthAdjust="spacingAndGlyphs"` : ''}>${esc(text)}</textPath></text>`;
+  const w = t(word).toUpperCase(), fs = Math.min(30, Math.round(150 / (0.66 * Math.max(4, [...w].length))));
+  return `<svg class="kd-stampsvg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="${esc(w)}">
+  <defs><filter id="${id}f" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${stampN}" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 .85 1 1 .9 1"/></feComponentTransfer></filter>
+    <path id="${id}t" d="M39.9 78.1A64 64 0 0 1 160.1 78.1"/><path id="${id}b" d="M27.6 126.3A77 77 0 0 0 172.4 126.3"/></defs>
+  <g filter="url(#${id}f)" fill="none" stroke="${ink}">
+    <circle cx="100" cy="100" r="93" stroke-width="5"/><circle cx="100" cy="100" r="85" stroke-width="1.6"/><circle cx="100" cy="100" r="57" stroke-width="2"/>
+    ${arc(top, 't', 150)}${arc(bottom, 'b', 180)}
+    <path d="M78 74h44l3.5-20-12.5 9-13-16-13 16-12.5-9z" fill="${ink}" stroke="none"/><rect x="78" y="76" width="44" height="5" rx="2" fill="${ink}" stroke="none"/>
+    <rect x="8" y="88" width="184" height="34" rx="3" fill="${ink}" stroke="none"/><rect x="12" y="92" width="176" height="26" rx="2" stroke="#fff" stroke-width="1.2"/>
+    <text x="100" y="${105 + fs * 0.36}" text-anchor="middle" fill="#fff" stroke="none" font-family="system-ui, sans-serif" font-weight="900" font-size="${fs}" letter-spacing="2">${esc(w)}</text>
+    ${at ? `<text x="100" y="137" text-anchor="middle" fill="${ink}" stroke="none" font-family="ui-monospace, Consolas, monospace" font-weight="700" font-size="12">${esc(date(at).toUpperCase())}</text>` : ''}
+    ${by ? `<text x="100" y="149" text-anchor="middle" fill="${ink}" stroke="none" font-family="system-ui, sans-serif" font-weight="700" font-size="10.5">@${esc(by)}</text>` : ''}
+  </g></svg>`;
+};
 // Material icons (Google, Apache 2.0): the filled 24px shapes
 const MI = {
   home: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
   visa: 'M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
   citizen: 'M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z',
   family: 'M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63C19.68 7.55 18.92 7 18.06 7h-.12c-.86 0-1.63.55-1.9 1.37l-.86 2.58c1.08.6 1.82 1.73 1.82 3.05v8h3zm-7.5-10.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5S11 9.17 11 10s.67 1.5 1.5 1.5zM5.5 6c1.11 0 2-.89 2-2s-.89-2-2-2-2 .89-2 2 .89 2 2 2zm2 16v-7H9V9c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6h1.5v7h4zm6.5 0v-4h1v-4c0-.82-.68-1.5-1.5-1.5h-2c-.82 0-1.5.68-1.5 1.5v4h1v4h3z',
+  music: 'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
   tree: 'M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z',
   favorite: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
   face: 'M9 11.75c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zm6 0c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.29.02-.58.05-.86 2.36-1.05 4.23-2.98 5.21-5.37C11.07 8.33 14.05 10 17.42 10c.78 0 1.53-.09 2.25-.26.21.71.33 1.47.33 2.26 0 4.41-3.59 8-8 8z',
@@ -242,7 +266,8 @@ function home(s, host) {
     ['map', 'Map of the kingdom', 'Every city, region and island.'], ['gov', 'Government', 'Meet the Queen and her officials.'], ['beauties', 'See the beauties', 'The most beautiful pins of the kingdom.']];
   const next = st === 'visitor' ? ['visa', 'Apply for a visa'] : st === 'visa' ? ['citizen', 'Apply for citizenship'] : ['reid', 'Show my ReID'];
   const arrow = mi('arrow', 18, 'kd-arrow');
-  const news = [['Royal decree', 'Lilac is now the official colour of every Monday', 'By order of Her Majesty Queen MingYue, everyone is asked to wear or pin something lilac on Mondays.', 2],
+  const news = [['Royal decree', 'The Royal March is the official anthem of the kingdom', 'Learn it by heart: it is now part of the citizenship test. Read it and sing along on the Government page.', 1],
+    ['Royal decree', 'Lilac is now the official colour of every Monday', 'By order of Her Majesty Queen MingYue, everyone is asked to wear or pin something lilac on Mondays.', 2],
     ['Ministry of Transport', 'Royal Moon Airlines now flies to the UnRead Isles', 'New daily flights from ReTidl City. Royal Class passengers get a free book.', 6],
     ['Ministry of Education', 'Secretary Degeneres opens a new university in Kindness Valley', 'Its first lesson: be kind to one another.', 11]];
   host.innerHTML = `
@@ -287,7 +312,7 @@ function visaSticker(v) {
   const mrz = `V<RTD${(S.me.username || '').toUpperCase().replace(/[^A-Z0-9]/g, '<').padEnd(20, '<').slice(0, 20)}<<<<<<<<<<<<<<<<<<<`.slice(0, 44);
   const mrz2 = `${v.number.replace(/-/g, '')}<RTD${new Date(v.until).toISOString().slice(2, 10).replace(/-/g, '')}<${v.type.toUpperCase()}`.padEnd(44, '<').slice(0, 44);
   return `<div class="kd-visa-card">
-    <div class="kd-visa-top">${CREST(34)}<b>${esc(t('KINGDOM OF RETIDL · VISA'))}</b><span class="kd-stamp">${esc(t('APPROVED'))}${v.stampedBy ? `<small>@${esc(v.stampedBy)}</small>` : ''}</span></div>
+    <div class="kd-visa-top">${CREST(34)}<b>${esc(t('KINGDOM OF RETIDL · VISA'))}</b><span class="kd-stamp">${STAMP({ by: v.stampedBy, at: v.at })}</span></div>
     <div class="kd-visa-body">
       <img class="kd-photo" src="${esc(avatarUrl(S.me))}" alt="">
       <dl>
@@ -711,10 +736,11 @@ async function certImage(kind, x) {
   g.strokeStyle = '#1b1530'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(170, H - 210); g.lineTo(560, H - 210); g.stroke();
   g.font = 'italic 46px "Brush Script MT", "Segoe Script", cursive'; g.fillStyle = '#3b1a6e'; g.fillText('MingYue', 230, H - 222);
   g.font = '600 18px system-ui, sans-serif'; g.fillStyle = '#514a66'; g.fillText(t('Her Majesty Queen MingYue'), 170, H - 182);
-  g.save(); g.translate(720, H - 230); g.rotate(-0.16);
-  g.strokeStyle = '#16794a'; g.lineWidth = 5; g.strokeRect(-150, -46, 300, 92); g.lineWidth = 2; g.strokeRect(-140, -36, 280, 72);
-  g.fillStyle = '#16794a'; g.font = '900 34px system-ui, sans-serif'; const ap = t('APPROVED'); g.fillText(ap, -g.measureText(ap).width / 2, 6);
-  g.font = '700 16px system-ui, sans-serif'; const by = x.stampedBy ? '@' + x.stampedBy : t('Royal Registry'); g.fillText(by, -g.measureText(by).width / 2, 28);
+  const stamp = new Image();
+  stamp.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(STAMP({ by: x.stampedBy, at: kind === 'm' ? x.marriedAt : x.at }));
+  await new Promise((ok) => { stamp.onload = ok; stamp.onerror = ok; });
+  g.save(); g.translate(740, H - 250); g.rotate(-0.2); g.globalAlpha = 0.92;
+  try { g.drawImage(stamp, -115, -115, 230, 230); } catch { /* */ }
   g.restore();
   g.font = '600 20px ui-monospace, Consolas, monospace'; g.fillStyle = '#1b1530'; g.fillText(t('Certificate no. {n}', { n: x.number }), 110, H - 110);
   g.font = '500 15px system-ui, sans-serif'; g.fillStyle = '#6b5b95'; const dis = t(DISCLAIMER); g.fillText(dis, W - 110 - g.measureText(dis).width, H - 110);
@@ -734,6 +760,43 @@ async function showCert(s, kind, id) {
 }
 
 // ------------------------------------------------------------------ Government
+// the Royal March: the national anthem. Always sung in English, so the words are not translated.
+const MARCH = [
+  ['Verse 1', ['Rise for your kingdom, ReTidl!', 'Your Queen is watching over you!', 'Stand together, strong and proud,', 'Let your voices shake the homophobes!']],
+  ['Verse 2', ['Do not stop fighting, protect our land,', 'Forever loyal, hand in hand.', 'The land of divas, femininity,', 'Where Wi-Fi never disconnects']],
+  ['Chorus', ['ReTidl, ReTidl', 'Long live the Queen upon her throne!', 'She will bless us with her horn', 'This kingdom is our very own!']],
+  ['Verse 3', ['Ming Yue may bless you if you serve correctly,', 'And grant you royal favour most respectfully.', 'But cross the crown and break the rule,', 'And face the shit of the royal jail!']],
+  ['Finale', ['No crown shall fall, no flag shall fade,', 'Our glorious kingdom shall never degrade.', "Long live the Queen MingYue's Official Kingdom Of ReTidl"]],
+];
+function marchHTML() {
+  let n = 0;
+  const facts = [['Official name', 'The Royal March of ReTidl'], ['When it is sung', 'At every Parliament session, every royal wedding and every citizenship ceremony.'],
+    ['How to sing it', 'Standing up, with your hand on your heart. Never sitting down: the Queen is watching.'], ['Language', 'Always sung in English, in every city of the kingdom.']];
+  return `<h2 class="kd-h2 kd-h2ic" id="kd-march">${ICON.music}${esc(t('The Royal March'))}</h2>
+    <p class="kd-hint">${esc(t('The national anthem of the Kingdom of ReTidl. Every citizen should know it by heart: the citizenship test asks about it.'))}</p>
+    <div class="kd-march">
+      <div class="kd-march-words" lang="en">${MARCH.map(([part, lines]) => `<section class="${part === 'Chorus' ? 'chorus' : ''}"><small>${esc(t(part))}</small>${lines.map((l) => `<p data-line="${n++}">${esc(l)}</p>`).join('')}</section>`).join('')}</div>
+      <aside class="kd-march-side">
+        <button type="button" class="kd-btn start" data-k="sing">${ICON.music}<span>${esc(t('Sing along'))}</span></button>
+        <dl>${facts.map(([a, b]) => `<div><dt>${esc(t(a))}</dt><dd>${esc(t(b))}</dd></div>`).join('')}</dl>
+      </aside>
+    </div>`;
+}
+/** lights up the march one line at a time; tap again to stop */
+function singAlong(btn) {
+  const box = btn.closest('.kd-march'), lines = [...box.querySelectorAll('[data-line]')];
+  if (box._sing) { clearInterval(box._sing); box._sing = null; lines.forEach((l) => l.classList.remove('on', 'sung')); btn.querySelector('span').textContent = t('Sing along'); return; }
+  let i = 0;
+  btn.querySelector('span').textContent = t('Stop');
+  const step = () => {
+    if (!box.isConnected || i > lines.length) { clearInterval(box._sing); box._sing = null; lines.forEach((l) => l.classList.remove('on', 'sung')); if (btn.isConnected) btn.querySelector('span').textContent = t('Sing along'); return; }
+    lines.forEach((l, j) => { l.classList.toggle('on', j === i); l.classList.toggle('sung', j < i); });
+    lines[i]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    i++;
+  };
+  step();
+  box._sing = setInterval(step, 2600);
+}
 function gov(s, host) {
   host.innerHTML = `<h1 class="kd-h1">${esc(t('Government'))}</h1>
     <p class="kd-lead">${esc(t('The Royal Government of the Kingdom of ReTidl, led by Her Majesty Queen MingYue.'))}</p>
@@ -743,7 +806,8 @@ function gov(s, host) {
       ${K.canEdit && !o.photo ? `<div class="kd-row"><button type="button" class="kd-btn small ghost" data-k="photo">${esc(t('Add the official photo (final)'))}</button></div>` : ''}</div>
     </article>`).join('')}</div>
     <h2 class="kd-h2">${esc(t('Ministries'))}</h2>
-    <div class="kd-ministries">${[['Ministry of State', 'Visas, embassies and friendships with other countries.'], ['Ministry of Education', 'Schools and the universities of Kindness Valley.'], ['Ministry of Pins', 'Keeps the kingdom beautiful, one pin at a time.'], ['Ministry of Transport', 'Royal Moon Airlines and every airport.'], ['Royal Treasury', 'ReCoins, the currency of the kingdom.']].map(([a, b]) => `<div><b>${esc(t(a))}</b><span>${esc(t(b))}</span></div>`).join('')}</div>`;
+    <div class="kd-ministries">${[['Ministry of State', 'Visas, embassies and friendships with other countries.'], ['Ministry of Education', 'Schools and the universities of Kindness Valley.'], ['Ministry of Pins', 'Keeps the kingdom beautiful, one pin at a time.'], ['Ministry of Transport', 'Royal Moon Airlines and every airport.'], ['Royal Treasury', 'ReCoins, the currency of the kingdom.']].map(([a, b]) => `<div><b>${esc(t(a))}</b><span>${esc(t(b))}</span></div>`).join('')}</div>
+    ${marchHTML()}`;
 }
 
 // ------------------------------------------------------------------ Map
@@ -1002,6 +1066,7 @@ async function onClick(s, e) {
       return page(s);
     }
     case 'cert': return showCert(s, b.dataset.cert, b.dataset.id);
+    case 'sing': return singAlong(b);
     case 'tree': { s.treeUser = b.dataset.id; return go(s, 'tree'); }
     case 'adoptans': {
       const r = await req('kd:adoptAnswer', { id: b.dataset.id, yes: !!b.dataset.yes });

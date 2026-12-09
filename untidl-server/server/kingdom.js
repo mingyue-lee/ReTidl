@@ -50,6 +50,11 @@ module.exports = function kingdom({ D, store, fail, str, clips, safety, pub, toU
     { q: 'Who is the Queen of the Motherland?', a: ['JiaFei', 'MingYue Li', 'Ellen Degeneres'], right: 1 },
     { q: 'What is the capital of the kingdom?', a: ['Clipton', 'Tide Port', 'ReTidl City'], right: 2 },
     { q: 'Who is the President of the Kingdom of ReTidl?', a: ['JiaFei', 'Shannon Debussy', 'CupcaKKe'], right: 0 },
+    // the Royal March (the national anthem, on the Government page)
+    { q: 'In the Royal March, whom do our voices shake?', a: ['The mountains', 'The homophobes', 'The palace walls'], right: 1 },
+    { q: 'In the land of divas, what never disconnects?', a: ['The phone lines', 'The royal post', 'The Wi-Fi'], right: 2 },
+    { q: 'In the Royal March, what will the Queen bless us with?', a: ['Her horn', 'Her crown', 'Free ReCoins'], right: 0 },
+    { q: 'What happens to those who cross the crown, says the Royal March?', a: ['They lose their visa', 'They face the royal jail', 'They sing the march twice'], right: 1 },
   ];
   const START_COINS = 2500, CITIZEN_GRANT = 2500, ALLOWANCE = 300, ALLOWANCE_EVERY = 7 * 864e5, CITIZEN_OFF = 0.2, NOTE_MIN = 30;
 
