@@ -764,7 +764,7 @@ async function showCert(s, kind, id) {
 }
 
 // ------------------------------------------------------------------ Government
-// the Royal March: the national anthem. Always sung in English, so the words are not translated.
+// the Royal March: the national anthem, verse by verse (shown without labels). Always sung in English, so the words are not translated.
 const MARCH = [
   ['Verse 1', ['Rise for your kingdom, ReTidl!', 'Your Queen is watching over you!', 'Stand together, strong and proud,', 'Let your voices shake the homophobes!']],
   ['Verse 2', ['Do not stop fighting, protect our land,', 'Forever loyal, hand in hand.', 'The land of divas, femininity,', 'Where Wi-Fi never disconnects']],
@@ -792,7 +792,7 @@ function marchHTML() {
   return `<section class="kd-symbol-head" id="kd-march"><small>${esc(t('The national anthem'))}</small><h2>${ICON.music}${esc(t('The Royal March'))}</h2>
     <p>${esc(t('The national anthem of the Kingdom of ReTidl. Every citizen should know it by heart: the citizenship test asks about it.'))}</p></section>
     <div class="kd-march big">
-      <div class="kd-march-words" lang="en">${MARCH.map(([part, lines]) => `<section class="${part === 'Chorus' ? 'chorus' : ''}"><small>${esc(t(part))}</small>${lines.map((l) => `<p data-line="${n++}">${esc(l)}</p>`).join('')}</section>`).join('')}</div>
+      <div class="kd-march-words" lang="en">${MARCH.map(([, lines]) => `<section>${lines.map((l) => `<p data-line="${n++}">${esc(l)}</p>`).join('')}</section>`).join('')}</div>
       <aside class="kd-march-side">
         <button type="button" class="kd-btn start" data-k="sing">${ICON.music}<span>${esc(t('Sing along'))}</span></button>
         <dl>${facts.map(([a, b]) => `<div><dt>${esc(t(a))}</dt><dd>${esc(t(b))}</dd></div>`).join('')}</dl>

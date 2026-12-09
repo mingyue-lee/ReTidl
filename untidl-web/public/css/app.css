@@ -9122,19 +9122,14 @@ select.kd-in { appearance: auto; }
 .kd-symbol-head p { margin: 0; font-size: 17px; color: var(--kd-soft); }
 .kd-march.big { margin-bottom: 48px; }
 .kd-march.big .kd-march-words { padding: 34px 40px; gap: 26px; text-align: center; }
-.kd-march.big .kd-march-words section.chorus { margin: 0 -20px; padding: 18px 20px; }
 .kd-march.big .kd-march-words p { font-size: 25px; line-height: 1.5; transform-origin: center; }
-.kd-march.big .kd-march-words small { font-size: 12px; }
 @media (max-width: 860px) { .kd-symbol { grid-template-columns: 1fr; padding: 28px 20px 40px 24px; gap: 30px; } .kd-symbol-text h2 { font-size: 34px; } .kd-symbol-head h2 { font-size: 36px; } .kd-symbol-head h2 svg { width: 30px; height: 30px; }
   .kd-march.big .kd-march-words { padding: 22px 18px; } .kd-march.big .kd-march-words p { font-size: 19px; } }
 /* the Royal March */
 .kd-march { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; margin: 0 0 28px; }
 .kd-march-words { background: #fff; border: 1px solid var(--kd-line); border-top: 5px solid var(--kd-gold); border-radius: 6px; padding: 22px 26px; display: flex; flex-direction: column; gap: 18px; }
 .kd-march-words section { display: flex; flex-direction: column; gap: 2px; }
-.kd-march-words section.chorus { padding: 12px 16px; margin: 0 -16px; background: var(--kd-royal-l); border-radius: 6px; }
-.kd-march-words small { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--kd-soft); margin-bottom: 4px; }
 .kd-march-words p { margin: 0; font: 19px/1.55 var(--kd-serif); color: var(--kd-ink); transition: color .5s, transform .5s, opacity .5s; transform-origin: left center; }
-.kd-march-words section.chorus p { font-weight: 700; color: var(--kd-royal); }
 .kd-march-words p.on { color: #8a5d00; transform: scale(1.04); }
 .kd-march-words p.sung { opacity: .45; }
 .kd-march-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 12px; }
