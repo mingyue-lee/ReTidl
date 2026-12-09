@@ -1,12 +1,12 @@
 // The Queen MingYue's Official Kingdom of ReTidl (server/kingdom.js): a make-believe country's government website,
-// opened from ReSpace (the crown in its rail). Pages: Home, Visa, Citizenship, ReID (the citizen's ID card), Government
+// opened from its own crown in the app's rail, under ReSpace (app.js). Pages: Home, Visa, Citizenship, ReID (the citizen's ID card), Government
 // (the officials and their photos), Map (every city), Flights (Royal Moon Airlines: search, fares, seats, passengers,
 // paying with ReCoins, boarding passes, My trips) and Beauties (ReSpace pins tagged #beauties).
 // Every page says it is not a real country. Styles: .kd in app.css (always light, like a government site).
 import { S } from './state.js';
 import { req } from './net.js';
 import { esc, toast, readImage, avatarUrl } from './util.js';
-import { confirmModal } from './ui.js';
+import { confirmModal, registerLayer } from './ui.js';
 import { t } from './i18n.js';
 
 const DISCLAIMER = "The Queen MingYue's Official Kingdom Of ReTidl is not a physical and real country";
@@ -14,9 +14,9 @@ const PAGES = [['home', 'Home'], ['visa', 'Visa'], ['citizen', 'Citizenship'], [
 let K = null; // what the server sent (kd:state)
 
 const CREST = (size = 44) => `<svg class="kd-crest" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
-  <defs><linearGradient id="kdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d774"/><stop offset="1" stop-color="#c9971c"/></linearGradient></defs>
-  <path d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="#5b21b6" stroke="url(#kdg)" stroke-width="3"/>
-  <path d="M18 36h28l2-14-8 6-8-11-8 11-8-6z" fill="url(#kdg)"/><rect x="18" y="38" width="28" height="4" rx="1.5" fill="url(#kdg)"/>
+  <path d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="#3b1a6e" stroke="#d4af37" stroke-width="3"/>
+  <path d="M32 9 51 16v14c0 12-8 21-19 25C21 51 13 42 13 30V16z" fill="none" stroke="#d4af37" stroke-width="1" opacity=".6"/>
+  <path d="M18 36h28l2-14-8 6-8-11-8 11-8-6z" fill="#d4af37"/><rect x="18" y="38" width="28" height="4" rx="1.5" fill="#d4af37"/>
   <circle cx="32" cy="17" r="2.2" fill="#fff"/><circle cx="16" cy="21" r="1.8" fill="#fff"/><circle cx="48" cy="21" r="1.8" fill="#fff"/>
   <path d="M27 48a6 6 0 1 0 8-6 7 7 0 1 1-8 6z" fill="#e9d5ff"/></svg>`;
 const ICON = {
@@ -52,10 +52,12 @@ const VISA = { tourist: ['Tourist visa', 'Sightseeing, pinning and visiting frie
   work: ['Work visa', 'Work for a company or the Royal Government.'], royal: ['Royal guest visa', 'Invited by the Queen herself.'] };
 const FARES = { basic: ['Basic', ['Seat in Economy', 'Hand luggage', '50% refund if you cancel']], classic: ['Classic', ['Seat in Economy', 'Hand luggage', 'Free cancellation', 'Royal snack box']],
   royal: ['Royal', ['Seat in Royal Class', 'Priority boarding', 'Free cancellation', 'Palace lounge', 'Champagne & lilac cake']] };
-function processing(host, text) {
+function processing(host, text, steps = [], ms = 1500) {
   const o = document.createElement('div');
   o.className = 'kd-processing';
-  o.innerHTML = `<div class="kd-spin"></div><b>${esc(text)}</b>`;
+  const each = ms / Math.max(1, steps.length);
+  o.innerHTML = `<div class="kd-proc-card">${CREST(48)}<b>${esc(text)}</b><div class="kd-bar"><i style="animation-duration:${ms}ms"></i></div>
+    <ol>${steps.map((x, i) => `<li style="--d:${Math.round(i * each)}ms;--e:${Math.round((i + 1) * each - 60)}ms"><span></span>${esc(t(x))}</li>`).join('')}</ol></div>`;
   host.append(o);
   return () => o.remove();
 }
@@ -69,13 +71,44 @@ function barcode(text, w = 240, h = 48) {
   return `<svg class="kd-barcode" viewBox="0 0 ${x} ${h}" width="${w}" height="${h}" preserveAspectRatio="none" aria-hidden="true">${bars}</svg>`;
 }
 
+// ------------------------------------------------------------------ the window (its own icon in the app's rail, under ReSpace)
+let root = null, unlayer = null;
+/** open the Kingdom over everything (page: home, visa, …) */
+export function openKingdom(page = 'home') {
+  if (root) { go(root._s, PAGES.some(([p]) => p === page) ? page : 'home'); return; }
+  root = document.createElement('div');
+  root.className = 'kd-layer layer';
+  (document.getElementById('layers') || document.body).append(root);
+  unlayer = registerLayer({ close: closeKingdom });
+  const s = { el: root };
+  root._s = s;
+  drawKingdom(s, { page, openPin: (id) => import('./respace.js').then((m) => m.openRespace({ pin: id })) });
+}
+export function closeKingdom() {
+  unlayer?.();
+  unlayer = null;
+  const el = root;
+  root = null;
+  if (/^#kingdom/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  if (!el) return;
+  el.classList.add('out');
+  setTimeout(() => el.remove(), 220);
+}
+/** a #kingdom/… link (opening ReTidl with one) */
+export function openFromHash(hash = location.hash) {
+  const m = /^#kingdom(?:\/(\w+))?/.exec(hash);
+  if (!m) return false;
+  openKingdom(m[1] || 'home');
+  return true;
+}
+
 // ------------------------------------------------------------------ the site
-/** draw the Kingdom into a ReSpace screen (s.el). openPin opens a ReSpace pin */
+/** draw the Kingdom into s.el. openPin opens a ReSpace pin */
 export async function drawKingdom(s, { openPin, page = 'home' } = {}) {
   s.page = PAGES.some(([p]) => p === page) ? page : 'home';
   s.openPin = openPin;
-  s.el.innerHTML = '<div class="kd"><div class="kd-loading"><div class="kd-spin"></div></div></div>';
-  const r = await req('kd:state');
+  s.el.innerHTML = `<div class="kd"><div class="kd-boot">${CREST(72)}<div class="kd-bar"><i></i></div></div></div>`;
+  const [r] = await Promise.all([req('kd:state'), wait(450)]);
   if (r.error) { s.el.querySelector('.kd').innerHTML = `<div class="kd-empty">${esc(t(r.error))}</div>`; return; }
   K = r;
   s.fl ||= { step: 'search', q: { from: 'RTC', to: 'MYH', date: addDays(today(), 7), pax: 1 } };
@@ -83,34 +116,93 @@ export async function drawKingdom(s, { openPin, page = 'home' } = {}) {
   s.el.addEventListener('submit', (e) => { e.preventDefault(); e.stopPropagation(); onSubmit(s, e.target); });
   frame(s);
 }
+const FLAG = '<svg class="kd-flag" viewBox="0 0 30 20" width="20" height="13" aria-hidden="true"><rect width="30" height="20" fill="#3b1a6e"/><rect y="7.5" width="30" height="5" fill="#d4af37"/><circle cx="15" cy="10" r="4.2" fill="#3b1a6e" stroke="#d4af37" stroke-width="1.4"/></svg>';
+function whoHTML() {
+  const st = status();
+  return `<span class="kd-acct"><small>${esc(t('Your status'))}</small><b><i class="kd-dot-${st}"></i>${esc(t({ citizen: 'Citizen', visa: 'Visa holder', visitor: 'Visitor' }[st]))}</b></span>
+    <span class="kd-acct"><small>${esc(t('Royal Treasury'))}</small><b data-count="${K.me.coins}">${coins(K.me.coins)}</b></span>`;
+}
 function frame(s) {
+  const link = (p, l) => `<li><button type="button" data-k="go" data-p="${p}">${esc(t(l))}</button></li>`;
   s.el.querySelector('.kd').innerHTML = `
+    <div class="kd-gov">
+      <div class="kd-wrap">${FLAG}<span>${esc(t('An official website of the Kingdom of ReTidl'))}</span>
+        <button type="button" class="kd-how" data-k="how" aria-expanded="false">${esc(t('Here’s how you know'))}<svg viewBox="0 0 12 12" width="10" height="10"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+      <div class="kd-howbox" hidden><div class="kd-wrap">
+        <div><b>${esc(t('Official websites use the royal crest'))}</b><span>${esc(t('Every page of the Royal Government shows the crest of Her Majesty Queen MingYue at the top.'))}</span></div>
+        <div><b>${esc(t('This is a make-believe country'))}</b><span>${esc(t(DISCLAIMER))}. ${esc(t('Visas, ReIDs, flights and ReCoins are only for fun inside ReTidl.'))}</span></div>
+      </div></div>
+    </div>
     <div class="kd-disclaimer" role="note">${ICON.warn}<span>${esc(t(DISCLAIMER))}</span></div>
-    <header class="kd-head">
-      <button type="button" class="kd-brand" data-k="go" data-p="home">${CREST(46)}<span><small>${esc(t('Official website of'))}</small><b>${esc(t("The Queen MingYue's Official Kingdom of ReTidl"))}</b></span></button>
-      <span class="kd-who"><span class="kd-badge kd-${status()}">${esc(t({ citizen: 'Citizen', visa: 'Visa holder', visitor: 'Visitor' }[status()]))}</span><span class="kd-coins" title="${esc(t('Royal Treasury balance'))}">${coins(K.me.coins)}</span></span>
-    </header>
-    <nav class="kd-nav">${PAGES.map(([p, label]) => `<button type="button" data-k="go" data-p="${p}" class="${p === s.page ? 'on' : ''}">${esc(t(label))}</button>`).join('')}</nav>
-    <main class="kd-page"></main>
-    <footer class="kd-foot">${CREST(28)}<div><b>${esc(t("The Queen MingYue's Official Kingdom of ReTidl"))}</b><span>${esc(t('Moonlight Palace · ReTidl City · Crown Province'))}</span><small>${esc(t(DISCLAIMER))}.</small></div></footer>`;
+    <header class="kd-head"><div class="kd-wrap">
+      <button type="button" class="kd-brand" data-k="go" data-p="home">${CREST(52)}<span><small>${esc(t("The Queen MingYue's Official"))}</small><b>${esc(t('Kingdom of ReTidl'))}</b></span></button>
+      <span class="kd-who">${whoHTML()}</span>
+      <button type="button" class="kd-exit" data-k="exit" aria-label="${esc(t('Back to ReTidl'))}" title="${esc(t('Back to ReTidl'))}"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div></header>
+    <nav class="kd-nav"><div class="kd-wrap">${PAGES.map(([p, label]) => `<button type="button" data-k="go" data-p="${p}" class="${p === s.page ? 'on' : ''}">${esc(t(label))}</button>`).join('')}<span class="kd-navbar"></span></div></nav>
+    <main class="kd-main"></main>
+    <footer class="kd-foot">
+      <div class="kd-wrap kd-foot-cols">
+        <div class="kd-foot-brand">${CREST(40)}<div><b>${esc(t("The Queen MingYue's Official Kingdom of ReTidl"))}</b><span>${esc(t('Moonlight Palace · ReTidl City · Crown Province'))}</span></div></div>
+        <div><h4>${esc(t('Services'))}</h4><ul>${link('visa', 'Apply for a visa')}${link('citizen', 'Apply for citizenship')}${link('reid', 'ReID')}${link('flights', 'Book a flight')}</ul></div>
+        <div><h4>${esc(t('Government'))}</h4><ul>${link('gov', 'Government')}${link('map', 'Map of the kingdom')}${link('beauties', 'See the beauties')}</ul></div>
+      </div>
+      <div class="kd-wrap kd-foot-low"><span>© ${new Date().getFullYear()} ${esc(t('Royal Government of the Kingdom of ReTidl'))}</span><small>${esc(t(DISCLAIMER))}.</small></div>
+    </footer>`;
   page(s);
+  requestAnimationFrame(() => navBar(s));
+}
+/** the line under the open tab slides to it */
+function navBar(s) {
+  const on = s.el.querySelector('.kd-nav button.on'), bar = s.el.querySelector('.kd-navbar');
+  if (!on || !bar) return;
+  bar.style.width = on.offsetWidth + 'px';
+  bar.style.transform = `translateX(${on.offsetLeft}px)`;
+  on.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
 }
 function go(s, p) {
   s.page = p;
   s.el.querySelectorAll('.kd-nav button').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
-  history.replaceState(null, '', '#respace/kingdom' + (p === 'home' ? '' : '/' + p));
+  navBar(s);
+  history.replaceState(null, '', '#kingdom' + (p === 'home' ? '' : '/' + p));
   page(s);
-  s.el.scrollTop = 0;
-  s.el.querySelector('.kd')?.scrollIntoView?.({ block: 'start' });
+  s.el.querySelector('.kd')?.scrollTo?.({ top: 0 });
 }
 function refreshHead(s) {
   const who = s.el.querySelector('.kd-who');
-  if (who) who.innerHTML = `<span class="kd-badge kd-${status()}">${esc(t({ citizen: 'Citizen', visa: 'Visa holder', visitor: 'Visitor' }[status()]))}</span><span class="kd-coins" title="${esc(t('Royal Treasury balance'))}">${coins(K.me.coins)}</span>`;
+  if (!who) return;
+  const old = Number(who.querySelector('[data-count]')?.dataset.count || 0);
+  who.innerHTML = whoHTML();
+  countUp(who, old);
 }
+/** numbers that count up to their value as they appear */
+function countUp(box, from = 0) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  box.querySelectorAll('[data-count]').forEach((el) => {
+    const to = Number(el.dataset.count), money = el.textContent.includes('Ʀ'), t0 = performance.now(), ms = 900;
+    if (to === from) return;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / ms), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      el.textContent = money ? coins(v) : v.toLocaleString();
+      if (k < 1 && el.isConnected) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+const CRUMB = { visa: 'Visa', citizen: 'Citizenship', reid: 'ReID', gov: 'Government', map: 'Map', flights: 'Flights', beauties: 'Beauties' };
 function page(s) {
-  const host = s.el.querySelector('.kd-page');
-  host.className = `kd-page kd-p-${s.page}`;
+  const main = s.el.querySelector('.kd-main');
+  const key = s.page + '/' + (s.page === 'flights' ? s.fl.step : '') + (s.renew ? '/r' : '');
+  const fresh = key !== s.lastKey;
+  s.lastKey = key;
+  main.innerHTML = `${s.page === 'home' ? '' : `<div class="kd-pagehead"><div class="kd-wrap"><nav class="kd-crumb"><button type="button" data-k="go" data-p="home">${esc(t('Home'))}</button><span>›</span><b>${esc(t(CRUMB[s.page]))}</b></nav></div></div>`}
+    <div class="kd-wrap kd-page kd-p-${s.page}"></div>`;
+  const host = main.querySelector('.kd-page');
   ({ home, visa, citizen, reid, gov, map, flights, beauties })[s.page](s, host);
+  const head = main.querySelector('.kd-pagehead .kd-wrap');
+  if (head) for (const sel of ['.kd-h1', '.kd-lead']) { const x = host.querySelector(':scope > ' + sel); if (x) head.append(x); }
+  if (fresh) { host.classList.add('kd-enter'); main.querySelector('.kd-pagehead')?.classList.add('kd-enter'); }
+  countUp(main);
 }
 
 // ------------------------------------------------------------------ Home
@@ -119,39 +211,47 @@ function home(s, host) {
   const tiles = [['visa', 'Apply for a visa', 'Visit the kingdom for a week or a year.'], ['citizen', 'Apply for citizenship', 'Become a citizen and get your ReID.'],
     ['reid', 'ReID', 'Your official ID card as a citizen.'], ['flights', 'Book a flight', 'Fly between every city with Royal Moon Airlines.'],
     ['map', 'Map of the kingdom', 'Every city, region and island.'], ['gov', 'Government', 'Meet the Queen and her officials.'], ['beauties', 'See the beauties', 'The most beautiful pins of the kingdom.']];
+  const next = st === 'visitor' ? ['visa', 'Apply for a visa'] : st === 'visa' ? ['citizen', 'Apply for citizenship'] : ['reid', 'Show my ReID'];
+  const arrow = '<svg class="kd-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const news = [['Royal decree', 'Lilac is now the official colour of every Monday', 'By order of Her Majesty Queen MingYue, everyone is asked to wear or pin something lilac on Mondays.', 2],
+    ['Ministry of Transport', 'Royal Moon Airlines now flies to the UnRead Isles', 'New daily flights from ReTidl City. Royal Class passengers get a free book.', 6],
+    ['Ministry of Education', 'Secretary Degeneres opens a new university in Kindness Valley', 'Its first lesson: be kind to one another.', 11]];
   host.innerHTML = `
     <section class="kd-hero">
-      <div class="kd-hero-in">${CREST(84)}
-        <h1>${esc(t("The Queen MingYue's Official Kingdom of ReTidl"))}</h1>
-        <p class="kd-motto">“${esc(t('Pin, Clip, Rule.'))}”</p>
+      <div class="kd-hero-text">
+        <span class="kd-eyebrow">${esc(t('Official portal of the Royal Government'))}</span>
+        <h1>${esc(t('Welcome to the Kingdom of ReTidl'))}</h1>
         <p>${esc(t('Welcome, {name}. Here you can apply for a visa or citizenship, get your ReID, book flights and meet the government.', { name: name() }))}</p>
-        <div class="kd-hero-btns">${st === 'visitor' ? `<button type="button" class="kd-btn gold" data-k="go" data-p="visa">${esc(t('Apply for a visa'))}</button>` : st === 'visa' ? `<button type="button" class="kd-btn gold" data-k="go" data-p="citizen">${esc(t('Apply for citizenship'))}</button>` : `<button type="button" class="kd-btn gold" data-k="go" data-p="reid">${esc(t('Show my ReID'))}</button>`}
-          <button type="button" class="kd-btn ghost" data-k="go" data-p="flights">${esc(t('Book a flight'))}</button></div>
+        <div class="kd-hero-btns"><button type="button" class="kd-btn start" data-k="go" data-p="${next[0]}">${esc(t(next[1]))}${arrow}</button>
+          <button type="button" class="kd-btn line" data-k="go" data-p="flights">${esc(t('Book a flight'))}</button></div>
+        <p class="kd-motto">“${esc(t('Pin, Clip, Rule.'))}”</p>
       </div>
-    </section>
-    <section class="kd-status kd-st-${st}">
-      <div><small>${esc(t('Your status'))}</small><b>${esc(t({ citizen: 'Citizen of the Kingdom of ReTidl', visa: 'Visa holder', visitor: 'Visitor' }[st]))}</b>
-      <span>${st === 'citizen' ? esc(t('Citizen number {n} · home city {c}', { n: K.me.citizen.number, c: cityName(K.me.citizen.city) })) : st === 'visa' ? esc(t('{type} {n} · valid until {d}', { type: t(VISA[K.me.visa.type][0]), n: K.me.visa.number, d: date(K.me.visa.until) })) : esc(t('You have no visa yet. Apply for one to fly in the kingdom.'))}</span></div>
-      <div class="kd-status-coins"><small>${esc(t('Royal Treasury'))}</small><b>${coins(K.me.coins)}</b></div>
+      <aside class="kd-hero-card kd-st-${st}">
+        <small>${esc(t('Your status'))}</small>
+        <b class="kd-hero-st"><i class="kd-dot-${st}"></i>${esc(t({ citizen: 'Citizen of the Kingdom of ReTidl', visa: 'Visa holder', visitor: 'Visitor' }[st]))}</b>
+        <span>${st === 'citizen' ? esc(t('Citizen number {n} · home city {c}', { n: K.me.citizen.number, c: cityName(K.me.citizen.city) })) : st === 'visa' ? esc(t('{type} {n} · valid until {d}', { type: t(VISA[K.me.visa.type][0]), n: K.me.visa.number, d: date(K.me.visa.until) })) : esc(t('You have no visa yet. Apply for one to fly in the kingdom.'))}</span>
+        <hr><small>${esc(t('Royal Treasury'))}</small><b class="kd-hero-coins" data-count="${K.me.coins}">${coins(K.me.coins)}</b>
+      </aside>
+      <div class="kd-hero-crest" aria-hidden="true">${CREST(320)}</div>
     </section>
     <h2 class="kd-h2">${esc(t('Services'))}</h2>
-    <div class="kd-tiles">${tiles.map(([p, a, b]) => `<button type="button" class="kd-tile" data-k="go" data-p="${p}"><span class="kd-tile-ic">${ICON[p]}</span><b>${esc(t(a))}</b><span>${esc(t(b))}</span></button>`).join('')}</div>
+    <div class="kd-tiles">${tiles.map(([p, a, b]) => `<button type="button" class="kd-tile" data-k="go" data-p="${p}"><span class="kd-tile-ic">${ICON[p]}</span><span class="kd-tile-t"><b>${esc(t(a))}${arrow}</b><span>${esc(t(b))}</span></span></button>`).join('')}</div>
     <div class="kd-two">
       <section><h2 class="kd-h2">${esc(t('News from the Palace'))}</h2>
-        <article class="kd-news"><small>${esc(t('Royal decree'))}</small><b>${esc(t('Lilac is now the official colour of every Monday'))}</b><p>${esc(t('By order of Her Majesty Queen MingYue, everyone is asked to wear or pin something lilac on Mondays.'))}</p></article>
-        <article class="kd-news"><small>${esc(t('Ministry of Transport'))}</small><b>${esc(t('Royal Moon Airlines now flies to the UnRead Isles'))}</b><p>${esc(t('New daily flights from ReTidl City. Royal Class passengers get a free book.'))}</p></article>
-        <article class="kd-news"><small>${esc(t('Ministry of Education'))}</small><b>${esc(t('Secretary Degeneres opens a new university in Kindness Valley'))}</b><p>${esc(t('Its first lesson: be kind to one another.'))}</p></article>
+        ${news.map(([tag, h, p, ago]) => `<article class="kd-news"><div class="kd-news-meta"><span class="kd-tag">${esc(t(tag))}</span><time>${esc(date(Date.now() - ago * 864e5))}</time></div><b>${esc(t(h))}</b><p>${esc(t(p))}</p></article>`).join('')}
       </section>
       <section><h2 class="kd-h2">${esc(t('The kingdom in numbers'))}</h2>
         <div class="kd-stats">
-          <div><b>${K.stats.citizens.toLocaleString()}</b><span>${esc(t('citizens'))}</span></div>
-          <div><b>${K.stats.visas.toLocaleString()}</b><span>${esc(t('visas given'))}</span></div>
-          <div><b>${K.cities.length}</b><span>${esc(t('cities'))}</span></div>
-          <div><b>${K.stats.flights.toLocaleString()}</b><span>${esc(t('flights booked'))}</span></div>
+          <div><b data-count="${K.stats.citizens}">${K.stats.citizens.toLocaleString()}</b><span>${esc(t('citizens'))}</span></div>
+          <div><b data-count="${K.stats.visas}">${K.stats.visas.toLocaleString()}</b><span>${esc(t('visas given'))}</span></div>
+          <div><b data-count="${K.cities.length}">${K.cities.length}</b><span>${esc(t('cities'))}</span></div>
+          <div><b data-count="${K.stats.flights}">${K.stats.flights.toLocaleString()}</b><span>${esc(t('flights booked'))}</span></div>
         </div>
+        <div class="kd-gov-mini"><h3>${esc(t('Your government'))}</h3>${K.officials.map((o) => `<button type="button" data-k="go" data-p="gov" title="${esc(o.name)}">${o.photo ? `<img src="${esc(o.photo)}" alt="">` : `<span>${esc(initials(o.name))}</span>`}</button>`).join('')}</div>
       </section>
     </div>`;
 }
+const initials = (n) => n.split(/[\s·]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
 
 // ------------------------------------------------------------------ Visa
 function visaSticker(v) {
@@ -299,14 +399,14 @@ async function downloadReid() {
   cv.width = W; cv.height = H;
   const g = cv.getContext('2d');
   const r = (x, y, w, h, rad) => { g.beginPath(); g.roundRect(x, y, w, h, rad); };
-  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#f5f0ff'); bg.addColorStop(0.55, '#ede4ff'); bg.addColorStop(1, '#fdf3d7');
+  const bg = '#f7f4fb';
   r(0, 0, W, H, 36); g.fillStyle = bg; g.fill();
   g.save(); g.clip();
-  g.globalAlpha = 0.07; g.fillStyle = '#5b21b6';
-  for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(W - 160, H - 120, 40 + i * 32, 0, Math.PI * 2); g.lineWidth = 2; g.strokeStyle = '#5b21b6'; g.stroke(); }
+  g.globalAlpha = 0.09;
+  for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(W - 160, H - 120, 40 + i * 32, 0, Math.PI * 2); g.lineWidth = 2; g.strokeStyle = '#3b1a6e'; g.stroke(); }
+  for (let y = 120; y < H; y += 14) { g.beginPath(); for (let x = 0; x <= W; x += 8) g.lineTo(x, y + Math.sin(x / 38 + y / 50) * 5); g.lineWidth = 1; g.strokeStyle = '#3b1a6e'; g.stroke(); }
   g.globalAlpha = 1;
-  const top = g.createLinearGradient(0, 0, W, 0); top.addColorStop(0, '#4c1d95'); top.addColorStop(1, '#7c3aed');
-  g.fillStyle = top; g.fillRect(0, 0, W, 112);
+  g.fillStyle = '#3b1a6e'; g.fillRect(0, 0, W, 112); g.fillStyle = '#d4af37'; g.fillRect(0, 112, W, 5);
   g.restore();
   const crest = new Image();
   crest.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(CREST(64).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
@@ -314,9 +414,9 @@ async function downloadReid() {
   photo.src = avatarUrl(S.me);
   await Promise.all([crest, photo].map((im) => new Promise((ok) => { im.onload = ok; im.onerror = ok; })));
   try { g.drawImage(crest, 32, 22, 70, 70); } catch { /* */ }
-  g.fillStyle = '#fff'; g.font = '700 34px system-ui, sans-serif'; g.fillText(t('KINGDOM OF RETIDL'), 120, 58);
-  g.font = '500 20px system-ui, sans-serif'; g.fillStyle = '#e9d5ff'; g.fillText(t('ReID · Royal Identity Card'), 120, 88);
-  r(W - 130, 30, 90, 62, 12); const chip = g.createLinearGradient(W - 130, 30, W - 40, 92); chip.addColorStop(0, '#f7d774'); chip.addColorStop(1, '#c9971c'); g.fillStyle = chip; g.fill();
+  g.fillStyle = '#fff'; g.font = '700 34px Georgia, serif'; g.fillText(t('KINGDOM OF RETIDL'), 120, 58);
+  g.font = '500 20px system-ui, sans-serif'; g.fillStyle = '#e4d9f5'; g.fillText(t('ReID · Royal Identity Card'), 120, 88);
+  r(W - 130, 30, 90, 62, 12); g.fillStyle = '#d4af37'; g.fill();
   r(40, 140, 230, 290, 18); g.save(); g.clip();
   try { g.drawImage(photo, 40, 140, 230, 290); } catch { g.fillStyle = '#ddd'; g.fillRect(40, 140, 230, 290); }
   g.restore();
@@ -341,8 +441,8 @@ async function downloadReid() {
 function gov(s, host) {
   host.innerHTML = `<h1 class="kd-h1">${esc(t('Government'))}</h1>
     <p class="kd-lead">${esc(t('The Royal Government of the Kingdom of ReTidl, led by Her Majesty Queen MingYue.'))}</p>
-    <div class="kd-officials">${K.officials.map((o, i) => `<article class="kd-official ${i === 0 ? 'queen' : ''}" data-key="${esc(o.key)}">
-      <div class="kd-off-photo">${o.photo ? `<img src="${esc(o.photo)}" alt="${esc(o.name)}">` : `<span>${esc(o.name.split(/[\s·]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join(''))}</span>`}${i === 0 ? '<svg class="kd-off-crown" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 17.5h18l1.3-11-5.8 4.5L12 4 7.5 11 1.7 6.5z" fill="#f7d774" stroke="#8a5d00" stroke-width="1.2" stroke-linejoin="round"/><rect x="3" y="18.5" width="18" height="2.5" rx="1" fill="#f7d774" stroke="#8a5d00" stroke-width="1"/></svg>' : ''}</div>
+    <div class="kd-officials">${K.officials.map((o, i) => `<article class="kd-official ${i === 0 ? 'queen' : ''}" data-key="${esc(o.key)}" style="--i:${i}">
+      <div class="kd-off-photo">${o.photo ? `<img src="${esc(o.photo)}" alt="${esc(o.name)}">` : `<span>${esc(initials(o.name))}</span>`}${i === 0 ? '<svg class="kd-off-crown" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 17.5h18l1.3-11-5.8 4.5L12 4 7.5 11 1.7 6.5z" fill="#f7d774" stroke="#8a5d00" stroke-width="1.2" stroke-linejoin="round"/><rect x="3" y="18.5" width="18" height="2.5" rx="1" fill="#f7d774" stroke="#8a5d00" stroke-width="1"/></svg>' : ''}</div>
       <div class="kd-off-text"><small>${esc(t(o.title))}</small><b>${esc(o.name)}</b><p>${esc(t(o.bio))}</p>
       ${K.canEdit ? `<div class="kd-row"><button type="button" class="kd-btn small ghost" data-k="photo">${esc(t(o.photo ? 'Change photo' : 'Add photo'))}</button>${o.photo ? `<button type="button" class="kd-btn small ghost" data-k="nophoto">${esc(t('Remove'))}</button>` : ''}</div>` : ''}</div>
     </article>`).join('')}</div>
@@ -368,9 +468,9 @@ function mapSVG(sel) {
     <text x="300" y="290" class="kd-region">${esc(t('Moonlit Coast').toUpperCase())}</text><text x="470" y="400" class="kd-region">${esc(t('Crown Province').toUpperCase())}</text>
     <text x="640" y="260" class="kd-region">${esc(t('Lilac Highlands').toUpperCase())}</text><text x="690" y="510" class="kd-region">${esc(t('Sugar Coast').toUpperCase())}</text>
     <text x="830" y="630" class="kd-region">${esc(t('Outer Isles').toUpperCase())}</text>
-    <text x="160" y="560" class="kd-seaname">${esc(t('Lilac Sea'))}</text><text x="868" y="88" class="kd-seaname" text-anchor="end">${esc(t('Moonlight Ocean'))}</text>
-    ${K.cities.filter((c) => !c.capital).map((c) => `<path d="M${cap.x} ${cap.y}Q${(cap.x + c.x) / 2} ${Math.min(cap.y, c.y) - 40} ${c.x} ${c.y}" class="kd-route ${sel === c.id ? 'on' : ''}"/>`).join('')}
-    ${K.cities.map((c) => `<g class="kd-city ${c.capital ? 'cap' : ''} ${sel === c.id ? 'on' : ''}" data-k="city" data-city="${c.id}" tabindex="0" role="button" aria-label="${esc(t(c.name))}">
+    <text x="160" y="560" class="kd-seaname">${esc(t('Lilac Sea'))}</text><text x="852" y="80" class="kd-seaname" text-anchor="end">${esc(t('Moonlight Ocean'))}</text>
+    ${K.cities.filter((c) => !c.capital).map((c, i) => `<path style="--i:${i}" d="M${cap.x} ${cap.y}Q${(cap.x + c.x) / 2} ${Math.min(cap.y, c.y) - 40} ${c.x} ${c.y}" class="kd-route ${sel === c.id ? 'on' : ''}"/>`).join('')}
+    ${K.cities.map((c, i) => `<g style="--i:${i}" class="kd-city ${c.capital ? 'cap' : ''} ${sel === c.id ? 'on' : ''}" data-k="city" data-city="${c.id}" tabindex="0" role="button" aria-label="${esc(t(c.name))}">
       ${c.capital ? `<path d="M${c.x} ${c.y - 11}l3.2 7 7.6.7-5.7 5 1.7 7.4L${c.x} ${c.y + 7}l-6.8 4.1 1.7-7.4-5.7-5 7.6-.7z" class="kd-star"/>` : `<circle cx="${c.x}" cy="${c.y}" r="7" class="kd-dot"/>`}
       <text x="${c.x}" y="${c.y + (c.y > 520 ? -15 : 24)}" class="kd-cname">${esc(t(c.name))}</text></g>`).join('')}
     <g transform="translate(895 95)" class="kd-compass"><circle r="26"/><path d="M0-22 6 0 0 22-6 0z"/><text y="-30">N</text></g>
@@ -400,7 +500,8 @@ const STEPS = [['search', 'Search'], ['results', 'Flights'], ['seats', 'Seats'],
 function flights(s, host) {
   const f = s.fl;
   const steps = f.step === 'trips' || f.step === 'done' ? '' : `<ol class="kd-steps">${STEPS.map(([k, l], i) => `<li class="${k === f.step ? 'on' : STEPS.findIndex(([x]) => x === f.step) > i ? 'done' : ''}">${esc(t(l))}</li>`).join('')}</ol>`;
-  host.innerHTML = `<div class="kd-air-head"><span class="kd-air-logo">${ICON.plane}</span><div><b>Royal Moon Airlines</b><small>${esc(t('The official airline of the Kingdom of ReTidl'))}</small></div>
+  host.innerHTML = `<h1 class="kd-h1">${esc(t(f.step === 'trips' ? 'My trips' : 'Book a flight'))}</h1>
+    <div class="kd-air-head"><span class="kd-air-logo">${ICON.plane}</span><div><b>Royal Moon Airlines</b><small>${esc(t('The official airline of the Kingdom of ReTidl'))}</small></div>
     <span class="kd-tabs"><button type="button" data-k="fstep" data-step="search" class="${f.step !== 'trips' ? 'on' : ''}">${esc(t('Book'))}</button><button type="button" data-k="fstep" data-step="trips" class="${f.step === 'trips' ? 'on' : ''}">${esc(t('My trips'))}${K.me.trips.filter((b) => !b.cancelled && b.date >= today()).length ? ` <i>${K.me.trips.filter((b) => !b.cancelled && b.date >= today()).length}</i>` : ''}</button></span></div>
     ${steps}<div class="kd-air"></div>`;
   const box = host.querySelector('.kd-air');
@@ -539,8 +640,8 @@ function boardingPass(b, i) {
 }
 function fDone(s, box) {
   const b = s.fl.booking;
-  box.innerHTML = `<div class="kd-done"><div class="kd-done-ic">✓</div><h2>${esc(t('Your flight is booked!'))}</h2><p>${esc(t('Booking code {pnr}. Have a royal flight!', { pnr: b.pnr }))}</p></div>
-    ${b.names.map((_, i) => boardingPass(b, i)).join('')}
+  box.innerHTML = `<div class="kd-done"><svg class="kd-done-ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg><h2>${esc(t('Your flight is booked!'))}</h2><p>${esc(t('Booking code {pnr}. Have a royal flight!', { pnr: b.pnr }))}</p></div>
+    <div class="kd-bps-done">${b.names.map((_, i) => boardingPass(b, i)).join('')}</div>
     <div class="kd-row"><button type="button" class="kd-btn" data-k="fstep" data-step="trips">${esc(t('My trips'))}</button><button type="button" class="kd-btn ghost" data-k="fstep" data-step="search">${esc(t('Book another flight'))}</button></div>`;
 }
 function fTrips(s, box) {
@@ -580,6 +681,8 @@ async function onClick(s, e) {
   const k = b.dataset.k, f = s.fl;
   switch (k) {
     case 'go': return go(s, b.dataset.p);
+    case 'exit': return closeKingdom();
+    case 'how': { const box = s.el.querySelector('.kd-howbox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); return; }
     case 'renew': s.renew = true; return page(s);
     case 'unrenew': s.renew = false; return page(s);
     case 'flip': return s.el.querySelector('.kd-reid')?.classList.toggle('flipped');
@@ -613,8 +716,8 @@ async function onClick(s, e) {
     }
     case 'pay': {
       b.disabled = true;
-      const done = processing(s.el.querySelector('.kd-page'), t('Paying with the Royal Treasury…'));
-      const [r] = await Promise.all([req('kd:book', { flight: f.flight.id, fare: f.fare, seats: f.seats, names: f.names, bags: f.bags || 0 }), wait(1200)]);
+      const done = processing(s.el.querySelector('.kd'), t('Paying with the Royal Treasury…'), ['Contacting the Royal Treasury', 'Holding your seats', 'Printing your boarding passes'], 1500);
+      const [r] = await Promise.all([req('kd:book', { flight: f.flight.id, fare: f.fare, seats: f.seats, names: f.names, bags: f.bags || 0 }), wait(1500)]);
       done();
       if (r.error) { b.disabled = false; return toast(t(r.error), 'error'); }
       K.me = r.me; f.booking = r.booking; f.step = 'done'; f.seats = []; f.names = []; f.bags = 0;
@@ -684,7 +787,7 @@ async function onSubmit(s, form) {
   if (kind === 'visa') {
     if (!form.pin.checked) return toast(t('Please promise to pin at least one beautiful thing.'), 'error');
     btn.disabled = true;
-    const done = processing(s.el.querySelector('.kd-page'), t('The Ministry of State is checking your application…'));
+    const done = processing(s.el.querySelector('.kd'), t('The Ministry of State is checking your application…'), ['Checking your details', 'Checking the list of visas', 'Stamping your visa'], 1600);
     const [r] = await Promise.all([req('kd:visa', { type: form.type.value, stay: Number(form.stay.value), city: form.city.value, purpose: form.purpose.value, honest: form.honest.checked }), wait(1600)]);
     done();
     btn.disabled = false;
@@ -696,7 +799,7 @@ async function onSubmit(s, form) {
   }
   if (kind === 'citizen') {
     btn.disabled = true;
-    const done = processing(s.el.querySelector('.kd-page'), t('Preparing your citizenship ceremony…'));
+    const done = processing(s.el.querySelector('.kd'), t('Preparing your citizenship ceremony…'), ['Marking your test', 'Recording your oath', 'Printing your ReID'], 2000);
     const [r] = await Promise.all([req('kd:citizen', { city: form.city.value, oath: form.oath.checked, answers: K.quiz.map((_, i) => form.querySelector(`[name=q${i}]:checked`)?.value ?? -1) }), wait(1800)]);
     done();
     btn.disabled = false;
