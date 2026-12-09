@@ -872,7 +872,8 @@ async function addFiles(files) {
 
 async function send(c, gif = null) {
   const input = $('#composer-input');
-  const text = gif ? '' : roleTokens(customTokens(replaceShortcodes(input.value.trim()), c), c);
+  // the server's custom emoji first: one you picked wins over a normal emoji with the same name
+  const text = gif ? '' : roleTokens(replaceShortcodes(customTokens(input.value.trim(), c)), c);
   if (!text && !attachments.length && !gif && !video) return;
   if (text.length > 4000) return toast('Your message is too long (4000 max).', 'error');
   const nonce = Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -939,7 +940,7 @@ function startEdit(m) {
 }
 async function saveEdit(c) {
   const m = findMsg(c.id, S.editing);
-  const text = replaceShortcodes(editDraft.trim());
+  const text = replaceShortcodes(customTokens(editDraft.trim(), c));
   S.editing = null;
   if (m && text !== m.content) {
     if (!text && !m.attachments?.length) {

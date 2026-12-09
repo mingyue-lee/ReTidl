@@ -175,11 +175,11 @@ export function searchEmoji(q, limit = 60) {
   return scored.sort((a, b) => b[0] - a[0]).slice(0, limit).map((x) => x[1]);
 }
 
-/** Turn :shortcodes: into emoji (skips `code` spans and blocks). */
+/** Turn :shortcodes: into emoji (skips `code` spans and blocks, and a server's custom emoji <:name:file>). */
 export function replaceShortcodes(text) {
   if (!data || !text.includes(':')) return text;
   return text
-    .split(/(```[\s\S]*?```|`[^`\n]*`)/)
+    .split(/(```[\s\S]*?```|`[^`\n]*`|<:[a-z0-9_]{2,32}:[^>\s]+>)/i)
     .map((part, i) => (i % 2 ? part : part.replace(/:([a-z0-9_+\-]{2,40}):/gi, (all, code) => emojiForShortcode(code) || all)))
     .join('');
 }
