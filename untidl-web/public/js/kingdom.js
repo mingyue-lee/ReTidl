@@ -10,7 +10,7 @@ import { confirmModal, registerLayer } from './ui.js';
 import { t, LOCALE } from './i18n.js';
 
 const DISCLAIMER = "The Queen MingYue's Official Kingdom Of ReTidl is not a physical and real country";
-const PAGES = [['home', 'Home'], ['visa', 'Visa'], ['citizen', 'Citizenship'], ['reid', 'ReID'], ['gov', 'Government'], ['map', 'Map'], ['flights', 'Flights'], ['beauties', 'Beauties']];
+const PAGES = [['home', 'Home'], ['visa', 'Visa'], ['citizen', 'Citizenship'], ['reid', 'ReID'], ['family', 'Family'], ['gov', 'Government'], ['map', 'Map'], ['flights', 'Flights'], ['beauties', 'Beauties']];
 let K = null; // what the server sent (kd:state)
 
 const CREST = (size = 44) => `<svg class="kd-crest" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
@@ -24,6 +24,10 @@ const MI = {
   home: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
   visa: 'M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
   citizen: 'M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z',
+  family: 'M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63C19.68 7.55 18.92 7 18.06 7h-.12c-.86 0-1.63.55-1.9 1.37l-.86 2.58c1.08.6 1.82 1.73 1.82 3.05v8h3zm-7.5-10.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5S11 9.17 11 10s.67 1.5 1.5 1.5zM5.5 6c1.11 0 2-.89 2-2s-.89-2-2-2-2 .89-2 2 .89 2 2 2zm2 16v-7H9V9c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6h1.5v7h4zm6.5 0v-4h1v-4c0-.82-.68-1.5-1.5-1.5h-2c-.82 0-1.5.68-1.5 1.5v4h1v4h3z',
+  favorite: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+  face: 'M9 11.75c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zm6 0c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.29.02-.58.05-.86 2.36-1.05 4.23-2.98 5.21-5.37C11.07 8.33 14.05 10 17.42 10c.78 0 1.53-.09 2.25-.26.21.71.33 1.47.33 2.26 0 4.41-3.59 8-8 8z',
+  cert: 'M4 3c-1.11 0-2 .89-2 2v10c0 1.11.89 2 2 2h8v5l3-3 3 3v-5h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2H4zm8 2 3 2 3-2v3.5l3 1.5-3 1.5V15l-3-2-3 2v-3.5L9 10l3-1.5V5zM4 5h5v2H4V5zm0 4h3v2H4V9zm0 4h5v2H4v-2z',
   reid: 'M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z',
   gov: 'M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z',
   map: 'M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z',
@@ -61,8 +65,8 @@ const cityName = (id) => t(city(id)?.name || id);
 const coins = (n) => `Ʀ ${Number(n || 0).toLocaleString('en-US')}`;
 const hm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 const dur = (m) => t('{h}h {m}m', { h: Math.floor(m / 60), m: m % 60 });
-const day = (iso, opts = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(iso + 'T12:00:00').toLocaleDateString(LOCALE, opts);
-const date = (ts) => new Date(ts).toLocaleDateString(LOCALE, { day: '2-digit', month: 'short', year: 'numeric' });
+const day = (iso, opts = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(iso + 'T12:00:00').toLocaleDateString(LOCALE || 'en-GB', opts);
+const date = (ts) => new Date(ts).toLocaleDateString(LOCALE || 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 const isoDay = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const addDays = (iso, n) => isoDay(new Date(Date.parse(iso + 'T12:00:00') + n * 864e5));
 const today = () => isoDay(new Date());
@@ -107,9 +111,15 @@ export function openKingdom(page = 'home') {
 }
 /** socket: staff answered one of my applications (server/kingdom.js kd:decide) */
 export async function kingdomUpdate(x) {
-  const ok = x.status === 'approved';
-  toast(t(x.kind === 'visa' ? (ok ? 'Your visa was approved and stamped!' : 'Your visa application was not accepted.')
-    : ok ? 'Welcome, citizen! Your citizenship was approved and stamped.' : 'Your citizenship application was not accepted.'), ok ? undefined : 'error');
+  const ok = ['approved', 'accepted', 'proposed'].includes(x.status);
+  const msg = {
+    'visa/approved': 'Your visa was approved and stamped!', 'visa/rejected': 'Your visa application was not accepted.',
+    'citizen/approved': 'Welcome, citizen! Your citizenship was approved and stamped.', 'citizen/rejected': 'Your citizenship application was not accepted.',
+    'proposal/proposed': '@{name} proposed to you!', 'proposal/accepted': 'Your proposal was accepted! It now waits for the royal stamp.', 'proposal/declined': 'Your proposal was declined.',
+    'marriage/approved': 'Your marriage was stamped. Congratulations!', 'marriage/rejected': 'Your marriage was not accepted.', 'marriage/ended': 'Your marriage was ended.',
+    'adoption/approved': 'Your adoption was stamped. Welcome to the family!', 'adoption/rejected': 'Your adoption application was not accepted.',
+  }[x.kind + '/' + x.status];
+  if (msg) toast(t(msg, { name: x.from || '' }), ok ? undefined : 'error');
   if (!root || !K) return;
   const r = await req('kd:state');
   if (r.error || !root) return;
@@ -177,7 +187,7 @@ function frame(s) {
     <footer class="kd-foot">
       <div class="kd-wrap kd-foot-cols">
         <div class="kd-foot-brand">${CREST(40)}<div><b>${esc(t("The Queen MingYue's Official Kingdom of ReTidl"))}</b><span>${esc(t('Moonlight Palace · ReTidl City · Crown Province'))}</span></div></div>
-        <div><h4>${esc(t('Services'))}</h4><ul>${link('visa', 'Apply for a visa')}${link('citizen', 'Apply for citizenship')}${link('reid', 'ReID')}${link('flights', 'Book a flight')}</ul></div>
+        <div><h4>${esc(t('Services'))}</h4><ul>${link('visa', 'Apply for a visa')}${link('citizen', 'Apply for citizenship')}${link('reid', 'ReID')}${link('family', 'Marriage and family')}${link('flights', 'Book a flight')}</ul></div>
         <div><h4>${esc(t('Government'))}</h4><ul>${link('gov', 'Government')}${link('map', 'Map of the kingdom')}${link('beauties', 'See the beauties')}</ul></div>
       </div>
       <div class="kd-wrap kd-foot-low"><span>© ${new Date().getFullYear()} ${esc(t('Royal Government of the Kingdom of ReTidl'))}</span><small>${esc(t(DISCLAIMER))}.</small></div>
@@ -206,7 +216,7 @@ function refreshHead(s) {
   if (!who) return;
   who.innerHTML = whoHTML();
 }
-const CRUMB = { visa: 'Visa', citizen: 'Citizenship', reid: 'ReID', gov: 'Government', map: 'Map', flights: 'Flights', beauties: 'Beauties' };
+const CRUMB = { visa: 'Visa', citizen: 'Citizenship', reid: 'ReID', family: 'Family', gov: 'Government', map: 'Map', flights: 'Flights', beauties: 'Beauties' };
 function page(s) {
   const main = s.el.querySelector('.kd-main');
   const key = s.page + '/' + (s.page === 'flights' ? s.fl.step : '') + (s.renew ? '/r' : '');
@@ -215,7 +225,7 @@ function page(s) {
   main.innerHTML = `${s.page === 'home' ? '' : `<div class="kd-pagehead"><div class="kd-wrap"><nav class="kd-crumb"><button type="button" data-k="go" data-p="home">${esc(t('Home'))}</button><span>›</span><b>${esc(t(CRUMB[s.page]))}</b></nav></div></div>`}
     <div class="kd-wrap kd-page kd-p-${s.page}"></div>`;
   const host = main.querySelector('.kd-page');
-  ({ home, visa, citizen, reid, gov, map, flights, beauties })[s.page](s, host);
+  ({ home, visa, citizen, reid, family, gov, map, flights, beauties })[s.page](s, host);
   const head = main.querySelector('.kd-pagehead .kd-wrap');
   if (head) for (const sel of ['.kd-h1', '.kd-lead']) { const x = host.querySelector(':scope > ' + sel); if (x) head.append(x); }
   if (fresh) { host.classList.add('kd-enter'); main.querySelector('.kd-pagehead')?.classList.add('kd-enter'); }
@@ -225,7 +235,7 @@ function page(s) {
 function home(s, host) {
   const st = status();
   const tiles = [['visa', 'Apply for a visa', 'Visit the kingdom for a week or a year.'], ['citizen', 'Apply for citizenship', 'Become a citizen and get your ReID.'],
-    ['reid', 'ReID', 'Your official ID card as a citizen.'], ['flights', 'Book a flight', 'Fly between every city with Royal Moon Airlines.'],
+    ['reid', 'ReID', 'Your official ID card as a citizen.'], ['family', 'Marriage and family', 'Marry another citizen and adopt children.'], ['flights', 'Book a flight', 'Fly between every city with Royal Moon Airlines.'],
     ['map', 'Map of the kingdom', 'Every city, region and island.'], ['gov', 'Government', 'Meet the Queen and her officials.'], ['beauties', 'See the beauties', 'The most beautiful pins of the kingdom.']];
   const next = st === 'visitor' ? ['visa', 'Apply for a visa'] : st === 'visa' ? ['citizen', 'Apply for citizenship'] : ['reid', 'Show my ReID'];
   const arrow = mi('arrow', 18, 'kd-arrow');
@@ -509,6 +519,123 @@ async function downloadReid() {
   a.click();
 }
 
+// ------------------------------------------------------------------ Marriage and family
+const who = (u) => (u ? u.displayName || u.username : '?');
+function family(s, host) {
+  host.innerHTML = `<h1 class="kd-h1">${esc(t('Marriage and family'))}</h1>
+    <p class="kd-lead">${esc(t('Marry another citizen and adopt children. The Royal Registry stamps every marriage and adoption and gives you an official certificate.'))}</p>`;
+  if (!K.me.citizen) {
+    host.innerHTML += `<div class="kd-note">${ICON.warn}<div><b>${esc(t('Only citizens can marry and adopt'))}</b><span>${esc(t('Become a citizen of the Kingdom of ReTidl first.'))}</span></div></div>
+      <button type="button" class="kd-btn" data-k="go" data-p="${K.me.visa ? 'citizen' : 'visa'}">${esc(t(K.me.visa ? 'Apply for citizenship' : 'Apply for a visa'))}</button>`;
+    return;
+  }
+  host.innerHTML += `<h2 class="kd-h2 kd-h2ic">${ICON.favorite}${esc(t('Marriage'))}</h2>${marriageBox()}
+    <h2 class="kd-h2 kd-h2ic">${ICON.family}${esc(t('Children'))}</h2>${childrenBox()}`;
+}
+function marriageBox() {
+  const m = K.me.marriage;
+  const proposals = (K.me.proposals || []).map((p) => `<div class="kd-note wait kd-proposal">${ICON.favorite}<div><b>${esc(t('{name} proposed to you', { name: who(p.partner) }))}</b>
+    <span>@${esc(p.partner?.username || '')} · ${esc(date(p.at))}</span><blockquote class="kd-appnote">${esc(p.note)}</blockquote>
+    <div class="kd-row"><button type="button" class="kd-btn start small" data-k="answer" data-id="${esc(p.id)}" data-yes="1">${esc(t('Say yes'))}</button><button type="button" class="kd-btn ghost small" data-k="answer" data-id="${esc(p.id)}">${esc(t('Decline'))}</button></div></div></div>`).join('');
+  if (m?.status === 'married') return proposals + `<div class="kd-family-card married">${ICON.favorite}<div><small>${esc(t('Married'))}</small><b>${esc(t('Married to {name}', { name: who(m.partner) }))}</b>
+      <span>${esc(t('Since {d} · {city} · certificate {n}', { d: date(m.marriedAt), city: cityName(m.city), n: m.number }))}</span></div></div>
+    <div class="kd-row"><button type="button" class="kd-btn" data-k="cert" data-cert="m">${ICON.cert}${esc(t('Marriage certificate'))}</button><button type="button" class="kd-btn ghost" data-k="divorce">${esc(t('End the marriage'))}</button></div>`;
+  if (m?.status === 'pending') return proposals + `<div class="kd-note wait">${ICON.gov}<div><b>${esc(t('Your marriage to {name} is waiting for the royal stamp', { name: who(m.partner) }))}</b>
+    <span>${esc(t('You both said yes. A member of the Royal Government reads your note and stamps your marriage by hand.'))}</span><blockquote class="kd-appnote">${esc(m.note)}</blockquote></div></div>`;
+  if (m?.status === 'proposed' && m.mine) return proposals + `<div class="kd-note wait">${ICON.favorite}<div><b>${esc(t('Waiting for {name} to answer your proposal', { name: who(m.partner) }))}</b>
+    <span>@${esc(m.partner?.username || '')} · ${esc(date(m.at))}</span><blockquote class="kd-appnote">${esc(m.note)}</blockquote>
+    <div class="kd-row"><button type="button" class="kd-btn small ghost" data-k="unpropose">${esc(t('Take back the proposal'))}</button></div></div></div>`;
+  if (proposals) return proposals;
+  return `<form class="kd-form" data-kf="propose">
+    <fieldset><legend>${esc(t('1. Who do you want to marry?'))}</legend>
+      <div class="kd-grid2"><label class="kd-field"><span>${esc(t('Their ReTidl username'))}</span><input class="kd-in" name="username" placeholder="@username" autocomplete="off" required></label>
+      <label class="kd-field"><span>${esc(t('Wedding city'))}</span><select class="kd-in" name="city">${cityOpts(K.me.home || 'RTC')}</select></label></div>
+      <p class="kd-hint">${esc(t('They have to be a citizen of the Kingdom of ReTidl too. They get your proposal and can say yes or no.'))}</p>
+    </fieldset>
+    <fieldset><legend>${esc(t('2. Your proposal'))}</legend>
+      <p class="kd-hint">${esc(t('Write why you want to marry them. They read it, and so does the Royal Government before it stamps your marriage.'))}</p>
+      <label class="kd-field"><span>${esc(t('Your note (at least 30 characters)'))}</span><textarea class="kd-in" name="note" rows="4" minlength="30" maxlength="1000" required></textarea></label>
+    </fieldset>
+    <button class="kd-btn gold">${ICON.favorite}${esc(t('Propose'))}</button></form>`;
+}
+function childrenBox() {
+  const kids = K.me.children || [], app = K.me.adoption;
+  const list = kids.length ? `<div class="kd-kids">${kids.map((c) => `<div class="kd-family-card">${ICON.face}<div><b>${esc(c.name)}</b>
+      <span>${esc(t('{n} years old', { n: c.age }))} · ${esc(t('Adopted {d}', { d: date(c.at) }))}</span><span>${esc(t('Parents: {names}', { names: c.parents.map(who).join(' & ') }))}</span>
+      <button type="button" class="kd-btn small ghost" data-k="cert" data-cert="c" data-id="${esc(c.id)}">${ICON.cert}${esc(t('Adoption certificate'))}</button></div></div>`).join('')}</div>`
+    : `<p class="kd-hint">${esc(t('No children yet.'))}</p>`;
+  if (app?.status === 'pending') return list + appBox(app);
+  const sp = K.me.marriage?.status === 'married' ? K.me.marriage.partner : null;
+  return list + appBox(app) + (kids.length >= 8 ? '' : `<form class="kd-form" data-kf="adopt">
+    <fieldset><legend>${esc(t('Adopt a child'))}</legend>
+      <p class="kd-hint">${esc(sp ? t('You and {name} will both be the parents.', { name: who(sp) }) : t('You will be the parent. If you marry later, your children stay yours.'))}</p>
+      <div class="kd-grid2"><label class="kd-field"><span>${esc(t('Child’s name'))}</span><input class="kd-in" name="name" maxlength="40" autocomplete="off" required></label>
+      <label class="kd-field"><span>${esc(t('Age'))}</span><select class="kd-in" name="age">${sel(Array.from({ length: 18 }, (_, i) => [String(i), i === 0 ? t('Under 1 year') : t('{n} years old', { n: i })]), '5')}</select></label></div>
+      <label class="kd-field"><span>${esc(t('Your note (at least 30 characters)'))}</span><textarea class="kd-in" name="note" rows="4" minlength="30" maxlength="1000" required placeholder="${esc(t('Tell the Royal Government about the home you will give this child.'))}"></textarea></label>
+    </fieldset>
+    <button class="kd-btn">${esc(t('Apply to adopt'))}</button></form>`);
+}
+/** a certificate, drawn as a picture (to look at and to save) */
+async function certImage(kind, x) {
+  const W = 1600, H = 1130, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#fbf8f1'; g.fillRect(0, 0, W, H);
+  g.globalAlpha = 0.07; g.strokeStyle = '#3b1a6e'; g.lineWidth = 1.5;
+  for (let y = 60; y < H; y += 16) { g.beginPath(); for (let xx = 0; xx <= W; xx += 10) g.lineTo(xx, y + Math.sin(xx / 45 + y / 60) * 6); g.stroke(); }
+  g.globalAlpha = 1;
+  g.strokeStyle = '#3b1a6e'; g.lineWidth = 14; g.strokeRect(30, 30, W - 60, H - 60);
+  g.strokeStyle = '#d4af37'; g.lineWidth = 4; g.strokeRect(56, 56, W - 112, H - 112);
+  g.lineWidth = 1.5; g.strokeRect(68, 68, W - 136, H - 136);
+  const crest = new Image();
+  crest.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(CREST(120).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+  await new Promise((ok) => { crest.onload = ok; crest.onerror = ok; });
+  try { g.drawImage(crest, W / 2 - 60, 96, 120, 120); } catch { /* */ }
+  const center = (text, y, font, color = '#1b1530') => { g.font = font; g.fillStyle = color; g.fillText(text, (W - g.measureText(text).width) / 2, y); };
+  const fit = (text, max, size, family) => { let n = size; do { g.font = `${family.replace('#', n)}`; n -= 2; } while (g.measureText(text).width > max && n > 20); return g.font; };
+  center(t('KINGDOM OF RETIDL'), 262, '700 26px system-ui, sans-serif', '#3b1a6e');
+  center(t('Royal Registry'), 298, '500 22px system-ui, sans-serif', '#6b5b95');
+  const title = t(kind === 'm' ? 'Certificate of Marriage' : 'Certificate of Adoption');
+  center(title, 390, fit(title, W - 300, 76, '700 #px Georgia, serif'), '#261048');
+  center(t('This certifies that'), 470, 'italic 30px Georgia, serif', '#514a66');
+  const big = kind === 'm' ? `${who(x.a)}  &  ${who(x.b)}` : x.name;
+  center(big, 580, fit(big, W - 320, 84, 'italic #px "Brush Script MT", "Segoe Script", cursive'), '#3b1a6e');
+  g.strokeStyle = '#d4af37'; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 420, 612); g.lineTo(W / 2 + 420, 612); g.stroke();
+  const lines = kind === 'm'
+    ? [t('were united in marriage in {city} on {d},', { city: cityName(x.city), d: date(x.marriedAt) }), t('by the Royal Registry of the Kingdom of ReTidl.')]
+    : [t('age {n}, was adopted on {d} by', { n: x.age, d: date(x.at) }), x.parents.map(who).join('  &  '), t('and is a citizen of the Kingdom of ReTidl.')];
+  lines.forEach((l, i) => center(l, 676 + i * 46, (kind === 'c' && i === 1 ? '700 ' : '') + '32px Georgia, serif', '#1b1530'));
+  // the Queen's seal
+  const sx = W - 300, sy = H - 250;
+  g.fillStyle = '#d4af37'; g.beginPath(); for (let i = 0; i < 48; i++) { const r = i % 2 ? 92 : 102, a = (i / 48) * Math.PI * 2; g.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); } g.closePath(); g.fill();
+  g.fillStyle = '#b8922a'; g.beginPath(); g.arc(sx, sy, 78, 0, Math.PI * 2); g.fill();
+  try { g.drawImage(crest, sx - 45, sy - 52, 90, 90); } catch { /* */ }
+  g.font = '700 15px system-ui, sans-serif'; g.fillStyle = '#3b1a6e'; const st = t('Seal of the Queen').toUpperCase(); g.fillText(st, sx - g.measureText(st).width / 2, sy + 62);
+  // signature line, the stamp and the number
+  g.strokeStyle = '#1b1530'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(170, H - 210); g.lineTo(560, H - 210); g.stroke();
+  g.font = 'italic 46px "Brush Script MT", "Segoe Script", cursive'; g.fillStyle = '#3b1a6e'; g.fillText('MingYue', 230, H - 222);
+  g.font = '600 18px system-ui, sans-serif'; g.fillStyle = '#514a66'; g.fillText(t('Her Majesty Queen MingYue'), 170, H - 182);
+  g.save(); g.translate(720, H - 230); g.rotate(-0.16);
+  g.strokeStyle = '#16794a'; g.lineWidth = 5; g.strokeRect(-150, -46, 300, 92); g.lineWidth = 2; g.strokeRect(-140, -36, 280, 72);
+  g.fillStyle = '#16794a'; g.font = '900 34px system-ui, sans-serif'; const ap = t('APPROVED'); g.fillText(ap, -g.measureText(ap).width / 2, 6);
+  g.font = '700 16px system-ui, sans-serif'; const by = x.stampedBy ? '@' + x.stampedBy : t('Royal Registry'); g.fillText(by, -g.measureText(by).width / 2, 28);
+  g.restore();
+  g.font = '600 20px ui-monospace, Consolas, monospace'; g.fillStyle = '#1b1530'; g.fillText(t('Certificate no. {n}', { n: x.number }), 110, H - 110);
+  g.font = '500 15px system-ui, sans-serif'; g.fillStyle = '#6b5b95'; const dis = t(DISCLAIMER); g.fillText(dis, W - 110 - g.measureText(dis).width, H - 110);
+  return cv.toDataURL('image/png');
+}
+async function showCert(s, kind, id) {
+  const x = kind === 'm' ? K.me.marriage : (K.me.children || []).find((c) => c.id === id);
+  if (!x) return;
+  const url = await certImage(kind, x);
+  const box = document.createElement('div');
+  box.className = 'kd-certview';
+  box.innerHTML = `<div class="kd-certview-in"><img src="${url}" alt="${esc(t(kind === 'm' ? 'Marriage certificate' : 'Adoption certificate'))}">
+    <div class="kd-row"><a class="kd-btn" href="${url}" download="${kind === 'm' ? 'Marriage' : 'Adoption'}-${esc(x.number)}.png">${esc(t('Download picture'))}</a><button type="button" class="kd-btn ghost" data-close>${esc(t('Close'))}</button></div></div>`;
+  box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('[data-close]')) box.remove(); });
+  s.el.querySelector('.kd').append(box);
+}
+
 // ------------------------------------------------------------------ Government
 function gov(s, host) {
   host.innerHTML = `<h1 class="kd-h1">${esc(t('Government'))}</h1>
@@ -757,6 +884,27 @@ async function onClick(s, e) {
     case 'exit': return closeKingdom();
     case 'how': { const box = s.el.querySelector('.kd-howbox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); return; }
     case 'renew': s.renew = true; return page(s);
+    case 'answer': {
+      const r = await req('kd:answer', { id: b.dataset.id, yes: !!b.dataset.yes });
+      if (r.error) return toast(t(r.error), 'error');
+      K.me = r.me;
+      if (b.dataset.yes) toast(t('You said yes! Your marriage now waits for the royal stamp.'));
+      return page(s);
+    }
+    case 'unpropose': {
+      const r = await req('kd:unpropose');
+      if (r.error) return toast(t(r.error), 'error');
+      K.me = r.me;
+      return page(s);
+    }
+    case 'divorce': {
+      if (!(await confirmModal({ title: t('End the marriage?'), body: esc(t('You will no longer be married. Your children stay with both of you.')), submit: t('End the marriage'), danger: true }))) return;
+      const r = await req('kd:divorce');
+      if (r.error) return toast(t(r.error), 'error');
+      K.me = r.me;
+      return page(s);
+    }
+    case 'cert': return showCert(s, b.dataset.cert, b.dataset.id);
     case 'withdraw': {
       if (!(await confirmModal({ title: t('Withdraw application?'), body: esc(t('Your application and your note will be deleted. You can apply again later.')), submit: t('Withdraw'), danger: true }))) return;
       const r = await req('kd:withdraw', { id: b.dataset.id });
@@ -883,6 +1031,17 @@ async function onSubmit(s, form) {
     refreshHead(s);
     toast(t('Application sent. It now waits for the royal stamp.'));
     s.el.querySelector('.kd').scrollTop = 0;
+    return page(s);
+  }
+  if (kind === 'propose' || kind === 'adopt') {
+    btn.disabled = true;
+    const r = await req(kind === 'propose' ? 'kd:propose' : 'kd:adopt', kind === 'propose'
+      ? { username: form.username.value, city: form.city.value, note: form.note.value }
+      : { name: form.name.value, age: Number(form.age.value), note: form.note.value });
+    btn.disabled = false;
+    if (r.error) return toast(t(r.error), 'error');
+    K.me = r.me;
+    toast(t(kind === 'propose' ? 'Your proposal was sent.' : 'Application sent. It now waits for the royal stamp.'));
     return page(s);
   }
   if (kind === 'home') {

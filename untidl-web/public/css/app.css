@@ -9337,3 +9337,21 @@ select.kd-in { appearance: auto; }
 .pf-kingdom { display: flex; align-items: center; gap: 8px; padding: 2px 0 10px; cursor: pointer; color: var(--text-normal, inherit); }
 .pf-kingdom svg { color: #b48b1e; flex: none; }
 .pf-kingdom:hover b { text-decoration: underline; }
+/* Kingdom: marriage, children and certificates */
+.kd-h2ic { display: flex; align-items: center; gap: 10px; } .kd-h2ic svg { color: var(--kd-royal); }
+.kd-btn .kd-mi { width: 20px; height: 20px; }
+.kd-btn { gap: 8px; }
+.kd-family-card { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--kd-line); border-left: 5px solid var(--kd-royal); border-radius: 0 6px 6px 0; padding: 16px 18px; margin: 0 0 14px; }
+.kd-family-card > svg { color: var(--kd-royal); width: 32px; height: 32px; flex: none; }
+.kd-family-card.married { border-left-color: var(--kd-gold); } .kd-family-card.married > svg { color: #b42318; }
+.kd-family-card > div { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 0; }
+.kd-family-card small { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--kd-soft); }
+.kd-family-card b { font: 700 21px var(--kd-serif); color: var(--kd-ink); }
+.kd-family-card span { color: var(--kd-soft); font-size: 14.5px; }
+.kd-family-card .kd-btn { margin-top: 6px; }
+.kd-kids { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 14px; }
+.kd-proposal > svg { color: #b42318; }
+.kd-certview { position: fixed; inset: 0; z-index: 30; background: rgba(27, 21, 48, .7); display: grid; place-items: center; padding: 20px; animation: kdFade .5s ease-out; }
+.kd-certview-in { display: flex; flex-direction: column; gap: 14px; align-items: center; max-width: min(1000px, 100%); }
+.kd-certview img { width: 100%; height: auto; max-height: calc(100vh - 120px); object-fit: contain; border-radius: 4px; box-shadow: 0 20px 50px rgba(0, 0, 0, .4); background: #fbf8f1; }
+.kd-certview a.kd-btn { text-decoration: none; }

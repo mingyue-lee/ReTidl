@@ -1367,9 +1367,14 @@ async function kingdomAppsPage(page) {
   if (r.error) return (page.innerHTML = `<h2>${title}</h2>${esc(t(r.error))}`);
   const when = (ts) => new Date(ts).toLocaleString(LOCALE, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const who = (u) => `${avatar(u, 28)}<b data-nt>${u ? nameHTML(u) : '?'}</b>`;
-  const kind = (a) => t(a.kind === 'visa' ? 'Visa' : 'Citizenship');
+  const kind = (a) => t({ visa: 'Visa', citizen: 'Citizenship', marriage: 'Marriage', adoption: 'Adoption' }[a.kind] || a.kind);
+  const at = (u) => (u ? '@' + esc(u.username || '') : '?');
   const VT = { tourist: 'Tourist visa', student: 'Student visa', work: 'Work visa', royal: 'Royal guest visa' };
-  const details = (a) => a.kind === 'visa'
+  const details = (a) => a.kind === 'marriage'
+    ? `<div><span>${t('Wants to marry')}</span><b>${at(a.partner)}</b> · ${t('who said yes')} · ${esc(r.cities[a.data.city] || '')}</div>`
+    : a.kind === 'adoption'
+    ? `<div><span>${t('Child')}</span><b data-nt>${esc(a.data.name)}</b> · ${t('{n} years old', { n: a.data.age })}</div><div><span>${t('Parents')}</span><b>${(a.parents || []).map(at).join(' & ')}</b></div>`
+    : a.kind === 'visa'
     ? `<div><span>${t('Visa type')}</span><b>${esc(t(VT[a.data.type] || a.data.type))}</b> · ${t('{n} days', { n: a.data.stay })} · ${esc(r.cities[a.data.city] || a.data.city)}</div><div><span>${t('Why they visit')}</span><i data-nt>${esc(a.data.purpose)}</i></div>`
     : `<div><span>${t('Home city')}</span><b>${esc(r.cities[a.data.city] || a.data.city)}</b> · ${t('Visa')} ${esc(a.visa || '—')} · ${t('Test passed')}</div>`;
   const pending = r.apps.filter((a) => a.status === 'pending'), done = r.apps.filter((a) => a.status !== 'pending');
