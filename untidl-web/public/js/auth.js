@@ -25,6 +25,13 @@ const urlCode = (new URLSearchParams(location.search).get('code') || '').toUpper
 // a friend's invite link (untidl.com/r/CODE → /app?ref=CODE): kept, so it is still there if they sign up later
 const urlRef = (new URLSearchParams(location.search).get('ref') || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 32);
 if (urlRef) lsSet('accord.ref', urlRef);
+// the ad link they came from on the website (?ref=<tag>, landing.js ADREF_JS), if it is less than 30 days old
+function adRef() {
+  try {
+    const x = JSON.parse(localStorage.getItem('retidl.adref') || 'null');
+    return x && /^[a-z0-9-]{1,40}$/.test(x.tag) && Date.now() - x.at < 30 * 864e5 ? x.tag : undefined;
+  } catch { return undefined; }
+}
 export function renderAuth(onToken, mode = (urlCode || urlRef) && !renderAuth.used ? 'register' : 'login') {
   renderAuth.used = true;
   const root = $('#root');
@@ -162,7 +169,7 @@ export function renderAuth(onToken, mode = (urlCode || urlRef) && !renderAuth.us
       const now = new Date();
       const age = now.getFullYear() - y - (now.getMonth() + 1 < mo || (now.getMonth() + 1 === mo && now.getDate() < dd) ? 1 : 0);
       const birth = `${y}-${String(mo).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
-      r = await api('/api/register', { ref: form.ref.value.trim(), ageGroup: age >= 13 ? '13+' : '10-12', birth, captcha, email: form.email.value, ambassadorCode: form.ambassadorCode.value, dev: !!renderAuth.dev, displayName: form.displayName.value, username: form.username.value, password: form.password.value, agree: true, news: form.news.checked, lang: LANG });
+      r = await api('/api/register', { ref: form.ref.value.trim(), ageGroup: age >= 13 ? '13+' : '10-12', birth, captcha, email: form.email.value, ambassadorCode: form.ambassadorCode.value, dev: !!renderAuth.dev, displayName: form.displayName.value, username: form.username.value, password: form.password.value, agree: true, news: form.news.checked, lang: LANG, adRef: adRef() });
       btn.disabled = false;
       if (r.token) return done(onToken, r); // ambassador code: account is ready, no email step
       if (r.ticket) return renderVerify(onToken, { ...r, endpoint: '/api/register/verify', back: 'register' });

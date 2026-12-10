@@ -9,6 +9,9 @@
     if (window.ReactNativeWebView) return;
     var prefs = JSON.parse(localStorage.getItem('accord.prefs') || '{}') || {};
     if (prefs.lang && prefs.lang !== 'auto') { localStorage.setItem(DONE, '1'); return; }
+    // a website page whose address already says the language (/es, /tr/compare…): that is their choice, no box
+    var urlLang = (location.pathname.match(/^\/(en|zh|tr|ja|ko|es|ru|de)(?=\/|$)/) || [])[1];
+    if (urlLang) { prefs.lang = urlLang; localStorage.setItem('accord.prefs', JSON.stringify(prefs)); localStorage.setItem(DONE, '1'); return; }
   } catch (e) { return; }
 
   // the same list and order as LANGS in js/i18n.js
@@ -40,7 +43,7 @@
     var country = (document.querySelector('meta[name="accord-country"]') || {}).content || '';
     var dev = (navigator.language || '').toLowerCase().slice(0, 2);
     // a website page already in a language (/zh/…) knows best; then location, then the browser
-    var inPath = (location.pathname.match(/^\/(en|zh|tr|ja|ko|es|ru)(?=\/|$)/) || [])[1];
+    var inPath = (location.pathname.match(/^\/(en|zh|tr|ja|ko|es|ru|de)(?=\/|$)/) || [])[1];
     guess = inPath || COUNTRY_LANG[country] || (TEXT[dev] ? dev : 'en');
   } catch (e) {}
 
@@ -109,7 +112,7 @@
     var isApp = /^\/(app|index\.html|login)?$/.test(path) && !!document.getElementById('root');
     if (isApp) return location.reload();
     // the website has every language at /<code>/…: this page in the chosen one
-    var rest = path.replace(/^\/(en|zh|tr|ja|ko|es|ru)(?=\/|$)/, '');
+    var rest = path.replace(/^\/(en|zh|tr|ja|ko|es|ru|de)(?=\/|$)/, '');
     var target = '/' + code + (rest === '/' ? '' : rest) + location.search + location.hash;
     if (target.replace(/\/$/, '') === (path + location.search + location.hash).replace(/\/$/, '')) {
       var el = document.querySelector('.rlp'); if (el) el.remove();

@@ -2,6 +2,13 @@
 // Anything not listed here shows in English. Add strings freely: the key must match the English text exactly.
 export default {
   // The Queen MingYue's Official Kingdom of ReTidl (kingdom.js)
+  "Ad Links": "Enlaces de anuncios",
+  "Sign-ups from website links with ?ref= (for example retidl.tech/tr?ref=tiktok). The tag is kept for 30 days after the visit. Only staff can see this.": "Registros desde enlaces de la web con ?ref= (por ejemplo retidl.tech/tr?ref=tiktok). La etiqueta se guarda 30 días después de la visita. Solo el equipo puede verlo.",
+  "Tag": "Etiqueta",
+  "Last 7 days": "Últimos 7 días",
+  "Last 30 days": "Últimos 30 días",
+  "Last sign-up": "Último registro",
+  "No sign-ups from ?ref= links yet.": "Todavía no hay registros desde enlaces ?ref=.",
   "Open the college server": "Abrir el servidor de la universidad",
   "Study at a college of the Kingdom of ReTidl. Apply with a letter: the admissions office answers right away. You join the college’s own server, and with your admission letter you can apply for a student visa.": "Estudia en una universidad del Reino de ReTidl. Solicita plaza con una carta: la oficina de admisiones responde al momento. Entras en el servidor de la universidad y con tu carta de admisión puedes pedir un visado de estudiante.",
   "You will also leave the college server.": "También saldrás del servidor de la universidad.",

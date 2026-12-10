@@ -819,17 +819,19 @@ async function register(req, res) {
   if (findByName(username) || nameHeldFor(username)) failField('Username is unavailable. Try adding numbers or punctuation.', 'username');
   if (req.body.agree !== true) failField('You need to agree to the Terms of Service and Privacy Policy.', 'agree');
   let refBy = null; // a friend's invite code (optional; a wrong one is left out, it never stops the sign-up)
+  // the ad link they came from on the website (?ref=<tag>): anything else is left out
+  const adRef = /^[a-z0-9-]{1,40}$/.test(String(req.body.adRef || '')) ? req.body.adRef : null;
   try { refBy = refs.check(refCode); } catch { refBy = null; }
   try { await requireHuman(req, 'signup'); } catch (e) { funnel.human++; throw e; }
   if (amb) {
     // ambassador code: account right away, no email needed (the code's use limit replaces the IP limit)
     amb.uses++;
-    const id = createUser({ username, displayName, ...hashPassword(password), email: null, ambassadorCode: amb.code, invitedBy: amb.owner || amb.createdBy, dev, birthDate });
+    const id = createUser({ username, displayName, ...hashPassword(password), email: null, ambassadorCode: amb.code, invitedBy: amb.owner || amb.createdBy, dev, birthDate, ref: adRef });
     refs.joined(id, refBy);
     return { token: newToken(id, req) };
   }
   checkSignupThrottle(clientIp(req));
-  const ticket = await issueCode({ kind: child ? 'parent' : 'signup', email, lang: lang(req), vars: { username }, data: { username, displayName, child, dev, ambassadorCode: kidAmb?.code, refBy, news: req.body.news === true, birthDate, ...hashPassword(password) } });
+  const ticket = await issueCode({ kind: child ? 'parent' : 'signup', email, lang: lang(req), vars: { username }, data: { username, displayName, child, dev, ambassadorCode: kidAmb?.code, refBy, adRef, news: req.body.news === true, birthDate, ...hashPassword(password) } });
   funnel.coded++;
   return { ticket, email: maskEmail(email), parent: child };
 }
@@ -850,14 +852,14 @@ app.post('/api/register/verify', route(async (req) => {
   const amb = ambassadorCode ? D.ambassadorCodes?.[ambassadorCode] : null;
   const ambOk = amb && !(amb.maxUses && amb.uses >= amb.maxUses);
   if (ambOk) amb.uses++;
-  const id = createUser({ username, displayName, salt, hash, email: x.email, parentConsent, dev, news: x.data.news, birthDate: x.data.birthDate, ...(ambOk ? { ambassadorCode: amb.code, invitedBy: amb.owner || amb.createdBy } : {}) });
+  const id = createUser({ username, displayName, salt, hash, email: x.email, parentConsent, dev, news: x.data.news, birthDate: x.data.birthDate, ref: x.data.adRef, ...(ambOk ? { ambassadorCode: amb.code, invitedBy: amb.owner || amb.createdBy } : {}) });
   // the new account remembers its device and network, and is listed in Ban Evasion if it looks like a banned one
   guard.check({ ip: clientIp(req), ipk: ipKey(req.headers, req.socket.remoteAddress), headers: req.headers, device: req.headers['x-device'], fp: req.headers['x-fp'], uid: id, action: 'signup' }, { soft: true });
   refs.joined(id, x.data.refBy);
   funnel.made++;
   return { token: newToken(id, req) };
 }));
-function createUser({ username, displayName, salt, hash, email, ambassadorCode, invitedBy, parentConsent, dev, news, birthDate }) {
+function createUser({ username, displayName, salt, hash, email, ambassadorCode, invitedBy, parentConsent, dev, news, birthDate, ref }) {
   const id = store.id();
   D.users[id] = {
     id,
@@ -870,6 +872,7 @@ function createUser({ username, displayName, salt, hash, email, ambassadorCode, 
     parentConsent, // { email, at, ip }
     dev: dev || undefined, // test account made in dev mode: no Early Supporter badge
     newsEmails: news ? Date.now() : undefined, // ticked "It's okay to send me emails with ReTidl updates…" at sign-up
+    ref: ref || undefined, // the ad link (?ref=<tag>) they came from on the website: Admin Panel → Ad Links
     birthDate: birthDate || undefined, // 'YYYY-MM-DD', from sign-up (only the account itself and the staff see it)
     salt, hash,
     avatar: null,
@@ -5043,6 +5046,19 @@ io.on('connection', (socket) => {
     const ids = (Array.isArray(d.ids) ? d.ids : []).slice(0, 1000).map(String);
     if (!ids.length) fail('Pick the accounts to ban.');
     return raidBan(ids, uid, safety.realReason(d.reason, 300), Number(d.days) || 0);
+  });
+  // Admin Panel → Ad Links: how many people signed up from each ?ref=<tag> link of the website (staff only)
+  on('admin:adrefs', () => {
+    if (!safety.isStaff(uid)) fail("You don't have permission to do that.");
+    const now = Date.now(), tags = {};
+    for (const u of Object.values(D.users)) {
+      if (!u.ref || u.dev || !/^[a-z0-9-]{1,40}$/.test(u.ref)) continue;
+      const x = (tags[u.ref] ||= { tag: u.ref, d7: 0, d30: 0, all: 0, last: 0 });
+      const ago = now - (u.createdAt || 0);
+      x.all++; if (ago < 7 * 864e5) x.d7++; if (ago < 30 * 864e5) x.d30++;
+      x.last = Math.max(x.last, u.createdAt || 0);
+    }
+    return { tags: Object.values(tags).sort((a, b) => b.d30 - a.d30 || b.all - a.all || a.tag.localeCompare(b.tag)) };
   });
   // Admin Panel → Live Reports
   const liveMod = () => { if (!safety.can(uid, 'mute')) fail("You don't have permission to do that."); };

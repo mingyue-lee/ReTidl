@@ -360,6 +360,15 @@ const ANDROID_JS = `(function () {
 })();`;
 // choosing a language in the menu also sets it for the app (the same setting as Settings → Language there), and
 // counts as the first-visit choice (js/langpick.js)
+// an ad or a post that links here with ?ref=<tag> (letters, digits and -, up to 40): kept for 30 days and sent with
+// the sign-up (users[id].ref), so the staff see how many people each link brought (Admin Panel → Ad Links).
+// (not the same as /app?ref=, which is a friend's invite code)
+const ADREF_JS = `(function () {
+  try {
+    var tag = new URLSearchParams(location.search).get('ref') || '';
+    if (/^[A-Za-z0-9-]{1,40}$/.test(tag)) localStorage.setItem('retidl.adref', JSON.stringify({ tag: tag.toLowerCase(), at: Date.now() }));
+  } catch (e) {}
+})();`;
 const SETLANG_JS = `(function () {
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-setlang]');
@@ -728,6 +737,19 @@ for (const lang of ['en', 'tr']) {
 }
 // every other language: the finished English text, string by string from its dictionary (English where there is none)
 for (const lg of SL.DICT_LANGS) T[lg] = SL.tree(T.en, lg);
+// the home page in Google and on shared links: "Discord alternative" the way people search for it in each language
+// (strongest in Turkish and Russian: Discord is blocked in Türkiye and Russia). The old text stays after it.
+const HOME_SEO = {
+  en: ['ReTidl: Discord Alternative — All Your Social Media in One App', 'A free Discord alternative with no ads. '],
+  tr: ["Discord Alternatifi ReTidl: VPN'siz, Sosyal Medyan Tek Yerde", "Türkiye'de VPN'siz çalışan, reklamsız ve ücretsiz Discord alternatifi. "],
+  ru: ['Альтернатива Discord без VPN — ReTidl: все соцсети в одном месте', 'Бесплатная альтернатива Discord без рекламы, работает в России без VPN. '],
+  es: ['ReTidl, la alternativa a Discord: todas tus redes en una app', 'Una alternativa a Discord gratis y sin anuncios. '],
+  de: ['ReTidl – die Discord-Alternative: Social Media in einer App', 'Die kostenlose Discord-Alternative ohne Werbung. '],
+  ja: ['ReTidl — Discord の代わりに：すべての SNS をひとつのアプリに', '広告なし・無料の Discord の代わりになるアプリ。'],
+  ko: ['ReTidl — 디스코드 대안: 모든 소셜 미디어를 하나의 앱에', '광고 없는 무료 디스코드 대안. '],
+  zh: ['ReTidl — Discord 替代：一个应用搞定所有社交', '免费、无广告的 Discord 替代。'],
+};
+for (const [lg, [title, lead]] of Object.entries(HOME_SEO)) { const H = T[lg]?.pages['']; if (H) Object.assign(H, { title, desc: lead + H.desc }); }
 /** [text](url) links and **bold** in the help answers */
 const rich = (x, href) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u.startsWith('/') && !/^\/(app|delete-account|paid-terms|terms|privacy|developers|legal)/.test(u) ? href(u.slice(1)) : u}">${t}</a>`);
 /** links to the other comparisons (at the bottom of each one) */
@@ -836,6 +858,7 @@ ${page.startsWith('support') || page === '' ? '' : page === 'klasik' ? `<section
 </footer>
 <script>${ANDROID_JS}</script>
 <script>${SETLANG_JS}</script>
+<script>${ADREF_JS}</script>
 <script src="/js/langpick.js"></script>
 </body>
 </html>`;

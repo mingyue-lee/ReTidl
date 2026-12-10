@@ -4,6 +4,13 @@
 //           Dalga/Wave (the coin) 浪花 · Role 身份组 · Frame 头像框 · Tier 等级 · Tip 打赏 · Ticket 工单
 export default {
   // The Queen MingYue's Official Kingdom of ReTidl (kingdom.js)
+  "Ad Links": "广告链接",
+  "Sign-ups from website links with ?ref= (for example retidl.tech/tr?ref=tiktok). The tag is kept for 30 days after the visit. Only staff can see this.": "来自带 ?ref= 的网站链接的注册（例如 retidl.tech/tr?ref=tiktok）。标签在访问后保留 30 天。只有工作人员能看到。",
+  "Tag": "标签",
+  "Last 7 days": "最近 7 天",
+  "Last 30 days": "最近 30 天",
+  "Last sign-up": "最近注册",
+  "No sign-ups from ?ref= links yet.": "还没有来自 ?ref= 链接的注册。",
   "Open the college server": "打开大学服务器",
   "Study at a college of the Kingdom of ReTidl. Apply with a letter: the admissions office answers right away. You join the college’s own server, and with your admission letter you can apply for a student visa.": "在 ReTidl 王国的大学学习。附上一封信申请：招生办会立即答复。你会加入大学自己的服务器，凭录取通知书即可申请学生签证。",
   "You will also leave the college server.": "你也会退出大学服务器。",

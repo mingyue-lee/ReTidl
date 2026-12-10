@@ -89,13 +89,14 @@ export async function openAdmin(section, sub) {
       staffCan('ban') && ['ftnames', 'FriendTidl Names', { badge: stats?.ftNames || 0 }],
       staffCan('ban') && ['kingdom', 'Kingdom Applications', { badge: stats?.kdApps || 0 }],
       staffCan('mute') && ['live', 'Live Reports', { badge: S.me.liveOpen || 0 }],
+      ['adlinks', 'Ad Links'],
       S.me.founder && ['modmonth', 'Best Mod of the Month'],
       S.me.founder && ['alts', 'Alt Accounts'],
       S.me.founder && ['botlogin', 'Log in as a Bot'],
       (S.me.founder || S.me.adminTestApproved) && ['admintests', 'Admin Test'], // (admins who passed: the results, to look at)
       staffCan('log') && ['log', 'Audit Log'],
     ].filter(Boolean)]]),
-    pages: { dashboard, tickets, users, gone, banned: bannedUsers, servers, messages, log, awards: (page, api) => adminAwardsPage(page, api, view.awards), announcements: adminAnnouncementsPage, codes: (page) => adminCodesPage(page), /* (not the panel's api as "mine": that showed only your own codes) */ supporters, admins, networks, evasion, live, raid, modmonth: modMonth, alts: altAccounts, botlogin: botLogin, admintest: adminTestWaitingPage, admintests: adminTestPage, agechecks: ageChecksPage, ftnames: ftNamesPage, kingdom: kingdomAppsPage },
+    pages: { dashboard, tickets, users, gone, banned: bannedUsers, servers, messages, log, awards: (page, api) => adminAwardsPage(page, api, view.awards), announcements: adminAnnouncementsPage, codes: (page) => adminCodesPage(page), /* (not the panel's api as "mine": that showed only your own codes) */ supporters, admins, networks, evasion, live, raid, modmonth: modMonth, alts: altAccounts, botlogin: botLogin, admintest: adminTestWaitingPage, admintests: adminTestPage, agechecks: ageChecksPage, ftnames: ftNamesPage, kingdom: kingdomAppsPage, adlinks: adLinksPage },
   });
 }
 
@@ -1038,6 +1039,18 @@ async function altAccounts(page) {
   };
 }
 
+/** Ad Links: sign-ups from each ?ref=<tag> link of the website (for example retidl.tech/tr?ref=tiktok) */
+async function adLinksPage(page) {
+  page.innerHTML = `<h2>${t('Ad Links')}</h2><div class="field-hint">${t('Loading…')}</div>`;
+  const r = await req('admin:adrefs');
+  if (!page.isConnected) return;
+  if (r.error) return (page.innerHTML = `<h2>${t('Ad Links')}</h2>${esc(t(r.error))}`);
+  const row = (x) => `<tr><td><b>${esc(x.tag)}</b></td><td>${x.d7}</td><td>${x.d30}</td><td>${x.all}</td><td>${x.last ? esc(new Date(x.last).toLocaleDateString(LOCALE)) : ''}</td></tr>`;
+  page.innerHTML = `<h2>${t('Ad Links')}</h2>
+    <p class="field-hint" style="margin:-8px 0 12px">${t('Sign-ups from website links with ?ref= (for example retidl.tech/tr?ref=tiktok). The tag is kept for 30 days after the visit. Only staff can see this.')}</p>
+    ${r.tags.length ? `<table class="adlinks"><thead><tr><th>${t('Tag')}</th><th>${t('Last 7 days')}</th><th>${t('Last 30 days')}</th><th>${t('All time')}</th><th>${t('Last sign-up')}</th></tr></thead><tbody>${r.tags.map(row).join('')}</tbody></table>`
+      : `<p class="field-hint">${t('No sign-ups from ?ref= links yet.')}</p>`}`;
+}
 async function modMonth(page) {
   page.innerHTML = `<h2>${t('Best Mod of the Month')}</h2><div class="field-hint">${t('Loading…')}</div>`;
   const r = await req('admin:modmonth');
